@@ -1,5 +1,5 @@
 ---
-title: "Custom CI tests for causal discovery algorithms"
+title: "Custom conditional independence tests"
 knitr:
   opts_chunk:
     collapse: true
@@ -13,40 +13,35 @@ knitr:
 library(causalDisco)
 ```
 
-Please note, custom tests are experimental and subject to change to improve
-usability and consistency across engines. We welcome feedback on the current
-interface and suggestions for improvement.
+Constraint-based algorithms such as PC are built on conditional independence
+(CI) tests. The built-in tests cover the common cases, but your data may need
+something else, for example a test for a particular kind of non-linearity, or
+one that accounts for how your data were collected. This page shows how to plug
+in a test you wrote yourself.
 
-This article illustrates how to use custom conditional independence tests and
-custom scores with the `disco()` function in causalDisco. We show how to define
-user-specified tests and scores, and how to run causal discovery using these
-custom functions.
+::: {.callout-warning title="Experimental"}
+Custom tests are experimental, and the interface may change as we make it more
+consistent across engines. Feedback is very welcome, so please [open an
+issue](https://github.com/disco-coders/causalDisco/issues).
+:::
 
-Note that Tetrad-based algorithms do not currently support custom CI tests, so
-this article will only cover the engines bnlearn, causalDisco, and pcalg.
+Custom tests work with the causalDisco, pcalg and bnlearn engines, but not yet
+with Tetrad. Custom scores, for score-based algorithms, aren't supported yet.
 
-## Custom Tests
+## causalDisco and pcalg
 
-The interface for custom tests depends slightly on the engine being used.
-causalDisco and pcalg use the exact same interface, while bnlearn is slightly
-different for now. We plan to unify the interface across engines in a future
-release.
+A test is a function with the arguments `x`, `y`, `conditioning_set` and
+`suff_stat`. It should return the p-value for the hypothesis that `x` and `y`
+are independent given the variables in `conditioning_set`.
 
-### causalDisco and pcalg engines
+`suff_stat` holds whatever the test needs from the data. An algorithm runs many
+tests on the same data, so it pays to compute the expensive parts once. For a
+test based on correlations, that's the correlation matrix and the number of
+rows. You compute it in a second function, which takes the data and returns
+`suff_stat`.
 
-A custom test takes the signature
-`function(x, y, conditioning_set, suff_stat, args)`, (`args` is an optional).
-`x` and `y` are the variables being tested for independence, `conditioning_set`
-is the conditioning set, and `suff_stat` is a list of sufficient statistics
-needed for the test (e.g. correlation matrix and sample size). The function
-should return a p-value indicating whether `x` and `y` are conditionally
-independent given `conditioning_set`.
-
-Of course the `suff_stat` argument could just be the raw data, but for
-efficiency reasons, it is often better to precompute some sufficient statistics.
-
-An example of a custom CI test is a partial correlation test based on the Fisher
-Z-transform, which can be implemented as follows:
+As an example, here is our own version of the Fisher Z test, which tests whether
+the partial correlation of `x` and `y` given `conditioning_set` is zero:
 
 ```{r}
 #| label: my-custom-test
@@ -76,7 +71,8 @@ my_suff_stat <- function(data) {
 }
 ```
 
-This can then be used with the causalDisco engine as follows:
+Pass the test as `test` and the second function as `suff_stat_fun`. Here with
+TPC from the causalDisco engine:
 
 ```{r}
 #| label: using-my-custom-test-causalDisco
@@ -93,7 +89,7 @@ result <- disco(data = num_data, method = my_tpc)
 plot(result)
 ```
 
-or the pcalg engine as follows:
+and with PC from the pcalg engine:
 
 ```{r}
 #| label: using-my-custom-test-pcalg
@@ -108,29 +104,24 @@ result <- disco(data = num_data, method = my_pc)
 plot(result)
 ```
 
-If the custom test requires additional arguments, then the function signature
-should include an `args` parameter, i.e. be
-`function(x, y, conditioning_set, suff_stat, args)`, and the additional
-arguments can be passed as a list to the `args` parameter when defining the
-method.
+::: {.callout-tip title="Passing extra arguments"}
+If your test needs extra settings, give it a fifth argument `args`, and pass a
+list as `args` when you create the method. The bnlearn example below shows how.
+:::
 
-### bnlearn
+## bnlearn
 
-For bnlearn the signature should be the same, but you must pass `suff_stat/data`
-directly in the function, since bnlearn does not have a way to precompute
-sufficient statistics and pass them to the test function.
+bnlearn can't precompute anything for the test, so `suff_stat` is simply the
+data, and the test has to compute what it needs each time. (If you prefer
+bnlearn's own argument names, you can call the arguments `z` and `data` instead
+of `conditioning_set` and `suff_stat`.)
 
-When defining a custom test for `bnlearn`, you can use either `conditioning_set`
-and `suff_stat` **or** `z` and `data`, which are the argument names bnlearn
-expects.
+The test can return the p-value, as before.[^bnlearn-stat]
 
-The test function should return either:
-
-- A single numeric value (the p-value), **or**
-- A numeric vector of length 2, where the **second element is the p-value**.
-
-bnlearn requires the first element (the test statistic), but it is not used. If
-you return only the p-value, a dummy statistic will be automatically injected.
+[^bnlearn-stat]: bnlearn itself expects a test to return both a test statistic
+    and a p-value. You can return `c(statistic, p_value)` if you like, but the
+    statistic isn't used, so returning only the p-value is enough. causalDisco
+    then adds a placeholder statistic for you.
 
 ```{r}
 #| label: my-custom-test-bnlearn
@@ -162,8 +153,3 @@ my_pc <- pc(
 result <- disco(data = num_data, method = my_pc)
 plot(result)
 ```
-
-## Custom Scores
-
-Not yet implemented, but will be added in a future release. Stay tuned for
-updates on this feature!

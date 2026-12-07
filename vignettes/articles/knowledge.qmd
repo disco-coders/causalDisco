@@ -13,35 +13,39 @@ knitr:
 library(causalDisco)
 ```
 
-This article demonstrates how to use the `knowledge()` function to incorporate
-prior knowledge into causal discovery algorithms. The supported knowledge types
-are introduced below, along with examples of creating `Knowledge` objects and
-using them with causal discovery methods.
+An algorithm only sees your data, but you usually know more than that. You may
+know that a patient's age can't be caused by the treatment they received, or
+that one variable was measured years before another. This page shows how to
+write such knowledge down with `knowledge()`, and how to give it to an
+algorithm.
 
-At its core, all prior knowledge is represented as constraints on directed
-edges, specifying which edges are required or forbidden. Higher-level knowledge
-types provide more convenient ways to express common modeling assumptions, but
-ultimately translate into these edge constraints. All knowledge types can be
-freely combined: each call or operator adds constraints to the same Knowledge
-object. For example, requiring an edge from `A` to `B` and then requiring an
-edge from `A` to `C` produces a `Knowledge` object that requires both edges.
+Knowledge helps in two ways. It rules out graphs that contradict what you know,
+and it often lets the algorithm orient edges that the data alone would leave
+undirected (see the [introduction to causal discovery](causal-discovery.qmd)).
 
-## Required and forbidden knowledge
+Everything you can write down ends up as a list of *required* and *forbidden*
+directed edges. The other kinds of knowledge, tiers and exogenous variables, are
+shorthands for common patterns of these. You can combine them freely, since
+every statement adds to the same `Knowledge` object.
 
-The most fundamental constraints are required and forbidden directed edges:
+## Required and forbidden edges
 
-- Required edges specify that a directed edge must exist between two variables.
-- Forbidden edges specify that a directed edge is not allowed between two
-  variables.
+The most basic statements are about single edges:
 
-These constraints are specified using the `%-->%` (required) and `%!-->%`
-(forbidden) operators. The exclamation mark (`!`) denotes negation of the edge,
-conceptually `%!(-->)%`, but we find this syntax too long.
+- `A %-->% B` *requires* the edge `A --> B`, so the algorithm must include it.
+- `A %!-->% B` *forbids* the edge `A --> B`, meaning that `A` doesn't cause `B`
+  directly.[^not-arrow]
+
+[^not-arrow]: Read the `!` as "not", as elsewhere in R, so `%!-->%` is "not
+    `-->`".
+
+Forbidding `A --> B` says nothing about `B --> A`. To rule out a direct edge
+between `A` and `B` altogether, forbid both directions.
 
 ### Specifying required and forbidden edges
 
-Suppose we want to require an edge from A to B, from A to C, and forbid an edge
-from B to C:
+Here we require `A --> B` and `A --> C`, and forbid `B --> C`. The `+` on the
+right of an operator is a short way to write several edges at once:
 
 ```{r}
 #| label: required-and-forbidden-knowledge
@@ -52,7 +56,7 @@ kn_1 <- knowledge(
 )
 ```
 
-This `Knowledge` object can be visualized:
+`plot()` draws the knowledge:
 
 ```{r}
 #| label: plot-required-and-forbidden-knowledge
@@ -60,12 +64,9 @@ This `Knowledge` object can be visualized:
 plot(kn_1)
 ```
 
-The blue edge represents the required edge from A to B, while the red edge
-represents the forbidden edge from B to C.
+Required edges are blue and forbidden edges are red.
 
-If one wishes to remove some edges (either required or forbidden) knowledge from
-existing `Knowledge` objects, the `remove_edge()` function can be used. For
-example, to remove the required edge from A to B:
+Changed your mind? `remove_edge()` removes a required or forbidden edge again:
 
 ```{r}
 #| label: remove-required-edge
@@ -74,10 +75,11 @@ kn_1_removed <- remove_edge(kn_1, from = A, to = B)
 plot(kn_1_removed)
 ```
 
-### Specifying required and forbidden edges in a dataset
+### Knowledge for a dataset
 
-We will use the `tpc_example` dataset available in the package for the following
-examples. The dataset contains 6 variables, as shown below:
+In practice your knowledge is about the variables in a dataset. We'll use
+`tpc_example`, a simulated dataset with variables measured in childhood, youth
+and old age:
 
 ```{r}
 #| label: dataset-required-and-forbidden-knowledge
@@ -86,9 +88,9 @@ data(tpc_example)
 head(tpc_example)
 ```
 
-When specifying knowledge, it is often more convenient to specify the dataset so
-that the variables are checked for existence and selected correctly. To do this,
-pass the dataset as the first argument to `knowledge()`.
+Pass the data as the first argument to `knowledge()`. causalDisco then checks
+that every variable you mention exists, so a typo gives an error instead of
+silently creating a new variable:
 
 ```{r}
 #| label: required-and-forbidden-knowledge-with-data
@@ -100,8 +102,8 @@ kn_2 <- knowledge(
 )
 ```
 
-This `Knowledge` object can also be visualized (we manually adjust the layout
-for better appearance):
+The plot now shows every variable in the data, including those without any
+knowledge. We nudge one node in the automatic layout to make it easier to read:
 
 ```{r}
 #| label: plot-required-and-forbidden-knowledge-with-data
@@ -113,13 +115,11 @@ layout[6, 2] <- layout[4, 2]
 plot(kn_2, layout = layout)
 ```
 
-The plot then plots all variables in the dataset, with the required edges as
-blue edges and forbidden edges as red edges.
+### Using tidyselect helpers
 
-#### Using tidyselect helpers
-
-To make specifying variables easier, you can use tidyselect helpers such as
-`starts_with`:
+Writing out every edge gets tedious with many variables. Once you've passed the
+data, you can select variables with [tidyselect](https://tidyselect.r-lib.org/)
+helpers such as `starts_with()`, as in `dplyr::select()`:
 
 ```{r}
 #| label: required-and-forbidden-knowledge-with-tidyselect
@@ -131,9 +131,8 @@ kn_3 <- knowledge(
 )
 ```
 
-This means, that all variables starting with "child" are required to have edges
-to all variables starting with "youth", and no variables starting with "oldage"
-can have edges to any variables starting with "youth". We can visualize this:
+This requires an edge from every "child" variable to every "youth" variable, and
+forbids every edge from an "oldage" variable to a "youth" variable:
 
 ```{r}
 #| label: plot-required-and-forbidden-knowledge-with-tidyselect
@@ -141,9 +140,8 @@ can have edges to any variables starting with "youth". We can visualize this:
 plot(kn_3)
 ```
 
-The tidyselect set operations `!` (negation), `&` (intersection), and `|`
-(union) are also supported. For example, to forbid an edge from `child_x1` to
-every variable that is *not* a "child" variable:
+You can also combine selections with `!` (not), `&` (and) and `|` (or). Here we
+forbid edges from `child_x1` to every variable that is *not* a "child" variable:
 
 ```{r}
 #| label: required-and-forbidden-knowledge-with-tidyselect-set-ops
@@ -154,36 +152,24 @@ kn_4 <- knowledge(
 )
 ```
 
-For a list of all available tidyselect helpers we refer to the [tidyselect
-reference documentation](https://tidyselect.r-lib.org/reference/index.html).
+The [tidyselect reference](https://tidyselect.r-lib.org/reference/index.html)
+lists all the helpers.
 
 ## Tiered knowledge
 
-Tiered knowledge provides a higher-level abstraction for expressing systematic
-ordering assumptions, such as temporal or logical precedence. Internally, tiered
-knowledge is translated into a collection of forbidden edges, but it is exposed
-separately because it provides a concise and structured way to express common
-ordering assumptions.
+The most common kind of knowledge is an ordering. Variables measured in
+childhood can't be caused by variables measured in old age, because causes don't
+act backwards in time. Writing this down edge by edge would take many forbidden
+edges, so causalDisco lets you say it directly with *tiers*.
 
-For example, consider a dataset with three groups of variables: child, youth,
-and old. We may wish to enforce that child variables precede youth variables,
-which in turn precede old variables. This can be expressed using tiered
-knowledge.
+You put the variables into ordered groups with `tier()`. Edges may then point
+from an earlier tier to a later one, but never back. Edges within a tier are
+unrestricted, unless you add other knowledge about them.
 
-Tiered knowledge enforces that edges may only point from earlier tiers to later
-tiers. Edges within the same tier are unrestricted unless additional knowledge
-is supplied.
+### Specifying tiered knowledge
 
-### Creating a tiered `Knowledge` object
-
-Suppose we observe variables over time: first the `A`'s, then the `B`'s, and
-finally the `C`'s. This ordering implies that causal direction cannot go
-backward in time (e.g., `B`'s cannot cause `A`'s). A tiered `Knowledge` object
-captures this temporal structure by specifying tiers and their associated
-variables. If numeric tiers are used, lower numbers indicate earlier tiers;
-otherwise, tiers are ordered by their appearance.
-
-The following specifications encode the same tier structure:
+Suppose we first measure `A1` and `A2`, then `B1` and `B2`, and finally `C1` and
+`C2`:
 
 ```{r}
 #| label: tier-knowledge
@@ -195,6 +181,15 @@ kn <- knowledge(
     3 ~ c(C1, C2)
   )
 )
+```
+
+::: {.callout-note collapse="true" title="Ordering of tiers"}
+If all tier names are numbers, tiers are ordered by number, lowest first.
+Otherwise, tiers are ordered as you write them. All of these describe the same
+ordering:
+
+```{r}
+#| label: tier-knowledge-equivalent
 
 # Same object, since tiers are ordered numerically
 kn_same <- knowledge(
@@ -205,7 +200,7 @@ kn_same <- knowledge(
   )
 )
 
-# Functionally equivalent, though not identical
+# Same ordering, though the tier names differ
 kn_almost <- knowledge(
   tier(
     10 ~ c(A1, A2),
@@ -214,7 +209,7 @@ kn_almost <- knowledge(
   )
 )
 
-# Again functionally equivalent
+# Same ordering with named tiers, ordered as written
 kn_also_almost <- knowledge(
   tier(
     A ~ c(A1, A2),
@@ -223,7 +218,7 @@ kn_also_almost <- knowledge(
   )
 )
 
-# Has a letter, so tiers are ordered by appearance, thus functionally equivalent
+# One name isn't a number, so all tiers are ordered as written
 kn_mixed <- knowledge(
   tier(
     3 ~ c(A1, A2),
@@ -232,8 +227,9 @@ kn_mixed <- knowledge(
   )
 )
 ```
+:::
 
-We can visualize the tiers:
+The plot shows the tiers as shaded columns, earliest on the left:
 
 ```{r}
 #| label: plot-tier-knowledge
@@ -241,11 +237,8 @@ We can visualize the tiers:
 plot(kn)
 ```
 
-The plot then shows the tiers as layers, with the earliest tiers to the left and
-latest to the right.
-
-We can convert the meaning of the tiered knowledge into explicit forbidden edges
-using `convert_tiers_to_forbidden()`:
+Tiers are only a shorthand for forbidden edges. To see exactly which edges they
+forbid, use `convert_tiers_to_forbidden()`:
 
 ```{r}
 #| label: convert-tiers-to-forbidden
@@ -255,11 +248,10 @@ print(kn_converted)
 plot(kn_converted)
 ```
 
-Tidyselect helpers such as `starts_with` can also be used to define tiers in a
-concise way, just as with required and forbidden edges. Different tidyselect
-helpers can be freely combined within a tier definition using `+`. For example,
-the following tiered `Knowledge` object defines two tiers, "young" and "old", by
-combining tidyselect helpers on the variables in the `tpc_example` dataset:
+Twelve forbidden edges from three short lines. With data, tidyselect helpers
+work in tiers too, and you can combine several selections in one tier with `+`.
+Here we put the "child" variables and the variables ending in 3 or 4 into one
+tier, "young":
 
 ```{r}
 #| label: tier-knowledge-with-tidyselect
@@ -274,17 +266,11 @@ kn_tier_tidyselect <- knowledge(
 plot(kn_tier_tidyselect)
 ```
 
-## Exogenous variables knowledge
+## Exogenous variables
 
-Exogenous variables are those that have no incoming edges in the causal graph.
-That is, variables which are known causes but are not affected by other
-variables. Exogenous variables can be specified using the `exogenous()` function
-within `knowledge()`.
-
-### Specifying exogenous variables
-
-The most natural usage is to supply the dataset so that the variables are
-checked for existence and selected correctly:
+An *exogenous* variable isn't caused by any of the other variables, so no edge
+points into it. Typical examples are age, sex or a randomized treatment.
+`exogenous()` marks variables as exogenous, which forbids every edge into them:
 
 ```{r}
 #| label: exogenous-knowledge
@@ -295,8 +281,7 @@ kn_exo_1 <- knowledge(
 )
 ```
 
-Instead of `exogenous()`, you can also use the shorthand function `exo()`. This
-`Knowledge` object can be visualized:
+`exo()` is a shorter name for the same function.
 
 ```{r}
 #| label: plot-exogenous-knowledge
@@ -304,8 +289,7 @@ Instead of `exogenous()`, you can also use the shorthand function `exo()`. This
 plot(kn_exo_1)
 ```
 
-Below we add both `child_x1` and `child_x2` as exogenous variables using
-tidyselect helpers:
+Tidyselect helpers work here too:
 
 ```{r}
 #| label: exogenous-knowledge-with-tidyselect
@@ -317,10 +301,10 @@ kn_exo_2 <- knowledge(
 plot(kn_exo_2, layout = "bipartite", orientation = "columns")
 ```
 
-## Combining different knowledge types
+## Combining knowledge types
 
-Different knowledge types can be freely combined in a single `Knowledge` object.
-For example, we can combine tiered knowledge with required and forbidden edges:
+All kinds of knowledge can go into the same `Knowledge` object. Here we combine
+tiers with a required and a forbidden edge:
 
 ```{r}
 #| label: combined-knowledge
@@ -341,11 +325,9 @@ plot(kn_combined)
 
 ## Using knowledge with causal discovery
 
-Once prior knowledge has been specified, it can be supplied to causal discovery
-algorithms by passing the `Knowledge` object to the `disco()` function via the
-`knowledge` argument. For example, we can use the Temporal GES algorithm
-`tges()` with engine "causalDisco" and temporal BIC ("tbic") score, while
-providing tiered knowledge:
+To use the knowledge, pass it to `disco()` with the `knowledge` argument. Here
+we run temporal GES, `tges()`, a version of GES built for tiered knowledge, with
+its temporal BIC score:
 
 ```{r}
 #| label: causal-discovery-with-tier-knowledge
@@ -363,8 +345,8 @@ cd_tges <- tges(engine = "causalDisco", score = "tbic")
 disco_cd_tges <- disco(data = tpc_example, method = cd_tges, knowledge = kn)
 ```
 
-The causal discovery algorithms will then learn the causal graph from the data
-given the constraints specified in the `Knowledge` object.
+The algorithm learns the graph from the data, but only considers graphs that
+agree with the knowledge:
 
 ```{r}
 #| label: plot-causal-discovery-with-tier-knowledge
@@ -372,20 +354,14 @@ given the constraints specified in the `Knowledge` object.
 plot(disco_cd_tges)
 ```
 
-The black edges are those inferred from the data.
+The plot lays out the variables by tier, in the same order as the life stages
+they were measured in.
 
-## Engine specific information about knowledge
+## Engine specific information about knowledge {#engine-specific-information-about-knowledge}
 
-By engine we mean the underlying implementation of the causal discovery
-algorithm, i.e. the engine you specify to an algorithm such as
-`pc(engine = "bnlearn")` or `tges(engine = "causalDisco")`.
-
-Support for background-knowledge constraints differs across engines, as
-summarized in @tbl-backend-knowledge. The asterisks for `causalDisco` and
-`pcalg` indicate that only symmetric forbidden-edge constraints are supported,
-i.e. an edge must be forbidden in both directions. In addition, `causalDisco`
-automatically detects when a set of forbidden edges is equivalent to a tiered
-ordering and, in that case, treats it as tiered knowledge.
+Not every engine (the `engine` argument of an algorithm, such as
+`pc(engine = "bnlearn")`) supports every kind of knowledge.
+@tbl-backend-knowledge shows what each one supports.
 
   | Engine         | Forbidden edges    | Required edges     | Tiered knowledge     |
   | :------------- | :----------------: | :----------------: | :------------------: |
@@ -396,12 +372,15 @@ ordering and, in that case, treats it as tiered knowledge.
 
   : Support for background knowledge by engine. {#tbl-backend-knowledge}
 
+\* Only *symmetric* forbidden edges, where an edge is forbidden in both
+directions. The causalDisco engine also accepts one-directional forbidden edges
+if together they amount to a tier ordering, and then treats them as tiers.
+
 ### bnlearn
 
-When required knowledge is provided, bnlearn may emit a warning during structure
-learning. This occurs when the algorithm identifies a candidate v-structure
-(collider) from the data whose orientation conflicts with already oriented
-edges.
+With required edges, bnlearn may give a warning during the search. This happens
+when the data suggest a collider whose orientation conflicts with an edge that
+is already oriented, for example by the knowledge:
 
 ```{r}
 #| label: bnlearn
@@ -417,7 +396,7 @@ bnlearn_pc <- pc(engine = "bnlearn", test = "fisher_z", alpha = 0.05)
 output <- disco(data = tpc_example, method = bnlearn_pc, knowledge = kn)
 ```
 
-The resulting causal graph will still respect the provided knowledge.
+The resulting graph still respects the knowledge:
 
 ```{r}
 #| label: plot-bnlearn
@@ -427,8 +406,7 @@ plot(output)
 
 ### pcalg
 
-Symmetric forbidden-edge constraints can be specified using `%!-->%` in both
-directions, as illustrated below:
+pcalg only supports forbidden edges, and only in both directions:
 
 ```{r}
 #| label: pcalg
@@ -445,10 +423,11 @@ output <- disco(data = tpc_example, method = pc_pcalg, knowledge = kn)
 
 ### causalDisco
 
-Symmetric forbidden-edge constraints are also supported (as for pcalg above), in
-addition to directed forbidden edges that are equivalent to some tiered
-knowledge. For example, forbidding `oldage` from pointing to `child` is
-equivalent to placing `child` in the same tier as `youth`:
+Like pcalg, the causalDisco engine supports forbidden edges in both directions.
+It also accepts one-directional forbidden edges, as long as they amount to a
+tier ordering. Here, forbidding edges from "oldage" to "child" and "youth"
+variables, on top of the youth/oldage tiers, amounts to putting the "child"
+variables in the first tier together with the "youth" ones:
 
 ```{r}
 #| label: causaldisco
@@ -467,5 +446,4 @@ my_tpc <- tpc(test = "fisher_z", alpha = 0.05)
 output <- disco(data = tpc_example, method = my_tpc, knowledge = kn)
 ```
 
-If the forbidden edges do not correspond to any tiered knowledge, an error is
-raised instead.
+If the forbidden edges don't amount to a tier ordering, you get an error.

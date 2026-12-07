@@ -7,7 +7,16 @@ navbar:
   left:
     - intro
     - reference
-    - articles
+    - text: Articles
+      menu:
+        - text: Tutorials
+        - articles/causal-discovery
+        - text: "---"
+        - text: Guides
+        - articles/knowledge
+        - articles/visualization
+        - articles/custom-ci-tests
+        - articles/new-algorithm
     - news
   tools:
     - repo
