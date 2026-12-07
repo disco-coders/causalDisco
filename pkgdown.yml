@@ -1,14 +1,10 @@
-pandoc: 3.8.3
-pkgdown: 2.2.1
-pkgdown_sha: ~
-articles:
-  articles/causal-discovery: causal-discovery.html
-  causalDisco: causalDisco.html
-  articles/custom-ci-tests: custom-ci-tests.html
-  articles/knowledge: knowledge.html
-  articles/new-algorithm: new-algorithm.html
-  articles/visualization: visualization.html
-last_built: 2026-11-24T10:43Z
 urls:
   reference: https://disco-coders.github.io/causalDisco/reference
-  article: https://disco-coders.github.io/causalDisco/articles
+  article: https://disco-coders.github.io/causalDisco/vignettes
+articles:
+  causalDisco: causalDisco.html
+  causal-discovery: articles/causal-discovery.html
+  custom-ci-tests: articles/custom-ci-tests.html
+  knowledge: articles/knowledge.html
+  new-algorithm: articles/new-algorithm.html
+  visualization: articles/visualization.html

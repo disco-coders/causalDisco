@@ -1,0 +1,99 @@
+# TPC Algorithm for Causal Discovery
+
+Source: [`R/tpc.R`](https://github.com/disco-coders/causalDisco/blob/HEAD/R/tpc.R)
+
+## Description
+
+Run the Temporal Peter-Clark algorithm for causal discovery using one of several engines.
+
+## Usage
+
+``` r
+tpc(engine = c("causalDisco"), test, alpha = 0.05, ...)
+```
+
+## Arguments
+
+[TABLE]
+
+## Details
+
+For specific details on the supported tests, see [CausalDiscoSearch](CausalDiscoSearch.llms.md). For additional parameters passed via `...`, see [`tpc_run()`](tpc_run.llms.md).
+
+## Recommendation
+
+While it is possible to call the function returned directly with a data frame, we recommend using [`disco()`](disco.llms.md). This provides a consistent interface and handles knowledge integration.
+
+## Value
+
+A function that takes a single argument `data` (a data frame). When called, this function returns a list containing:
+
+- `knowledge` A `Knowledge` object with the background knowledge used in the causal discovery algorithm. See [`knowledge()`](knowledge.llms.md) for how to construct it.
+
+- `caugi` A [`caugi::caugi`](https://caugi.org/reference/caugi.html) object (of class `PDAG`) representing the learned causal graph from the causal discovery algorithm.
+
+## References
+
+Petersen AH, Osler M, and Ekstrøm CT. Data-Driven Model Building for Life-Course Epidemiology. American Journal of Epidemiology 2021 Mar; 190:1898–907, <https://doi.org/10.1093/aje/kwab087>.
+
+## See Also
+
+Other causal discovery algorithms: [`boss()`](boss.llms.md), [`boss_fci()`](boss_fci.llms.md), [`fci()`](fci.llms.md), [`ges()`](ges.llms.md), [`gfci()`](gfci.llms.md), [`grasp()`](grasp.llms.md), [`grasp_fci()`](grasp_fci.llms.md), [`gs()`](gs.llms.md), [`iamb-family`](iamb-family.llms.md), [`pc()`](pc.llms.md), [`rfci()`](rfci.llms.md), [`sp_fci()`](sp_fci.llms.md), [`tfci()`](tfci.llms.md), [`tges()`](tges.llms.md)
+
+## Examples
+
+``` r
+# Load data
+data(tpc_example)
+
+# Build knowledge
+kn <- knowledge(
+  tpc_example,
+  tier(
+    child ~ tidyselect::starts_with("child"),
+    youth ~ tidyselect::starts_with("youth"),
+    old ~ tidyselect::starts_with("old")
+  )
+)
+
+# Recommended route using disco
+my_tpc <- tpc(engine = "causalDisco", test = "fisher_z", alpha = 0.05)
+
+disco(tpc_example, my_tpc, knowledge = kn)
+#> <Disco MPDAG: 6 nodes | 6 edges | Knowledge: 3 tiers>
+#> Learned graph:
+#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
+#>   edges: child_x1---child_x2, child_x2-->oldage_x5, child_x2-->youth_x4
+#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
+#> Knowledge:
+#>   tier(child): child_x1, child_x2
+#>   tier(youth): youth_x3, youth_x4
+#>   tier(old): oldage_x5, oldage_x6
+
+# or using my_tpc directly
+
+my_tpc <- my_tpc |> set_knowledge(kn)
+my_tpc(tpc_example)
+#> <Disco UNKNOWN: 6 nodes | 6 edges | Knowledge: 3 tiers>
+#> Learned graph:
+#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
+#>   edges: child_x1---child_x2, child_x2-->oldage_x5, child_x2-->youth_x4
+#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
+#> Knowledge:
+#>   tier(child): child_x1, child_x2
+#>   tier(youth): youth_x3, youth_x4
+#>   tier(old): oldage_x5, oldage_x6
+
+# Using tpc_run() directly
+
+tpc_run(tpc_example, knowledge = kn, alpha = 0.01)
+#> <Disco UNKNOWN: 6 nodes | 6 edges | Knowledge: 3 tiers>
+#> Learned graph:
+#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
+#>   edges: child_x1---child_x2, child_x2-->oldage_x5, child_x2-->youth_x4
+#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
+#> Knowledge:
+#>   tier(child): child_x1, child_x2
+#>   tier(youth): youth_x3, youth_x4
+#>   tier(old): oldage_x5, oldage_x6
+```

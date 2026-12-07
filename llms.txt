@@ -1,88 +1,62 @@
 # causalDisco
 
-causalDisco provides a unified interface for causal discovery on
-observational data. It wraps multiple causal discovery backends under a
-common, consistent syntax.
+> Tools for Causal Discovery on Observational Data
 
-## Motivation
+## Home
 
-Causal discovery methods exist in many ecosystems, for example in
-bnlearn, pcalg, or Tetrad, but their APIs vary widely.
+causalDisco provides a unified interface for causal discovery on observational data. It wraps multiple causal discovery backends under a common, consistent syntax.
 
-causalDisco unifies them under one clear grammar, making it easy to
-compare results, switch algorithms, and focus on scientific questions
-rather than package quirks.
+### Motivation
+
+Causal discovery methods exist in many ecosystems, for example in bnlearn, pcalg, or Tetrad, but their APIs vary widely.
+
+causalDisco unifies them under one clear grammar, making it easy to compare results, switch algorithms, and focus on scientific questions rather than package quirks.
 
 Time to hit the disco 🪩
 
-## Available algorithms
+### Available algorithms
 
-causalDisco provides the following causal discovery algorithms, grouped
-by methodological class, with the supported engines and output graph
-class for each (function identifiers given in parentheses).
+causalDisco provides the following causal discovery algorithms, grouped by methodological class, with the supported engines and output graph class for each (function identifiers given in parentheses).
 
-![Table of causal discovery algorithms available in causalDisco, grouped
-by methodological class (constraint-based, score-based, hybrid), with
-the supported engines and output graph class for
-each.](reference/figures/algorithms-table-light.svg)
+![Table of causal discovery algorithms available in causalDisco, grouped by methodological class (constraint-based, score-based, hybrid), with the supported engines and output graph class for each.](man/figures/algorithms-table-light.svg)
 
-## Installation
+### Installation
 
-### Install causalDisco
+#### Install causalDisco
 
 You can install the stable version of causalDisco from CRAN with:
 
 ``` r
-
 install.packages("causalDisco")
 ```
 
 or the development version of causalDisco from GitHub using pak:
 
 ``` r
-
 pak::pak("disco-coders/causalDisco")
 ```
 
-If you want to use algorithms from
-[Tetrad](https://github.com/cmu-phil/tetrad), you also need to install
-the suggested dependency rJava (and a Java JDK \>= 21). See the
-instructions below for setting up Java and Tetrad.
+If you want to use algorithms from [Tetrad](https://github.com/cmu-phil/tetrad), you also need to install the suggested dependency rJava (and a Java JDK \>= 21). See the instructions below for setting up Java and Tetrad.
 
-### Installing Java / JDK
+#### Installing Java / JDK
 
-causalDisco provides an interface to the Java library Tetrad for causal
-discovery algorithms. To use algorithms from Tetrad you need to install
-a Java Development Kit (JDK) \>= 21. We recommend Eclipse Temurin
-(OpenJDK), available at <https://adoptium.net/en-GB/temurin/releases>.
-When using the installer from the Temurin website, make sure to select
-the option to set the `JAVA_HOME` environment variable during
-installation, so rJava correctly detects the Java installation.
+causalDisco provides an interface to the Java library Tetrad for causal discovery algorithms. To use algorithms from Tetrad you need to install a Java Development Kit (JDK) \>= 21. We recommend Eclipse Temurin (OpenJDK), available at <https://adoptium.net/en-GB/temurin/releases>. When using the installer from the Temurin website, make sure to select the option to set the `JAVA_HOME` environment variable during installation, so rJava correctly detects the Java installation.
 
-For a simpler setup, we recommend using the
-[rJavaEnv](https://github.com/e-kotov/rJavaEnv) package, which provides
-a convenient function to install Java and configure the environment
-automatically for rJava. You can install Java using the
-`rJavaEnv::java_quick_install()` function:
+For a simpler setup, we recommend using the [rJavaEnv](https://github.com/e-kotov/rJavaEnv) package, which provides a convenient function to install Java and configure the environment automatically for rJava. You can install Java using the `rJavaEnv::java_quick_install()` function:
 
 ``` r
-
 rJavaEnv::java_quick_install(version = 21, distribution = "Corretto")
 ```
 
-Once you have Java JDK set up correctly, the current supported version
-of Tetrad can then be installed by calling
+Once you have Java JDK set up correctly, the current supported version of Tetrad can then be installed by calling
 
 ``` r
-
 causalDisco::install_tetrad()
 ```
 
-To verify everything is set up correctly you can run
-[`verify_tetrad()`](https://disco-coders.github.io/causalDisco/reference/verify_tetrad.md):
+To verify everything is set up correctly you can run `verify_tetrad()`:
 
 ``` r
-
 causalDisco::verify_tetrad()
 #> $installed
 #> [1] TRUE
@@ -100,16 +74,11 @@ causalDisco::verify_tetrad()
 #> [1] "Tetrad version 7.6.10 is installed and ready to use."
 ```
 
-## Example
+### Example
 
-With causalDisco you can currently run causal discovery algorithms from
-the package causalDisco itself, the R packages bnlearn and pcalg, and
-the Java library Tetrad with a consistent syntax. Here we provide a
-simple example of how to use these different backends with the same code
-structure. We also show how to incorporate tiered background knowledge.
+With causalDisco you can currently run causal discovery algorithms from the package causalDisco itself, the R packages bnlearn and pcalg, and the Java library Tetrad with a consistent syntax. Here we provide a simple example of how to use these different backends with the same code structure. We also show how to incorporate tiered background knowledge.
 
 ``` r
-
 library(causalDisco)
 #> causalDisco startup:
 #>   Java heap size requested: 2 GB
@@ -128,14 +97,9 @@ pcalg_ges <- ges(
 disco_pcalg_ges <- disco(data = tpc_example, method = pcalg_ges)
 ```
 
-We can also pass background knowledge to the engines that support it.
-Here we use tiered knowledge, which is a common way to encode temporal
-ordering of variables. We use tidyselect syntax to select variables for
-each tier, but you can also use explicit variable names or regular
-expressions.
+We can also pass background knowledge to the engines that support it. Here we use tiered knowledge, which is a common way to encode temporal ordering of variables. We use tidyselect syntax to select variables for each tier, but you can also use explicit variable names or regular expressions.
 
 ``` r
-
 kn <- knowledge(
   tpc_example,
   tier(
@@ -164,12 +128,9 @@ disco_bnlearn_pc <- disco(
 )
 ```
 
-To use algorithms from Tetrad, you need to have Java and Tetrad set up
-correctly as described in the installation instructions above. Then you
-can specify the Tetrad engine in the same way as for the other backends:
+To use algorithms from Tetrad, you need to have Java and Tetrad set up correctly as described in the installation instructions above. Then you can specify the Tetrad engine in the same way as for the other backends:
 
 ``` r
-
 if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
   tetrad_pc <- pc(
     engine = "tetrad", # Use the Tetrad implementation
@@ -184,294 +145,184 @@ if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
 }
 ```
 
-You can visualize the resulting causal graph using the
-[`plot()`](https://disco-coders.github.io/causalDisco/reference/plot.md)
-function:
+You can visualize the resulting causal graph using the `plot()` function:
 
 ``` r
-
 plot(disco_cd_tpc)
 ```
 
-![A causal graph with the known tiers indicated by vertical positioning
-of the nodes.](reference/figures/README-plot-1.png)
+![A causal graph with the known tiers indicated by vertical positioning of the nodes.](man/figures/README-plot-1.png)
 
-Please see our pkgdown site for more detailed introductions to the
-package and its features, such as how to incorporate knowledge, run
-causal discovery, and visualize results, here:
-<https://disco-coders.github.io/causalDisco/>
+Please see our website for more detailed introductions to the package and its features, such as how to incorporate knowledge, run causal discovery, and visualize results, here: <https://disco-coders.github.io/causalDisco/>
 
-## Bugs & requests
+### Bugs & requests
 
 Bug reports and feature requests are welcome:
 
 [open an issue](https://github.com/disco-coders/causalDisco/issues).
 
-# Package index
+## Articles
 
-## Overview
+- [Getting started with causalDisco](https://disco-coders.github.io/causalDisco/vignettes/causalDisco.llms.md)
+- [Causal discovery](https://disco-coders.github.io/causalDisco/vignettes/articles/causal-discovery.llms.md)
+- [Custom conditional independence tests](https://disco-coders.github.io/causalDisco/vignettes/articles/custom-ci-tests.llms.md)
+- [Incorporating Knowledge](https://disco-coders.github.io/causalDisco/vignettes/articles/knowledge.llms.md)
+- [Extending causalDisco with new algorithms](https://disco-coders.github.io/causalDisco/vignettes/articles/new-algorithm.llms.md)
+- [Visualization](https://disco-coders.github.io/causalDisco/vignettes/articles/visualization.llms.md)
+
+## Reference
+
+### Overview
 
 Package overview
 
-- [`causalDisco`](https://disco-coders.github.io/causalDisco/reference/causalDisco-package.md)
-  [`causalDisco-package`](https://disco-coders.github.io/causalDisco/reference/causalDisco-package.md)
-  : causalDisco: Causal Discovery in R
+- [`causalDisco`, `causalDisco-package`](https://disco-coders.github.io/causalDisco/reference/causalDisco-package.llms.md): causalDisco: Causal Discovery in R
 
-## Causal Discovery Interface
+### Causal Discovery Interface
 
 High-level interface for running causal discovery.
 
-- [`disco()`](https://disco-coders.github.io/causalDisco/reference/disco.md)
-  : Perform Causal Discovery
-- [`knowledge()`](https://disco-coders.github.io/causalDisco/reference/knowledge.md)
-  : Define Background Knowledge
+- [`disco()`](https://disco-coders.github.io/causalDisco/reference/disco.llms.md): Perform Causal Discovery
+- [`knowledge()`](https://disco-coders.github.io/causalDisco/reference/knowledge.llms.md): Define Background Knowledge
 
-## Causal Discovery Algorithms
+### Causal Discovery Algorithms
 
 Core search algorithms implemented or wrapped by causalDisco.
 
-- [`boss()`](https://disco-coders.github.io/causalDisco/reference/boss.md)
-  : BOSS Algorithm for Causal Discovery
-- [`boss_fci()`](https://disco-coders.github.io/causalDisco/reference/boss_fci.md)
-  : BOSS-FCI Algorithm for Causal Discovery
-- [`fci()`](https://disco-coders.github.io/causalDisco/reference/fci.md)
-  : FCI Algorithm for Causal Discovery
-- [`ges()`](https://disco-coders.github.io/causalDisco/reference/ges.md)
-  : GES Algorithm for Causal Discovery
-- [`gfci()`](https://disco-coders.github.io/causalDisco/reference/gfci.md)
-  : GFCI Algorithm for Causal Discovery
-- [`grasp()`](https://disco-coders.github.io/causalDisco/reference/grasp.md)
-  : GRaSP Algorithm for Causal Discovery
-- [`grasp_fci()`](https://disco-coders.github.io/causalDisco/reference/grasp_fci.md)
-  : GRaSP-FCI Algorithm for Causal Discovery
-- [`gs()`](https://disco-coders.github.io/causalDisco/reference/gs.md) :
-  GS Algorithm for Causal Discovery
-- [`iamb()`](https://disco-coders.github.io/causalDisco/reference/iamb-family.md)
-  [`iamb_fdr()`](https://disco-coders.github.io/causalDisco/reference/iamb-family.md)
-  [`fast_iamb()`](https://disco-coders.github.io/causalDisco/reference/iamb-family.md)
-  [`inter_iamb()`](https://disco-coders.github.io/causalDisco/reference/iamb-family.md)
-  : IAMB Family of Causal Discovery Algorithms
-- [`pc()`](https://disco-coders.github.io/causalDisco/reference/pc.md) :
-  PC Algorithm for Causal Discovery
-- [`rfci()`](https://disco-coders.github.io/causalDisco/reference/rfci.md)
-  : RFCI Algorithm for Causal Discovery
-- [`sp_fci()`](https://disco-coders.github.io/causalDisco/reference/sp_fci.md)
-  : SP-FCI Algorithm for Causal Discovery
-- [`tfci()`](https://disco-coders.github.io/causalDisco/reference/tfci.md)
-  : TFCI Algorithm for Causal Discovery
-- [`tges()`](https://disco-coders.github.io/causalDisco/reference/tges.md)
-  : TGES Algorithm for Causal Discovery
-- [`tpc()`](https://disco-coders.github.io/causalDisco/reference/tpc.md)
-  : TPC Algorithm for Causal Discovery
+- [`boss()`](https://disco-coders.github.io/causalDisco/reference/boss.llms.md): BOSS Algorithm for Causal Discovery
+- [`boss_fci()`](https://disco-coders.github.io/causalDisco/reference/boss_fci.llms.md): BOSS-FCI Algorithm for Causal Discovery
+- [`fci()`](https://disco-coders.github.io/causalDisco/reference/fci.llms.md): FCI Algorithm for Causal Discovery
+- [`ges()`](https://disco-coders.github.io/causalDisco/reference/ges.llms.md): GES Algorithm for Causal Discovery
+- [`gfci()`](https://disco-coders.github.io/causalDisco/reference/gfci.llms.md): GFCI Algorithm for Causal Discovery
+- [`grasp()`](https://disco-coders.github.io/causalDisco/reference/grasp.llms.md): GRaSP Algorithm for Causal Discovery
+- [`grasp_fci()`](https://disco-coders.github.io/causalDisco/reference/grasp_fci.llms.md): GRaSP-FCI Algorithm for Causal Discovery
+- [`gs()`](https://disco-coders.github.io/causalDisco/reference/gs.llms.md): GS Algorithm for Causal Discovery
+- [`iamb()`, `iamb_fdr()`, `fast_iamb()`, `inter_iamb()`](https://disco-coders.github.io/causalDisco/reference/iamb-family.llms.md): IAMB Family of Causal Discovery Algorithms
+- [`pc()`](https://disco-coders.github.io/causalDisco/reference/pc.llms.md): PC Algorithm for Causal Discovery
+- [`rfci()`](https://disco-coders.github.io/causalDisco/reference/rfci.llms.md): RFCI Algorithm for Causal Discovery
+- [`sp_fci()`](https://disco-coders.github.io/causalDisco/reference/sp_fci.llms.md): SP-FCI Algorithm for Causal Discovery
+- [`tfci()`](https://disco-coders.github.io/causalDisco/reference/tfci.llms.md): TFCI Algorithm for Causal Discovery
+- [`tges()`](https://disco-coders.github.io/causalDisco/reference/tges.llms.md): TGES Algorithm for Causal Discovery
+- [`tpc()`](https://disco-coders.github.io/causalDisco/reference/tpc.llms.md): TPC Algorithm for Causal Discovery
 
-## R6 Classes
+### R6 Classes
 
-- [`BnlearnSearch`](https://disco-coders.github.io/causalDisco/reference/BnlearnSearch.md)
-  : R6 Interface to bnlearn Search Algorithms
-- [`CausalDiscoSearch`](https://disco-coders.github.io/causalDisco/reference/CausalDiscoSearch.md)
-  : R6 Interface to causalDisco Search Algorithms
-- [`PcalgSearch`](https://disco-coders.github.io/causalDisco/reference/PcalgSearch.md)
-  : R6 Interface to pcalg Search Algorithms
-- [`TetradSearch`](https://disco-coders.github.io/causalDisco/reference/TetradSearch.md)
-  : R6 Interface to Tetrad Search Algorithms
+- [`BnlearnSearch`](https://disco-coders.github.io/causalDisco/reference/BnlearnSearch.llms.md): R6 Interface to bnlearn Search Algorithms
+- [`CausalDiscoSearch`](https://disco-coders.github.io/causalDisco/reference/CausalDiscoSearch.llms.md): R6 Interface to causalDisco Search Algorithms
+- [`PcalgSearch`](https://disco-coders.github.io/causalDisco/reference/PcalgSearch.llms.md): R6 Interface to pcalg Search Algorithms
+- [`TetradSearch`](https://disco-coders.github.io/causalDisco/reference/TetradSearch.llms.md): R6 Interface to Tetrad Search Algorithms
 
-## Setup for Tetrad Engine
+### Setup for Tetrad Engine
 
 Functions for installing and verifying the Tetrad Java backend.
 
-- [`install_tetrad()`](https://disco-coders.github.io/causalDisco/reference/install_tetrad.md)
-  : Install Tetrad GUI
-- [`verify_tetrad()`](https://disco-coders.github.io/causalDisco/reference/verify_tetrad.md)
-  : Check Tetrad Installation
+- [`install_tetrad()`](https://disco-coders.github.io/causalDisco/reference/install_tetrad.llms.md): Install Tetrad GUI
+- [`verify_tetrad()`](https://disco-coders.github.io/causalDisco/reference/verify_tetrad.llms.md): Check Tetrad Installation
 
-## causalDisco Algorithm Run Functions
+### causalDisco Algorithm Run Functions
 
-Low-level functions that execute causalDisco search algorithms and
-detail their parameters.
+Low-level functions that execute causalDisco search algorithms and detail their parameters.
 
-- [`tfci_run()`](https://disco-coders.github.io/causalDisco/reference/tfci_run.md)
-  : Run the TFCI Algorithm for Causal Discovery
-- [`tges_run()`](https://disco-coders.github.io/causalDisco/reference/tges_run.md)
-  : Run the TGES Algorithm for Causal Discovery
-- [`tpc_run()`](https://disco-coders.github.io/causalDisco/reference/tpc_run.md)
-  : Run the TPC Algorithm for Causal Discovery
+- [`tfci_run()`](https://disco-coders.github.io/causalDisco/reference/tfci_run.llms.md): Run the TFCI Algorithm for Causal Discovery
+- [`tges_run()`](https://disco-coders.github.io/causalDisco/reference/tges_run.llms.md): Run the TGES Algorithm for Causal Discovery
+- [`tpc_run()`](https://disco-coders.github.io/causalDisco/reference/tpc_run.llms.md): Run the TPC Algorithm for Causal Discovery
 
-## Tests for TPC
+### Tests for TPC
 
 Test functions implemented for use in the TPC algorithm.
 
-- [`cor_test()`](https://disco-coders.github.io/causalDisco/reference/cor_test.md)
-  : Test for Vanishing Partial Correlations
-- [`reg_test()`](https://disco-coders.github.io/causalDisco/reference/reg_test.md)
-  : Regression-based Information Loss Test
+- [`cor_test()`](https://disco-coders.github.io/causalDisco/reference/cor_test.llms.md): Test for Vanishing Partial Correlations
+- [`reg_test()`](https://disco-coders.github.io/causalDisco/reference/reg_test.llms.md): Regression-based Information Loss Test
 
-## Simulation
+### Simulation
 
-- [`sim_dag()`](https://disco-coders.github.io/causalDisco/reference/sim_dag.md)
-  : Simulate a Random DAG
-- [`sim_data()`](https://disco-coders.github.io/causalDisco/reference/sim_data.md)
-  : Generate Synthetic Data from a Linear Gaussian DAG
+- [`sim_dag()`](https://disco-coders.github.io/causalDisco/reference/sim_dag.llms.md): Simulate a Random DAG
+- [`sim_data()`](https://disco-coders.github.io/causalDisco/reference/sim_data.llms.md): Generate Synthetic Data from a Linear Gaussian DAG
 
-## Example Datasets
+### Example Datasets
 
 Small simulated datasets to illustrate causalDisco workflows.
 
-- [`cat_data`](https://disco-coders.github.io/causalDisco/reference/cat_data.md)
-  : Simulated Categorical Data
-- [`cat_data_mcar`](https://disco-coders.github.io/causalDisco/reference/cat_data_mcar.md)
-  : Simulated Categorical Data with MCAR
-- [`cat_ord_data`](https://disco-coders.github.io/causalDisco/reference/cat_ord_data.md)
-  : Simulated Ordered Categorical Data
-- [`mix_data`](https://disco-coders.github.io/causalDisco/reference/mix_data.md)
-  : Simulated Mixed Data
-- [`nlsy97`](https://disco-coders.github.io/causalDisco/reference/nlsy97.md)
-  : US National Longitudinal Survey of Youth 1997
-- [`num_data`](https://disco-coders.github.io/causalDisco/reference/num_data.md)
-  : Simulated Numerical Data
-- [`num_data_latent`](https://disco-coders.github.io/causalDisco/reference/num_data_latent.md)
-  : Simulated Numerical Data with Latent Variable
-- [`tpc_example`](https://disco-coders.github.io/causalDisco/reference/tpc_example.md)
-  : Simulated Life-Course Data
+- [`cat_data`](https://disco-coders.github.io/causalDisco/reference/cat_data.llms.md): Simulated Categorical Data
+- [`cat_data_mcar`](https://disco-coders.github.io/causalDisco/reference/cat_data_mcar.llms.md): Simulated Categorical Data with MCAR
+- [`cat_ord_data`](https://disco-coders.github.io/causalDisco/reference/cat_ord_data.llms.md): Simulated Ordered Categorical Data
+- [`mix_data`](https://disco-coders.github.io/causalDisco/reference/mix_data.llms.md): Simulated Mixed Data
+- [`nlsy97`](https://disco-coders.github.io/causalDisco/reference/nlsy97.llms.md): US National Longitudinal Survey of Youth 1997
+- [`num_data`](https://disco-coders.github.io/causalDisco/reference/num_data.llms.md): Simulated Numerical Data
+- [`num_data_latent`](https://disco-coders.github.io/causalDisco/reference/num_data_latent.llms.md): Simulated Numerical Data with Latent Variable
+- [`tpc_example`](https://disco-coders.github.io/causalDisco/reference/tpc_example.llms.md): Simulated Life-Course Data
 
-## Printing, Summarizing, and Plotting Objects
+### Printing, Summarizing, and Plotting Objects
 
-- [`print(`*`<Disco>`*`)`](https://disco-coders.github.io/causalDisco/reference/print.Disco.md)
-  : Print a Disco Object
-- [`print(`*`<Knowledge>`*`)`](https://disco-coders.github.io/causalDisco/reference/print.Knowledge.md)
-  : Print a Knowledge Object
-- [`summary(`*`<Disco>`*`)`](https://disco-coders.github.io/causalDisco/reference/summary.Disco.md)
-  **\[deprecated\]** : Summarize a Disco Object
-- [`summary(`*`<Knowledge>`*`)`](https://disco-coders.github.io/causalDisco/reference/summary.Knowledge.md)
-  **\[deprecated\]** : Summarize a Knowledge Object
-- [`plot(`*`<Disco>`*`)`](https://disco-coders.github.io/causalDisco/reference/plot.Disco.md)
-  : Plot a Disco Object
-- [`plot(`*`<Knowledge>`*`)`](https://disco-coders.github.io/causalDisco/reference/plot.Knowledge.md)
-  : Plot a Knowledge Object
-- [`plot`](https://disco-coders.github.io/causalDisco/reference/plot.md)
-  : Plot Method for causalDisco Objects
-- [`make_tikz()`](https://disco-coders.github.io/causalDisco/reference/make_tikz.md)
-  : Generate TikZ Code from a Causal Graph
+- [`print(<Disco>)`](https://disco-coders.github.io/causalDisco/reference/print.Disco.llms.md): Print a Disco Object
+- [`print(<Knowledge>)`](https://disco-coders.github.io/causalDisco/reference/print.Knowledge.llms.md): Print a Knowledge Object
+- [`summary(<Disco>)`](https://disco-coders.github.io/causalDisco/reference/summary.Disco.llms.md): Summarize a Disco Object
+- [`summary(<Knowledge>)`](https://disco-coders.github.io/causalDisco/reference/summary.Knowledge.llms.md): Summarize a Knowledge Object
+- [`plot(<Disco>)`](https://disco-coders.github.io/causalDisco/reference/plot.Disco.llms.md): Plot a Disco Object
+- [`plot(<Knowledge>)`](https://disco-coders.github.io/causalDisco/reference/plot.Knowledge.llms.md): Plot a Knowledge Object
+- [`plot`](https://disco-coders.github.io/causalDisco/reference/plot.llms.md): Plot Method for causalDisco Objects
+- [`make_tikz()`](https://disco-coders.github.io/causalDisco/reference/make_tikz.llms.md): Generate TikZ Code from a Causal Graph
 
-## Graph Metrics
+### Graph Metrics
 
-- [`confusion()`](https://disco-coders.github.io/causalDisco/reference/confusion.md)
-  : Confusion Matrix
-- [`evaluate()`](https://disco-coders.github.io/causalDisco/reference/evaluate.md)
-  : Evaluate Causal Graph Estimates
-- [`f1_score()`](https://disco-coders.github.io/causalDisco/reference/f1_score.md)
-  : F1 score
-- [`false_omission_rate()`](https://disco-coders.github.io/causalDisco/reference/false_omission_rate.md)
-  : False Omission Rate
-- [`fdr()`](https://disco-coders.github.io/causalDisco/reference/fdr.md)
-  : False Discovery Rate
-- [`g1_score()`](https://disco-coders.github.io/causalDisco/reference/g1_score.md)
-  : G1 score
-- [`npv()`](https://disco-coders.github.io/causalDisco/reference/npv.md)
-  : Negative Predictive Value
-- [`precision()`](https://disco-coders.github.io/causalDisco/reference/precision.md)
-  : Precision
-- [`recall()`](https://disco-coders.github.io/causalDisco/reference/recall.md)
-  : Recall
-- [`specificity()`](https://disco-coders.github.io/causalDisco/reference/specificity.md)
-  : Specificity
-- [`reexports`](https://disco-coders.github.io/causalDisco/reference/reexports.md)
-  [`shd`](https://disco-coders.github.io/causalDisco/reference/reexports.md)
-  [`hd`](https://disco-coders.github.io/causalDisco/reference/reexports.md)
-  [`aid`](https://disco-coders.github.io/causalDisco/reference/reexports.md)
-  : Objects exported from other packages
+- [`confusion()`](https://disco-coders.github.io/causalDisco/reference/confusion.llms.md): Confusion Matrix
+- [`evaluate()`](https://disco-coders.github.io/causalDisco/reference/evaluate.llms.md): Evaluate Causal Graph Estimates
+- [`f1_score()`](https://disco-coders.github.io/causalDisco/reference/f1_score.llms.md): F1 score
+- [`false_omission_rate()`](https://disco-coders.github.io/causalDisco/reference/false_omission_rate.llms.md): False Omission Rate
+- [`fdr()`](https://disco-coders.github.io/causalDisco/reference/fdr.llms.md): False Discovery Rate
+- [`g1_score()`](https://disco-coders.github.io/causalDisco/reference/g1_score.llms.md): G1 score
+- [`npv()`](https://disco-coders.github.io/causalDisco/reference/npv.llms.md): Negative Predictive Value
+- [`precision()`](https://disco-coders.github.io/causalDisco/reference/precision.llms.md): Precision
+- [`recall()`](https://disco-coders.github.io/causalDisco/reference/recall.llms.md): Recall
+- [`specificity()`](https://disco-coders.github.io/causalDisco/reference/specificity.llms.md): Specificity
+- [`reexports`, `shd`, `hd`, `aid`](https://disco-coders.github.io/causalDisco/reference/reexports.llms.md): Objects exported from other packages
 
-## Knowledge helpers
+### Knowledge helpers
 
-- [`add_exogenous()`](https://disco-coders.github.io/causalDisco/reference/add_exogenous.md)
-  [`add_exo()`](https://disco-coders.github.io/causalDisco/reference/add_exogenous.md)
-  : Add Exogenous Variables to Knowledge
-- [`add_tier()`](https://disco-coders.github.io/causalDisco/reference/add_tier.md)
-  : Add a Tier to Knowledge
-- [`add_to_tier()`](https://disco-coders.github.io/causalDisco/reference/add_to_tier.md)
-  : Add Variables to a Tier in Knowledge
-- [`add_vars()`](https://disco-coders.github.io/causalDisco/reference/add_vars.md)
-  : Add Variables to Knowledge
-- [`as_bnlearn_knowledge()`](https://disco-coders.github.io/causalDisco/reference/as_bnlearn_knowledge.md)
-  : Convert Knowledge to bnlearn Knowledge
-- [`as_pcalg_constraints()`](https://disco-coders.github.io/causalDisco/reference/as_pcalg_constraints.md)
-  : Convert Knowledge to pcalg Knowledge
-- [`as_tetrad_knowledge()`](https://disco-coders.github.io/causalDisco/reference/as_tetrad_knowledge.md)
-  : Convert Knowledge to Tetrad Knowledge
-- [`convert_tiers_to_forbidden()`](https://disco-coders.github.io/causalDisco/reference/convert_tiers_to_forbidden.md)
-  : Convert Tiered Knowledge to Forbidden Knowledge
-- [`deparse_knowledge()`](https://disco-coders.github.io/causalDisco/reference/deparse_knowledge.md)
-  : Deparse a Knowledge Object into Knowledge DSL Code
-- [`forbid_edge()`](https://disco-coders.github.io/causalDisco/reference/forbid_edge.md)
-  : Add Forbidden Edges to Knowledge
-- [`get_tiers()`](https://disco-coders.github.io/causalDisco/reference/get_tiers.md)
-  : Get Tiers from Knowledge
-- [`knowledge()`](https://disco-coders.github.io/causalDisco/reference/knowledge.md)
-  : Define Background Knowledge
-- [`knowledge_to_caugi()`](https://disco-coders.github.io/causalDisco/reference/knowledge_to_caugi.md)
-  : Convert Knowledge to Caugi
-- [`` `+`( ``*`<Knowledge>`*`)`](https://disco-coders.github.io/causalDisco/reference/plus-.Knowledge.md)
-  : Merge Knowledge Objects
-- [`remove_edge()`](https://disco-coders.github.io/causalDisco/reference/remove_edge.md)
-  : Remove an Edge from Knowledge
-- [`remove_tiers()`](https://disco-coders.github.io/causalDisco/reference/remove_tiers.md)
-  : Remove Tiers from Knowledge
-- [`remove_vars()`](https://disco-coders.github.io/causalDisco/reference/remove_vars.md)
-  : Remove Variables from Knowledge
-- [`reorder_tiers()`](https://disco-coders.github.io/causalDisco/reference/reorder_tiers.md)
-  : Reorder Tiers in Knowledge
-- [`reposition_tier()`](https://disco-coders.github.io/causalDisco/reference/reposition_tier.md)
-  : Move a Tier Relative to Another in Knowledge
-- [`require_edge()`](https://disco-coders.github.io/causalDisco/reference/require_edge.md)
-  : Add Required Edges to Knowledge
-- [`seq_tiers()`](https://disco-coders.github.io/causalDisco/reference/seq_tiers.md)
-  : Generate a Bundle of Tier–Variable Formulas
-- [`set_knowledge()`](https://disco-coders.github.io/causalDisco/reference/set_knowledge.md)
-  : Set Background Knowledge to Disco Method
-- [`set_max_lag()`](https://disco-coders.github.io/causalDisco/reference/set_max_lag.md)
-  : Set a Maximum Tier Lag on Knowledge
-- [`unfreeze()`](https://disco-coders.github.io/causalDisco/reference/unfreeze.md)
-  : Unfreeze a Knowledge Object.
+- [`add_exogenous()`, `add_exo()`](https://disco-coders.github.io/causalDisco/reference/add_exogenous.llms.md): Add Exogenous Variables to Knowledge
+- [`add_tier()`](https://disco-coders.github.io/causalDisco/reference/add_tier.llms.md): Add a Tier to Knowledge
+- [`add_to_tier()`](https://disco-coders.github.io/causalDisco/reference/add_to_tier.llms.md): Add Variables to a Tier in Knowledge
+- [`add_vars()`](https://disco-coders.github.io/causalDisco/reference/add_vars.llms.md): Add Variables to Knowledge
+- [`as_bnlearn_knowledge()`](https://disco-coders.github.io/causalDisco/reference/as_bnlearn_knowledge.llms.md): Convert Knowledge to bnlearn Knowledge
+- [`as_pcalg_constraints()`](https://disco-coders.github.io/causalDisco/reference/as_pcalg_constraints.llms.md): Convert Knowledge to pcalg Knowledge
+- [`as_tetrad_knowledge()`](https://disco-coders.github.io/causalDisco/reference/as_tetrad_knowledge.llms.md): Convert Knowledge to Tetrad Knowledge
+- [`convert_tiers_to_forbidden()`](https://disco-coders.github.io/causalDisco/reference/convert_tiers_to_forbidden.llms.md): Convert Tiered Knowledge to Forbidden Knowledge
+- [`deparse_knowledge()`](https://disco-coders.github.io/causalDisco/reference/deparse_knowledge.llms.md): Deparse a Knowledge Object into Knowledge DSL Code
+- [`forbid_edge()`](https://disco-coders.github.io/causalDisco/reference/forbid_edge.llms.md): Add Forbidden Edges to Knowledge
+- [`get_tiers()`](https://disco-coders.github.io/causalDisco/reference/get_tiers.llms.md): Get Tiers from Knowledge
+- [`knowledge()`](https://disco-coders.github.io/causalDisco/reference/knowledge.llms.md): Define Background Knowledge
+- [`knowledge_to_caugi()`](https://disco-coders.github.io/causalDisco/reference/knowledge_to_caugi.llms.md): Convert Knowledge to Caugi
+- [``+`(<Knowledge>)`](https://disco-coders.github.io/causalDisco/reference/plus-.Knowledge.llms.md): Merge Knowledge Objects
+- [`remove_edge()`](https://disco-coders.github.io/causalDisco/reference/remove_edge.llms.md): Remove an Edge from Knowledge
+- [`remove_tiers()`](https://disco-coders.github.io/causalDisco/reference/remove_tiers.llms.md): Remove Tiers from Knowledge
+- [`remove_vars()`](https://disco-coders.github.io/causalDisco/reference/remove_vars.llms.md): Remove Variables from Knowledge
+- [`reorder_tiers()`](https://disco-coders.github.io/causalDisco/reference/reorder_tiers.llms.md): Reorder Tiers in Knowledge
+- [`reposition_tier()`](https://disco-coders.github.io/causalDisco/reference/reposition_tier.llms.md): Move a Tier Relative to Another in Knowledge
+- [`require_edge()`](https://disco-coders.github.io/causalDisco/reference/require_edge.llms.md): Add Required Edges to Knowledge
+- [`seq_tiers()`](https://disco-coders.github.io/causalDisco/reference/seq_tiers.llms.md): Generate a Bundle of Tier–Variable Formulas
+- [`set_knowledge()`](https://disco-coders.github.io/causalDisco/reference/set_knowledge.llms.md): Set Background Knowledge to Disco Method
+- [`set_max_lag()`](https://disco-coders.github.io/causalDisco/reference/set_max_lag.llms.md): Set a Maximum Tier Lag on Knowledge
+- [`unfreeze()`](https://disco-coders.github.io/causalDisco/reference/unfreeze.llms.md): Unfreeze a Knowledge Object.
 
-## Extend causalDisco
+### Extend causalDisco
 
-Functions for extending causalDisco with new algorithms from the
-available engines.
+Functions for extending causalDisco with new algorithms from the available engines.
 
-- [`as_disco()`](https://disco-coders.github.io/causalDisco/reference/as_disco.md)
-  : Wrap a Graph as a Disco Object
-- [`distribute_engine_args()`](https://disco-coders.github.io/causalDisco/reference/distribute_engine_args.md)
-  : Distribute and Validate Engine Arguments
-- [`list_registered_engines()`](https://disco-coders.github.io/causalDisco/reference/list_registered_engines.md)
-  : List Registered Engines
-- [`list_registered_tetrad_algorithms()`](https://disco-coders.github.io/causalDisco/reference/list_registered_tetrad_algorithms.md)
-  : List Registered Tetrad Algorithms
-- [`make_method()`](https://disco-coders.github.io/causalDisco/reference/make_method.md)
-  **\[experimental\]** : Create a Custom Causal Discovery Method
-- [`make_runner()`](https://disco-coders.github.io/causalDisco/reference/make_runner.md)
-  **\[experimental\]** : Create a Custom Runner for a Causal Discovery
-  Algorithm
-- [`new_disco_method()`](https://disco-coders.github.io/causalDisco/reference/new_disco_method.md)
-  : Add a New causalDisco Method
-- [`register_engine()`](https://disco-coders.github.io/causalDisco/reference/register_engine.md)
-  : Register a New Engine
-- [`register_tetrad_algorithm()`](https://disco-coders.github.io/causalDisco/reference/register_tetrad_algorithm.md)
-  : Register a New Tetrad Algorithm
-- [`reset_engine_registry()`](https://disco-coders.github.io/causalDisco/reference/reset_engine_registry.md)
-  : Reset the Engine Registry
-- [`reset_tetrad_alg_registry()`](https://disco-coders.github.io/causalDisco/reference/reset_tetrad_alg_registry.md)
-  : Reset the Tetrad Algorithm Registry
+- [`as_disco()`](https://disco-coders.github.io/causalDisco/reference/as_disco.llms.md): Wrap a Graph as a Disco Object
+- [`distribute_engine_args()`](https://disco-coders.github.io/causalDisco/reference/distribute_engine_args.llms.md): Distribute and Validate Engine Arguments
+- [`list_registered_engines()`](https://disco-coders.github.io/causalDisco/reference/list_registered_engines.llms.md): List Registered Engines
+- [`list_registered_tetrad_algorithms()`](https://disco-coders.github.io/causalDisco/reference/list_registered_tetrad_algorithms.llms.md): List Registered Tetrad Algorithms
+- [`make_method()`](https://disco-coders.github.io/causalDisco/reference/make_method.llms.md): Create a Custom Causal Discovery Method
+- [`make_runner()`](https://disco-coders.github.io/causalDisco/reference/make_runner.llms.md): Create a Custom Runner for a Causal Discovery Algorithm
+- [`new_disco_method()`](https://disco-coders.github.io/causalDisco/reference/new_disco_method.llms.md): Add a New causalDisco Method
+- [`register_engine()`](https://disco-coders.github.io/causalDisco/reference/register_engine.llms.md): Register a New Engine
+- [`register_tetrad_algorithm()`](https://disco-coders.github.io/causalDisco/reference/register_tetrad_algorithm.llms.md): Register a New Tetrad Algorithm
+- [`reset_engine_registry()`](https://disco-coders.github.io/causalDisco/reference/reset_engine_registry.llms.md): Reset the Engine Registry
+- [`reset_tetrad_alg_registry()`](https://disco-coders.github.io/causalDisco/reference/reset_tetrad_alg_registry.llms.md): Reset the Tetrad Algorithm Registry
 
-# Articles
+## Optional
 
-### All vignettes
-
-- [Causal
-  Discovery](https://disco-coders.github.io/causalDisco/articles/causal-discovery.md):
-- [causalDisco](https://disco-coders.github.io/causalDisco/articles/causalDisco.md):
-- [Custom CI tests for causal discovery
-  algorithms](https://disco-coders.github.io/causalDisco/articles/custom-ci-tests.md):
-- [Incorporating
-  Knowledge](https://disco-coders.github.io/causalDisco/articles/knowledge.md):
-- [Extending causalDisco with new
-  algorithms](https://disco-coders.github.io/causalDisco/articles/new-algorithm.md):
-- [Visualization](https://disco-coders.github.io/causalDisco/articles/visualization.md):
+- [Authors and Citation](https://disco-coders.github.io/causalDisco/authors.llms.md)
+- [Contributing to causalDisco](https://disco-coders.github.io/causalDisco/CONTRIBUTING.llms.md)
+- [GNU General Public License](https://disco-coders.github.io/causalDisco/LICENSE.llms.md)
+- [Changelog](https://disco-coders.github.io/causalDisco/NEWS.llms.md)
