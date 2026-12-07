@@ -212,8 +212,8 @@ You can visualize the resulting causal graph using the `plot()` function:
 plot(disco_cd_tpc)
 ```
 
-Please see our pkgdown site for more detailed introductions to the package and
-its features, such as how to incorporate knowledge, run causal discovery, and
+Please see our website for more detailed introductions to the package and its
+features, such as how to incorporate knowledge, run causal discovery, and
 visualize results, here: https://disco-coders.github.io/causalDisco/
 
 ## Bugs & requests

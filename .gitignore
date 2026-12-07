@@ -26,3 +26,5 @@ inst/doc
 **/.quarto/
 CRAN-SUBMISSION
 *.pdf
+_quarto/*
+!_quarto/_freeze/
