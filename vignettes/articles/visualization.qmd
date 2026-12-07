@@ -13,23 +13,17 @@ knitr:
 library(causalDisco)
 ```
 
-This article demonstrates how to visualize causal graphs. We cover plotting
-`Knowledge` objects and `Disco` objects, customizing layouts and styles, and
-exporting graphs to readable TikZ for inclusion and further customization in
-LaTeX documents.
+This page shows how to draw knowledge and learned graphs, how to change their
+look, and how to export them as TikZ code for a LaTeX paper.
 
-## Plotting
+`plot()` works on both `Knowledge` objects and the results of `disco()`. It's
+built on `caugi::plot()`, so everything described in caugi's
+`vignette("visualization", "caugi")` works here too.
 
-You can visualize causal graphs using the `plot()` function, which works for
-both `Knowledge` and `Disco` objects. The function leverages the underlying
-`caugi::plot()` method, providing flexible options for customizing the
-appearance of nodes and edges.
+## Plotting knowledge
 
-### Plotting Knowledge Objects
-
-We will use the dataset `num_data` for the following examples, which contains 5
-numeric variables (`X1`, `X2`, `X3`, `Y`, and `Z`). We start by creating a
-simple `Knowledge` object and visualizing it with `plot()`.
+We'll use `num_data`, which has five numeric variables: `X1`, `X2`, `X3`, `Y`
+and `Z`. Let's write down some knowledge about them and plot it:
 
 ```{r}
 #| label: knowledge-plot
@@ -45,8 +39,8 @@ kn <- knowledge(
 plot(kn)
 ```
 
-By default, required edges are shown in blue and forbidden edges in red. You can
-customize these colors using the `required_col` and `forbidden_col` arguments:
+Required edges are blue and forbidden edges red. `required_col` and
+`forbidden_col` change these colors:
 
 ```{r}
 #| label: knowledge-plot-different-colors
@@ -54,15 +48,17 @@ customize these colors using the `required_col` and `forbidden_col` arguments:
 plot(kn, required_col = "skyblue", forbidden_col = "orange")
 ```
 
-Different node layouts, node styles, and edge styles can be controlled via the
-`layout`, `node_style`, and `edge_style` parameters. We illustrate this with a
-simple example below. For a full description of available options, see the
-documentation for `causalDisco::plot()`, as well as the underlying
-`caugi::plot()` function and its visualization vignette
-(`vignette("visualization", "caugi")`).
+### Layouts and styles
 
-Here we use the `"fruchterman-reingold"` layout and customize node and edge
-styles:
+Three arguments control most of the look:
+
+- `layout` places the nodes, either by name of a layout algorithm or as a data
+  frame of coordinates.
+- `node_style` styles the nodes.
+- `edge_style` styles the edges.
+
+Here we use the `"fruchterman-reingold"` layout, a force-directed layout that
+spreads nodes out evenly, and restyle nodes and edges:
 
 ```{r}
 #| label: knowledge-plot-custom-styles
@@ -86,11 +82,9 @@ plot(
 )
 ```
 
-Note that to override the colors for required and forbidden edges only for a
-specific edge, the edge needs to be targeted explicitly in the `by_edge` list of
-the `edge_style` argument. For example, to make the required edge from `X1` to
-`X2` orange and the forbidden edge from `X2` to `Y` yellow, while letting all
-other edges use the default colors, we can do:
+To style a single edge, name it in the `by_edge` list of `edge_style`, first by
+the node the edge starts at and then by the node it ends at. Here we make
+`X1 --> X2` orange and `X2 --> Y` yellow, and leave the other edges alone:
 
 ```{r}
 #| label: knowledge-plot-edge-by-edge
@@ -123,7 +117,8 @@ plot(
 )
 ```
 
-You can also pass a custom layout to `plot()`:
+For full control over where nodes go, pass a data frame with each node's `x` and
+`y` coordinates as `layout`:
 
 ```{r}
 #| label: knowledge-plot-custom-layout
@@ -136,10 +131,10 @@ my_layout <- data.frame(
 plot(kn, layout = my_layout)
 ```
 
-#### Plotting Tiered Knowledge
+### Tiered knowledge
 
-We can also visualize tiered knowledge structures. Here is an example using a
-dataset with variables measured at different life stages:
+With tiers, the plot arranges the nodes by tier. Here with `tpc_example`, whose
+variables were measured at three stages of life:
 
 ```{r}
 #| label: tiered-knowledge-plot
@@ -158,15 +153,13 @@ kn_tiered <- knowledge(
 plot(kn_tiered)
 ```
 
-Variables are grouped by life stage, reflecting the tiered structure. This helps
-visually convey temporal or hierarchical relationships in the data.
+Each tier is drawn as a shaded column, earliest on the left.
 
-### Plotting Knowledgeable Caugi Objects
+## Plotting Disco objects
 
-Here we run a causal discovery algorithm to get a `Disco` object, which is the
-knowledge object alongside the learned causal graph as a `caugi::caugi` object.
-We can then plot this combined object to see both the prior knowledge and the
-learned relationships
+`disco()` returns a `Disco` object, which holds the learned graph (a
+`caugi::caugi` object) together with the knowledge it was learned with. Plotting
+it shows both:
 
 ```{r}
 #| label: knowledgeable-caugi-plot
@@ -184,11 +177,10 @@ pc_result <- disco(num_data, method = pc_bnlearn, knowledge = kn)
 plot(pc_result)
 ```
 
-Blue edges indicate required relationships from prior knowledge, black edges
-show those learned from the data, and forbidden edges are not plotted (to avoid
-confusion and clutter).
+Blue edges were required by the knowledge, and black edges were learned from the
+data. Forbidden edges aren't drawn, since they aren't in the graph anyway.
 
-With tiered knowledge, the plotting works similarly:
+With tiers, the learned graph is laid out by tier:
 
 ```{r}
 #| label: knowledgeable-caugi-tiered-plot
@@ -211,26 +203,18 @@ disco_cd_tges <- disco(
 plot(disco_cd_tges)
 ```
 
-Where we can see the tiers reflected in the layout of the graph.
-
 ## Exporting to TikZ
 
-The `make_tikz()` function exports plots as clean, fully editable TikZ code for
-inclusion in LaTeX documents.
+For a paper you'll often want the figure in LaTeX, so that fonts and math match
+the rest of the text. `make_tikz()` turns a plot into [TikZ](https://tikz.dev/)
+code that you can paste into your document and keep editing there. Edges are
+attached to the nodes by name, not drawn between fixed coordinates, so you can
+move a node and its edges follow.
 
-Unlike some graph export tools, edges are attached to nodes rather than
-positioned using hard-coded coordinates, making the output easier to modify.
+`make_tikz()` works on `Knowledge`, `Disco` and `caugi::caugi` objects, and
+takes the same arguments as `plot()`.
 
-This functionality works for `Knowledge`, `Disco`, and `caugi::caugi` objects,
-allowing you to customize layouts, styles, and edges further in your LaTeX
-document. It calls the underlying `causalDisco::plot()` method (which calls
-`caugi::plot()`) to generate the initial plot object before converting it to
-TikZ code. Thus, you can supply any arguments to `make_tikz()` that are
-supported by `causalDisco::plot()` and `caugi::plot()`.
-
-### Exporting Knowledge to TikZ
-
-We first demonstrate TikZ export for a `Knowledge` object.
+### Knowledge
 
 ```{r}
 #| label: tikz-export-knowledge
@@ -252,17 +236,29 @@ tikz_knowledge_snippet <- make_tikz(kn, scale = 10, full_doc = FALSE)
 cat(tikz_knowledge_snippet)
 ```
 
-Setting `full_doc = TRUE` generates a complete standalone LaTeX document that
-can be compiled directly. Using `full_doc = FALSE` instead returns only the
-tikzpicture environment, which is convenient for inclusion inside an existing
-LaTeX document; load
-`\usetikzlibrary{arrows.meta, bending, backgrounds, fit, calc}` in its preamble.
+With `full_doc = TRUE` you get a complete LaTeX document that compiles on its
+own. With `full_doc = FALSE` you get only the `tikzpicture`, to paste into an
+existing document.
 
-Restyle the figure by editing the named styles at the top of the output (`var`
-for nodes, `link` for edges). Use `node_labels` and `tier_labels` for LaTeX
-labels, e.g. `node_labels = c(X1 = "$X_1$")`.
+::: {.callout-important title="Load the TikZ libraries"}
+When you paste only the `tikzpicture`, add this line to your document's
+preamble:
 
-Like `plot()`, edges that would pass through another node are bent around it.
+```latex
+\usetikzlibrary{arrows.meta, bending, backgrounds, fit, calc}
+```
+:::
+
+::: {.callout-tip title="Restyling in LaTeX"}
+The output starts with named styles, `var` for nodes and `link` for edges. Edit
+those to restyle the whole figure at once. For LaTeX labels, such as `$X_1$`
+instead of `X1`, use `node_labels` and `tier_labels`, as in the [classic
+style](#classic-style) example below.
+:::
+
+### Edge routing
+
+As in `plot()`, an edge that would pass through another node is bent around it.
 Here `child_x1 --> oldage_x5` bends around `youth_x3`:
 
 ```{r}
@@ -285,7 +281,8 @@ tikz_tiered <- make_tikz(kn_tiered, scale = 10, full_doc = FALSE)
 cat(tikz_tiered)
 ```
 
-Use `edge_style = list(route = FALSE)` to turn this off. The TikZ plot:
+Use `edge_style = list(route = FALSE)` to draw straight edges instead. Compiled
+with LaTeX, the TikZ code looks like this:
 
 ```{r}
 #| label: tikz-tier-plot
@@ -294,10 +291,9 @@ Use `edge_style = list(route = FALSE)` to turn this off. The TikZ plot:
 knitr::include_graphics("tikz-tier-plot.png")
 ```
 
-### Exporting Knowledgeable Caugi to TikZ
+### Disco objects
 
-The output of `disco()` gives a `Disco` object, which can also be exported to
-TikZ:
+The result of `disco()` exports the same way:
 
 ```{r}
 #| label: tikz-export-knowledgeable-caugi
@@ -327,10 +323,11 @@ tikz_snippet <- make_tikz(
 cat(tikz_snippet)
 ```
 
-### Classic Style
+### Classic style {#classic-style}
 
-`style = "classic"` gives a minimal look: plain-text nodes, gray tier bands, and
-a time axis. Here for a PAG from `tfci()`:
+`style = "classic"` gives a more minimal look: plain-text nodes, gray tier bands
+and a time axis. Here for a PAG learned with `tfci()`, with LaTeX labels for the
+nodes and tiers:
 
 ```{r}
 #| label: tikz-classic
@@ -366,9 +363,10 @@ cat(tikz_classic)
 knitr::include_graphics("tikz-classic-plot.png")
 ```
 
-### Exporting Caugi Objects to TikZ
+### caugi objects
 
-The same export mechanism also applies to standard `caugi::caugi` objects:
+Any `caugi::caugi` graph can be exported too, for example one you drew yourself.
+Here we first plot it, and then export the plot:
 
 ```{r}
 #| label: tikz-export-caugi

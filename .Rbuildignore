@@ -19,9 +19,7 @@ README.*
 ^cran-comments\.md$
 ^README\.Rmd$
 man-roxygen
-^_pkgdown\.yml$
 ^docs$
-^pkgdown$
 ^doc$
 ^Meta$
 ^[.]?air[.]toml$
@@ -40,3 +38,5 @@ man-roxygen
 ^vignettes/articles/*_files$
 ^vignettes/articles$
 ^data-raw$
+^_quarto$
+^_quartodown$

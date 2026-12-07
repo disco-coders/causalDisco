@@ -1,0 +1,94 @@
+# Configuration for quartodown::build_site(), translated from _pkgdown.yml by
+# use_quartodown(). See vignette("customizing", package = "quartodown").
+
+url: https://disco-coders.github.io/causalDisco/
+
+navbar:
+  left:
+    - intro
+    - reference
+    - text: Articles
+      menu:
+        - text: Tutorials
+        - articles/causal-discovery
+        - text: "---"
+        - text: Guides
+        - articles/knowledge
+        - articles/visualization
+        - articles/custom-ci-tests
+        - articles/new-algorithm
+    - news
+  tools:
+    - repo
+
+reference:
+  - title: Overview
+    desc: |
+      Package overview
+    contents: causalDisco-package
+  - title: Causal Discovery Interface
+    desc: High-level interface for running causal discovery.
+    contents:
+      - disco
+      - knowledge
+  - title: Causal Discovery Algorithms
+    desc: Core search algorithms implemented or wrapped by causalDisco.
+    contents: has_concept("cd_algorithms")
+  - title: R6 Classes
+    contents: ends_with("Search")
+  - title: Setup for Tetrad Engine
+    desc: Functions for installing and verifying the Tetrad Java backend.
+    contents:
+      - install_tetrad
+      - verify_tetrad
+  - title: causalDisco Algorithm Run Functions
+    desc: Low-level functions that execute causalDisco search algorithms and detail
+      their parameters.
+    contents: ends_with("run")
+  - title: Tests for TPC
+    desc: Test functions implemented for use in the TPC algorithm.
+    contents:
+      - cor_test
+      - reg_test
+  - title: Simulation
+    contents:
+      - starts_with("generate")
+      - starts_with("sim")
+  - title: Example Datasets
+    desc: Small simulated datasets to illustrate causalDisco workflows.
+    contents: has_concept("dataset")
+  - title: Printing, Summarizing, and Plotting Objects
+    contents:
+      - has_concept("print")
+      - starts_with("summary")
+      - has_concept("plot")
+      - make_tikz
+  - title: Graph Metrics
+    contents:
+      - has_concept("metrics")
+      - reexports
+  - title: Knowledge helpers
+    contents: has_concept("knowledge-helper")
+  - title: Extend causalDisco
+    desc: Functions for extending causalDisco with new algorithms from the available
+      engines.
+    contents: has_concept("extending_causalDisco")
+  - title: internal
+    contents:
+      - has_keyword("internal")
+
+# pkgdown's addresses of the vignettes and changelog, now under vignettes/
+# and NEWS.html.
+redirects:
+  - [articles/causalDisco.html, vignettes/causalDisco.html]
+  - [articles/causal-discovery.html, vignettes/articles/causal-discovery.html]
+  - [articles/custom-ci-tests.html, vignettes/articles/custom-ci-tests.html]
+  - [articles/knowledge.html, vignettes/articles/knowledge.html]
+  - [articles/new-algorithm.html, vignettes/articles/new-algorithm.html]
+  - [articles/visualization.html, vignettes/articles/visualization.html]
+  - [news/index.html, NEWS.html]
+
+quarto:
+  format:
+    html:
+      html-math-method: katex

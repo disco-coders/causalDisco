@@ -1,7 +1,7 @@
 ---
-title: "causalDisco"
+title: "Getting started with causalDisco"
 vignette: >
-  %\VignetteIndexEntry{causalDisco}
+  %\VignetteIndexEntry{Getting started with causalDisco}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -10,22 +10,23 @@ knitr:
     comment: "#>"
 ---
 
+This page is a quick tour of causalDisco. We'll learn a causal graph from data,
+swap in a different implementation and a different algorithm, and then tell the
+algorithm what we already know about the variables. If you haven't met causal
+discovery before, start with our [introduction to causal
+discovery](https://disco-coders.github.io/causalDisco/vignettes/articles/causal-discovery.html)
+instead.
+
 ```{r}
 #| label: setup
 
 library(causalDisco)
 ```
 
-This vignette provides an overview of the causalDisco package, which offers
-tools for causal discovery from observational data. It covers the main features
-of the package, including various causal discovery algorithms, knowledge
-incorporation, and result visualization.
+## Running a causal discovery algorithm
 
-## Running causal discovery algorithms
-
-We will for this section use the `num_data` dataset included in the package for
-demonstrating how to run causal discovery algorithms. It contains 5 numerical
-variables, `X1, X2, X3, Z`, and `Y`.
+We'll use `num_data`, a small simulated dataset that ships with the package. It
+has 1,000 rows and five numeric variables: `X1`, `X2`, `X3`, `Z` and `Y`.
 
 ```{r}
 #| label: load-data
@@ -34,8 +35,33 @@ data(num_data)
 head(num_data)
 ```
 
-To make the different causal graphs easier to interpret, we define a custom
-fixed layout for plotting the results:
+Every analysis in causalDisco has the same two steps:
+
+1. Pick an *algorithm* and configure it, for example `pc()`.
+2. Run it on your data with `disco()`.
+
+Here we use the PC algorithm[^pc-name] with Fisher's Z test, a test of
+conditional independence for (roughly) Gaussian data:
+
+[^pc-name]: Named after its inventors, Peter Spirtes and Clark Glymour.
+
+```{r}
+#| label: pc-algorithm-fisher-z-bnlearn
+
+pc_bnlearn <- pc(
+  engine = "bnlearn", # which implementation to use
+  test = "fisher_z", # conditional independence test
+  alpha = 0.05 # significance level for each test
+)
+pc_result_bnlearn <- disco(data = num_data, method = pc_bnlearn)
+```
+
+The `engine` argument picks *whose* implementation of PC to run. Here it is the
+one in the bnlearn package. We'll come back to why there is a choice in a
+moment.
+
+To make the graphs on this page easier to compare, we fix where each variable is
+drawn:
 
 ```{r}
 #| label: plot-layout
@@ -47,23 +73,7 @@ plot_layout <- data.frame(
 )
 ```
 
-To run a causal discovery algorithm, we first define the algorithm using the
-corresponding function, and then pass it to the `disco()` function along with
-the data. Below we demonstrate this process using the Peter-Clark (PC) algorithm
-from bnlearn with Fisher's Z test:
-
-```{r}
-#| label: pc-algorithm-fisher-z-bnlearn
-
-pc_bnlearn <- pc(
-  engine = "bnlearn", # Use the bnlearn implementation
-  test = "fisher_z", # Use Fisher's Z test for conditional independence
-  alpha = 0.05 # Significance level for the test
-)
-pc_result_bnlearn <- disco(data = num_data, method = pc_bnlearn)
-```
-
-We can visualize the results using `plot()`:
+and then plot the result:
 
 ```{r}
 #| label: pc-algorithm-fisher-z-bnlearn-plot
@@ -71,94 +81,209 @@ We can visualize the results using `plot()`:
 plot(pc_result_bnlearn, layout = plot_layout, main = "PC Fisher Z (bnlearn)")
 ```
 
-The first notable feature of this plot is that some edges are directed, while
-others are undirected. For example, the edge from `X1` to `Y` is directed,
-indicating a causal effect of `X1` on `Y`. In contrast, the edge between `X1`
-and `X3` is undirected, indicating that the data alone do not provide sufficient
-information to determine the causal direction. Both orientations `X1 %-->% X3`
-and `X3 %-->% X1` are compatible with the observed conditional independencies.
+Notice that some edges have an arrowhead and some don't. An arrow, such as
+`X1 --> Y`, means that the data tell us the direction, here that `X1` causes
+`Y`. A line without arrowheads, such as the one between `X1` and `X3`, means
+that the data can't tell the direction apart. Both `X1 --> X3` and `X3 --> X1`
+fit the data equally well.
 
-To view all engines available for a specific algorithm, you can see the
-documentation using `?pc`, where all options are listed under the `engine`
-argument. Instead of using bnlearn, we can also use the PC implementation from
-the pcalg package with the same test:
+::: {.callout-note collapse="true" title="Undirected edges and Markov equivalence"}
+Observational data only tell us which variables are (conditionally) independent
+of each other. Often, several graphs imply exactly the same independences, and
+then no amount of data can choose between them. The simplest example is a single
+edge. `A --> B` and `B --> A` both just say that `A` and `B` are dependent.
+
+An algorithm like PC therefore returns a graph that represents *all* the graphs
+that fit equally well, with an undirected edge wherever they disagree. For an
+example, see the [introduction to causal
+discovery](https://disco-coders.github.io/causalDisco/vignettes/articles/causal-discovery.html#markov-equivalence).
+:::
+
+If you prefer text, `print()` shows the same graph as a list of edges:
+
+```{r}
+#| label: view-results
+
+print(pc_result_bnlearn)
+```
+
+## Changing the engine
+
+Many causal discovery algorithms have been implemented more than once, in
+different packages, with different tests, scores and options. causalDisco wraps
+these implementations, the *engines*, behind one interface. To run PC from the
+pcalg package instead, we only change `engine`:
 
 ```{r}
 #| label: pc-algorithm-fisher-z-pcalg
 
 pc_pcalg <- pc(
-  engine = "pcalg", # Use the pcalg implementation
-  test = "fisher_z", # Use Fisher's Z test for conditional independence
-  alpha = 0.05 # Significance level for the test
+  engine = "pcalg",
+  test = "fisher_z",
+  alpha = 0.05
 )
 pc_result_pcalg <- disco(data = num_data, method = pc_pcalg)
 plot(pc_result_pcalg, layout = plot_layout, main = "PC Fisher Z (pcalg)")
 ```
 
-We see that the results using the PC algorithm implemented in bnlearn and pcalg
-give the same output on this dataset.
+Here both engines give the same graph. That won't always happen, since engines
+can differ in the details of the algorithm. This is one reason it's useful to be
+able to compare them. The `engine` argument on each algorithm's help page (for
+example `?pc`) lists the engines that implement it.
 
-You can also use a different algorithm altogether, such as the GES algorithm. It
-follows the same pattern, however GES is a score-based algorithm, so instead of
-a test and an alpha level, we need to specify a score. Below we will use the
-Extended Bayesian Information Criterion (EBIC) score from Tetrad.
+## Changing the algorithm
 
-<details>
-<summary>Tetrad Setup Instructions</summary>
-
-causalDisco provides an interface to the Java library [Tetrad](https://github.com/cmu-phil/tetrad) for
-causal discovery algorithms. To use algorithms from Tetrad you need to install a Java Development Kit (JDK) >= 21.
-We recommend Eclipse Temurin (OpenJDK), available at https://adoptium.net/en-GB/temurin/releases. When using
-the installer from the Temurin website, make sure to select the option to set the `JAVA_HOME` environment variable
-during installation, so rJava correctly detects the Java installation.
-
-For a simpler setup, we recommend using the rJavaEnv package, which provides a convenient function to install Java and
-configure the environment automatically for rJava. You can install Java using the `rJavaEnv::java_quick_install()`
-function:
-
-```{r}
-#| label: install-rJavaEnv
-#| eval: false
-# Use the development version of rJavaEnv from GitHub
-# pak::pak("e-kotov/rJavaEnv")
-rJavaEnv::java_quick_install(version = 25, distribution = "Temurin")
-```
-
-Once you have Java JDK set up correctly, the current supported version of Tetrad can then be installed by calling
-
-```{r}
-#| label: install-tetrad
-#| eval: false
-install_tetrad()
-```
-
-To verify everything is set up correctly you can run `verify_tetrad()`:
-
-```{r}
-#| label: check-tetrad-install
-verify_tetrad()
-```
-
-Now you should be able to use Tetrad as an engine for the GES algorithm as shown in the code chunk below.
-
-</details>
+Switching to a different algorithm works the same way. GES is a *score-based*
+algorithm. Instead of running a sequence of independence tests, it searches for
+the graph with the best score. So we give it a `score` instead of a `test` and
+`alpha`. Here we use the extended BIC score (EBIC) from the Java library
+[Tetrad](https://github.com/cmu-phil/tetrad):
 
 ```{r}
 #| label: ges-algorithm-ebic-tetrad
 
 if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
   ges_tetrad <- ges(
-    engine = "tetrad", # Use the Tetrad implementation
-    score = "ebic" # Use the EBIC score
+    engine = "tetrad",
+    score = "ebic"
   )
   ges_result_tetrad <- disco(data = num_data, method = ges_tetrad)
   plot(ges_result_tetrad, layout = plot_layout, main = "GES EBIC (Tetrad)")
 }
 ```
 
-If you want to customize the plot appearance further, you can pass additional
-arguments to `plot()`. For example, to change the appearance of the nodes, you
-can use the `node_style` argument:
+The `if()` is only there so this page still builds on machines without Java. In
+your own code you can leave it out.
+
+::: {.callout-tip collapse="true" title="Setting up Java and Tetrad"}
+The Tetrad engine needs Java, which causalDisco talks to through the
+[rJava](https://github.com/s-u/rJava) package. Tetrad itself is downloaded
+separately the first time, since it is too large to ship with an R package. You
+only need to do this once.
+
+First, install a Java Development Kit (JDK), version 21 or newer. The easiest
+way is the [rJavaEnv](https://github.com/e-kotov/rJavaEnv) package, which
+installs Java and sets it up for rJava:
+
+```{r}
+#| label: install-rJavaEnv
+#| eval: false
+
+rJavaEnv::java_quick_install(version = 21, distribution = "Corretto")
+```
+
+If you'd rather install Java yourself, we recommend [Eclipse
+Temurin](https://adoptium.net/en-GB/temurin/releases). Make sure to tick the
+option to set the `JAVA_HOME` environment variable during installation, so that
+rJava can find Java.
+
+Then download Tetrad:
+
+```{r}
+#| label: install-tetrad
+#| eval: false
+
+install_tetrad()
+```
+
+and check that everything works:
+
+```{r}
+#| label: check-tetrad-install
+
+verify_tetrad()
+```
+:::
+
+## Incorporating knowledge
+
+Algorithms only see the data, but you usually know more than that. Maybe some
+variables were measured before others, so they can't be caused by them. Telling
+the algorithm this rules out graphs that contradict it, and often lets it orient
+edges that the data alone would leave undirected.
+
+To see this, we'll use `tpc_example`, a simulated dataset with variables
+measured at three stages of life: childhood, youth and old age.
+
+```{r}
+#| label: load-tpc-example-data
+
+data(tpc_example)
+head(tpc_example)
+```
+
+Something that happens in youth can't cause something that happened in
+childhood. We describe this with `knowledge()`, putting the variables into
+ordered *tiers*. Passing the data first lets causalDisco check the variable
+names, and lets us select variables with
+[tidyselect](https://tidyselect.r-lib.org/) helpers such as `starts_with()`:
+
+```{r}
+#| label: prior-knowledge
+
+kn <- knowledge(
+  tpc_example,
+  tier(
+    child ~ c("child_x1", "child_x2"),
+    youth ~ starts_with("youth"),
+    oldage ~ starts_with("oldage")
+  )
+)
+```
+
+To check that the knowledge says what we meant, we can print, summarize or plot
+it:
+
+```{r}
+#| label: view-knowledge
+
+print(kn)
+summary(kn)
+plot(kn, main = "Temporal knowledge")
+```
+
+Each tier is drawn as a shaded column, from earliest on the left to latest on
+the right.
+
+Now we pass `kn` to `disco()`. Here we use TPC, a version of PC that makes use
+of tiers, with a regression-based test:[^reg-test]
+
+[^reg-test]: The test fits a regression with and without `x` and compares them
+    with a likelihood ratio test. It handles numeric and binary variables, and
+    uses splines so that relationships don't have to be linear. See `?reg_test`
+    for details.
+
+```{r}
+#| label: tpc-algorithm-with-knowledge
+
+tpc_method <- tpc(
+  engine = "causalDisco",
+  test = "reg"
+)
+tpc_result <- disco(data = tpc_example, method = tpc_method, knowledge = kn)
+```
+
+```{r}
+#| label: view-tpc-results
+
+print(tpc_result)
+summary(tpc_result)
+plot(tpc_result, main = "TPC with temporal knowledge")
+```
+
+The plot lays out the variables by tier, so the graph is arranged in the same
+order as the life stages they were measured in.
+
+::: {.callout-note}
+Not every engine supports every kind of knowledge. [Incorporating
+knowledge](https://disco-coders.github.io/causalDisco/vignettes/articles/knowledge.html#engine-specific-information-about-knowledge)
+lists what each engine supports.
+:::
+
+## Customizing plots
+
+`plot()` takes extra arguments to change the look of the graph. For example,
+`node_style` changes the nodes:
 
 ```{r}
 #| label: custom-plot
@@ -168,118 +293,23 @@ plot(
   layout = plot_layout,
   main = "Customized plot",
   node_style = list(
-    fill = "lightblue", # Fill color
-    col = "darkblue", # Border color
-    lwd = 2, # Border width
-    padding = 4, # Text padding (mm)
-    size = 1.2 # Size multiplier
+    fill = "lightblue", # fill color
+    col = "darkblue", # border color
+    lwd = 2, # border width
+    padding = 4, # text padding (mm)
+    size = 1.2 # size multiplier
   )
 )
 ```
-
-For more details on customizing plots and generating TikZ code for LaTeX
-documents, see the [visualization
-article](https://disco-coders.github.io/causalDisco/articles/visualization.html).
-
-Instead of using `plot()`, another way to view and analyze the results is to use
-print the object:
-
-```{r}
-#| label: view-results
-
-print(pc_result_bnlearn)
-```
-
-## Incorporating knowledge
-
-We will for this section use the dataset `tpc_example`, which contains
-variables, which are measured at three different life stages: childhood, youth,
-and old age.
-
-```{r}
-#| label: load-tpc-example-data
-
-data(tpc_example)
-head(tpc_example)
-```
-
-Since we know the temporal ordering of the variables, we can incorporate this
-background knowledge into the causal discovery algorithm. Specifically, we know
-that variables measured in childhood cannot be caused by variables measured in
-youth or old age, and variables measured in youth cannot be caused by variables
-measured in old age.
-
-Knowledge is encoded by creating a `Knowledge` object via the `knowledge()`
-function. The first argument (optional, but recommended for name matching)
-specifies the dataset. Tiered knowledge can then be defined using the `tier()`
-function. Here, we illustrate this by creating a tiered knowledge structure
-based on life stages:
-
-```{r}
-#| label: prior-knowledge
-
-kn <- knowledge(
-  tpc_example,
-  tier(
-    child ~ c("child_x1", "child_x2"),
-    youth ~ starts_with("youth"), # tidyselect helper; equivalent to c("youth_x3", "youth_x4")
-    oldage ~ starts_with("oldage")
-  )
-)
-```
-
-For more details on how to define knowledge, see the [knowledge
-article](https://disco-coders.github.io/causalDisco/articles/knowledge.html).
-
-You can view the `Knowledge` object using `print()`, `summary()` or `plot()`:
-
-```{r}
-#| label: view-knowledge
-
-print(kn)
-summary(kn)
-plot(kn, main = "Temporal Knowledge")
-```
-
-The plot displays vertical tiers, each enclosed in a shaded rectangle and
-labeled with the corresponding tier name at the top.
-
-We can then incorporate this knowledge into any algorithm like above. To do so,
-you need to pass the `Knowledge` object as an argument to the `disco()`
-function. Here we use the Temporal Peter-Clark (tpc) algorithm from causalDisco
-with the regression-based information loss test:
-
-```{r}
-#| label: tpc-algorithm-with-knowledge
-
-tpc_method <- tpc(
-  engine = "causalDisco", # Use the causalDisco implementation
-  test = "reg" # Use the regression-based information loss test
-)
-tpc_result <- disco(data = tpc_example, method = tpc_method, knowledge = kn)
-```
-
-Similarly, we can view the results using `print()`, `summary()` or `plot()`:
-
-```{r}
-#| label: view-tpc-results
-
-print(tpc_result)
-summary(tpc_result)
-plot(tpc_result, main = "TPC reg_test with Temporal Knowledge (causalDisco)")
-```
-
-Like before, the tiered knowledge is reflected in the plot layout, with
-variables grouped by life stage. Additionally, you can customize the plot
-appearance further by passing additional arguments to `plot()`.
 
 ## Next steps
 
-For more information about how to incorporate knowledge, see the [knowledge
-article](https://disco-coders.github.io/causalDisco/articles/knowledge.html).
-
-For more information about causal discovery, see the [causal discovery
-article](https://disco-coders.github.io/causalDisco/articles/causal-discovery.html).
-
-For more information about visualization options, see the [visualization
-article](https://disco-coders.github.io/causalDisco/articles/visualization.html).
+- The [introduction to causal
+  discovery](https://disco-coders.github.io/causalDisco/vignettes/articles/causal-discovery.html)
+  explains what the algorithms can and can't learn from data, using data where
+  we know the right answer.
+- [Incorporating
+  knowledge](https://disco-coders.github.io/causalDisco/vignettes/articles/knowledge.html)
+  covers every kind of background knowledge you can give an algorithm.
+- [Visualization](https://disco-coders.github.io/causalDisco/vignettes/articles/visualization.html)
+  shows how to style plots and export them to TikZ for LaTeX.

@@ -1,5 +1,5 @@
 ---
-title: "Causal Discovery"
+title: "Causal discovery"
 knitr:
   opts_chunk:
     collapse: true
@@ -7,26 +7,30 @@ knitr:
     fig.align: "center"
 ---
 
+This page is a gentle introduction to causal discovery, which is about learning
+which variables cause which from data. We'll simulate data from a causal graph
+that we choose ourselves, so that we always know the right answer, and see how
+much of it an algorithm can get back. If you just want to see the package in
+action, [Getting started](../causalDisco.qmd) is a faster tour.
+
+We assume that you have met causal graphs (DAGs) before. For a more thorough
+introduction to causal discovery than we can give here, see Glymour et al.
+(2019) [Review of Causal Discovery Methods Based on Graphical
+Models](https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2019.00524/full)
+or Zanga et al. (2022) [A Survey on Causal Discovery: Theory and
+Practice](https://arxiv.org/abs/2305.10032).
+
 ```{r}
 #| label: setup
 
 library(causalDisco)
 ```
 
-This article provides a very brief introduction to causal discovery using
-simulated data. For a thorough introduction to causal discovery concepts, we
-recommend Glymour et al. (2019) [Review of Causal Discovery Methods Based on
-Graphical
-Models](https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2019.00524/full)
-or Zanga et al. (2022) [A Survey on Causal Discovery: Theory and
-Practice](https://arxiv.org/abs/2305.10032).
+## Simulating data from a known DAG
 
-The goal of causal discovery is to infer the causal relationships among a set of
-observed variables using observational data.
-
-## Example of causal discovery
-
-Suppose we have this DAG:
+With real observational data, we often don't know the true causal graph. That is
+why we want causal discovery in the first place. So to see how well it works,
+we'll start by making up a world ourselves. Here is the graph we'll use:
 
 ```{r}
 #| label: dag
@@ -39,7 +43,8 @@ cg <- caugi::caugi(
 )
 ```
 
-We define a layout which we will use for plotting the graphs in this article:
+We fix the layout so all the graphs on this page are drawn the same way, which
+makes them easier to compare:
 
 ```{r}
 #| label: plot-dag
@@ -48,17 +53,14 @@ layout <- caugi::caugi_layout_sugiyama(cg)
 plot(cg, layout = layout, main = "True DAG")
 ```
 
-We can create data from a linear Gaussian model corresponding to the above DAG
-using `generate_dag_data()`. We generate 10,000 samples with a fixed random seed
-from the DAG above, where we let the edge coefficients be sampled with absolute
-values between 0.1 and 0.9 and assigned random signs, and where the standard
-deviation of the additive Gaussian noise at each node is sampled from a
-log-uniform distribution between 0.3 and 2.
+`sim_data()` simulates data from a linear Gaussian model that follows this
+graph. Each variable is a weighted sum of its parents plus some random noise. We
+simulate 10,000 rows:
 
 ```{r}
 #| label: simple-causal-discovery
 
-data_linear <- generate_dag_data(
+data_linear <- sim_data(
   cg,
   n = 10000,
   seed = 1405,
@@ -68,61 +70,62 @@ data_linear <- generate_dag_data(
 head(data_linear)
 ```
 
-The R code used to generate the data is stored as an attribute of the data
-frame:
+::: {.callout-note collapse="true" title="The data-generating model"}
+Each edge gets a weight between 0.1 and 0.9 in absolute value (`coef_range`),
+with a random sign. Each variable gets Gaussian noise with a standard deviation
+between 0.3 and 2 (`error_sd`), drawn on a log scale. The exact R code that
+generated the data is stored with it:
 
 ```{r}
 #| label: generating-model
 
 attr(data_linear, "generating_model")
 ```
+:::
 
-The goal is now to recover the causal structure from the data alone.
+From here on, we pretend that we have only the data, and try to recover the
+graph.
 
-We will use the PC algorithm to learn the causal structure. One of its key
-assumptions is causal sufficiency, meaning that there are no unobserved
-confounders. We can use the PC algorithm from any of the "tetrad", "pcalg", or
-"bnlearn" engines to learn the structure from the data. The motivation for
-having multiple engines is that they may implement different algorithms, tests,
-or scoring methods, or the same algorithm may be implemented differently across
-engines.
+## Running the PC algorithm
 
-Below, we set up the PC algorithm using Fisher's Z test, a significance level of
-0.05, and `pcalg` as the engine. To do so, we first define the PC method using
-the `pc()` function, and then pass it to the `disco()` function along with the
-data.
+We'll use the PC algorithm. PC starts with every pair of variables connected,
+and removes the edge between two variables if it finds a set of other variables
+that makes them independent. Then it orients as many of the remaining edges as
+the independences allow. Here we use Fisher's Z test, which assumes the data are
+roughly Gaussian (ours are), at a significance level of 0.05:
 
 ```{r}
 #| label: pc-algorithm-simple
 
 pc_pcalg <- pc(engine = "pcalg", test = "fisher_z", alpha = 0.05)
 pc_result_pcalg <- disco(data = data_linear, method = pc_pcalg)
-```
-
-We can visualize the results using the `plot()` function, where we explicitly
-provide the layout defined above so graphs are easier to compare.
-
-```{r}
-#| label: plot-pc-results-simple
-
 plot(pc_result_pcalg, layout = layout, main = "PC (pcalg)")
 ```
 
-The PC algorithm recovers the correct causal structure up to Markov equivalence,
-represented as a CPDAG. A CPDAG represents the equivalence class of DAGs that
-encode the same conditional independencies.
+::: {.callout-important title="Assumptions of the PC algorithm"}
+PC can only find the right graph if a few assumptions hold. The most important
+ones are:
 
-The first notable feature of this plot is that some edges are directed, while
-others are undirected. For example, the edge from `X1` to `Y` is directed,
-indicating a causal effect of `X1` on `Y`, but not in the reverse direction. In
-contrast, the edge between `X2` and `X3` is undirected, indicating that the data
-alone do not provide sufficient information to determine the causal direction.
-Both orientations `X2 %-->% X3` and `X3 %-->% X2` are compatible with the
-observed conditional independencies.
+- **No hidden common causes** (*causal sufficiency*). Every variable that causes
+  two or more of the measured variables is itself measured.
+- **No coincidental cancellations** (*faithfulness*). Two variables are only
+  independent if the graph says they must be, not because two causal paths
+  happen to cancel out exactly.
+- **The test works.** The conditional independence test gives correct answers,
+  which needs enough data and a test that fits the type of data.
 
-We demonstrate the non-identifiability of the causal direction between `X2` and
-`X3` by reversing the direction of this edge in the data-generating process
-above and applying the PC algorithm to the resulting data set.
+In our simulation all three hold. Below we'll see what happens when the first
+one doesn't.
+:::
+
+All four edges are there, and none that shouldn't be. But two of them have no
+arrowhead. `X1 --> Y` and `X2 --> Y` are oriented correctly, while `Z --- X1`
+and `X3 --- X2` are left undirected. Did PC make a mistake?
+
+## Markov equivalence
+
+No. It's the best that *any* method could do with this data. To see why, let's
+flip the edge between `X2` and `X3`, simulate new data, and run PC again:
 
 ```{r}
 #| label: pc-algorithm-reversed
@@ -134,7 +137,7 @@ cg_reverse <- caugi::caugi(
   X2 %-->% Y
 )
 
-data_linear_reverse <- generate_dag_data(
+data_linear_reverse <- sim_data(
   cg_reverse,
   n = 10000,
   seed = 1405,
@@ -143,17 +146,99 @@ data_linear_reverse <- generate_dag_data(
 )
 
 pc_result_reverse <- disco(data = data_linear_reverse, method = pc_pcalg)
-plot(pc_result_reverse, layout = layout, main = "PC (pcalg) reversed")
+plot(pc_result_reverse, layout = layout, main = "PC (pcalg), X2 --> X3 flipped")
 ```
 
-We learn the same causal structure as before, demonstrating that the direction
-of influence between `X2` and `X3` cannot be determined from the data alone.
+The same graph as before. The two worlds have different causal structures, but
+they imply exactly the same conditional independences, so the data look alike.
+Graphs like this are called *Markov equivalent*, and observational data alone
+can never choose between them.
+
+So why could PC orient `X1 --> Y` and `X2 --> Y`? Because together they form a
+*collider*, `X1 --> Y <-- X2`. `X1` and `X2` are independent, but become
+dependent once you condition on `Y`. No other orientation of these two edges
+implies that pattern, so the data pin down the direction.[^v-structure]
+
+[^v-structure]: A collider whose two parents aren't adjacent, like this one, is
+    called a *v-structure*. Two DAGs are Markov equivalent exactly when they
+    have the same edges (ignoring direction) and the same v-structures.
+
+The graph PC returns, with an arrow where all equivalent DAGs agree and an
+undirected edge where they don't, is called a *CPDAG*.
+
+## Evaluating the result
+
+Since we know the truth, we can score the result. We shouldn't compare with the
+true DAG, though, since we just saw that no method could have oriented
+`Z --- X1` or `X3 --- X2`. The fair comparison is with the true CPDAG, the best
+possible answer. We write it out by hand:
+
+```{r}
+#| label: true-cpdag
+
+true_cpdag <- caugi::caugi(
+  Z %---% X1,
+  X3 %---% X2,
+  X1 %-->% Y,
+  X2 %-->% Y,
+  class = "CPDAG"
+)
+```
+
+`evaluate()` compares two graphs. `adj_*` metrics only ask whether the right
+pairs of variables are connected. `dir_*` metrics also check the edge marks, and
+`shd` (structural Hamming distance) counts the edges you'd have to add, remove
+or flip to turn one graph into the other:
+
+```{r}
+#| label: evaluate
+
+metrics <- list(
+  adj = c("precision", "recall"),
+  dir = c("precision", "recall"),
+  other = "shd"
+)
+evaluate(true_cpdag, pc_result_pcalg$caugi, metrics = metrics)
+```
+
+A perfect score. But we had 10,000 rows of clean, linear, Gaussian data. Real
+datasets are rarely that kind. Let's try again with only 100 rows:
+
+```{r}
+#| label: small-sample
+
+data_small <- sim_data(
+  cg,
+  n = 100,
+  seed = 1405,
+  coef_range = c(0.1, 0.9),
+  error_sd = c(0.3, 2)
+)
+pc_result_small <- disco(data = data_small, method = pc_pcalg)
+plot(pc_result_small, layout = layout, main = "PC (pcalg), n = 100")
+evaluate(true_cpdag, pc_result_small$caugi, metrics = metrics)
+```
+
+PC still finds the right adjacencies, but now orients `Z --> X1` and
+`X3 --> X2`, directions the data can't actually support. With less data, a few
+independence tests come out wrong, and each wrong test can lead to wrong
+orientations elsewhere in the graph.[^cpdag-message]
+
+[^cpdag-message]: That is also why causalDisco reports this graph as a PDAG
+    rather than a CPDAG. Its orientations aren't consistent with any equivalence
+    class of DAGs.
+
+::: {.callout-tip}
+Orientations are usually less reliable than adjacencies. Background knowledge,
+such as which variables were measured first, can help a lot here. See
+[Incorporating knowledge](knowledge.qmd).
+:::
 
 ## Unobserved confounding
 
-In practice, unobserved confounding may be present, violating one of the
-assumptions of the PC algorithm. Suppose we have the following DAG with an
-unobserved confounder `U` between `X1` and `X2`:
+Now let's break PC's main assumption. We add a variable `U` that causes both
+`X1` and `X2`, and then hide it from the algorithm, as if we had never measured
+it. In the plot, `U` and its edges are red and dashed:
 
 ```{r}
 #| label: dag-unobserved-confounder
@@ -166,9 +251,6 @@ cg_unobserved <- caugi::caugi(
   U %-->% X1 + X2
 )
 ```
-
-We can visualize this DAG, marking the unobserved variable `U` in red and using
-dashed edges to indicate that it is unobserved:
 
 ```{r}
 #| label: plot-dag-unobserved-confounder
@@ -185,17 +267,16 @@ plot(
       U = list(col = "red", fill = "red")
     )
   ),
-  main = "True DAG"
+  main = "True DAG, U unobserved"
 )
 ```
 
-We can generate data from this DAG using `generate_dag_data()`, and then
-afterwards remove the unobserved variable `U` from the data frame:
+We simulate data from this graph and then drop the `U` column:
 
 ```{r}
 #| label: data-unobserved-confounder
 
-data_unobserved <- generate_dag_data(
+data_unobserved <- sim_data(
   cg_unobserved,
   n = 10000,
   seed = 1405,
@@ -206,27 +287,59 @@ data_unobserved <- data_unobserved[, names(data_unobserved) != "U"]
 head(data_unobserved)
 ```
 
-We can then apply the PC algorithm as before:
+and run PC as before:
 
 ```{r}
 #| label: pc-algorithm-unobserved-confounder
 
-pc_pcalg_unobserved <- pc(engine = "pcalg", test = "fisher_z", alpha = 0.05)
-pc_result_unobserved <- disco(
-  data = data_unobserved,
-  method = pc_pcalg_unobserved
-)
+pc_result_unobserved <- disco(data = data_unobserved, method = pc_pcalg)
 plot(pc_result_unobserved, layout = layout, main = "PC (pcalg)")
 ```
 
-We see that the PC algorithm does not recover the correct causal structure due
-to the presence of the unobserved confounder. In particular, it found an
-incorrect edge between `X1` and `X2`.
+PC now draws an edge `X1 --> X2`. That edge isn't in the true graph. `X1` and
+`X2` are dependent because they share the hidden cause `U`, and PC, which
+assumes there are no hidden causes, can only explain that dependence with a
+direct edge.
+
+### The FCI algorithm
+
+The FCI algorithm drops the "no hidden common causes" assumption. The price is
+that its output is harder to read, because it has to describe more
+possibilities. We run it just like PC:
+
+```{r}
+#| label: fci-algorithm-unobserved-confounder
+
+fci_pcalg <- fci(engine = "pcalg", test = "fisher_z", alpha = 0.05)
+fci_result_unobserved <- disco(data = data_unobserved, method = fci_pcalg)
+plot(fci_result_unobserved, layout = layout, main = "FCI (pcalg)")
+print(fci_result_unobserved)
+```
+
+FCI returns a *PAG* (partial ancestral graph), whose edges can have three kinds
+of marks at each end: an arrowhead, a tail, or a circle. The edge `X1 <-> X2`
+has arrowheads at both ends, which says that neither `X1` nor `X2` causes the
+other. Instead, they must share a hidden common cause. That is exactly `U`.
+
+::: {.callout-note collapse="true" title="Reading the edges of a PAG"}
+Each end of an edge tells you something about the variable at that end:
+
+- An **arrowhead** at `B` (`A --> B`, `A <-> B`, `A o-> B`) means `B` does
+  **not** cause `A`.
+- A **tail** at `A` (`A --> B`) means `A` **does** cause `B`.
+- A **circle** at `A` (`A o-> B`) means it could be either, because the data
+  don't tell us.
+
+So `Z o-> X1` says that `X1` doesn't cause `Z`, while `Z` may cause `X1`, or
+they may share a hidden cause, or both.
+:::
+
+FCI is not the only algorithm that allows for hidden causes. `rfci()`, `gfci()`,
+`boss_fci()`, `grasp_fci()`, `sp_fci()` and the temporal `tfci()` do too.
 
 ## Next steps
 
-For more information about how to incorporate knowledge into causal discovery
-methods, see the [knowledge article](knowledge.html).
-
-For more information about how to visualize causal discovery results, see the
-[visualization article](visualization.html).
+- [Incorporating knowledge](knowledge.qmd) shows how to tell an algorithm what
+  you already know, which can fix many of the orientation errors we saw above.
+- [Visualization](visualization.qmd) shows how to style plots and export them to
+  LaTeX.
