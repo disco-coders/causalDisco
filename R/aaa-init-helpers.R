@@ -200,7 +200,10 @@ parse_heap_gb <- function(x) {
 #'
 #' @returns A numeric value representing the current heap size in gigabytes.
 #'
-#' @example inst/roxygen-examples/current_heap_gb-example.R
+#' @examplesIf verify_tetrad()$installed && verify_tetrad()$java_ok
+#' # Returns an integer number of gigabytes on the heap (rough calculation)
+#' # Requires rjava to be initialized
+#' current_heap_gb()
 #' @noRd
 #' @keywords internal
 current_heap_gb <- function() {

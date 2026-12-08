@@ -7,7 +7,22 @@
 #' @noRd
 #' @keywords internal
 #'
-#' @example inst/roxygen-examples/cast_obj-example.R
+#' @examplesIf verify_tetrad()$installed && verify_tetrad()$java_ok
+#' # This is an example of how to use the cast_obj() function to cast a Java object
+#' # The function is internal and is used in the TetradSearch class.
+#'
+#' # Initialize JVM if needed (no-op if already initialized)
+#' if (!isTRUE(rJava::.jniInitialized)) {
+#'   init_java()
+#' }
+#'
+#' # Example 1 - cast a Tetrad Graph
+#' g <- rJava::.jnew("edu/cmu/tetrad/graph/EdgeListGraph")
+#' cast_obj(g)
+#'
+#' # Example 2 - negative control: cannot be cast
+#' s <- rJava::.jnew("java/lang/String", "hello")
+#' try(cast_obj(s))
 #'
 #' @return A Java object cast to a superclass that Tetrad takes as input.
 cast_obj <- function(obj) {

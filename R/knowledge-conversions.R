@@ -13,7 +13,22 @@
 #'
 #' @returns A Java `edu.cmu.tetrad.data.Knowledge` object.
 #'
-#' @example inst/roxygen-examples/as_tetrad_knowledge-example.R
+#' @examplesIf verify_tetrad()$installed && verify_tetrad()$java_ok
+#' data(tpc_example)
+#'
+#' kn <- knowledge(
+#'   head(tpc_example),
+#'   tier(
+#'     child ~ starts_with("child"),
+#'     youth ~ starts_with("youth"),
+#'     oldage ~ starts_with("old")
+#'   ),
+#'   child_x1 %-->% youth_x3
+#' )
+#'
+#' # convert to Tetrad Knowledge via rJava
+#' jk <- as_tetrad_knowledge(kn)
+#' print(jk) # prints a Java reference
 #'
 #' @family knowledge helpers
 #' @concept knowledge-helper

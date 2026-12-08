@@ -16,7 +16,59 @@
 #'  \item [TetradSearch] for \pkg{Tetrad}.
 #' }
 #'
-#' @example inst/roxygen-examples/gfci-example.R
+#' @examplesIf verify_tetrad()$installed && verify_tetrad()$java_ok
+#' data(num_data)
+#'
+#' # Recommended path using disco()
+#' gfci_tetrad <- gfci(
+#'   engine = "tetrad",
+#'   score = "sem_bic",
+#'   test = "fisher_z"
+#' )
+#' disco(tpc_example, gfci_tetrad)
+#'
+#' # or using gfci_tetrad directly
+#' gfci_tetrad(tpc_example)
+#'
+#' #### With tier knowledge ####
+#' kn <- knowledge(
+#'   tpc_example,
+#'   tier(
+#'     child ~ tidyselect::starts_with("child"),
+#'     youth ~ tidyselect::starts_with("youth"),
+#'     oldage ~ tidyselect::starts_with("oldage")
+#'   )
+#' )
+#'
+#' # Recommended path using disco()
+#' gfci_tetrad <- gfci(
+#'   engine = "tetrad",
+#'   score = "sem_bic",
+#'   test = "fisher_z"
+#' )
+#' disco(tpc_example, gfci_tetrad, knowledge = kn)
+#'
+#' # or using gfci_tetrad directly
+#' gfci_tetrad <- gfci_tetrad |> set_knowledge(kn)
+#' gfci_tetrad(tpc_example)
+#'
+#' # With all algorithm arguments specified
+#' gfci_tetrad <- gfci(
+#'   engine = "tetrad",
+#'   score = "poisson_prior",
+#'   test = "rank_independence",
+#'   depth = 3,
+#'   max_degree = 2,
+#'   max_disc_path_length = 5,
+#'   use_heuristic = FALSE,
+#'   complete_rule_set_used = FALSE,
+#'   guarantee_pag = TRUE,
+#'   start_complete = TRUE,
+#'   num_threads = 2,
+#'   exclude_selection_bias = FALSE,
+#'   verbose = TRUE
+#' )
+#' disco(num_data, gfci_tetrad)
 #' @references
 #' Ogarrio, J. M., Spirtes, P., and Ramsey, J. (2016). A hybrid causal search algorithm
 #' for latent variable models. In Conference on probabilistic graphical models, pages 368–379.
