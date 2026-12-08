@@ -1,3 +1,8 @@
+# Lets CI test other Tetrad versions (see .github/workflows/R-CMD-check.yaml)
+if (nzchar(Sys.getenv("CAUSALDISCO_TETRAD_VERSION"))) {
+  options(causalDisco.tetrad.version = Sys.getenv("CAUSALDISCO_TETRAD_VERSION"))
+}
+
 # skip the whole test if Java/rJava/Tetrad jars aren't ready (extra precaution also doing skip_on_cran())
 skip_if_no_tetrad <- function() {
   testthat::skip_on_cran()

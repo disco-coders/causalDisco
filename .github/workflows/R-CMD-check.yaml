@@ -13,17 +13,20 @@ jobs:
   R-CMD-check:
     runs-on: ${{ matrix.config.os }}
 
-    name: ${{ matrix.config.os }} (${{ matrix.config.r }})
+    name: ${{ matrix.config.os }} (${{ matrix.config.r }}) Tetrad ${{ matrix.config.tetrad || 'default' }}
 
     strategy:
       fail-fast: false
       matrix:
         config:
           - {os: ubuntu-latest,   r: 'release'}
+          # Oldest supported Tetrad version
+          - {os: ubuntu-latest,   r: 'release', tetrad: '7.6.10'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      CAUSALDISCO_TETRAD_VERSION: ${{ matrix.config.tetrad }}
 
     steps:
       - uses: actions/checkout@v7
