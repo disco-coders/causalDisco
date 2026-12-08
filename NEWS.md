@@ -27,8 +27,35 @@
   warning if set to a non-default value: `guarantee_pag` and `use_heuristic` in
   `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()`; `num_threads` in
   `boss_fci()` (Tetrad uses all processors); `start_complete` in `gfci()`;
-  `seed` in `grasp_fci()`; and `singularity_lambda` in the
-  `"basis_function_lrt"` test. They still work with Tetrad 7.6.10.
+  `seed` in `grasp()` and `grasp_fci()`; `gamma` in the `"rank_bic"` score; and
+  `singularity_lambda` in the `"basis_function_lrt"` test. They still work with
+  Tetrad 7.6.10.
+
+- Other arguments added in Tetrad 8.0.0 (ignored, with a warning if set, by
+  older Tetrad versions):
+  - `pc()` gains `order_refinement` and `refinement_alpha`, to refine the PC
+    result with a permutation search.
+  - `boss()` gains `use_ils_restarts`.
+  - The `"conditional_gaussian"` score gains `min_sample_size_per_cell`. Its
+    `num_categories_to_discretize` now works; Tetrad 7.6.10 ignored it and used 4.
+  - The `"basis_function_bic"` score's `singularity_lambda` and
+    `do_one_equation_only` now work; Tetrad 7.6.10 ignored them.
+
+## Bug fixes
+
+- `penalty_discount` of the `"gic"` score was passed to the wrong Tetrad
+  parameter and had no effect: Tetrad always used 2. It now works, and its
+  default changes from 1 to 2, so results with the default are unchanged.
+
+- The `"fisher_z"` test gains `shrinkage_mode` (`"none"`, `"ridge"` or
+  `"ledoit_wolf"`) and `regularization_lambda`, the regularization Tetrad
+  actually uses. `singularity_lambda` never had an effect and is deprecated.
+
+- The `"kci"` test gains `epsilon`. `threshold` never had an effect and is
+  deprecated.
+
+- With Tetrad 8.0.0, `jitter` of the `"basis_function_sem_bic"` score is passed
+  to the parameter Tetrad 8.0.0 reads.
 
 - In Tetrad 8.0.0, `boss_fci()` runs Tetrad's BFCI algorithm, which Tetrad marks
   as experimental.
@@ -40,9 +67,15 @@
 
 ## Lifecycle changes
 
-- For the `"rcit"` test, `rcit_approx = "lpb4"`, `"hbe"` and `"chi_square"` and
-  the `num_feat` and `center_features` arguments are deprecated, as Tetrad never
-  used them.
+- These arguments are deprecated, as Tetrad never used them:
+  - For the `"rcit"` test, `rcit_approx = "lpb4"`, `"hbe"` and `"chi_square"`
+    and the `num_feat`, `center_features` and `seed` arguments.
+  - `seed` of the `"gin"` test.
+  - `do_one_equation_only` of the `"basis_function_lrt"` test.
+  - `singularity_lambda` of the `"fisher_z"` test and `threshold` of the `"kci"`
+    test (see above).
+  - `structure_prior` of the `"degenerate_gaussian"` and
+    `"mag_degenerate_gaussian_bic"` scores.
 
 # causalDisco 1.3.0
 

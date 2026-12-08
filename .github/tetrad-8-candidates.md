@@ -84,8 +84,12 @@ See the [release notes](https://github.com/cmu-phil/tetrad/releases/tag/v8.0.0)
 
 ## New parameters for already wrapped methods
 
-Not added yet (the Star-FCI ones were: `correctness`, `imap_alpha`,
-`do_possible_dsep`, `max_possible_dsep_path_length`).
+Not added yet. Already added: the Star-FCI arguments (`correctness`,
+`imap_alpha`, `do_possible_dsep`, `max_possible_dsep_path_length`), `pc()`'s
+`order_refinement`/`refinement_alpha`, `boss()`'s `use_ils_restarts`, `sp`'s
+`output_cpdag`, the `"conditional_gaussian"` score's `min_sample_size_per_cell`,
+and the `"fisher_z"` test's `shrinkage_mode` / `regularization_lambda` and
+`"kci"` test's `epsilon`.
 
 - `missingDataPolicy` (and `missingEssMode`, `missingEm*`) on almost every test
   and score: how missing values are handled ("default", "fail", "listwise",
@@ -94,8 +98,12 @@ Not added yet (the Star-FCI ones were: `correctness`, `imap_alpha`,
   rather than per test. (Items 25, 93.)
 - `adaptiveBasisSelection` (basis-function tests and scores),
   `basisRankTransform` (`basis_function_bic` score).
-- `effectiveSampleSize` (`basis_function_lrt`, `conditional_gaussian` test and
-  score).
+- `effectiveSampleSize`: read by most tests and scores (in both Tetrad versions:
+  `fisher_z`, `chi_square`, `degenerate_gaussian`, `sem_bic`, `ebic`, `gic`,
+  `poisson_prior`, `zhang_shen_bound`, `rank_bic`, `basis_function_blocks` test
+  and score; only in 8.0.0: `basis_function_lrt`, `conditional_gaussian` test
+  and score). Default -1 = actual sample size. Like the missing-data policy,
+  probably best exposed once rather than per test/score.
 - `scoreTestCalibratedPValues` (`sem_bic` test). (Item 66.)
 - FCIT: `rbRadius`, `recursiveDepth`, `testTimeout`, `graspUseRaskuttiUhler`.
 - `cfci`, `ccd` (not exposed): `guaranteePag`, `fdrQ`, `stableFas`, equivalence
@@ -109,9 +117,9 @@ Not added yet (the Star-FCI ones were: `correctness`, `imap_alpha`,
   Tetrad, `FALSE` in causalDisco), `applyR1` (`false` vs `TRUE` in `ccd`),
   `faskLeftRightRule` (2 vs 1), `colliderOrientationStyle` (1 = sepsets vs
   `"max_p"`). Switching to Tetrad's defaults would be a breaking change.
-- The `seed` argument of the `"rcit"` test is not used by Tetrad (neither
-  version): the wrapper never passes it on.
-- `do_one_equation_only` of the `"basis_function_lrt"` test is not used by
-  Tetrad (neither version).
-- In Tetrad 8.0.0, `grasp_fci` no longer sets a seed, and `boss_fci` uses all
-  available processors regardless of `num_threads`.
+- In Tetrad 8.0.0, `boss_fci` uses all available processors regardless of
+  `num_threads`.
+- `boss_fci` in Tetrad 7.6.10 reads `seed`, which causalDisco does not expose
+  (Tetrad 8.0.0 does not read it).
+- Unexposed algorithms (`fcit`, `cfci`, `ccd`, `fask`) have Tetrad parameters
+  causalDisco does not set; see "New parameters" above.
