@@ -40,7 +40,7 @@ test_that("rfci Tetrad algorithm run without error and return correct classes", 
     alg_fun = rfci,
     engine = "tetrad",
     test = "fisher_z",
-    test_args = list(singularity_lambda = 0.1)
+    test_args = list(shrinkage_mode = "ridge", regularization_lambda = 0.1)
   )
 })
 

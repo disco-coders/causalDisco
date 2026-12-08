@@ -35,15 +35,17 @@ test_that("boss_fci Tetrad algorithm run without error and return correct classe
       num_starts = 3,
       use_score = FALSE,
       allow_internal_randomness = FALSE,
-      output_cpdag = TRUE,
-      seed = 42
-    ),
+      output_cpdag = TRUE
+    ) |>
+      # Tetrad >= 8.0.0 ignores `seed` for GRaSP
+      c(if (!tetrad_v8_or_later()) list(seed = 42)),
     test_args = list(
       poisson_lambda = 2,
       singularity_lambda = 0.1,
-      gamma = 0.5,
       penalty_discount = 3
-    )
+    ) |>
+      # Tetrad >= 8.0.0 ignores `gamma` for the rank BIC score
+      c(if (!tetrad_v8_or_later()) list(gamma = 0.5))
   )
 })
 

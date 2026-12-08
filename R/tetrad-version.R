@@ -44,7 +44,8 @@ tetrad_v8_or_later <- function() {
 #' a warning is given when one is set to a non-default value and the running
 #' Tetrad ignores it.
 #'
-#' @param fn Character. Name of the algorithm or test, used in the message.
+#' @param fn Character. The algorithm, test or score as shown in the message,
+#'   e.g. `` "`gfci()`" `` or `'the "rcit" test'`.
 #' @param args Named list of the argument values.
 #' @param defaults Named list of the default values of `args`.
 #' @param requires_v8 Logical. `TRUE` if the arguments need Tetrad >= 8.0.0
@@ -66,21 +67,53 @@ warn_ignored_tetrad_args <- function(fn, args, defaults, requires_v8) {
     msg <- if (requires_v8) {
       paste0(
         arg_txt,
-        " in `",
+        " in ",
         fn,
-        "` require(s) Tetrad >= 8.0.0 and is ignored by the Tetrad version ",
+        " require(s) Tetrad >= 8.0.0 and is ignored by the Tetrad version ",
         "in use. Run `install_tetrad(\"8.0.0\")` and set ",
         "`options(causalDisco.tetrad.version = \"8.0.0\")` to use it."
       )
     } else {
       paste0(
         arg_txt,
-        " in `",
+        " in ",
         fn,
-        "` is ignored by Tetrad >= 8.0.0, which no longer supports it."
+        " is ignored by Tetrad >= 8.0.0, which no longer supports it."
       )
     }
     warning(msg, call. = FALSE)
   }
   invisible(changed)
+}
+
+#' Deprecate arguments that no Tetrad version uses
+#'
+#' Gives a deprecation warning for each argument in `args` that is set to a
+#' non-default value. Used for arguments that map to Tetrad parameters which
+#' the Tetrad wrapper class never reads, in any supported Tetrad version.
+#'
+#' @param fn Character. The test or score as shown in the message, e.g.
+#'   `'"kci" test'`.
+#' @param args,defaults Named lists of the argument values and their defaults.
+#' @param details Character. Extra text for the warning, e.g. what to use
+#'   instead.
+#' @return Invisibly, `NULL`.
+#' @keywords internal
+#' @noRd
+deprecate_unused_tetrad_args <- function(
+  fn,
+  args,
+  defaults,
+  details = "Tetrad does not use it, so it is ignored."
+) {
+  for (n in names(args)) {
+    if (!isTRUE(all.equal(args[[n]], defaults[[n]]))) {
+      lifecycle::deprecate_warn(
+        when = "1.4.0",
+        what = I(paste0("The `", n, "` argument of the ", fn)),
+        details = details
+      )
+    }
+  }
+  invisible(NULL)
 }

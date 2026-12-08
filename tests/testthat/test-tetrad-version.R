@@ -5,7 +5,7 @@
 test_that("warn_ignored_tetrad_args warns only about non-default values", {
   expect_no_warning(
     warn_ignored_tetrad_args(
-      "gfci",
+      "`gfci()`",
       list(a = 1, b = TRUE),
       list(a = 1, b = TRUE),
       requires_v8 = TRUE
@@ -13,22 +13,23 @@ test_that("warn_ignored_tetrad_args warns only about non-default values", {
   )
   # 1L and 1 count as the same value
   expect_no_warning(
-    warn_ignored_tetrad_args("gfci", list(a = 1L), list(a = 1), FALSE)
+    warn_ignored_tetrad_args("`gfci()`", list(a = 1L), list(a = 1), FALSE)
   )
 
   expect_warning(
     out <- warn_ignored_tetrad_args(
-      "gfci",
+      "`gfci()`",
       list(a = 2, b = TRUE, c = "x"),
       list(a = 1, b = TRUE, c = "y"),
       requires_v8 = TRUE
     ),
-    "`a`, `c` in `gfci` require\\(s\\) Tetrad >= 8.0.0"
+    "`a`, `c` in `gfci()` require(s) Tetrad >= 8.0.0",
+    fixed = TRUE
   )
   expect_identical(out, c("a", "c"))
 
   expect_warning(
-    warn_ignored_tetrad_args("gfci", list(a = 2), list(a = 1), FALSE),
+    warn_ignored_tetrad_args("`gfci()`", list(a = 2), list(a = 1), FALSE),
     "is ignored by Tetrad >= 8.0.0"
   )
 })
@@ -52,14 +53,15 @@ test_that("set_version_specific_params sets or warns depending on version", {
   expect_warning(
     set_version_specific_params(
       fake_self,
-      "gfci",
+      "`gfci()`",
       v8_params = list(FCIT_CORRECTNESS = 3L),
       v8_args = list(correctness = "saturating_step"),
       v8_defaults = list(correctness = "guarantee_imap"),
       legacy_args = list(guarantee_pag = TRUE),
       legacy_defaults = list(guarantee_pag = FALSE)
     ),
-    "`guarantee_pag` in `gfci` is ignored by Tetrad >= 8.0.0"
+    "`guarantee_pag` in `gfci()` is ignored by Tetrad >= 8.0.0",
+    fixed = TRUE
   )
   expect_identical(calls, list(list(FCIT_CORRECTNESS = 3L)))
 
@@ -68,14 +70,15 @@ test_that("set_version_specific_params sets or warns depending on version", {
   expect_warning(
     set_version_specific_params(
       fake_self,
-      "gfci",
+      "`gfci()`",
       v8_params = list(FCIT_CORRECTNESS = 3L),
       v8_args = list(correctness = "saturating_step"),
       v8_defaults = list(correctness = "guarantee_imap"),
       legacy_args = list(guarantee_pag = TRUE),
       legacy_defaults = list(guarantee_pag = FALSE)
     ),
-    "`correctness` in `gfci` require\\(s\\) Tetrad >= 8.0.0"
+    "`correctness` in `gfci()` require(s) Tetrad >= 8.0.0",
+    fixed = TRUE
   )
   expect_length(calls, 0)
 })
@@ -134,4 +137,81 @@ test_that("rcit approximation is passed to Tetrad as an integer", {
   expect_identical(ts$params$getInt("rcit.approx"), 1L)
 
   lifecycle::expect_deprecated(ts$set_test("rcit", num_feat = 5))
+})
+
+test_that("arguments map to the Tetrad parameters Tetrad reads", {
+  skip_if_no_tetrad()
+
+  ts <- TetradSearch$new()
+  ts$set_score("gic", penalty_discount = 3)
+  expect_equal(ts$params$getDouble("penaltyDiscount"), 3)
+
+  ts <- TetradSearch$new()
+  ts$set_test(
+    "fisher_z",
+    shrinkage_mode = "ledoit_wolf",
+    regularization_lambda = 0.1
+  )
+  expect_identical(ts$params$getInt("shrinkageMode"), 3L)
+  expect_equal(ts$params$getDouble("regularizationLambda"), 0.1)
+
+  ts <- TetradSearch$new()
+  ts$set_test("kci", epsilon = 0.01)
+  expect_equal(ts$params$getDouble("kciEpsilon"), 0.01)
+})
+
+test_that("arguments Tetrad never uses are deprecated", {
+  skip_if_no_tetrad()
+
+  ts <- TetradSearch$new()
+  lifecycle::expect_deprecated(
+    ts$set_test("fisher_z", singularity_lambda = 0.1)
+  )
+  lifecycle::expect_deprecated(ts$set_test("kci", threshold = 0.01))
+  lifecycle::expect_deprecated(ts$set_test("gin", seed = 1))
+  lifecycle::expect_deprecated(
+    ts$set_score("degenerate_gaussian", structure_prior = 1)
+  )
+  lifecycle::expect_deprecated(
+    ts$set_score("mag_degenerate_gaussian_bic", structure_prior = 1)
+  )
+  lifecycle::expect_deprecated(
+    suppressWarnings(ts$set_test("rcit", seed = 1))
+  )
+  lifecycle::expect_deprecated(
+    suppressWarnings(
+      ts$set_test("basis_function_lrt", do_one_equation_only = TRUE)
+    )
+  )
+  # defaults do not warn
+  expect_no_warning(ts$set_test("fisher_z"))
+  expect_no_warning(ts$set_test("kci"))
+})
+
+test_that("new Tetrad 8.0.0 algorithm arguments are passed to Tetrad", {
+  skip_if_no_tetrad()
+  skip_if_tetrad_before_8("Needs Tetrad >= 8.0.0.")
+
+  ts <- TetradSearch$new()
+  ts$set_test("fisher_z")
+  ts$set_score("sem_bic")
+  ts$set_alg("pc", order_refinement = TRUE, refinement_alpha = 0.01)
+  expect_true(ts$params$getBoolean("pcOrderRefinement"))
+  expect_equal(ts$params$getDouble("pcRefinementAlpha"), 0.01)
+
+  ts$set_alg("boss", use_ils_restarts = TRUE)
+  expect_true(ts$params$getBoolean("useIlsRestarts"))
+
+  ts <- TetradSearch$new()
+  ts$set_score("conditional_gaussian", min_sample_size_per_cell = 6)
+  expect_identical(ts$params$getInt("minSampleSizePerCell"), 6L)
+
+  ts <- TetradSearch$new()
+  ts$set_score("basis_function_sem_bic", jitter = 0.01)
+  expect_equal(ts$params$getDouble("singularityLambda"), 0.01)
+
+  expect_warning(
+    ts$set_score("rank_bic", gamma = 0.5),
+    "ignored by Tetrad >= 8.0.0"
+  )
 })

@@ -238,8 +238,8 @@ TetradSearch <- R6Class(
     #'         \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
     #'         lambda to the diagonal, < 0 Pseudoinverse. Ignored by
     #'         Tetrad >= 8.0.0,
-    #'         \item \code{do_one_equation_only = FALSE} - If TRUE, only one
-    #'         equation should be used when expanding the basis.
+    #'         \item \code{do_one_equation_only = FALSE} - Deprecated: Tetrad
+    #'         does not use it.
     #'       }
     #'       \item \code{"chi_square"} - chi-squared test
     #'       \itemize{
@@ -280,8 +280,15 @@ TetradSearch <- R6Class(
     #'       \item \code{"fisher_z"} - Fisher \(Z\) (partial correlation) test
     #'       \itemize{
     #'         \item \code{alpha = 0.05} - Significance level for the independence test,
-    #'         \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
-    #'         lambda to the diagonal, < 0 Pseudoinverse.
+    #'         \item \code{shrinkage_mode = "none"} - Shrinkage of the covariance
+    #'         matrix: \code{"none"}, \code{"ridge"} (adds
+    #'         \code{regularization_lambda} to the diagonal), or
+    #'         \code{"ledoit_wolf"},
+    #'         \item \code{regularization_lambda = 1e-8} - Ridge constant used
+    #'         when \code{shrinkage_mode = "ridge"},
+    #'         \item \code{singularity_lambda = 0.0} - Deprecated: Tetrad does
+    #'         not use it. Use \code{shrinkage_mode = "ridge"} and
+    #'         \code{regularization_lambda} instead.
     #'       }
     #'       \item \code{"gin"} - Generalized Independence Noise test.
     #'       \itemize{
@@ -294,7 +301,7 @@ TetradSearch <- R6Class(
     #'         \code{"dcor"} backend. If \code{"pearson"} backend is used, this parameter is ignored.
     #'         \item \code{gin_ridge = 1e-8} - Ridge parameter used when computing residuals.
     #'         A small number >= 0.
-    #'         \item \code{seed = -1} - Random seed for the independence test. If -1, no seed is set.
+    #'         \item \code{seed = -1} - Deprecated: Tetrad does not use it.
     #'       }
     #'       \item \code{"kci"} - Kernel Conditional Independence Test (KCI) by Kun Zhang
     #'       \itemize{
@@ -306,9 +313,10 @@ TetradSearch <- R6Class(
     #'         scaling factor * Silverman bandwidth.
     #'         \item \code{num_bootstraps = 1000} - Number of bootstrap
     #'         samples to use for the KCI test. Only used if \code{approximate = FALSE}.
-    #'         \item \code{threshold = 1e-3} - Threshold for the KCI test.
-    #'         Threshold to determine how many eigenvalues to use --
-    #'         the lower the more (0 to 1).
+    #'         \item \code{epsilon = 1e-3} - Small positive number used by the
+    #'         test (epsilon in Proposition 5 of Zhang et al., 2012),
+    #'         \item \code{threshold = 1e-3} - Deprecated: Tetrad does not use
+    #'         it.
     #'         \item \code{kernel_type = "gaussian"} - The type of kernel to
     #'         use. Available types are \code{"gaussian"}, \code{"linear"}, or
     #'         \code{"polynomial"}.
@@ -358,9 +366,9 @@ TetradSearch <- R6Class(
     #'         (Randomized Conditional Correlation Test),
     #'         \item \code{num_permutations = 500} - Number of permutations used for
     #'         the independence test when \code{rcit_approx = "permutation"} is selected.
-    #'         \item \code{seed = -1} - Random seed for the independence test. If -1, no seed is set.
     #'       }
-    #'       The arguments \code{num_feat} and \code{center_features}, and the
+    #'       The arguments \code{num_feat}, \code{center_features} and
+    #'       \code{seed}, and the
     #'       \code{rcit_approx} values \code{"lpb4"}, \code{"hbe"} and
     #'       \code{"chi_square"}, are deprecated: Tetrad never used them.
     #'       \item \code{"rank_independence"} - Rank-based independence test.
@@ -486,9 +494,11 @@ TetradSearch <- R6Class(
     #'        \item \code{penalty_discount = 2} - Penalty discount. Higher penalty
     #'        yields sparser graphs,
     #'        \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
-    #'        lambda to the diagonal, < 0 Pseudoinverse,
+    #'        lambda to the diagonal, < 0 Pseudoinverse. Requires
+    #'        Tetrad >= 8.0.0,
     #'        \item \code{do_one_equation_only = FALSE} - If TRUE, only one
-    #'        equation should be used when expanding the basis.
+    #'        equation should be used when expanding the basis. Requires
+    #'        Tetrad >= 8.0.0.
     #'      }
     #'      \item \code{"basis_function_blocks_bic"} - BIC score for mixed data using basis-function models.
     #'      \itemize{
@@ -523,20 +533,20 @@ TetradSearch <- R6Class(
     #'         algorithm is not used for discrete children and continuous parents
     #'         is not used, this parameter gives the number of categories to use
     #'         for this second (discretized) backup copy of the continuous
-    #'         variables,
+    #'         variables. Tetrad < 8.0.0 ignores it and uses 4,
     #'        \item \code{structure_prior = 0} - The default number of parents
     #'          for any conditional probability table. Higher weight is accorded
     #'          to tables with about that number of parents. The prior structure
-    #'          weights are distributed according to a binomial distribution.
+    #'          weights are distributed according to a binomial distribution,
+    #'        \item \code{min_sample_size_per_cell = 4} - Minimum sample size
+    #'          per cell. Requires Tetrad >= 8.0.0.
     #'      }
     #'      \item \code{"degenerate_gaussian"} - Degenerate Gaussian BIC score.
     #'      \itemize{
     #'        \item \code{penalty_discount = 1} - Penalty discount. Higher penalty
     #'        yields sparser graphs,
-    #'        \item \code{structure_prior = 0} - The default number of parents
-    #'        for any conditional probability table. Higher weight is accorded
-    #'        to tables with about that number of parents. The prior structure
-    #'        weights are distributed according to a binomial distribution,
+    #'        \item \code{structure_prior = 0} - Deprecated: Tetrad does not use
+    #'        it,
     #'        \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
     #'        lambda to the diagonal, < 0 Pseudoinverse.
     #     #'   \item \code{precompute_covariances = TRUE} - For more than 5000
@@ -563,13 +573,14 @@ TetradSearch <- R6Class(
     #'      }
     #'      \item \code{"gic"} - Generalized Information Criterion (GIC) score.
     #'      \itemize{
-    #'        \item \code{penalty_discount = 1} - Penalty discount. Higher penalty
+    #'        \item \code{penalty_discount = 2} - Penalty discount. Higher penalty
     #'        yields sparser graphs,
     #'        \item \code{sem_gic_rule = "bic"} - The following rules are available:
     #'        \code{"bic"} - \eqn{\ln n},
     #'        \code{"gic2"} - \eqn{p n^{1/3}},
     #'        \code{"ric"} - \eqn{2 \ln(p n)},
     #'        \code{"ricc"} - \eqn{2(\ln(p n) + \ln\ln(p n))},
+    #'        \code{"gic5"}, and
     #'        \code{"gic6"} - \eqn{\ln n \ln(p n)}.
     #     #'      \item \code{precompute_covariances = TRUE} - For more than 5000
     #     #'      variables or so, set this to FALSE in order to calculate
@@ -581,10 +592,8 @@ TetradSearch <- R6Class(
     #'      \itemize{
     #'        \item \code{penalty_discount = 1} - Penalty discount. Higher penalty
     #'        yields sparser graphs,
-    #'        \item \code{structure_prior = 0} - The default number of parents
-    #'        for any conditional probability table. Higher weight is accorded
-    #'        to tables with about that number of parents. The prior structure
-    #'        weights are distributed according to a binomial distribution,
+    #'        \item \code{structure_prior = 0} - Deprecated: Tetrad does not use
+    #'        it.
     #     #'      \item \code{precompute_covariances = TRUE} - For more than 5000
     #     #'      variables or so, set this to FALSE in order to calculate
     #     #'      covariances on the fly from data.
@@ -617,7 +626,8 @@ TetradSearch <- R6Class(
     #'      }
     #'      \item \code{"rank_bic"} - Rank-based BIC score.
     #'      \itemize{
-    #'        \item \code{gamma = 0.8} - Gamma parameter for Extended BIC (Chen and Chen, 2008). Between 0 and 1,
+    #'        \item \code{gamma = 0.8} - Gamma parameter for Extended BIC (Chen and Chen, 2008). Between 0 and 1.
+    #'        Ignored by Tetrad >= 8.0.0,
     #'        \item \code{penalty_discount = 2} - Penalty discount factor used in
     #'        BIC = 2L - ck log N, where c is the penalty. Higher c yield sparser
     #'        graphs.
@@ -718,7 +728,11 @@ TetradSearch <- R6Class(
     #'      \item \code{num_threads = 1} - Number of threads to use for the
     #'       search,
     #'      \item \code{seed = -1} - Seed for Tetrad's random number generator.
-    #'       If -1, no seed is set.
+    #'       If -1, no seed is set,
+    #'      \item \code{use_ils_restarts = FALSE} - If TRUE, restarts after the
+    #'       first perturb the best order found so far (iterated local search,
+    #'       as in FLOP) instead of starting from a new random order. Requires
+    #'       Tetrad >= 8.0.0.
     #'    }
     #'  \item \code{"boss_fci"} - BOSS-FCI algorithm.
     #'   \itemize{
@@ -999,7 +1013,7 @@ TetradSearch <- R6Class(
     #'      \item \code{output_cpdag = TRUE} - If TRUE, the DAG output of the
     #'       algorithm is converted to a CPDAG,
     #'      \item \code{seed = -1} - Seed for Tetrad's random number generator.
-    #'       If -1, no seed is set.
+    #'       If -1, no seed is set. Ignored by Tetrad >= 8.0.0.
     #'    }
     #'   \item \code{"grasp_fci"} - GRaSP-FCI algorithm. Combines GRaSP and FCI.
     #'    \itemize{
@@ -1099,7 +1113,14 @@ TetradSearch <- R6Class(
     #'      \item \code{allow_bidirected = FALSE} - If TRUE, collider conflicts
     #'       are shown as bidirected edges,
     #'      \item \code{fdr_q = 0} - False discovery rate q value. If 0, FDR
-    #'       control is not used.
+    #'       control is not used,
+    #'      \item \code{order_refinement = FALSE} - If TRUE, a causal order is
+    #'       read off the PC result and refined by a permutation search (GRaSP)
+    #'       using the same independence test, and the CPDAG of the refined
+    #'       order is returned. Requires Tetrad >= 8.0.0,
+    #'      \item \code{refinement_alpha = 0.001} - Significance level used
+    #'       in the order refinement step (0 uses \code{alpha}). Requires
+    #'       Tetrad >= 8.0.0.
     #'    }
     #   \item \code{"pc_max"} - PCMax algorithm
     #   \itemize{
@@ -1137,7 +1158,11 @@ TetradSearch <- R6Class(
     #'      \item \code{fdr_q = 0} - False discovery rate q value. If 0, FDR
     #'       control is not used.
     #'    }
-    #    \item \code{"sp"} - Sparsest Permutation algorithm. No parameters.
+    #    \item \code{"sp"} - Sparsest Permutation algorithm.
+    #     \itemize{
+    #       \item \code{output_cpdag = TRUE} - If TRUE, output a CPDAG, else
+    #       a DAG. Requires Tetrad >= 8.0.0.
+    #     }
     #'   \item \code{"sp_fci"} - Sparsest Permutation using FCI
     #'    \itemize{
     #'      \item \code{max_disc_path_length = -1} - Maximum length for any
@@ -1728,6 +1753,15 @@ TetradSearch <- R6Class(
         SINGULARITY_LAMBDA = singularity_lambda,
         DO_ONE_EQUATION_ONLY = do_one_equation_only
       )
+      set_version_specific_params(
+        self,
+        "the \"basis_function_bic\" score",
+        v8_args = list(
+          singularity_lambda = singularity_lambda,
+          do_one_equation_only = do_one_equation_only
+        ),
+        v8_defaults = list(singularity_lambda = 0, do_one_equation_only = FALSE)
+      )
       self$score <- rJava::.jnew(
         "edu/cmu/tetrad/algcomparison/score/BasisFunctionBicScore"
       )
@@ -1748,10 +1782,12 @@ TetradSearch <- R6Class(
       penalty_discount = 1,
       discretize = TRUE,
       num_categories_to_discretize = 3,
-      structure_prior = 0
+      structure_prior = 0,
+      min_sample_size_per_cell = 4
     ) {
       checkmate::assert_number(penalty_discount, lower = 0, finite = TRUE)
       checkmate::assert_int(num_categories_to_discretize, lower = 0)
+      checkmate::assert_int(min_sample_size_per_cell, lower = 2)
       checkmate::assert_logical(discretize, len = 1)
       checkmate::assert_number(structure_prior, lower = 0, finite = TRUE)
 
@@ -1760,6 +1796,22 @@ TetradSearch <- R6Class(
         STRUCTURE_PRIOR = structure_prior,
         DISCRETIZE = discretize,
         NUM_CATEGORIES_TO_DISCRETIZE = num_categories_to_discretize
+      )
+      # Tetrad < 8.0.0 reads MIN_SAMPLE_SIZE_PER_CELL (default 4) as the
+      # number of categories to discretize into, so `num_categories_to_discretize`
+      # has no effect there. Leave that as is, so results do not change.
+      set_version_specific_params(
+        self,
+        "the \"conditional_gaussian\" score",
+        v8_params = list(MIN_SAMPLE_SIZE_PER_CELL = min_sample_size_per_cell),
+        v8_args = list(
+          num_categories_to_discretize = num_categories_to_discretize,
+          min_sample_size_per_cell = min_sample_size_per_cell
+        ),
+        v8_defaults = list(
+          num_categories_to_discretize = 3,
+          min_sample_size_per_cell = 4
+        )
       )
       self$score <- rJava::.jnew(
         "edu/cmu/tetrad/algcomparison/score/ConditionalGaussianBicScore"
@@ -1780,10 +1832,14 @@ TetradSearch <- R6Class(
         warning("`precompute_covariances = FALSE` doesn't work properly yet.")
         precompute_covariances <- TRUE
       }
+      deprecate_unused_tetrad_args(
+        "\"degenerate_gaussian\" score",
+        list(structure_prior = structure_prior),
+        list(structure_prior = 0)
+      )
 
       self$set_params(
         PENALTY_DISCOUNT = penalty_discount,
-        STRUCTURE_PRIOR = structure_prior,
         SINGULARITY_LAMBDA = singularity_lambda,
         PRECOMPUTE_COVARIANCES = precompute_covariances
       )
@@ -1831,7 +1887,7 @@ TetradSearch <- R6Class(
       self$score <- cast_obj(self$score)
     },
     use_gic_score = function(
-      penalty_discount = 1,
+      penalty_discount = 2,
       sem_gic_rule = "bic",
       precompute_covariances = TRUE,
       singularity_lambda = 0.0
@@ -1862,7 +1918,7 @@ TetradSearch <- R6Class(
       )
       self$set_params(
         SEM_GIC_RULE = sem_gic_rule_int,
-        PENALTY_DISCOUNT_ZS = penalty_discount,
+        PENALTY_DISCOUNT = penalty_discount,
         PRECOMPUTE_COVARIANCES = precompute_covariances,
         SINGULARITY_LAMBDA = singularity_lambda
       )
@@ -1881,10 +1937,14 @@ TetradSearch <- R6Class(
         warning("`precompute_covariances = FALSE` doesn't work properly yet.")
         precompute_covariances <- TRUE
       }
+      deprecate_unused_tetrad_args(
+        "\"mag_degenerate_gaussian_bic\" score",
+        list(structure_prior = structure_prior),
+        list(structure_prior = 0)
+      )
 
       self$set_params(
         PENALTY_DISCOUNT = penalty_discount,
-        STRUCTURE_PRIOR = structure_prior,
         PRECOMPUTE_COVARIANCES = precompute_covariances
       )
       self$score <- rJava::.jnew(
@@ -2043,6 +2103,15 @@ TetradSearch <- R6Class(
         PENALTY_DISCOUNT = penalty_discount,
         TRUNCATION_LIMIT = truncation_limit
       )
+      # Tetrad >= 8.0.0 reads the jitter from SINGULARITY_LAMBDA instead.
+      set_version_specific_params(
+        self,
+        "the \"basis_function_sem_bic\" score",
+        v8_params = list(
+          SINGULARITY_LAMBDA = jitter,
+          DO_ONE_EQUATION_ONLY = FALSE
+        )
+      )
       self$score <- rJava::.jnew(
         "edu/cmu/tetrad/algcomparison/score/BasisFunctionBicScore"
       )
@@ -2058,6 +2127,12 @@ TetradSearch <- R6Class(
       self$set_params(
         EBIC_GAMMA = gamma,
         PENALTY_DISCOUNT = penalty_discount
+      )
+      set_version_specific_params(
+        self,
+        "the \"rank_bic\" score",
+        legacy_args = list(gamma = gamma),
+        legacy_defaults = list(gamma = 0.8)
       )
       self$score <- rJava::.jnew(
         "edu/cmu/tetrad/algcomparison/score/RankBicScore"
@@ -2077,6 +2152,11 @@ TetradSearch <- R6Class(
       checkmate::assert_number(singularity_lambda, lower = 0, finite = TRUE)
       checkmate::assert_logical(do_one_equation_only, len = 1)
       checkmate::assert_logical(use_for_mc, len = 1)
+      deprecate_unused_tetrad_args(
+        "\"basis_function_lrt\" test",
+        list(do_one_equation_only = do_one_equation_only),
+        list(do_one_equation_only = FALSE)
+      )
 
       self$set_params(
         ALPHA = alpha,
@@ -2086,7 +2166,7 @@ TetradSearch <- R6Class(
       )
       set_version_specific_params(
         self,
-        "basis_function_lrt",
+        "the \"basis_function_lrt\" test",
         legacy_args = list(singularity_lambda = singularity_lambda),
         legacy_defaults = list(singularity_lambda = 0)
       )
@@ -2098,16 +2178,40 @@ TetradSearch <- R6Class(
     },
     use_fisher_z_test = function(
       alpha = 0.05,
+      shrinkage_mode = "none",
+      regularization_lambda = 1e-8,
       singularity_lambda = 0.0,
       use_for_mc = FALSE
     ) {
       checkmate::assert_number(alpha, lower = 0, finite = TRUE)
+      checkmate::assert_choice(
+        shrinkage_mode,
+        choices = c("none", "ridge", "ledoit_wolf")
+      )
+      checkmate::assert_number(regularization_lambda, lower = 0, finite = TRUE)
       checkmate::assert_number(singularity_lambda, lower = 0, finite = TRUE)
       checkmate::assert_logical(use_for_mc, len = 1)
+      deprecate_unused_tetrad_args(
+        "\"fisher_z\" test",
+        list(singularity_lambda = singularity_lambda),
+        list(singularity_lambda = 0),
+        details = paste0(
+          "Tetrad does not use it, so it is ignored. ",
+          "Use `shrinkage_mode = \"ridge\"` and `regularization_lambda` ",
+          "instead."
+        )
+      )
+      shrinkage_mode_int <- switch(
+        shrinkage_mode,
+        none = 1L,
+        ridge = 2L,
+        ledoit_wolf = 3L
+      )
 
       self$set_params(
         ALPHA = alpha,
-        SINGULARITY_LAMBDA = singularity_lambda
+        SHRINKAGE_MODE = shrinkage_mode_int,
+        REGULARIZATION_LAMBDA = regularization_lambda
       )
       set_tetrad_test(
         self,
@@ -2286,12 +2390,19 @@ TetradSearch <- R6Class(
       kernel_type = "gaussian",
       polyd = 5,
       polyc = 1,
+      epsilon = 1e-3,
       use_for_mc = FALSE
     ) {
       checkmate::assert_number(alpha, lower = 0, finite = TRUE)
       checkmate::assert_number(scaling_factor, lower = 0, finite = TRUE)
       checkmate::assert_int(num_bootstraps, lower = 0)
       checkmate::assert_number(threshold, lower = 0, finite = TRUE)
+      checkmate::assert_number(epsilon, lower = 0, finite = TRUE)
+      deprecate_unused_tetrad_args(
+        "\"kci\" test",
+        list(threshold = threshold),
+        list(threshold = 1e-3)
+      )
       checkmate::assert_int(polyd, lower = 1)
       checkmate::assert_int(polyc, lower = 0)
       checkmate::assert_logical(approximate, len = 1)
@@ -2314,7 +2425,7 @@ TetradSearch <- R6Class(
         KERNEL_TYPE = kernel_type_int,
         SCALING_FACTOR = scaling_factor,
         KCI_NUM_BOOTSTRAPS = num_bootstraps,
-        THRESHOLD_FOR_NUM_EIGENVALUES = threshold,
+        KCI_EPSILON = epsilon,
         POLYNOMIAL_DEGREE = polyd,
         POLYNOMIAL_CONSTANT = polyc
       )
@@ -2382,12 +2493,16 @@ TetradSearch <- R6Class(
       checkmate::assert_logical(use_for_mc, len = 1)
       checkmate::assert_character(gin_backend, len = 1)
       checkmate::assert_choice(gin_backend, choices = c("dcor", "pearson"))
+      deprecate_unused_tetrad_args(
+        "\"gin\" test",
+        list(seed = seed),
+        list(seed = -1)
+      )
 
       self$set_params(
         ALPHA = alpha,
         GIN_PERMUTATIONS = num_permutations,
         GIN_RIDGE = gin_ridge,
-        SEED = seed,
         GIN_BACKEND = gin_backend
       )
       set_tetrad_test(
@@ -2448,15 +2563,15 @@ TetradSearch <- R6Class(
         )
         rcit_approx <- "gamma"
       }
-      if (!isTRUE(all.equal(num_feat, 10)) || !isTRUE(center_features)) {
-        lifecycle::deprecate_warn(
-          when = "1.4.0",
-          what = I(
-            "The `num_feat` and `center_features` arguments of the RCIT test"
-          ),
-          details = "Tetrad does not use them, so they are ignored."
-        )
-      }
+      deprecate_unused_tetrad_args(
+        "\"rcit\" test",
+        list(
+          num_feat = num_feat,
+          center_features = center_features,
+          seed = seed
+        ),
+        list(num_feat = 10, center_features = TRUE, seed = -1)
+      )
       rcit_approx_int <- switch(
         rcit_approx,
         gamma = 1L,
@@ -2474,13 +2589,12 @@ TetradSearch <- R6Class(
         RCIT_NUM_FEATURES_Z = num_fourier_feat_z,
         RCIT_CENTER_FEATURES = center_features,
         RCIT_MODE = use_rcit,
-        RCIT_PERMUTATIONS = num_permutations,
-        SEED = seed
+        RCIT_PERMUTATIONS = num_permutations
       )
       # Tetrad < 8.0.0 only reads `alpha` for the RCIT test.
       set_version_specific_params(
         self,
-        "rcit",
+        "the \"rcit\" test",
         v8_args = list(
           rcit_approx = rcit_approx,
           rcit_ridge = rcit_ridge,
@@ -2661,9 +2775,11 @@ TetradSearch <- R6Class(
       use_data_order = TRUE,
       output_cpdag = TRUE,
       num_threads = 1,
-      seed = -1
+      seed = -1,
+      use_ils_restarts = FALSE
     ) {
       checkmate::assert_int(num_starts, lower = 1)
+      checkmate::assert_logical(use_ils_restarts, len = 1)
       checkmate::assert_logical(use_bes, len = 1)
       checkmate::assert_logical(use_data_order, len = 1)
       checkmate::assert_logical(output_cpdag, len = 1)
@@ -2677,6 +2793,13 @@ TetradSearch <- R6Class(
         OUTPUT_CPDAG = output_cpdag,
         NUM_THREADS = num_threads,
         SEED = seed
+      )
+      set_version_specific_params(
+        self,
+        "`boss()`",
+        v8_params = list(USE_ILS_RESTARTS = use_ils_restarts),
+        v8_args = list(use_ils_restarts = use_ils_restarts),
+        v8_defaults = list(use_ils_restarts = FALSE)
       )
 
       self$alg <- rJava::.jnew(
@@ -2792,7 +2915,16 @@ TetradSearch <- R6Class(
         self$score
       )
     },
-    set_sp_alg = function() {
+    set_sp_alg = function(output_cpdag = TRUE) {
+      checkmate::assert_logical(output_cpdag, len = 1)
+      # Tetrad < 8.0.0 always outputs a CPDAG for SP.
+      set_version_specific_params(
+        self,
+        "the \"sp\" algorithm",
+        v8_params = list(OUTPUT_CPDAG = output_cpdag),
+        v8_args = list(output_cpdag = output_cpdag),
+        v8_defaults = list(output_cpdag = TRUE)
+      )
       self$alg <- rJava::.jnew(
         "edu/cmu/tetrad/algcomparison/algorithm/oracle/cpdag/Sp",
         self$score
@@ -2838,6 +2970,12 @@ TetradSearch <- R6Class(
         OUTPUT_CPDAG = output_cpdag,
         SEED = seed
       )
+      set_version_specific_params(
+        self,
+        "`grasp()`",
+        legacy_args = list(seed = seed),
+        legacy_defaults = list(seed = -1)
+      )
 
       self$alg <- rJava::.jnew(
         "edu/cmu/tetrad/algcomparison/algorithm/oracle/cpdag/Grasp",
@@ -2851,13 +2989,17 @@ TetradSearch <- R6Class(
       stable_fas = TRUE,
       collider_orientation_style = "max_p",
       allow_bidirected = FALSE,
-      fdr_q = 0
+      fdr_q = 0,
+      order_refinement = FALSE,
+      refinement_alpha = 0.001
     ) {
       checkmate::assert_number(depth, lower = -1, finite = TRUE)
 
       checkmate::assert_logical(stable_fas, len = 1)
       checkmate::assert_logical(allow_bidirected, len = 1)
       checkmate::assert_number(fdr_q, lower = 0, upper = 1)
+      checkmate::assert_logical(order_refinement, len = 1)
+      checkmate::assert_number(refinement_alpha, lower = 0, upper = 1)
 
       self$set_params(
         DEPTH = depth,
@@ -2867,6 +3009,19 @@ TetradSearch <- R6Class(
         ),
         ALLOW_BIDIRECTED = allow_bidirected,
         FDR_Q = fdr_q
+      )
+      set_version_specific_params(
+        self,
+        "`pc()`",
+        v8_params = list(
+          PC_ORDER_REFINEMENT = order_refinement,
+          PC_REFINEMENT_ALPHA = refinement_alpha
+        ),
+        v8_args = list(
+          order_refinement = order_refinement,
+          refinement_alpha = refinement_alpha
+        ),
+        v8_defaults = list(order_refinement = FALSE, refinement_alpha = 0.001)
       )
 
       self$alg <- rJava::.jnew(
@@ -3080,7 +3235,7 @@ TetradSearch <- R6Class(
       )
       set_version_specific_params(
         self,
-        "gfci",
+        "`gfci()`",
         v8_params = list(
           DO_POSSIBLE_DSEP = do_possible_dsep,
           MAX_POSSIBLE_SEP_PATH_LENGTH = max_possible_dsep_path_length,
@@ -3165,7 +3320,7 @@ TetradSearch <- R6Class(
       # instead of USE_BES and uses all available processors.
       set_version_specific_params(
         self,
-        "boss_fci",
+        "`boss_fci()`",
         v8_params = list(
           USE_BES_DEFAULT_TRUE = use_bes,
           DO_POSSIBLE_DSEP = do_possible_dsep,
@@ -3258,7 +3413,7 @@ TetradSearch <- R6Class(
       # Tetrad >= 8.0.0 reads USE_BES_DEFAULT_TRUE instead of USE_BES.
       set_version_specific_params(
         self,
-        "fcit",
+        "the \"fcit\" algorithm",
         v8_params = list(
           USE_BES_DEFAULT_TRUE = use_bes,
           FCIT_CORRECTNESS = correctness_int,
@@ -3346,7 +3501,7 @@ TetradSearch <- R6Class(
       )
       set_version_specific_params(
         self,
-        "grasp_fci",
+        "`grasp_fci()`",
         v8_params = list(
           DO_POSSIBLE_DSEP = do_possible_dsep,
           MAX_POSSIBLE_SEP_PATH_LENGTH = max_possible_dsep_path_length,
@@ -3416,7 +3571,7 @@ TetradSearch <- R6Class(
       )
       set_version_specific_params(
         self,
-        "sp_fci",
+        "`sp_fci()`",
         v8_params = list(
           DO_POSSIBLE_DSEP = do_possible_dsep,
           MAX_POSSIBLE_SEP_PATH_LENGTH = max_possible_dsep_path_length,
