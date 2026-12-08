@@ -68,14 +68,28 @@ file.exists <- NULL
     "not installed"
   )
 
+  processors <- tryCatch(
+    default_java_processors(),
+    error = function(e) {
+      packageStartupMessage(
+        "causalDisco: ",
+        conditionMessage(e),
+        " Ignoring it, so Java uses all processors."
+      )
+      NULL
+    }
+  )
+
   current_heap_size <- NA
+  current_processors <- NA
   java_initialized <- FALSE
 
   if (tetrad_status$installed) {
     try(
       {
-        init_java(heap = paste0(heap_gb, "g"))
+        init_java(heap = paste0(heap_gb, "g"), processors = processors)
         current_heap_size <- current_heap_gb()
+        current_processors <- current_java_processors()
         java_initialized <- TRUE
       },
       silent = TRUE
@@ -111,6 +125,23 @@ file.exists <- NULL
         " GB.\n"
       )
     }
+    if (!is.null(processors) && current_processors != processors) {
+      msg <- paste0(
+        msg,
+        "  WARNING: Java uses ",
+        current_processors,
+        " processors but you requested ",
+        processors,
+        ". Restart R to change the processors.\n"
+      )
+    } else {
+      msg <- paste0(
+        msg,
+        "  Processors available to Java: ",
+        current_processors,
+        "\n"
+      )
+    }
   } else if (tetrad_status$installed) {
     msg <- paste0(
       msg,
@@ -127,6 +158,8 @@ file.exists <- NULL
     msg,
     "  To change heap size, set options(java.heap.size = 'Ng') or ",
     "Sys.setenv(JAVA_HEAP_SIZE = 'Ng') *before* loading.\n",
+    "  To limit the processors Tetrad uses, set options(java.processors = N) ",
+    "or Sys.setenv(JAVA_PROCESSORS = N) *before* loading.\n",
     "  Restart R to apply changes.\n"
   )
 

@@ -16,6 +16,31 @@ If you want to use algorithms from the Java library Tetrad, a Java JDK (>= 21) i
 The Tetrad \code{.jar} file can be downloaded using \code{\link[=install_tetrad]{install_tetrad()}}.
 }
 
+\section{Java options}{
+
+causalDisco starts Java when it is loaded, so these must be set \emph{before}
+loading the package, e.g. at the top of your script or in your \code{.Rprofile}.
+To change them later, restart R.
+\itemize{
+\item \code{java.heap.size} (or the \code{JAVA_HEAP_SIZE} environment variable) -
+Maximum memory Java may use, e.g. \code{options(java.heap.size = "8g")}.
+Default \code{"2g"}. In interactive sessions you are asked if neither is set.
+\item \code{java.processors} (or the \code{JAVA_PROCESSORS} environment variable) -
+Number of processors Java reports to Tetrad, e.g.
+\code{options(java.processors = 2)}. Tetrad sizes its thread pools from this,
+and some algorithms always use all of them (e.g. \code{\link[=boss_fci]{boss_fci()}} with
+Tetrad >= 8.0.0, which ignores \code{num_threads}). Set it to limit how many
+cores Tetrad uses, for example on a shared machine or when running
+searches in parallel. By default, Java uses all processors.
+\item \code{java.parameters} - Other options passed to Java when it starts,
+as in rJava, e.g. \code{options(java.parameters = "-Xss4m")}.
+}
+
+The startup message shows the heap size and number of processors Java
+uses. If Java was already started by another package, these options have
+no effect.
+}
+
 \seealso{
 Useful links:
 \itemize{

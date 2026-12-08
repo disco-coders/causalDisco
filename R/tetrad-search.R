@@ -738,8 +738,10 @@ TetradSearch <- R6Class(
     #'    \item \code{num_starts = 1} - The number of times the algorithm
     #'     should be started from different initializations,
     #'    \item \code{num_threads = 1} - Number of threads to use for the
-    #'     search. Ignored by Tetrad >= 8.0.0, which uses all available
-    #'     processors,
+    #'     search. Ignored by Tetrad >= 8.0.0, which uses all processors
+    #'     available to Java. To limit them, set
+    #'     \code{options(java.processors = N)} before loading causalDisco (see
+    #'     \link{causalDisco-package}),
     #'    \item \code{exclude_selection_bias = FALSE} - If TRUE, exclude the
     #'     possibility of selection bias,
     #'    \item \code{do_possible_dsep = TRUE} - If TRUE, the possible d-sep
@@ -3217,7 +3219,8 @@ TetradSearch <- R6Class(
         EXCLUDE_SELECTION_BIAS = exclude_selection_bias
       )
       # Tetrad >= 8.0.0 runs BOSS-FCI as BFCI, which reads USE_BES_DEFAULT_TRUE
-      # instead of USE_BES and uses all available processors.
+      # instead of USE_BES and uses all processors available to Java (limit them
+      # with `options(java.processors = N)`, see `init_java()`).
       set_version_specific_params(
         self,
         "`boss_fci()`",

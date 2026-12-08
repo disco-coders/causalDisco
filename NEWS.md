@@ -28,10 +28,17 @@
 - Tetrad 8.0.0 no longer uses some arguments, so they are ignored, with a
   warning if set to a non-default value: `guarantee_pag` and `use_heuristic` in
   `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()`; `num_threads` in
-  `boss_fci()` (Tetrad uses all processors); `start_complete` in `gfci()`;
-  `seed` in `grasp()` and `grasp_fci()`; `gamma` in the `"rank_bic"` score; and
-  `singularity_lambda` in the `"basis_function_lrt"` test. They still work with
-  Tetrad 7.6.10.
+  `boss_fci()` (Tetrad uses all processors available to Java, see below);
+  `start_complete` in `gfci()`; `seed` in `grasp()` and `grasp_fci()`; `gamma`
+  in the `"rank_bic"` score; and `singularity_lambda` in the
+  `"basis_function_lrt"` test. They still work with Tetrad 7.6.10.
+
+- New option `java.processors` (or environment variable `JAVA_PROCESSORS`) sets
+  how many processors Java reports to Tetrad, which sizes its thread pools from
+  it. Use it to limit the cores Tetrad uses, e.g. for `boss_fci()`, which in
+  Tetrad 8.0.0 always uses all of them. Like `java.heap.size`, set it before
+  loading causalDisco. Options in `java.parameters` are now also passed to Java
+  instead of being ignored. See `?causalDisco-package`.
 
 - Other arguments added in Tetrad 8.0.0 (ignored, with a warning if set, by
   older Tetrad versions):
