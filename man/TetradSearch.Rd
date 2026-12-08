@@ -258,9 +258,7 @@ indicator variables for mixed data are also used,
 likelihood-ratio test,
 \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
 lambda to the diagonal, < 0 Pseudoinverse. Ignored by
-Tetrad >= 8.0.0,
-\item \code{do_one_equation_only = FALSE} - Deprecated: Tetrad
-does not use it.
+Tetrad >= 8.0.0.
 }
 \item \code{"chi_square"} - chi-squared test
 \itemize{
@@ -306,10 +304,7 @@ matrix: \code{"none"}, \code{"ridge"} (adds
 \code{regularization_lambda} to the diagonal), or
 \code{"ledoit_wolf"},
 \item \code{regularization_lambda = 1e-8} - Ridge constant used
-when \code{shrinkage_mode = "ridge"},
-\item \code{singularity_lambda = 0.0} - Deprecated: Tetrad does
-not use it. Use \code{shrinkage_mode = "ridge"} and
-\code{regularization_lambda} instead.
+when \code{shrinkage_mode = "ridge"}.
 }
 \item \code{"gin"} - Generalized Independence Noise test.
 \itemize{
@@ -322,7 +317,6 @@ and \code{"pearson"} - Pearson correlation (for linear),
 \code{"dcor"} backend. If \code{"pearson"} backend is used, this parameter is ignored.
 \item \code{gin_ridge = 1e-8} - Ridge parameter used when computing residuals.
 A small number >= 0.
-\item \code{seed = -1} - Deprecated: Tetrad does not use it.
 }
 \item \code{"kci"} - Kernel Conditional Independence Test (KCI) by Kun Zhang
 \itemize{
@@ -336,8 +330,6 @@ scaling factor * Silverman bandwidth.
 samples to use for the KCI test. Only used if \code{approximate = FALSE}.
 \item \code{epsilon = 1e-3} - Small positive number used by the
 test (epsilon in Proposition 5 of Zhang et al., 2012),
-\item \code{threshold = 1e-3} - Deprecated: Tetrad does not use
-it.
 \item \code{kernel_type = "gaussian"} - The type of kernel to
 use. Available types are \code{"gaussian"}, \code{"linear"}, or
 \code{"polynomial"}.
@@ -385,10 +377,6 @@ the conditioning set Z. Values between 50 and 300 often suffice,
 \item \code{num_permutations = 500} - Number of permutations used for
 the independence test when \code{rcit_approx = "permutation"} is selected.
 }
-The arguments \code{num_feat}, \code{center_features} and
-\code{seed}, and the
-\code{rcit_approx} values \code{"lpb4"}, \code{"hbe"} and
-\code{"chi_square"}, are deprecated: Tetrad never used them.
 \item \code{"rank_independence"} - Rank-based independence test.
 \itemize{
 \item \code{alpha = 0.05} - Significance level for the
@@ -519,8 +507,6 @@ per cell. Requires Tetrad >= 8.0.0.
 \itemize{
 \item \code{penalty_discount = 1} - Penalty discount. Higher penalty
 yields sparser graphs,
-\item \code{structure_prior = 0} - Deprecated: Tetrad does not use
-it,
 \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
 lambda to the diagonal, < 0 Pseudoinverse.
 }
@@ -556,9 +542,7 @@ lambda to the diagonal, < 0 Pseudoinverse.
 \item \code{"mag_degenerate_gaussian_bic"} - MAG Degenerate Gaussian BIC Score.
 \itemize{
 \item \code{penalty_discount = 1} - Penalty discount. Higher penalty
-yields sparser graphs,
-\item \code{structure_prior = 0} - Deprecated: Tetrad does not use
-it.
+yields sparser graphs.
 }
 \item \code{"poisson_prior"} - Poisson prior score.
 \itemize{

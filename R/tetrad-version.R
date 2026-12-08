@@ -85,35 +85,3 @@ warn_ignored_tetrad_args <- function(fn, args, defaults, requires_v8) {
   }
   invisible(changed)
 }
-
-#' Deprecate arguments that no Tetrad version uses
-#'
-#' Gives a deprecation warning for each argument in `args` that is set to a
-#' non-default value. Used for arguments that map to Tetrad parameters which
-#' the Tetrad wrapper class never reads, in any supported Tetrad version.
-#'
-#' @param fn Character. The test or score as shown in the message, e.g.
-#'   `'"kci" test'`.
-#' @param args,defaults Named lists of the argument values and their defaults.
-#' @param details Character. Extra text for the warning, e.g. what to use
-#'   instead.
-#' @return Invisibly, `NULL`.
-#' @keywords internal
-#' @noRd
-deprecate_unused_tetrad_args <- function(
-  fn,
-  args,
-  defaults,
-  details = "Tetrad does not use it, so it is ignored."
-) {
-  for (n in names(args)) {
-    if (!isTRUE(all.equal(args[[n]], defaults[[n]]))) {
-      lifecycle::deprecate_warn(
-        when = "1.4.0",
-        what = I(paste0("The `", n, "` argument of the ", fn)),
-        details = details
-      )
-    }
-  }
-  invisible(NULL)
-}

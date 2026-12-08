@@ -132,11 +132,6 @@ test_that("rcit approximation is passed to Tetrad as an integer", {
   ts <- TetradSearch$new()
   ts$set_test("rcit", rcit_approx = "permutation")
   expect_identical(ts$params$getInt("rcit.approx"), 4L)
-
-  lifecycle::expect_deprecated(ts$set_test("rcit", rcit_approx = "lpb4"))
-  expect_identical(ts$params$getInt("rcit.approx"), 1L)
-
-  lifecycle::expect_deprecated(ts$set_test("rcit", num_feat = 5))
 })
 
 test_that("arguments map to the Tetrad parameters Tetrad reads", {
@@ -160,43 +155,29 @@ test_that("arguments map to the Tetrad parameters Tetrad reads", {
   expect_equal(ts$params$getDouble("kciEpsilon"), 0.01)
 })
 
-test_that("arguments Tetrad never uses are deprecated", {
+test_that("arguments Tetrad never used are removed", {
   skip_if_no_tetrad()
 
   ts <- TetradSearch$new()
-  lifecycle::expect_deprecated(
-    ts$set_test("fisher_z", singularity_lambda = 0.1)
+  expect_error(ts$set_test("fisher_z", singularity_lambda = 0.1), "unused")
+  expect_error(ts$set_test("kci", threshold = 0.01), "unused")
+  expect_error(ts$set_test("gin", seed = 1), "unused")
+  expect_error(ts$set_test("rcit", seed = 1), "unused")
+  expect_error(ts$set_test("rcit", num_feat = 5), "unused")
+  expect_error(ts$set_test("rcit", center_features = FALSE), "unused")
+  expect_error(ts$set_test("rcit", rcit_approx = "lpb4"))
+  expect_error(
+    ts$set_test("basis_function_lrt", do_one_equation_only = TRUE),
+    "unused"
   )
-  lifecycle::expect_deprecated(ts$set_test("kci", threshold = 0.01))
-  lifecycle::expect_deprecated(ts$set_test("gin", seed = 1))
-  lifecycle::expect_deprecated(
-    ts$set_score("degenerate_gaussian", structure_prior = 1)
+  expect_error(
+    ts$set_score("degenerate_gaussian", structure_prior = 1),
+    "unused"
   )
-  lifecycle::expect_deprecated(
-    ts$set_score("mag_degenerate_gaussian_bic", structure_prior = 1)
+  expect_error(
+    ts$set_score("mag_degenerate_gaussian_bic", structure_prior = 1),
+    "unused"
   )
-  # Muffle only the version warnings, so the deprecation warning gets through.
-  muffle_non_deprecation <- function(expr) {
-    withCallingHandlers(
-      expr,
-      warning = function(w) {
-        if (!inherits(w, "lifecycle_warning_deprecated")) {
-          invokeRestart("muffleWarning")
-        }
-      }
-    )
-  }
-  lifecycle::expect_deprecated(
-    muffle_non_deprecation(ts$set_test("rcit", seed = 1))
-  )
-  lifecycle::expect_deprecated(
-    muffle_non_deprecation(
-      ts$set_test("basis_function_lrt", do_one_equation_only = TRUE)
-    )
-  )
-  # defaults do not warn
-  expect_no_warning(ts$set_test("fisher_z"))
-  expect_no_warning(ts$set_test("kci"))
 })
 
 test_that("new Tetrad 8.0.0 algorithm arguments are passed to Tetrad", {

@@ -237,9 +237,7 @@ TetradSearch <- R6Class(
     #'         likelihood-ratio test,
     #'         \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
     #'         lambda to the diagonal, < 0 Pseudoinverse. Ignored by
-    #'         Tetrad >= 8.0.0,
-    #'         \item \code{do_one_equation_only = FALSE} - Deprecated: Tetrad
-    #'         does not use it.
+    #'         Tetrad >= 8.0.0.
     #'       }
     #'       \item \code{"chi_square"} - chi-squared test
     #'       \itemize{
@@ -285,10 +283,7 @@ TetradSearch <- R6Class(
     #'         \code{regularization_lambda} to the diagonal), or
     #'         \code{"ledoit_wolf"},
     #'         \item \code{regularization_lambda = 1e-8} - Ridge constant used
-    #'         when \code{shrinkage_mode = "ridge"},
-    #'         \item \code{singularity_lambda = 0.0} - Deprecated: Tetrad does
-    #'         not use it. Use \code{shrinkage_mode = "ridge"} and
-    #'         \code{regularization_lambda} instead.
+    #'         when \code{shrinkage_mode = "ridge"}.
     #'       }
     #'       \item \code{"gin"} - Generalized Independence Noise test.
     #'       \itemize{
@@ -301,7 +296,6 @@ TetradSearch <- R6Class(
     #'         \code{"dcor"} backend. If \code{"pearson"} backend is used, this parameter is ignored.
     #'         \item \code{gin_ridge = 1e-8} - Ridge parameter used when computing residuals.
     #'         A small number >= 0.
-    #'         \item \code{seed = -1} - Deprecated: Tetrad does not use it.
     #'       }
     #'       \item \code{"kci"} - Kernel Conditional Independence Test (KCI) by Kun Zhang
     #'       \itemize{
@@ -315,8 +309,6 @@ TetradSearch <- R6Class(
     #'         samples to use for the KCI test. Only used if \code{approximate = FALSE}.
     #'         \item \code{epsilon = 1e-3} - Small positive number used by the
     #'         test (epsilon in Proposition 5 of Zhang et al., 2012),
-    #'         \item \code{threshold = 1e-3} - Deprecated: Tetrad does not use
-    #'         it.
     #'         \item \code{kernel_type = "gaussian"} - The type of kernel to
     #'         use. Available types are \code{"gaussian"}, \code{"linear"}, or
     #'         \code{"polynomial"}.
@@ -367,10 +359,6 @@ TetradSearch <- R6Class(
     #'         \item \code{num_permutations = 500} - Number of permutations used for
     #'         the independence test when \code{rcit_approx = "permutation"} is selected.
     #'       }
-    #'       The arguments \code{num_feat}, \code{center_features} and
-    #'       \code{seed}, and the
-    #'       \code{rcit_approx} values \code{"lpb4"}, \code{"hbe"} and
-    #'       \code{"chi_square"}, are deprecated: Tetrad never used them.
     #'       \item \code{"rank_independence"} - Rank-based independence test.
     #'       \itemize{
     #'         \item \code{alpha = 0.05} - Significance level for the
@@ -545,8 +533,6 @@ TetradSearch <- R6Class(
     #'      \itemize{
     #'        \item \code{penalty_discount = 1} - Penalty discount. Higher penalty
     #'        yields sparser graphs,
-    #'        \item \code{structure_prior = 0} - Deprecated: Tetrad does not use
-    #'        it,
     #'        \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
     #'        lambda to the diagonal, < 0 Pseudoinverse.
     #     #'   \item \code{precompute_covariances = TRUE} - For more than 5000
@@ -591,9 +577,7 @@ TetradSearch <- R6Class(
     #'      \item \code{"mag_degenerate_gaussian_bic"} - MAG Degenerate Gaussian BIC Score.
     #'      \itemize{
     #'        \item \code{penalty_discount = 1} - Penalty discount. Higher penalty
-    #'        yields sparser graphs,
-    #'        \item \code{structure_prior = 0} - Deprecated: Tetrad does not use
-    #'        it.
+    #'        yields sparser graphs.
     #     #'      \item \code{precompute_covariances = TRUE} - For more than 5000
     #     #'      variables or so, set this to FALSE in order to calculate
     #     #'      covariances on the fly from data.
@@ -1820,23 +1804,16 @@ TetradSearch <- R6Class(
     },
     use_degenerate_gaussian_score = function(
       penalty_discount = 1,
-      structure_prior = 0,
       singularity_lambda = 0.0,
       precompute_covariances = TRUE
     ) {
       checkmate::assert_number(penalty_discount, lower = 0, finite = TRUE)
-      checkmate::assert_number(structure_prior, lower = 0, finite = TRUE)
       checkmate::assert_number(singularity_lambda, lower = 0, finite = TRUE)
       checkmate::assert_logical(precompute_covariances, len = 1)
       if (!precompute_covariances) {
         warning("`precompute_covariances = FALSE` doesn't work properly yet.")
         precompute_covariances <- TRUE
       }
-      deprecate_unused_tetrad_args(
-        "\"degenerate_gaussian\" score",
-        list(structure_prior = structure_prior),
-        list(structure_prior = 0)
-      )
 
       self$set_params(
         PENALTY_DISCOUNT = penalty_discount,
@@ -1927,21 +1904,14 @@ TetradSearch <- R6Class(
     },
     use_mag_degenerate_gaussian_bic_score = function(
       penalty_discount = 1,
-      structure_prior = 0,
       precompute_covariances = TRUE
     ) {
       checkmate::assert_number(penalty_discount, lower = 0, finite = TRUE)
-      checkmate::assert_number(structure_prior, lower = 0, finite = TRUE)
       checkmate::assert_logical(precompute_covariances, len = 1)
       if (!precompute_covariances) {
         warning("`precompute_covariances = FALSE` doesn't work properly yet.")
         precompute_covariances <- TRUE
       }
-      deprecate_unused_tetrad_args(
-        "\"mag_degenerate_gaussian_bic\" score",
-        list(structure_prior = structure_prior),
-        list(structure_prior = 0)
-      )
 
       self$set_params(
         PENALTY_DISCOUNT = penalty_discount,
@@ -2144,25 +2114,17 @@ TetradSearch <- R6Class(
       truncation_limit = 3,
       alpha = 0.05,
       singularity_lambda = 0.0,
-      do_one_equation_only = FALSE,
       use_for_mc = FALSE
     ) {
       checkmate::assert_int(truncation_limit, lower = 0)
       checkmate::assert_number(alpha, lower = 0, finite = TRUE)
       checkmate::assert_number(singularity_lambda, lower = 0, finite = TRUE)
-      checkmate::assert_logical(do_one_equation_only, len = 1)
       checkmate::assert_logical(use_for_mc, len = 1)
-      deprecate_unused_tetrad_args(
-        "\"basis_function_lrt\" test",
-        list(do_one_equation_only = do_one_equation_only),
-        list(do_one_equation_only = FALSE)
-      )
 
       self$set_params(
         ALPHA = alpha,
         TRUNCATION_LIMIT = truncation_limit,
-        SINGULARITY_LAMBDA = singularity_lambda,
-        DO_ONE_EQUATION_ONLY = do_one_equation_only
+        SINGULARITY_LAMBDA = singularity_lambda
       )
       set_version_specific_params(
         self,
@@ -2180,7 +2142,6 @@ TetradSearch <- R6Class(
       alpha = 0.05,
       shrinkage_mode = "none",
       regularization_lambda = 1e-8,
-      singularity_lambda = 0.0,
       use_for_mc = FALSE
     ) {
       checkmate::assert_number(alpha, lower = 0, finite = TRUE)
@@ -2189,18 +2150,7 @@ TetradSearch <- R6Class(
         choices = c("none", "ridge", "ledoit_wolf")
       )
       checkmate::assert_number(regularization_lambda, lower = 0, finite = TRUE)
-      checkmate::assert_number(singularity_lambda, lower = 0, finite = TRUE)
       checkmate::assert_logical(use_for_mc, len = 1)
-      deprecate_unused_tetrad_args(
-        "\"fisher_z\" test",
-        list(singularity_lambda = singularity_lambda),
-        list(singularity_lambda = 0),
-        details = paste0(
-          "Tetrad does not use it, so it is ignored. ",
-          "Use `shrinkage_mode = \"ridge\"` and `regularization_lambda` ",
-          "instead."
-        )
-      )
       shrinkage_mode_int <- switch(
         shrinkage_mode,
         none = 1L,
@@ -2386,7 +2336,6 @@ TetradSearch <- R6Class(
       approximate = TRUE,
       scaling_factor = 1,
       num_bootstraps = 1000,
-      threshold = 1e-3,
       kernel_type = "gaussian",
       polyd = 5,
       polyc = 1,
@@ -2396,13 +2345,7 @@ TetradSearch <- R6Class(
       checkmate::assert_number(alpha, lower = 0, finite = TRUE)
       checkmate::assert_number(scaling_factor, lower = 0, finite = TRUE)
       checkmate::assert_int(num_bootstraps, lower = 0)
-      checkmate::assert_number(threshold, lower = 0, finite = TRUE)
       checkmate::assert_number(epsilon, lower = 0, finite = TRUE)
-      deprecate_unused_tetrad_args(
-        "\"kci\" test",
-        list(threshold = threshold),
-        list(threshold = 1e-3)
-      )
       checkmate::assert_int(polyd, lower = 1)
       checkmate::assert_int(polyc, lower = 0)
       checkmate::assert_logical(approximate, len = 1)
@@ -2483,21 +2426,14 @@ TetradSearch <- R6Class(
       gin_backend = "dcor",
       num_permutations = 200,
       gin_ridge = 1e-8,
-      seed = -1,
       use_for_mc = FALSE
     ) {
       checkmate::assert_number(alpha, lower = 0, finite = TRUE)
       checkmate::assert_int(num_permutations, lower = 0)
       checkmate::assert_number(gin_ridge, lower = 0, finite = TRUE)
-      checkmate::assert_number(seed, finite = TRUE)
       checkmate::assert_logical(use_for_mc, len = 1)
       checkmate::assert_character(gin_backend, len = 1)
       checkmate::assert_choice(gin_backend, choices = c("dcor", "pearson"))
-      deprecate_unused_tetrad_args(
-        "\"gin\" test",
-        list(seed = seed),
-        list(seed = -1)
-      )
 
       self$set_params(
         ALPHA = alpha,
@@ -2515,25 +2451,19 @@ TetradSearch <- R6Class(
       alpha = 0.05,
       rcit_approx = "gamma",
       rcit_ridge = 1e-3,
-      num_feat = 10,
       num_fourier_feat_xy = 10,
       num_fourier_feat_z = 100,
       num_permutations = 500,
-      center_features = TRUE,
       use_rcit = TRUE,
-      seed = -1,
       use_for_mc = FALSE
     ) {
       checkmate::assert_number(alpha, lower = 0, finite = TRUE)
       checkmate::assert_number(rcit_ridge, lower = 0, finite = TRUE)
-      checkmate::assert_int(num_feat, lower = 0)
       checkmate::assert_int(num_fourier_feat_xy, lower = 0)
       checkmate::assert_int(num_fourier_feat_z, lower = 0)
       checkmate::assert_int(num_permutations, lower = 0)
-      checkmate::assert_number(seed, finite = TRUE)
 
       checkmate::assert_logical(use_for_mc, len = 1)
-      checkmate::assert_logical(center_features, len = 1)
       checkmate::assert_logical(use_rcit, len = 1)
 
       checkmate::assert_character(rcit_approx, len = 1)
@@ -2543,34 +2473,8 @@ TetradSearch <- R6Class(
           "gamma",
           "saddlepoint",
           "davies_imhof",
-          "permutation",
-          "lpb4",
-          "hbe",
-          "chi_square"
+          "permutation"
         )
-      )
-      # These were never used by Tetrad: in Tetrad 7.6.10 the RCIT test only
-      # reads `alpha`, and Tetrad 8.0.0 supports other approximations.
-      if (rcit_approx %in% c("lpb4", "hbe", "chi_square")) {
-        lifecycle::deprecate_warn(
-          when = "1.4.0",
-          what = I(paste0('`rcit_approx = "', rcit_approx, '"`')),
-          details = paste0(
-            "Tetrad never used it. Use one of 'gamma' (default), ",
-            "'saddlepoint', 'davies_imhof', or 'permutation'. ",
-            "Using 'gamma'."
-          )
-        )
-        rcit_approx <- "gamma"
-      }
-      deprecate_unused_tetrad_args(
-        "\"rcit\" test",
-        list(
-          num_feat = num_feat,
-          center_features = center_features,
-          seed = seed
-        ),
-        list(num_feat = 10, center_features = TRUE, seed = -1)
       )
       rcit_approx_int <- switch(
         rcit_approx,
@@ -2584,10 +2488,8 @@ TetradSearch <- R6Class(
         ALPHA = alpha,
         RCIT_APPROX = rcit_approx_int,
         RCIT_LAMBDA = rcit_ridge,
-        RCIT_NUM_FEATURES = num_feat,
         RCIT_NUM_FEATURES_XY = num_fourier_feat_xy,
         RCIT_NUM_FEATURES_Z = num_fourier_feat_z,
-        RCIT_CENTER_FEATURES = center_features,
         RCIT_MODE = use_rcit,
         RCIT_PERMUTATIONS = num_permutations
       )

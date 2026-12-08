@@ -51,10 +51,11 @@
 
 - The `"fisher_z"` test gains `shrinkage_mode` (`"none"`, `"ridge"` or
   `"ledoit_wolf"`) and `regularization_lambda`, the regularization Tetrad
-  actually uses. `singularity_lambda` never had an effect and is deprecated.
+  actually uses. Its `singularity_lambda` never had an effect and is removed
+  (see below).
 
-- The `"kci"` test gains `epsilon`. `threshold` never had an effect and is
-  deprecated.
+- The `"kci"` test gains `epsilon`. Its `threshold` never had an effect and is
+  removed (see below).
 
 - With Tetrad 8.0.0, `jitter` of the `"basis_function_sem_bic"` score is passed
   to the parameter Tetrad 8.0.0 reads.
@@ -67,17 +68,17 @@
   Tetrad supports, `"gamma"` (new default), `"saddlepoint"`, `"davies_imhof"`
   and `"permutation"`, and `num_fourier_feat_xy` defaults to Tetrad's default of 10.
 
-## Lifecycle changes
-
-- These arguments are deprecated, as Tetrad never used them:
-  - For the `"rcit"` test, `rcit_approx = "lpb4"`, `"hbe"` and `"chi_square"`
-    and the `num_feat`, `center_features` and `seed` arguments.
-  - `seed` of the `"gin"` test.
-  - `do_one_equation_only` of the `"basis_function_lrt"` test.
-  - `singularity_lambda` of the `"fisher_z"` test and `threshold` of the `"kci"`
-    test (see above).
-  - `structure_prior` of the `"degenerate_gaussian"` and
-    `"mag_degenerate_gaussian_bic"` scores.
+- Removed Tetrad test and score arguments that Tetrad ignored, so setting them
+  had no effect:
+  - `"fisher_z"` test: `singularity_lambda` (use `shrinkage_mode = "ridge"` and
+    `regularization_lambda`)
+  - `"kci"` test: `threshold`
+  - `"gin"` test: `seed`
+  - `"rcit"` test: `num_feat`, `center_features`, `seed`, and the `rcit_approx`
+    values `"lpb4"`, `"hbe"` and `"chi_square"`
+  - `"basis_function_lrt"` test: `do_one_equation_only`
+  - `"degenerate_gaussian"` and `"mag_degenerate_gaussian_bic"` scores:
+    `structure_prior`
 
 # causalDisco 1.3.0
 
