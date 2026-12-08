@@ -1,7 +1,7 @@
 #' Default Tetrad version used in the package
 #' @keywords internal
 #' @noRd
-.default_tetrad_version <- "7.6.10"
+.default_tetrad_version <- "8.0.0"
 
 # package global variables
 causalDisco <- new.env(parent = emptyenv())

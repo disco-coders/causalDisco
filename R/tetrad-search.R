@@ -236,7 +236,8 @@ TetradSearch <- R6Class(
     #'         \item \code{alpha = 0.05} - Significance level for the
     #'         likelihood-ratio test,
     #'         \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
-    #'         lambda to the diagonal, < 0 Pseudoinverse,
+    #'         lambda to the diagonal, < 0 Pseudoinverse. Ignored by
+    #'         Tetrad >= 8.0.0,
     #'         \item \code{do_one_equation_only = FALSE} - If TRUE, only one
     #'         equation should be used when expanding the basis.
     #'       }
@@ -338,31 +339,30 @@ TetradSearch <- R6Class(
     #'         divided equally among the cells in the table.
     #'       }
     #'       \item \code{"rcit"} - Randomized Conditional Independence Test (RCIT).
+    #'       Tetrad < 8.0.0 only uses \code{alpha}.
     #'       \itemize{
     #'         \item \code{alpha = 0.05} - Significance level for the
     #'         independence test,
-    #'         \item \code{rcit_approx = "lpb4"} - Null approximation method. Recognized values are:
-    #'         \code{"lpb4"} - Lindsay-Pilla-Basak method with 4 support points,
-    #'         \code{"hbe"} - Hall-Buckley-Eagleson method,
-    #'         \code{"gamma"} - Gamma (Satterthwaite-Welch),
-    #'         \code{"chi_square"} - Chi-square (normalized),
-    #'         \code{"permutation"} - Permutation-based (computationally intensive),
+    #'         \item \code{rcit_approx = "gamma"} - Null approximation method. Recognized values are:
+    #'         \code{"gamma"} - Gamma (Satterthwaite) approximation,
+    #'         \code{"saddlepoint"} - Saddlepoint (Lugannani-Rice) approximation,
+    #'         \code{"davies_imhof"} - Davies/Imhof (exact) inversion,
+    #'         \code{"permutation"} - Permutation test (computationally intensive),
     #'         \item \code{rcit_ridge = 1e-3} - Ridge parameter used when computing residuals.
     #'         A small number >= 0,
-    #'         \item \code{num_feat = 10} - Number of random features to use
-    #'         for the regression of X and Y on Z. Values between 5 and 20 often suffice.
-    #'         \item \code{num_fourier_feat_xy = 5} - Number of random Fourier features to use for
+    #'         \item \code{num_fourier_feat_xy = 10} - Number of random Fourier features to use for
     #'         the tested variables X and Y. Small values often suffice (e.g., 3 to 10),
     #'         \item \code{num_fourier_feat_z = 100} - Number of random Fourier features to use for
     #'         the conditioning set Z. Values between 50 and 300 often suffice,
-    #'         \item \code{center_features = TRUE} - If TRUE, center the random features to have mean zero. Recommended
-    #'         for better numerical stability,
     #'         \item \code{use_rcit = TRUE} - If TRUE, use RCIT; if FALSE, use RCoT
     #'         (Randomized Conditional Correlation Test),
     #'         \item \code{num_permutations = 500} - Number of permutations used for
     #'         the independence test when \code{rcit_approx = "permutation"} is selected.
     #'         \item \code{seed = -1} - Random seed for the independence test. If -1, no seed is set.
     #'       }
+    #'       The arguments \code{num_feat} and \code{center_features}, and the
+    #'       \code{rcit_approx} values \code{"lpb4"}, \code{"hbe"} and
+    #'       \code{"chi_square"}, are deprecated: Tetrad never used them.
     #'       \item \code{"rank_independence"} - Rank-based independence test.
     #'       \itemize{
     #'         \item \code{alpha = 0.05} - Significance level for the
@@ -730,20 +730,40 @@ TetradSearch <- R6Class(
     #'     backward equivalence search from the GES algorithm as one of its
     #'     steps,
     #'    \item \code{use_heuristic = FALSE} - If TRUE, use the max p heuristic
-    #'     version,
+    #'     version. Ignored by Tetrad >= 8.0.0,
     #'    \item \code{complete_rule_set_used = TRUE} -  FALSE if the (simpler)
     #'     final orientation rules set due to P. Spirtes, guaranteeing arrow
     #'     completeness, should be used; TRUE if the (fuller) set due to
     #'     J. Zhang, should be used guaranteeing additional tail completeness,
     #'    \item \code{guarantee_pag = FALSE} - Ensure the output is a legal PAG
-    #'     (where feasible),
+    #'     (where feasible). Ignored by Tetrad >= 8.0.0,
     #'    \item \code{num_starts = 1} - The number of times the algorithm
     #'     should be started from different initializations,
     #'    \item \code{num_threads = 1} - Number of threads to use for the
-    #'     search,
+    #'     search. Ignored by Tetrad >= 8.0.0, which uses all available
+    #'     processors,
     #'    \item \code{exclude_selection_bias = FALSE} - If TRUE, exclude the
-    #'     possibility of selection bias.
+    #'     possibility of selection bias,
+    #'    \item \code{do_possible_dsep = TRUE} - If TRUE, the possible d-sep
+    #'     search is done. Requires Tetrad >= 8.0.0,
+    #'    \item \code{max_possible_dsep_path_length = -1} - Maximum length of
+    #'     paths searched for possible d-sep sets. Set to -1 for unlimited.
+    #'     Requires Tetrad >= 8.0.0,
+    #'    \item \code{correctness = "guarantee_imap"} - Which check guards the
+    #'     edge removals. \code{"guarantee_imap"} only accepts graphs that are
+    #'     an I-map of the independence test (every separation the graph implies
+    #'     is confirmed by a test at level \code{imap_alpha}).
+    #'     \code{"score_step"} requires every removal to strictly improve the
+    #'     score (RICF BIC on the MAG); it is a heuristic and needs the
+    #'     \code{"sem_bic"} score with \code{structure_prior = 0}.
+    #'     \code{"saturating_step"} runs a saturating step for stalled removals.
+    #'     Requires Tetrad >= 8.0.0,
+    #'    \item \code{imap_alpha = 0.001} - Significance level for the tests of
+    #'     the I-map check (\code{correctness = "guarantee_imap"}). Requires
+    #'     Tetrad >= 8.0.0.
     #'   }
+    #'   In Tetrad >= 8.0.0, BOSS-FCI is run as Tetrad's BFCI algorithm, which
+    #'   Tetrad marks as experimental.
     #    \item \code{"ccd"} - Cyclic Causal Discovery.
     #     \itemize{
     #       \item \code{apply_r1 = TRUE} - Set this parameter to FALSE if a
@@ -863,16 +883,23 @@ TetradSearch <- R6Class(
     #      should be started from different initializations. By default, the
     #      algorithm will be run through at least once using the initialized
     #      parameters,
-    #      \item \code{start_with = "BOSS"} - What algorithm to run first to get
+    #      \item \code{start_with = "boss"} - What algorithm to run first to get
     #      the initial CPDAG that the rest of the FCIT procedure refines. Available
-    #      options are: \code{"BOSS"}, \code{"GRaSP"}, and \code{"SP"}.
+    #      options are: \code{"boss"}, \code{"grasp"}, \code{"sp"}, and
+    #      \code{"complete"} (complete PAG, requires Tetrad >= 8.0.0).
     #      \item \code{complete_rule_set_used = TRUE} - FALSE if the (simpler)
     #      final orientation rules set due to P. Spirtes, guaranteeing arrow
     #      completeness, should be used; TRUE if the (fuller) set due to
     #      J. Zhang, should be used guaranteeing additional tail completeness,
     #      \item \code{depth = -1} - Maximum size of conditioning set,
     #      \item \code{exclude_selection_bias = FALSE} - If TRUE, exclude the
-    #      possibility of selection bias.
+    #      possibility of selection bias,
+    #      \item \code{max_disc_path_length = -1} - Maximum length for any
+    #      discriminating path. Requires Tetrad >= 8.0.0,
+    #      \item \code{correctness = "guarantee_imap"} - See \code{"gfci"}.
+    #      Requires Tetrad >= 8.0.0,
+    #      \item \code{imap_alpha = 0.001} - See \code{"gfci"}. Requires
+    #      Tetrad >= 8.0.0.
     #   }
     #'   \item \code{"ges" ("fges")} - Fast Greedy Equivalence Search (FGES) algorithm.
     #'    \itemize{
@@ -914,14 +941,32 @@ TetradSearch <- R6Class(
     #'       completeness, should be used; TRUE if the (fuller) set due to
     #'       J. Zhang, should be used guaranteeing additional tail completeness,
     #'      \item \code{guarantee_pag = FALSE} - Ensure the output is a legal
-    #'       PAG (where feasible),
-    #'      \item \code{use_heuristic = FALSE} - If TRUE, use the max p heuristic.
+    #'       PAG (where feasible). Ignored by Tetrad >= 8.0.0,
+    #'      \item \code{use_heuristic = FALSE} - If TRUE, use the max p
+    #'       heuristic. Ignored by Tetrad >= 8.0.0,
     #'      \item \code{start_complete = FALSE} - If TRUE, start from a complete
-    #'      graph,
+    #'       graph. Ignored by Tetrad >= 8.0.0,
     #'      \item \code{num_threads = 1} - Number of threads to use for the
     #'       search,
     #'      \item \code{exclude_selection_bias = FALSE} - If TRUE, exclude the
-    #'       possibility of selection bias.
+    #'       possibility of selection bias,
+    #'      \item \code{do_possible_dsep = TRUE} - If TRUE, the possible d-sep
+    #'       search is done. Requires Tetrad >= 8.0.0,
+    #'      \item \code{max_possible_dsep_path_length = -1} - Maximum length of
+    #'       paths searched for possible d-sep sets. Set to -1 for unlimited.
+    #'       Requires Tetrad >= 8.0.0,
+    #'      \item \code{correctness = "guarantee_imap"} - Which check guards the
+    #'       edge removals. \code{"guarantee_imap"} only accepts graphs that are
+    #'       an I-map of the independence test (every separation the graph implies
+    #'       is confirmed by a test at level \code{imap_alpha}).
+    #'       \code{"score_step"} requires every removal to strictly improve the
+    #'       score (RICF BIC on the MAG); it is a heuristic and needs the
+    #'       \code{"sem_bic"} score with \code{structure_prior = 0}.
+    #'       \code{"saturating_step"} runs a saturating step for stalled removals.
+    #'       Requires Tetrad >= 8.0.0,
+    #'      \item \code{imap_alpha = 0.001} - Significance level for the tests of
+    #'       the I-map check (\code{correctness = "guarantee_imap"}). Requires
+    #'       Tetrad >= 8.0.0.
     #'    }
     #'   \item \code{"grasp"} - GRaSP (Greedy Relations of Sparsest Permutation)
     #'   algorithm.
@@ -983,16 +1028,33 @@ TetradSearch <- R6Class(
     #'       algorithm will be run through at least once using the initialized
     #'       parameters,
     #'      \item \code{guarantee_pag = FALSE} - If TRUE, ensure the output is a
-    #'       legal PAG (where feasible),
+    #'       legal PAG (where feasible). Ignored by Tetrad >= 8.0.0,
     #'      \item \code{use_score = TRUE} - Only used when
     #'       \code{raskutti_uhler = FALSE}. If TRUE, Grow-Shrink uses the score
     #'       to find parents; if FALSE, it uses the independence test,
     #'      \item \code{use_heuristic = FALSE} - If TRUE, use the max p
-    #'       heuristic,
+    #'       heuristic. Ignored by Tetrad >= 8.0.0,
     #'      \item \code{exclude_selection_bias = FALSE} - If TRUE, exclude the
     #'       possibility of selection bias,
     #'      \item \code{seed = -1} - Seed for Tetrad's random number generator.
-    #'       If -1, no seed is set.
+    #'       If -1, no seed is set. Ignored by Tetrad >= 8.0.0,
+    #'      \item \code{do_possible_dsep = TRUE} - If TRUE, the possible d-sep
+    #'       search is done. Requires Tetrad >= 8.0.0,
+    #'      \item \code{max_possible_dsep_path_length = -1} - Maximum length of
+    #'       paths searched for possible d-sep sets. Set to -1 for unlimited.
+    #'       Requires Tetrad >= 8.0.0,
+    #'      \item \code{correctness = "guarantee_imap"} - Which check guards the
+    #'       edge removals. \code{"guarantee_imap"} only accepts graphs that are
+    #'       an I-map of the independence test (every separation the graph implies
+    #'       is confirmed by a test at level \code{imap_alpha}).
+    #'       \code{"score_step"} requires every removal to strictly improve the
+    #'       score (RICF BIC on the MAG); it is a heuristic and needs the
+    #'       \code{"sem_bic"} score with \code{structure_prior = 0}.
+    #'       \code{"saturating_step"} runs a saturating step for stalled removals.
+    #'       Requires Tetrad >= 8.0.0,
+    #'      \item \code{imap_alpha = 0.001} - Significance level for the tests of
+    #'       the I-map check (\code{correctness = "guarantee_imap"}). Requires
+    #'       Tetrad >= 8.0.0.
     #'    }
     #     \item \code{"ica_lingam"} - ICA LiNGAM algorithm.
     #     \itemize{
@@ -1084,11 +1146,29 @@ TetradSearch <- R6Class(
     #'       final orientation rules set due to P. Spirtes, guaranteeing arrow
     #'       completeness, should be used; TRUE if the (fuller) set due to
     #'       J. Zhang, should be used guaranteeing additional tail completeness,
-    #'       \item \code{guarantee_pag = FALSE} - Ensure the output is a legal
-    #'       PAG (where feasible),
-    #'       \item \code{use_heuristic = FALSE} - If TRUE, use the max p heuristic version,
-    #'       \item \code{exclude_selection_bias = FALSE} - If TRUE, exclude the
-    #'       possibility of selection bias.
+    #'      \item \code{guarantee_pag = FALSE} - Ensure the output is a legal
+    #'       PAG (where feasible). Ignored by Tetrad >= 8.0.0,
+    #'      \item \code{use_heuristic = FALSE} - If TRUE, use the max p
+    #'       heuristic version. Ignored by Tetrad >= 8.0.0,
+    #'      \item \code{exclude_selection_bias = FALSE} - If TRUE, exclude the
+    #'       possibility of selection bias,
+    #'      \item \code{do_possible_dsep = TRUE} - If TRUE, the possible d-sep
+    #'       search is done. Requires Tetrad >= 8.0.0,
+    #'      \item \code{max_possible_dsep_path_length = -1} - Maximum length of
+    #'       paths searched for possible d-sep sets. Set to -1 for unlimited.
+    #'       Requires Tetrad >= 8.0.0,
+    #'      \item \code{correctness = "guarantee_imap"} - Which check guards the
+    #'       edge removals. \code{"guarantee_imap"} only accepts graphs that are
+    #'       an I-map of the independence test (every separation the graph implies
+    #'       is confirmed by a test at level \code{imap_alpha}).
+    #'       \code{"score_step"} requires every removal to strictly improve the
+    #'       score (RICF BIC on the MAG); it is a heuristic and needs the
+    #'       \code{"sem_bic"} score with \code{structure_prior = 0}.
+    #'       \code{"saturating_step"} runs a saturating step for stalled removals.
+    #'       Requires Tetrad >= 8.0.0,
+    #'      \item \code{imap_alpha = 0.001} - Significance level for the tests of
+    #'       the I-map check (\code{correctness = "guarantee_imap"}). Requires
+    #'       Tetrad >= 8.0.0.
     #'    }
     #' }
     #' @return Invisibly returns \code{self}.
@@ -2004,6 +2084,12 @@ TetradSearch <- R6Class(
         SINGULARITY_LAMBDA = singularity_lambda,
         DO_ONE_EQUATION_ONLY = do_one_equation_only
       )
+      set_version_specific_params(
+        self,
+        "basis_function_lrt",
+        legacy_args = list(singularity_lambda = singularity_lambda),
+        legacy_defaults = list(singularity_lambda = 0)
+      )
       set_tetrad_test(
         self,
         "edu/cmu/tetrad/algcomparison/independence/BasisFunctionLrt",
@@ -2312,10 +2398,10 @@ TetradSearch <- R6Class(
     },
     use_rcit_test = function(
       alpha = 0.05,
-      rcit_approx = "lpb4",
+      rcit_approx = "gamma",
       rcit_ridge = 1e-3,
       num_feat = 10,
-      num_fourier_feat_xy = 5,
+      num_fourier_feat_xy = 10,
       num_fourier_feat_z = 100,
       num_permutations = 500,
       center_features = TRUE,
@@ -2338,12 +2424,50 @@ TetradSearch <- R6Class(
       checkmate::assert_character(rcit_approx, len = 1)
       checkmate::assert_choice(
         rcit_approx,
-        choices = c("lpb4", "hbe", "gamma", "chi_square", "permutation")
+        choices = c(
+          "gamma",
+          "saddlepoint",
+          "davies_imhof",
+          "permutation",
+          "lpb4",
+          "hbe",
+          "chi_square"
+        )
+      )
+      # These were never used by Tetrad: in Tetrad 7.6.10 the RCIT test only
+      # reads `alpha`, and Tetrad 8.0.0 supports other approximations.
+      if (rcit_approx %in% c("lpb4", "hbe", "chi_square")) {
+        lifecycle::deprecate_warn(
+          when = "1.4.0",
+          what = I(paste0('`rcit_approx = "', rcit_approx, '"`')),
+          details = paste0(
+            "Tetrad never used it. Use one of 'gamma' (default), ",
+            "'saddlepoint', 'davies_imhof', or 'permutation'. ",
+            "Using 'gamma'."
+          )
+        )
+        rcit_approx <- "gamma"
+      }
+      if (!isTRUE(all.equal(num_feat, 10)) || !isTRUE(center_features)) {
+        lifecycle::deprecate_warn(
+          when = "1.4.0",
+          what = I(
+            "The `num_feat` and `center_features` arguments of the RCIT test"
+          ),
+          details = "Tetrad does not use them, so they are ignored."
+        )
+      }
+      rcit_approx_int <- switch(
+        rcit_approx,
+        gamma = 1L,
+        saddlepoint = 2L,
+        davies_imhof = 3L,
+        permutation = 4L
       )
 
       self$set_params(
         ALPHA = alpha,
-        RCIT_APPROX = rcit_approx,
+        RCIT_APPROX = rcit_approx_int,
         RCIT_LAMBDA = rcit_ridge,
         RCIT_NUM_FEATURES = num_feat,
         RCIT_NUM_FEATURES_XY = num_fourier_feat_xy,
@@ -2352,6 +2476,27 @@ TetradSearch <- R6Class(
         RCIT_MODE = use_rcit,
         RCIT_PERMUTATIONS = num_permutations,
         SEED = seed
+      )
+      # Tetrad < 8.0.0 only reads `alpha` for the RCIT test.
+      set_version_specific_params(
+        self,
+        "rcit",
+        v8_args = list(
+          rcit_approx = rcit_approx,
+          rcit_ridge = rcit_ridge,
+          num_fourier_feat_xy = num_fourier_feat_xy,
+          num_fourier_feat_z = num_fourier_feat_z,
+          num_permutations = num_permutations,
+          use_rcit = use_rcit
+        ),
+        v8_defaults = list(
+          rcit_approx = "gamma",
+          rcit_ridge = 1e-3,
+          num_fourier_feat_xy = 10,
+          num_fourier_feat_z = 100,
+          num_permutations = 500,
+          use_rcit = TRUE
+        )
       )
 
       set_tetrad_test(
@@ -2894,11 +3039,19 @@ TetradSearch <- R6Class(
       use_heuristic = FALSE,
       start_complete = FALSE,
       num_threads = 1,
-      exclude_selection_bias = FALSE
+      exclude_selection_bias = FALSE,
+      do_possible_dsep = TRUE,
+      max_possible_dsep_path_length = -1,
+      correctness = "guarantee_imap",
+      imap_alpha = 0.001
     ) {
       checkmate::assert_number(depth, lower = -1, finite = TRUE)
       checkmate::assert_number(max_degree, finite = TRUE)
       checkmate::assert_int(num_threads, lower = 1)
+      checkmate::assert_logical(do_possible_dsep, len = 1)
+      checkmate::assert_int(max_possible_dsep_path_length, lower = -1)
+      checkmate::assert_number(imap_alpha, lower = 0, upper = 1)
+      correctness_int <- fcit_correctness_int(correctness)
 
       checkmate::assert_number(max_disc_path_length, finite = TRUE)
       if (!(max_disc_path_length >= 0 || max_disc_path_length == -1)) {
@@ -2925,6 +3078,33 @@ TetradSearch <- R6Class(
         NUM_THREADS = num_threads,
         EXCLUDE_SELECTION_BIAS = exclude_selection_bias
       )
+      set_version_specific_params(
+        self,
+        "gfci",
+        v8_params = list(
+          DO_POSSIBLE_DSEP = do_possible_dsep,
+          MAX_POSSIBLE_SEP_PATH_LENGTH = max_possible_dsep_path_length,
+          FCIT_CORRECTNESS = correctness_int,
+          IMAP_ALPHA = imap_alpha
+        ),
+        v8_args = list(
+          do_possible_dsep = do_possible_dsep,
+          max_possible_dsep_path_length = max_possible_dsep_path_length,
+          correctness = correctness,
+          imap_alpha = imap_alpha
+        ),
+        v8_defaults = .star_fci_v8_defaults,
+        legacy_args = list(
+          guarantee_pag = guarantee_pag,
+          use_heuristic = use_heuristic,
+          start_complete = start_complete
+        ),
+        legacy_defaults = list(
+          guarantee_pag = FALSE,
+          use_heuristic = FALSE,
+          start_complete = FALSE
+        )
+      )
 
       self$alg <- rJava::.jnew(
         "edu/cmu/tetrad/algcomparison/algorithm/oracle/pag/Gfci",
@@ -2942,7 +3122,11 @@ TetradSearch <- R6Class(
       guarantee_pag = FALSE,
       use_heuristic = FALSE,
       num_starts = 1,
-      exclude_selection_bias = FALSE
+      exclude_selection_bias = FALSE,
+      do_possible_dsep = TRUE,
+      max_possible_dsep_path_length = -1,
+      correctness = "guarantee_imap",
+      imap_alpha = 0.001
     ) {
       checkmate::assert_int(max_disc_path_length)
       if (!(max_disc_path_length >= 0 || max_disc_path_length == -1)) {
@@ -2961,6 +3145,10 @@ TetradSearch <- R6Class(
       checkmate::assert_logical(guarantee_pag, len = 1)
       checkmate::assert_logical(use_heuristic, len = 1)
       checkmate::assert_logical(exclude_selection_bias, len = 1)
+      checkmate::assert_logical(do_possible_dsep, len = 1)
+      checkmate::assert_int(max_possible_dsep_path_length, lower = -1)
+      checkmate::assert_number(imap_alpha, lower = 0, upper = 1)
+      correctness_int <- fcit_correctness_int(correctness)
 
       self$set_params(
         USE_BES = use_bes,
@@ -2972,6 +3160,36 @@ TetradSearch <- R6Class(
         NUM_STARTS = num_starts,
         NUM_THREADS = num_threads,
         EXCLUDE_SELECTION_BIAS = exclude_selection_bias
+      )
+      # Tetrad >= 8.0.0 runs BOSS-FCI as BFCI, which reads USE_BES_DEFAULT_TRUE
+      # instead of USE_BES and uses all available processors.
+      set_version_specific_params(
+        self,
+        "boss_fci",
+        v8_params = list(
+          USE_BES_DEFAULT_TRUE = use_bes,
+          DO_POSSIBLE_DSEP = do_possible_dsep,
+          MAX_POSSIBLE_SEP_PATH_LENGTH = max_possible_dsep_path_length,
+          FCIT_CORRECTNESS = correctness_int,
+          IMAP_ALPHA = imap_alpha
+        ),
+        v8_args = list(
+          do_possible_dsep = do_possible_dsep,
+          max_possible_dsep_path_length = max_possible_dsep_path_length,
+          correctness = correctness,
+          imap_alpha = imap_alpha
+        ),
+        v8_defaults = .star_fci_v8_defaults,
+        legacy_args = list(
+          guarantee_pag = guarantee_pag,
+          use_heuristic = use_heuristic,
+          num_threads = num_threads
+        ),
+        legacy_defaults = list(
+          guarantee_pag = FALSE,
+          use_heuristic = FALSE,
+          num_threads = 1
+        )
       )
 
       self$alg <- rJava::.jnew(
@@ -2988,10 +3206,15 @@ TetradSearch <- R6Class(
       start_with = "boss",
       complete_rule_set_used = TRUE,
       depth = -1,
-      exclude_selection_bias = FALSE
+      exclude_selection_bias = FALSE,
+      max_disc_path_length = -1,
+      correctness = "guarantee_imap",
+      imap_alpha = 0.001
     ) {
       checkmate::assert_int(num_starts, lower = 1)
       checkmate::assert_int(depth, lower = -1)
+      checkmate::assert_int(max_disc_path_length, lower = -1)
+      checkmate::assert_number(imap_alpha, lower = 0, upper = 1)
 
       checkmate::assert_logical(use_bes, len = 1)
       checkmate::assert_logical(use_data_order, len = 1)
@@ -2999,20 +3222,29 @@ TetradSearch <- R6Class(
       checkmate::assert_logical(exclude_selection_bias, len = 1)
 
       checkmate::assert_character(start_with, len = 1)
+      correctness_int <- fcit_correctness_int(correctness)
 
       start_with_int <- switch(
         tolower(start_with),
         boss = 1L,
         grasp = 2L,
         sp = 3L,
+        complete = 4L,
         stop(
           "Unsupported `start_with` input: ",
           start_with,
-          "\n",
-          "Supported values are: 'boss', 'grasp', or 'sp'.",
+          "
+",
+          "Supported values are: 'boss', 'grasp', 'sp', or 'complete'.",
           call. = FALSE
         )
       )
+      if (start_with_int == 4L && !tetrad_v8_or_later()) {
+        stop(
+          "`start_with = \"complete\"` requires Tetrad >= 8.0.0.",
+          call. = FALSE
+        )
+      }
       self$set_params(
         USE_BES = use_bes,
         USE_DATA_ORDER = use_data_order,
@@ -3020,7 +3252,28 @@ TetradSearch <- R6Class(
         FCIT_STARTS_WITH = start_with_int,
         COMPLETE_RULE_SET_USED = complete_rule_set_used,
         DEPTH = depth,
-        EXCLUDE_SELECTION_BIAS = exclude_selection_bias
+        EXCLUDE_SELECTION_BIAS = exclude_selection_bias,
+        MAX_DISCRIMINATING_PATH_LENGTH = max_disc_path_length
+      )
+      # Tetrad >= 8.0.0 reads USE_BES_DEFAULT_TRUE instead of USE_BES.
+      set_version_specific_params(
+        self,
+        "fcit",
+        v8_params = list(
+          USE_BES_DEFAULT_TRUE = use_bes,
+          FCIT_CORRECTNESS = correctness_int,
+          IMAP_ALPHA = imap_alpha
+        ),
+        v8_args = list(
+          max_disc_path_length = max_disc_path_length,
+          correctness = correctness,
+          imap_alpha = imap_alpha
+        ),
+        v8_defaults = list(
+          max_disc_path_length = -1,
+          correctness = "guarantee_imap",
+          imap_alpha = 0.001
+        )
       )
 
       self$alg <- rJava::.jnew(
@@ -3044,7 +3297,11 @@ TetradSearch <- R6Class(
       use_score = TRUE,
       use_heuristic = FALSE,
       exclude_selection_bias = FALSE,
-      seed = -1
+      seed = -1,
+      do_possible_dsep = TRUE,
+      max_possible_dsep_path_length = -1,
+      correctness = "guarantee_imap",
+      imap_alpha = 0.001
     ) {
       checkmate::assert_int(depth, lower = -1)
       checkmate::assert_int(max_disc_path_length)
@@ -3066,6 +3323,10 @@ TetradSearch <- R6Class(
       checkmate::assert_logical(use_score, len = 1)
       checkmate::assert_logical(use_heuristic, len = 1)
       checkmate::assert_logical(exclude_selection_bias, len = 1)
+      checkmate::assert_logical(do_possible_dsep, len = 1)
+      checkmate::assert_int(max_possible_dsep_path_length, lower = -1)
+      checkmate::assert_number(imap_alpha, lower = 0, upper = 1)
+      correctness_int <- fcit_correctness_int(correctness)
 
       self$set_params(
         GRASP_SINGULAR_DEPTH = singular_depth,
@@ -3083,6 +3344,33 @@ TetradSearch <- R6Class(
         EXCLUDE_SELECTION_BIAS = exclude_selection_bias,
         SEED = seed
       )
+      set_version_specific_params(
+        self,
+        "grasp_fci",
+        v8_params = list(
+          DO_POSSIBLE_DSEP = do_possible_dsep,
+          MAX_POSSIBLE_SEP_PATH_LENGTH = max_possible_dsep_path_length,
+          FCIT_CORRECTNESS = correctness_int,
+          IMAP_ALPHA = imap_alpha
+        ),
+        v8_args = list(
+          do_possible_dsep = do_possible_dsep,
+          max_possible_dsep_path_length = max_possible_dsep_path_length,
+          correctness = correctness,
+          imap_alpha = imap_alpha
+        ),
+        v8_defaults = .star_fci_v8_defaults,
+        legacy_args = list(
+          guarantee_pag = guarantee_pag,
+          use_heuristic = use_heuristic,
+          seed = seed
+        ),
+        legacy_defaults = list(
+          guarantee_pag = FALSE,
+          use_heuristic = FALSE,
+          seed = -1
+        )
+      )
 
       self$alg <- rJava::.jnew(
         "edu/cmu/tetrad/algcomparison/algorithm/oracle/pag/GraspFci",
@@ -3096,7 +3384,11 @@ TetradSearch <- R6Class(
       complete_rule_set_used = TRUE,
       guarantee_pag = FALSE,
       use_heuristic = FALSE,
-      exclude_selection_bias = FALSE
+      exclude_selection_bias = FALSE,
+      do_possible_dsep = TRUE,
+      max_possible_dsep_path_length = -1,
+      correctness = "guarantee_imap",
+      imap_alpha = 0.001
     ) {
       checkmate::assert_int(max_disc_path_length)
       if (!(max_disc_path_length >= 0 || max_disc_path_length == -1)) {
@@ -3110,6 +3402,10 @@ TetradSearch <- R6Class(
       checkmate::assert_logical(guarantee_pag, len = 1)
       checkmate::assert_logical(use_heuristic, len = 1)
       checkmate::assert_logical(exclude_selection_bias, len = 1)
+      checkmate::assert_logical(do_possible_dsep, len = 1)
+      checkmate::assert_int(max_possible_dsep_path_length, lower = -1)
+      checkmate::assert_number(imap_alpha, lower = 0, upper = 1)
+      correctness_int <- fcit_correctness_int(correctness)
 
       self$set_params(
         MAX_DISCRIMINATING_PATH_LENGTH = max_disc_path_length,
@@ -3117,6 +3413,31 @@ TetradSearch <- R6Class(
         GUARANTEE_PAG = guarantee_pag,
         USE_MAX_P_HEURISTIC = use_heuristic,
         EXCLUDE_SELECTION_BIAS = exclude_selection_bias
+      )
+      set_version_specific_params(
+        self,
+        "sp_fci",
+        v8_params = list(
+          DO_POSSIBLE_DSEP = do_possible_dsep,
+          MAX_POSSIBLE_SEP_PATH_LENGTH = max_possible_dsep_path_length,
+          FCIT_CORRECTNESS = correctness_int,
+          IMAP_ALPHA = imap_alpha
+        ),
+        v8_args = list(
+          do_possible_dsep = do_possible_dsep,
+          max_possible_dsep_path_length = max_possible_dsep_path_length,
+          correctness = correctness,
+          imap_alpha = imap_alpha
+        ),
+        v8_defaults = .star_fci_v8_defaults,
+        legacy_args = list(
+          guarantee_pag = guarantee_pag,
+          use_heuristic = use_heuristic
+        ),
+        legacy_defaults = list(
+          guarantee_pag = FALSE,
+          use_heuristic = FALSE
+        )
       )
 
       self$alg <- rJava::.jnew(
@@ -3278,3 +3599,80 @@ collider_orientation_style_int <- function(style) {
     )
   )
 }
+
+#' Map `correctness` to Tetrad's `fcitCorrectness` integer
+#' @param correctness Character. One of `"guarantee_imap"`, `"score_step"` or
+#'   `"saturating_step"`.
+#' @return Integer code used by Tetrad.
+#' @keywords internal
+#' @noRd
+fcit_correctness_int <- function(correctness) {
+  checkmate::assert_character(correctness, len = 1)
+  switch(
+    tolower(correctness),
+    guarantee_imap = 1L,
+    score_step = 2L,
+    saturating_step = 3L,
+    stop(
+      "Unsupported `correctness` input: ",
+      correctness,
+      "\n",
+      "Supported values are: 'guarantee_imap', 'score_step', or ",
+      "'saturating_step'.",
+      call. = FALSE
+    )
+  )
+}
+
+#' Set parameters that only exist in some Tetrad versions
+#'
+#' With Tetrad >= 8.0.0, sets `v8_params` and warns if any of `legacy_args`
+#' (arguments Tetrad >= 8.0.0 ignores) differs from its default. With older
+#' Tetrad versions, `v8_params` are not set (their `Params` fields may not
+#' exist), and a warning is given if any of `v8_args` differs from its default.
+#'
+#' @param self A `TetradSearch` object.
+#' @param fn Character. Name of the algorithm or test, used in warnings.
+#' @param v8_params Named list of `Params` field names and values to set with
+#'   Tetrad >= 8.0.0.
+#' @param v8_args,v8_defaults Named lists of the R arguments behind
+#'   `v8_params` and their defaults.
+#' @param legacy_args,legacy_defaults Named lists of R arguments ignored by
+#'   Tetrad >= 8.0.0 and their defaults.
+#' @return Invisibly, `NULL`.
+#' @keywords internal
+#' @noRd
+set_version_specific_params <- function(
+  self,
+  fn,
+  v8_params = list(),
+  v8_args = list(),
+  v8_defaults = list(),
+  legacy_args = list(),
+  legacy_defaults = list()
+) {
+  if (tetrad_v8_or_later()) {
+    warn_ignored_tetrad_args(
+      fn,
+      legacy_args,
+      legacy_defaults,
+      requires_v8 = FALSE
+    )
+    if (length(v8_params)) {
+      do.call(self$set_params, v8_params)
+    }
+  } else {
+    warn_ignored_tetrad_args(fn, v8_args, v8_defaults, requires_v8 = TRUE)
+  }
+  invisible(NULL)
+}
+
+#' Defaults of the Star-FCI arguments added for Tetrad 8.0.0
+#' @keywords internal
+#' @noRd
+.star_fci_v8_defaults <- list(
+  do_possible_dsep = TRUE,
+  max_possible_dsep_path_length = -1,
+  correctness = "guarantee_imap",
+  imap_alpha = 0.001
+)

@@ -16,7 +16,7 @@ test_that("sp_fci Tetrad algorithm run without error and return correct classes"
   )
 
   test_that("required works", {
-    skip(
+    skip_if_tetrad_before_8(
       "sp_fci Tetrad does not yet support required background knowledge correctly."
     )
     test_required_knowledge(
@@ -32,13 +32,16 @@ test_that("sp_fci Tetrad algorithm run without error and return correct classes"
     engine = "tetrad",
     score = "poisson_prior",
     test = "rank_independence",
-    alg_args = list(
-      max_disc_path_length = 5,
-      use_heuristic = FALSE,
-      complete_rule_set_used = FALSE,
-      guarantee_pag = TRUE,
-      exclude_selection_bias = TRUE,
-      verbose = FALSE
+    alg_args = c(
+      list(
+        max_disc_path_length = 5,
+        complete_rule_set_used = FALSE,
+        exclude_selection_bias = TRUE,
+        verbose = FALSE
+      ),
+      star_fci_version_args(
+        list(use_heuristic = FALSE, guarantee_pag = TRUE)
+      )
     )
   )
 

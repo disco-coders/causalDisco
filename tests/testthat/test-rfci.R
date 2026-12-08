@@ -14,7 +14,9 @@ test_that("rfci Tetrad algorithm run without error and return correct classes", 
   )
 
   test_that("required works", {
-    skip("rfci Tetrad runs forever with required. See #1950 in Tetrad.")
+    skip_if_tetrad_before_8(
+      "rfci Tetrad runs forever with required. See #1950 in Tetrad."
+    )
     test_required_knowledge(
       alg_fun = rfci,
       engine = "tetrad",

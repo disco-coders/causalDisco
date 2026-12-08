@@ -2,7 +2,7 @@ test_that("boss_fci Tetrad algorithm run without error and return correct classe
   skip_if_no_tetrad()
 
   test_that("grasp with raskutti uhler works correctly.", {
-    skip(
+    skip_if_tetrad_before_8(
       "grasp Tetrad with raskutti uhler doesn't respect tier knowledge. See #1954 in Tetrad."
     )
     test_tier_knowledge(

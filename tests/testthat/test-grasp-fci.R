@@ -16,7 +16,7 @@ test_that("grasp_fci Tetrad algorithm run without error and return correct class
   )
 
   test_that("required works", {
-    skip(
+    skip_if_tetrad_before_8(
       "grasp_fci Tetrad does not yet support required background knowledge correctly."
     )
     test_required_knowledge(
@@ -41,12 +41,12 @@ test_that("grasp_fci Tetrad algorithm run without error and return correct class
       raskutti_uhler = TRUE,
       use_data_order = FALSE,
       num_starts = 3,
-      guarantee_pag = TRUE,
       use_score = FALSE,
-      use_heuristic = TRUE,
-      exclude_selection_bias = TRUE,
-      seed = 1405
-    )
+      exclude_selection_bias = TRUE
+    ) |>
+      c(star_fci_version_args(
+        list(guarantee_pag = TRUE, use_heuristic = TRUE, seed = 1405)
+      ))
   )
 
   test_additional_test_or_score_args(
