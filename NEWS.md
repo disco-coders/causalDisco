@@ -10,9 +10,11 @@
   the [Tetrad 8.0.0 release
   notes](https://github.com/cmu-phil/tetrad/releases/tag/v8.0.0).
 
-- With Tetrad 8.0.0, `fci()`, `gfci()`, `grasp_fci()` and `sp_fci()` no longer
-  warn that required edges in the knowledge may be ignored, and `boss()` and
-  `boss_fci()` can be used with required edges, as these Tetrad bugs are fixed.
+- With Tetrad 8.0.0, `fci()` no longer warns that required edges in the
+  knowledge may be ignored, and `boss()` and `boss_fci()` can be used with
+  required edges, as these Tetrad bugs are fixed. `gfci()`, `grasp_fci()`,
+  `sp_fci()` and `boss_fci()` still warn, as they can drop required edges in all
+  Tetrad versions.
 
 - `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()` gain arguments added in
   Tetrad 8.0.0 (all ignored, with a warning if set, by older Tetrad versions),

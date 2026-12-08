@@ -117,6 +117,14 @@ and the `"fisher_z"` test's `shrinkage_mode` / `regularization_lambda` and
   Tetrad, `FALSE` in causalDisco), `applyR1` (`false` vs `TRUE` in `ccd`),
   `faskLeftRightRule` (2 vs 1), `colliderOrientationStyle` (1 = sepsets vs
   `"max_p"`). Switching to Tetrad's defaults would be a breaking change.
+- Tetrad bug, still present on `development`: the score-based FCI variants
+  (`gfci`, `grasp_fci`, `sp_fci`, `boss_fci`, all `StarFci` in 8.0.0) can drop
+  required edges. `StarFci.tryRemoveEdge()` and `saturatingRemoval()` remove an
+  edge whenever a separating set is found, without the `knowledge.isRequired()`
+  check `Fci` has. Repro: `tpc_example`, knowledge `child_x1 %-->% youth_x3`,
+  `gfci(test = "fisher_z", score = "sem_bic")`. causalDisco warns
+  (`R/alg-bugs.R`) and the "required works" tests are skipped; remove both once
+  fixed upstream.
 - In Tetrad 8.0.0, `boss_fci` uses all available processors regardless of
   `num_threads`.
 - `boss_fci` in Tetrad 7.6.10 reads `seed`, which causalDisco does not expose

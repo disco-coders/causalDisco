@@ -2967,12 +2967,12 @@ TetradSearch <- R6Class(
         NUM_STARTS = num_starts,
         GRASP_USE_SCORE = use_score,
         ALLOW_INTERNAL_RANDOMNESS = allow_internal_randomness,
-        OUTPUT_CPDAG = output_cpdag,
-        SEED = seed
+        OUTPUT_CPDAG = output_cpdag
       )
       set_version_specific_params(
         self,
         "`grasp()`",
+        legacy_params = list(SEED = seed),
         legacy_args = list(seed = seed),
         legacy_defaults = list(seed = -1)
       )
@@ -3227,15 +3227,17 @@ TetradSearch <- R6Class(
         MAX_DEGREE = max_degree,
         COMPLETE_RULE_SET_USED = complete_rule_set_used,
         MAX_DISCRIMINATING_PATH_LENGTH = max_disc_path_length,
-        GUARANTEE_PAG = guarantee_pag,
-        USE_MAX_P_HEURISTIC = use_heuristic,
-        START_FROM_COMPLETE_GRAPH = start_complete,
         NUM_THREADS = num_threads,
         EXCLUDE_SELECTION_BIAS = exclude_selection_bias
       )
       set_version_specific_params(
         self,
         "`gfci()`",
+        legacy_params = list(
+          GUARANTEE_PAG = guarantee_pag,
+          USE_MAX_P_HEURISTIC = use_heuristic,
+          START_FROM_COMPLETE_GRAPH = start_complete
+        ),
         v8_params = list(
           DO_POSSIBLE_DSEP = do_possible_dsep,
           MAX_POSSIBLE_SEP_PATH_LENGTH = max_possible_dsep_path_length,
@@ -3306,14 +3308,10 @@ TetradSearch <- R6Class(
       correctness_int <- fcit_correctness_int(correctness)
 
       self$set_params(
-        USE_BES = use_bes,
         MAX_DISCRIMINATING_PATH_LENGTH = max_disc_path_length,
         COMPLETE_RULE_SET_USED = complete_rule_set_used,
         DEPTH = depth,
-        GUARANTEE_PAG = guarantee_pag,
-        USE_MAX_P_HEURISTIC = use_heuristic,
         NUM_STARTS = num_starts,
-        NUM_THREADS = num_threads,
         EXCLUDE_SELECTION_BIAS = exclude_selection_bias
       )
       # Tetrad >= 8.0.0 runs BOSS-FCI as BFCI, which reads USE_BES_DEFAULT_TRUE
@@ -3321,6 +3319,12 @@ TetradSearch <- R6Class(
       set_version_specific_params(
         self,
         "`boss_fci()`",
+        legacy_params = list(
+          USE_BES = use_bes,
+          GUARANTEE_PAG = guarantee_pag,
+          USE_MAX_P_HEURISTIC = use_heuristic,
+          NUM_THREADS = num_threads
+        ),
         v8_params = list(
           USE_BES_DEFAULT_TRUE = use_bes,
           DO_POSSIBLE_DSEP = do_possible_dsep,
@@ -3401,7 +3405,6 @@ TetradSearch <- R6Class(
         )
       }
       self$set_params(
-        USE_BES = use_bes,
         USE_DATA_ORDER = use_data_order,
         NUM_STARTS = num_starts,
         FCIT_STARTS_WITH = start_with_int,
@@ -3414,6 +3417,7 @@ TetradSearch <- R6Class(
       set_version_specific_params(
         self,
         "the \"fcit\" algorithm",
+        legacy_params = list(USE_BES = use_bes),
         v8_params = list(
           USE_BES_DEFAULT_TRUE = use_bes,
           FCIT_CORRECTNESS = correctness_int,
@@ -3490,18 +3494,20 @@ TetradSearch <- R6Class(
         GRASP_USE_RASKUTTI_UHLER = raskutti_uhler,
         USE_DATA_ORDER = use_data_order,
         NUM_STARTS = num_starts,
-        GUARANTEE_PAG = guarantee_pag,
         DEPTH = depth,
         MAX_DISCRIMINATING_PATH_LENGTH = max_disc_path_length,
         COMPLETE_RULE_SET_USED = complete_rule_set_used,
         GRASP_USE_SCORE = use_score,
-        USE_MAX_P_HEURISTIC = use_heuristic,
-        EXCLUDE_SELECTION_BIAS = exclude_selection_bias,
-        SEED = seed
+        EXCLUDE_SELECTION_BIAS = exclude_selection_bias
       )
       set_version_specific_params(
         self,
         "`grasp_fci()`",
+        legacy_params = list(
+          GUARANTEE_PAG = guarantee_pag,
+          USE_MAX_P_HEURISTIC = use_heuristic,
+          SEED = seed
+        ),
         v8_params = list(
           DO_POSSIBLE_DSEP = do_possible_dsep,
           MAX_POSSIBLE_SEP_PATH_LENGTH = max_possible_dsep_path_length,
@@ -3565,13 +3571,15 @@ TetradSearch <- R6Class(
       self$set_params(
         MAX_DISCRIMINATING_PATH_LENGTH = max_disc_path_length,
         COMPLETE_RULE_SET_USED = complete_rule_set_used,
-        GUARANTEE_PAG = guarantee_pag,
-        USE_MAX_P_HEURISTIC = use_heuristic,
         EXCLUDE_SELECTION_BIAS = exclude_selection_bias
       )
       set_version_specific_params(
         self,
         "`sp_fci()`",
+        legacy_params = list(
+          GUARANTEE_PAG = guarantee_pag,
+          USE_MAX_P_HEURISTIC = use_heuristic
+        ),
         v8_params = list(
           DO_POSSIBLE_DSEP = do_possible_dsep,
           MAX_POSSIBLE_SEP_PATH_LENGTH = max_possible_dsep_path_length,
@@ -3665,9 +3673,15 @@ TetradSearch <- R6Class(
       self$set_params(
         ALPHA = alpha,
         DEPTH = depth,
-        FASK_DELTA = fask_delta,
         FASK_LEFT_RIGHT_RULE = left_right_rule,
         SKEW_EDGE_THRESHOLD = skew_edge_threshold
+      )
+      set_version_specific_params(
+        self,
+        "the \"fask\" algorithm",
+        legacy_params = list(FASK_DELTA = fask_delta),
+        legacy_args = list(fask_delta = fask_delta),
+        legacy_defaults = list(fask_delta = -0.3)
       )
 
       self$alg <- rJava::.jnew(
@@ -3792,6 +3806,8 @@ fcit_correctness_int <- function(correctness) {
 #'   Tetrad >= 8.0.0.
 #' @param v8_args,v8_defaults Named lists of the R arguments behind
 #'   `v8_params` and their defaults.
+#' @param legacy_params Named list of `Params` field names and values to set
+#'   only with Tetrad < 8.0.0 (parameters Tetrad >= 8.0.0 no longer reads).
 #' @param legacy_args,legacy_defaults Named lists of R arguments ignored by
 #'   Tetrad >= 8.0.0 and their defaults.
 #' @return Invisibly, `NULL`.
@@ -3803,6 +3819,7 @@ set_version_specific_params <- function(
   v8_params = list(),
   v8_args = list(),
   v8_defaults = list(),
+  legacy_params = list(),
   legacy_args = list(),
   legacy_defaults = list()
 ) {
@@ -3818,6 +3835,9 @@ set_version_specific_params <- function(
     }
   } else {
     warn_ignored_tetrad_args(fn, v8_args, v8_defaults, requires_v8 = TRUE)
+    if (length(legacy_params)) {
+      do.call(self$set_params, legacy_params)
+    }
   }
   invisible(NULL)
 }

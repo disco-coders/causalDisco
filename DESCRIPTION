@@ -60,4 +60,4 @@ Language: en-US
 LazyData: true
 Roxygen: list(markdown = TRUE)
 Config/Needs/website: quarto
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

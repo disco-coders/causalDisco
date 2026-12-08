@@ -84,7 +84,11 @@ test_that("disco() injects knowledge and validates method type (pc + fci)", {
         )
         next
       } else {
-        if (engine == "tetrad" && method_name == "pc") {
+        # Tetrad < 8.0.0 returns an invalid PDAG for pc and ignores required
+        # edges in fci (with a warning from causalDisco). Fixed in 8.0.0.
+        if (
+          engine == "tetrad" && method_name == "pc" && !tetrad_v8_or_later()
+        ) {
           expect_message(
             {
               res <- disco(num_data, method = m, knowledge = kn)
@@ -92,7 +96,9 @@ test_that("disco() injects knowledge and validates method type (pc + fci)", {
             "Cannot mutate graph to class 'PDAG'.",
             fixed = TRUE
           )
-        } else if (engine == "tetrad" && method_name == "fci") {
+        } else if (
+          engine == "tetrad" && method_name == "fci" && !tetrad_v8_or_later()
+        ) {
           expect_warning(
             {
               res <- disco(num_data, method = m, knowledge = kn)

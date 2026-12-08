@@ -608,7 +608,7 @@ test_that("algorithm setters only set parameters that the Tetrad wrapper uses", 
     vapply(arr, rJava::.jstrVal, "")
   }
 
-  purrr::walk(algs, \(alg) {
+  for (alg in algs) {
     ts <- TetradSearch$new()
     ts$set_test("fisher_z")
     ts$set_score("sem_bic")
@@ -624,7 +624,7 @@ test_that("algorithm setters only set parameters that the Tetrad wrapper uses", 
       character(0),
       info = paste0("Unused Tetrad parameters set by set_alg('", alg, "')")
     )
-  })
+  }
 })
 
 test_that("collider_orientation_style is validated", {

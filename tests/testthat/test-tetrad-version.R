@@ -175,11 +175,22 @@ test_that("arguments Tetrad never uses are deprecated", {
   lifecycle::expect_deprecated(
     ts$set_score("mag_degenerate_gaussian_bic", structure_prior = 1)
   )
+  # Muffle only the version warnings, so the deprecation warning gets through.
+  muffle_non_deprecation <- function(expr) {
+    withCallingHandlers(
+      expr,
+      warning = function(w) {
+        if (!inherits(w, "lifecycle_warning_deprecated")) {
+          invokeRestart("muffleWarning")
+        }
+      }
+    )
+  }
   lifecycle::expect_deprecated(
-    suppressWarnings(ts$set_test("rcit", seed = 1))
+    muffle_non_deprecation(ts$set_test("rcit", seed = 1))
   )
   lifecycle::expect_deprecated(
-    suppressWarnings(
+    muffle_non_deprecation(
       ts$set_test("basis_function_lrt", do_one_equation_only = TRUE)
     )
   )
