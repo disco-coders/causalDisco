@@ -3,8 +3,7 @@
 ## Tetrad 8.0.0
 
 - The default Tetrad version is now 8.0.0; run `install_tetrad()` to install it.
-  Results can differ from Tetrad 7.6.10, in particular for the FCI-family
-  algorithms (see the [Tetrad 8.0.0 release
+  Results can differ from Tetrad 7.6.10 (see the [Tetrad 8.0.0 release
   notes](https://github.com/cmu-phil/tetrad/releases/tag/v8.0.0)). To keep using
   Tetrad 7.6.10, set `options(causalDisco.tetrad.version = "7.6.10")` before
   loading causalDisco.
@@ -34,18 +33,19 @@
 - Arguments only one Tetrad version uses are ignored by the other, with a
   warning if set to a non-default value.
 
-- Tetrad 8.0.0 uses some arguments Tetrad 7.6.10 ignored: all arguments of the
-  `"rcit"` test (not just `alpha`), `num_categories_to_discretize` of the
-  `"conditional_gaussian"` score (7.6.10 always used 4), and
-  `singularity_lambda` and `do_one_equation_only` of the `"basis_function_bic"`
-  score.
+- Some arguments that Tetrad 7.6.10 ignored now take effect with Tetrad 8.0.0:
+  - `"rcit"` test: all arguments (7.6.10 used only `alpha`).
+  - `"conditional_gaussian"` score: `num_categories_to_discretize` (7.6.10
+    always used 4).
+  - `"basis_function_bic"` score: `singularity_lambda` and
+    `do_one_equation_only`.
 
 ## New features
 
 - New option `java.processors` (or environment variable `JAVA_PROCESSORS`)
   limits how many processors Tetrad uses. Options in `java.parameters` are now
   passed to Java instead of being ignored. Like `java.heap.size`, set them
-  before loading causalDisco; see `?causalDisco-package`.
+  before loading causalDisco; see `?causalDisco`.
 
 ## Bug fixes
 
