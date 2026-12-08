@@ -16,8 +16,7 @@ test_that("sp_fci Tetrad algorithm run without error and return correct classes"
   )
 
   test_that("required works", {
-    # Also broken in Tetrad 8.0.0: the Star-FCI extra edge removal step does
-    # not check for required edges. causalDisco warns about it.
+    # Also broken in Tetrad 8.0.0, see https://github.com/cmu-phil/tetrad/issues/1984
     skip("sp_fci Tetrad can drop required edges (all Tetrad versions).")
     test_required_knowledge(
       alg_fun = sp_fci,

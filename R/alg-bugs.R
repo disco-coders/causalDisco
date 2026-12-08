@@ -5,8 +5,7 @@
 )
 
 # All Tetrad versions: the score-based FCI variants (Star-FCI in Tetrad >=
-# 8.0.0) can drop required edges. In Tetrad 8.0.0, `StarFci`'s extra edge
-# removal step does not check for required edges.
+# 8.0.0) can drop required edges, see https://github.com/cmu-phil/tetrad/issues/1984.
 .tetrad_required_edge_bug_methods <- c(
   "gfci",
   "grasp_fci",
