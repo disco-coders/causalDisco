@@ -1,0 +1,117 @@
+# Tetrad 8.0.0: candidates to add
+
+Algorithms, tests, scores and parameters that are new in Tetrad 8.0.0 and might
+be worth wrapping in causalDisco. Nothing here is implemented yet. Anything
+added should only be offered when `tetrad_v8_or_later()` is `TRUE` (see
+`R/tetrad-version.R`), so causalDisco keeps working with Tetrad 7.6.10.
+
+"Knowledge" means the Tetrad wrapper implements `AcceptsKnowledge`.
+"Experimental" means Tetrad marks it `@Experimental`.
+
+See the [release notes](https://github.com/cmu-phil/tetrad/releases/tag/v8.0.0)
+(item numbers below refer to its "New features" list).
+
+## Algorithms
+
+### Good candidates
+
+- `BFCI` (`oracle/pag/Bfci`, score + test, knowledge, experimental). The
+  consolidated Star-FCI algorithm; `boss_fci()` already runs it in Tetrad 8
+  (`BossFci` is a stub delegating to `Bfci`). Could become `bfci()`, or
+  `boss_fci()` could switch to the `Bfci` class directly. Extra parameter:
+  `lvHeuristicOnly`. (Items 83, 85.)
+- `CD-NOD-BOSS` (`oracle/cpdag/CdnodBoss`, score + test, knowledge). CD-NOD for
+  nonstationary / heterogeneous data, using BOSS. Was already listed as
+  "Implement" in `tetrad-algs.md`. Needs a context/domain variable. (Item 37.)
+- `FLOP` (`oracle/cpdag/Flop`, no knowledge). BOSS-like permutation search with
+  ILS restarts. (Item 54.)
+- `LiNGAM` and `LiNG-D` (`continuous/dag/Lingam`, `LingD`, no knowledge). The
+  new names for ICA-LiNGAM and ICA-LiNG-D; `IcaLingam` and `IcaLingD` are now
+  stubs that delegate to them. If those are ever exposed, use the new classes on
+  Tetrad 8. (Item 88.)
+
+### Maybe later (experimental or niche)
+
+- `FCIT-ZM`, `FCIT-SL` (`oracle/pag/FcitZm`, `FcitSl`, score + test, knowledge,
+  experimental). FCIT variants. FCIT itself is not exposed yet (`set_fcit_alg()`
+  exists but is undocumented). (Item 30.)
+- `GMAS` (`oracle/pag/Gmas`, score, knowledge, experimental). Successor of
+  LV-BOSS. (Item 72.)
+- `BOSS-CCD` (`oracle/pag/BossCcd`, score + test, knowledge, experimental).
+  Cyclic discovery; output is a cyclic PAG, like `ccd`. (Item 52.)
+- `BOSS-TopK` (`oracle/cpdag/BossTopK`, score, knowledge, experimental). (Item
+  36.)
+- `PC-AR` (`oracle/cpdag/PcAr`, test, knowledge, experimental). (Item 36.)
+- `CPW` / Cyclic Pairwise (`oracle/pag/Cpw`, test, no knowledge, experimental).
+- `ICD` (`oracle/pag/Icd`, test, knowledge). Not registered in the Tetrad
+  interface; release notes say its possible-collider rule needed fixes. (Items
+  33, bug fix 109.)
+
+### Probably not (need different inputs or outputs)
+
+- `ION` (`multi/Ion`), `FASK-Pool` (`multi/FaskPool`), IMaGES-FGES
+  (`multi/ImagesFges`): take several datasets. Could be interesting for multiple
+  imputation, but `disco()` takes one dataset. (Items 46, 78, 89.)
+- `RLCD` (`other/Rlcd`), `Trek-MIMIC` (`oracle/cpdag/TrekMimic`): search for
+  structure over latent variables, so the output contains latent nodes. (Items
+  21, 79, 80.)
+
+## Independence tests
+
+- `FfCi` / `FfCiContinuous` - FFCI, random Fourier feature nonlinear test, also
+  for mixed data. Tetrad's default "general" continuous test. (Items 3, 5.)
+- `Gcm` - Generalized Covariance Measure. (Item 16.)
+- `BasisExpandedGcm` - BE-GCM. (Item 49.)
+- `TRffLrTest` - TRFF, robust nonlinear test. (Items 14, 69.)
+- `StratifiedRank` - rank test pooled over regimes. (Item 81.)
+- `Cord` - documented in the manual (bug fix 68).
+- `ClKciPython`, `ClRcitPython`, `ClFisherZPython` - call causal-learn through
+  Python. Probably not: need a Python environment.
+
+## Scores
+
+- `FfMl` / `FfMlContinuous` - FFML, nonlinear marginal likelihood score, also
+  for mixed data. Tetrad's default "general" continuous score. (Items 4, 5.)
+- `KernelMarginalLikelihoodScore` - KML, slower full-Gram version of FFML.
+  (Items 4, 39.)
+- `TRffBicScore` - TRFF BIC. (Item 15.)
+- `KcvBicScore`, `RffBicScore` - general BIC scores for additive-noise DAG
+  search (not for FGES/CPDAG output). (Item 6.)
+- `BgeScore`, `DegenerateGaussianBgeScore`, `BasisFunctionBgeScore` - BGe
+  scores. (Item 55.)
+- `HeavyTailSemBicScore`, `HuangMarginalLikelihoodScore`,
+  `BasisFunctionBicScoreTabular`.
+
+## New parameters for already wrapped methods
+
+Not added yet (the Star-FCI ones were: `correctness`, `imap_alpha`,
+`do_possible_dsep`, `max_possible_dsep_path_length`).
+
+- `missingDataPolicy` (and `missingEssMode`, `missingEm*`) on almost every test
+  and score: how missing values are handled ("default", "fail", "listwise",
+  "testwise", "em", "pairwise", "mi"). Default "default" keeps the old
+  behaviour. Might be worth exposing once, at the `disco()` / engine level,
+  rather than per test. (Items 25, 93.)
+- `adaptiveBasisSelection` (basis-function tests and scores),
+  `basisRankTransform` (`basis_function_bic` score).
+- `effectiveSampleSize` (`basis_function_lrt`, `conditional_gaussian` test and
+  score).
+- `scoreTestCalibratedPValues` (`sem_bic` test). (Item 66.)
+- FCIT: `rbRadius`, `recursiveDepth`, `testTimeout`, `graspUseRaskuttiUhler`.
+- `cfci`, `ccd` (not exposed): `guaranteePag`, `fdrQ`, `stableFas`, equivalence
+  removal options.
+- `logFinalOrientations` (Star-FCI, FCIT): logging only.
+
+## Things noticed but not changed
+
+- Tetrad 8.0.0 changed some defaults, but causalDisco passes its own defaults
+  explicitly, so results do not change: `excludeSelectionBias` (now `true` in
+  Tetrad, `FALSE` in causalDisco), `applyR1` (`false` vs `TRUE` in `ccd`),
+  `faskLeftRightRule` (2 vs 1), `colliderOrientationStyle` (1 = sepsets vs
+  `"max_p"`). Switching to Tetrad's defaults would be a breaking change.
+- The `seed` argument of the `"rcit"` test is not used by Tetrad (neither
+  version): the wrapper never passes it on.
+- `do_one_equation_only` of the `"basis_function_lrt"` test is not used by
+  Tetrad (neither version).
+- In Tetrad 8.0.0, `grasp_fci` no longer sets a seed, and `boss_fci` uses all
+  available processors regardless of `num_threads`.

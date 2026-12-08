@@ -1,5 +1,49 @@
 # causalDisco (development version)
 
+## Tetrad 8.0.0
+
+- The default Tetrad version is now 8.0.0. Run `install_tetrad()` to install it.
+  Tetrad 7.6.10 is still supported: to keep using it, set
+  `options(causalDisco.tetrad.version = "7.6.10")` before loading causalDisco.
+  Tetrad 8.0.0 fixes many bugs and changes some algorithms, so results can
+  differ from Tetrad 7.6.10, in particular for the FCI-family algorithms. See
+  the [Tetrad 8.0.0 release
+  notes](https://github.com/cmu-phil/tetrad/releases/tag/v8.0.0).
+
+- With Tetrad 8.0.0, `fci()`, `gfci()`, `grasp_fci()` and `sp_fci()` no longer
+  warn that required edges in the knowledge may be ignored, and `boss()` and
+  `boss_fci()` can be used with required edges, as these Tetrad bugs are fixed.
+
+- `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()` gain arguments added in
+  Tetrad 8.0.0 (all ignored, with a warning if set, by older Tetrad versions),
+  defaulting to Tetrad's defaults:
+  - `correctness`, which chooses how edge removals are checked:
+    `"guarantee_imap"` (default), `"score_step"` or `"saturating_step"`.
+  - `imap_alpha`, the significance level of the I-map check.
+  - `do_possible_dsep` and `max_possible_dsep_path_length`, controlling the
+    possible d-sep search.
+
+- Tetrad 8.0.0 no longer uses some arguments, so they are ignored, with a
+  warning if set to a non-default value: `guarantee_pag` and `use_heuristic` in
+  `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()`; `num_threads` in
+  `boss_fci()` (Tetrad uses all processors); `start_complete` in `gfci()`;
+  `seed` in `grasp_fci()`; and `singularity_lambda` in the
+  `"basis_function_lrt"` test. They still work with Tetrad 7.6.10.
+
+- In Tetrad 8.0.0, `boss_fci()` runs Tetrad's BFCI algorithm, which Tetrad marks
+  as experimental.
+
+- The `"rcit"` test works with Tetrad 8.0.0, which also uses its arguments
+  (Tetrad 7.6.10 only used `alpha`). `rcit_approx` now takes the approximations
+  Tetrad supports, `"gamma"` (new default), `"saddlepoint"`, `"davies_imhof"`
+  and `"permutation"`, and `num_fourier_feat_xy` defaults to Tetrad's default of 10.
+
+## Lifecycle changes
+
+- For the `"rcit"` test, `rcit_approx = "lpb4"`, `"hbe"` and `"chi_square"` and
+  the `num_feat` and `center_features` arguments are deprecated, as Tetrad never
+  used them.
+
 # causalDisco 1.3.0
 
 ## New features
