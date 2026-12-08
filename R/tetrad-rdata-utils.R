@@ -108,6 +108,10 @@ rdata_to_tetrad <- function(df, int_cols_as_cont = TRUE) {
       # Convert factor levels to integer codes (1-based in R, 0-based in Java)
       int_col <- as.integer(col)
       int_col <- int_col - 1L # Convert to 0-based
+      # Tetrad codes a missing discrete value as -99
+      # (DiscreteVariable.MISSING_VALUE). R's NA_integer_ arrives in Java as
+      # Integer.MIN_VALUE, which Tetrad rejects.
+      int_col[is.na(int_col)] <- -99L
       cont_data[[j]] <- rJava::.jnull("[D") # null double[] for continuous
       disc_data[[j]] <- rJava::.jarray(as.integer(int_col), dispatch = TRUE)
     } else {
@@ -142,7 +146,8 @@ rdata_to_tetrad <- function(df, int_cols_as_cont = TRUE) {
 #'
 #' @details
 #' Continuous variables become `double`, discrete variables become `integer`.
-#' Missing values (`null`, `Double.NaN`, or `Integer.MIN_VALUE`) are converted
+#' Missing values (`null`, `Double.NaN`, `Integer.MIN_VALUE`, or Tetrad's
+#' discrete missing code `-99`) are converted
 #' to the corresponding typed `NA`. Unknown variable kinds fall back to
 #' character with `NA_character_` for missing entries.
 #'
@@ -260,7 +265,11 @@ tetrad_data_to_rdata <- function(data) {
 
       miss_double <- is_double && isTRUE(is.nan(dbl_val))
       miss_integer <- is_integer &&
-        isTRUE(is.na(int_val) || int_val == .Machine$integer.min)
+        isTRUE(
+          is.na(int_val) ||
+            int_val == .Machine$integer.min ||
+            int_val == -99L
+        )
       is_missing <- isTRUE(is_null || miss_double || miss_integer)
 
       if (is_missing) {

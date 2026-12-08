@@ -26,12 +26,10 @@ To change them later, restart R.
 Maximum memory Java may use, e.g. \code{options(java.heap.size = "8g")}.
 Default \code{"2g"}. In interactive sessions you are asked if neither is set.
 \item \code{java.processors} (or the \code{JAVA_PROCESSORS} environment variable) -
-Number of processors Java reports to Tetrad, e.g.
-\code{options(java.processors = 2)}. Tetrad sizes its thread pools from this,
-and some algorithms always use all of them (e.g. \code{\link[=boss_fci]{boss_fci()}} with
-Tetrad >= 8.0.0, which ignores \code{num_threads}). Set it to limit how many
-cores Tetrad uses, for example on a shared machine or when running
-searches in parallel. By default, Java uses all processors.
+Number of processors Java reports to Tetrad, which sizes its thread pools
+from it, e.g. \code{options(java.processors = 2)}. Use it to limit the cores
+Tetrad uses, e.g. for \code{\link[=boss_fci]{boss_fci()}}, which with Tetrad >= 8.0.0 always
+uses all of them. By default, Java uses all processors.
 \item \code{java.parameters} - Other options passed to Java when it starts,
 as in rJava, e.g. \code{options(java.parameters = "-Xss4m")}.
 }

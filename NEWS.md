@@ -2,90 +2,74 @@
 
 ## Tetrad 8.0.0
 
-- The default Tetrad version is now 8.0.0. Run `install_tetrad()` to install it.
-  Tetrad 7.6.10 is still supported: to keep using it, set
-  `options(causalDisco.tetrad.version = "7.6.10")` before loading causalDisco.
-  Tetrad 8.0.0 fixes many bugs and changes some algorithms, so results can
-  differ from Tetrad 7.6.10, in particular for the FCI-family algorithms. See
-  the [Tetrad 8.0.0 release
-  notes](https://github.com/cmu-phil/tetrad/releases/tag/v8.0.0).
+- The default Tetrad version is now 8.0.0; run `install_tetrad()` to install it.
+  Results can differ from Tetrad 7.6.10, in particular for the FCI-family
+  algorithms (see the [Tetrad 8.0.0 release
+  notes](https://github.com/cmu-phil/tetrad/releases/tag/v8.0.0)). To keep using
+  Tetrad 7.6.10, set `options(causalDisco.tetrad.version = "7.6.10")` before
+  loading causalDisco.
 
-- With Tetrad 8.0.0, `fci()` no longer warns that required edges in the
-  knowledge may be ignored, and `boss()` and `boss_fci()` can be used with
-  required edges, as these Tetrad bugs are fixed. `gfci()`, `grasp_fci()`,
-  `sp_fci()` and `boss_fci()` still warn, as they can drop required edges in all
-  Tetrad versions.
+- Tetrad 8.0.0 fixes bugs with required edges in the knowledge: `fci()` no
+  longer warns about them, and `boss()` and `boss_fci()` now accept them.
+  `gfci()`, `grasp_fci()`, `sp_fci()` and `boss_fci()` still warn that they can
+  drop required edges.
 
-- `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()` gain arguments added in
-  Tetrad 8.0.0 (all ignored, with a warning if set, by older Tetrad versions),
-  defaulting to Tetrad's defaults:
-  - `correctness`, which chooses how edge removals are checked:
-    `"guarantee_imap"` (default), `"score_step"` or `"saturating_step"`.
-  - `imap_alpha`, the significance level of the I-map check.
-  - `do_possible_dsep` and `max_possible_dsep_path_length`, controlling the
-    possible d-sep search.
+- `boss_fci()` runs Tetrad's BFCI algorithm, which Tetrad marks as experimental.
 
-- Tetrad 8.0.0 no longer uses some arguments, so they are ignored, with a
-  warning if set to a non-default value: `guarantee_pag` and `use_heuristic` in
+- New arguments, defaulting to Tetrad's defaults:
+  - `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()`: `correctness` and
+    `imap_alpha` (how edge removals are checked), and `do_possible_dsep` and
+    `max_possible_dsep_path_length`.
+  - `pc()`: `order_refinement` and `refinement_alpha`, to refine the result with
+    a permutation search.
+  - `boss()`: `use_ils_restarts`.
+  - `"conditional_gaussian"` score: `min_sample_size_per_cell`.
+
+- Arguments Tetrad 8.0.0 no longer uses: `guarantee_pag` and `use_heuristic` in
   `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()`; `num_threads` in
-  `boss_fci()` (Tetrad uses all processors available to Java, see below);
-  `start_complete` in `gfci()`; `seed` in `grasp()` and `grasp_fci()`; `gamma`
-  in the `"rank_bic"` score; and `singularity_lambda` in the
-  `"basis_function_lrt"` test. They still work with Tetrad 7.6.10.
+  `boss_fci()` (see `java.processors` below); `start_complete` in `gfci()`;
+  `seed` in `grasp()` and `grasp_fci()`; `gamma` in the `"rank_bic"` score; and
+  `singularity_lambda` in the `"basis_function_lrt"` test.
 
-- New option `java.processors` (or environment variable `JAVA_PROCESSORS`) sets
-  how many processors Java reports to Tetrad, which sizes its thread pools from
-  it. Use it to limit the cores Tetrad uses, e.g. for `boss_fci()`, which in
-  Tetrad 8.0.0 always uses all of them. Like `java.heap.size`, set it before
-  loading causalDisco. Options in `java.parameters` are now also passed to Java
-  instead of being ignored. See `?causalDisco-package`.
+- Arguments only one Tetrad version uses are ignored by the other, with a
+  warning if set to a non-default value.
 
-- Other arguments added in Tetrad 8.0.0 (ignored, with a warning if set, by
-  older Tetrad versions):
-  - `pc()` gains `order_refinement` and `refinement_alpha`, to refine the PC
-    result with a permutation search.
-  - `boss()` gains `use_ils_restarts`.
-  - The `"conditional_gaussian"` score gains `min_sample_size_per_cell`. Its
-    `num_categories_to_discretize` now works; Tetrad 7.6.10 ignored it and used 4.
-  - The `"basis_function_bic"` score's `singularity_lambda` and
-    `do_one_equation_only` now work; Tetrad 7.6.10 ignored them.
+- Tetrad 8.0.0 uses some arguments Tetrad 7.6.10 ignored: all arguments of the
+  `"rcit"` test (not just `alpha`), `num_categories_to_discretize` of the
+  `"conditional_gaussian"` score (7.6.10 always used 4), and
+  `singularity_lambda` and `do_one_equation_only` of the `"basis_function_bic"`
+  score.
+
+## New features
+
+- New option `java.processors` (or environment variable `JAVA_PROCESSORS`)
+  limits how many processors Tetrad uses. Options in `java.parameters` are now
+  passed to Java instead of being ignored. Like `java.heap.size`, set them
+  before loading causalDisco; see `?causalDisco-package`.
 
 ## Bug fixes
 
-- `penalty_discount` of the `"gic"` score was passed to the wrong Tetrad
-  parameter and had no effect: Tetrad always used 2. It now works, and its
-  default changes from 1 to 2, so results with the default are unchanged.
+- Tetrad algorithms no longer fail with
+  `Value must be a positive integer: -2147483648` when a factor column contains
+  `NA` (#70). Missing factor values are now passed to Tetrad as missing.
 
-- The `"fisher_z"` test gains `shrinkage_mode` (`"none"`, `"ridge"` or
-  `"ledoit_wolf"`) and `regularization_lambda`, the regularization Tetrad
-  actually uses. Its `singularity_lambda` never had an effect and is removed
-  (see below).
+- `penalty_discount` of the `"gic"` score had no effect: Tetrad always used 2.
+  It now works, and its default changes from 1 to 2, so results with the default
+  are unchanged.
 
-- The `"kci"` test gains `epsilon`. Its `threshold` never had an effect and is
-  removed (see below).
-
-- With Tetrad 8.0.0, `jitter` of the `"basis_function_sem_bic"` score is passed
-  to the parameter Tetrad 8.0.0 reads.
-
-- In Tetrad 8.0.0, `boss_fci()` runs Tetrad's BFCI algorithm, which Tetrad marks
-  as experimental.
-
-- The `"rcit"` test works with Tetrad 8.0.0, which also uses its arguments
-  (Tetrad 7.6.10 only used `alpha`). `rcit_approx` now takes the approximations
-  Tetrad supports, `"gamma"` (new default), `"saddlepoint"`, `"davies_imhof"`
-  and `"permutation"`, and `num_fourier_feat_xy` defaults to Tetrad's default of 10.
-
-- Removed Tetrad test and score arguments that Tetrad ignored, so setting them
-  had no effect:
-  - `"fisher_z"` test: `singularity_lambda` (use `shrinkage_mode = "ridge"` and
-    `regularization_lambda`)
-  - `"kci"` test: `threshold`
-  - `"gin"` test: `seed`
-  - `"rcit"` test: `num_feat`, `center_features`, `seed`, and the `rcit_approx`
-    values `"lpb4"`, `"hbe"` and `"chi_square"`
-  - `"basis_function_lrt"` test: `do_one_equation_only`
+- Removed Tetrad test and score arguments that had no effect, and added the ones
+  Tetrad actually uses:
+  - `"fisher_z"` test: `singularity_lambda` is replaced by `shrinkage_mode`
+    (`"none"`, `"ridge"` or `"ledoit_wolf"`) and `regularization_lambda`.
+  - `"kci"` test: `threshold` is replaced by `epsilon`.
+  - `"rcit"` test: `num_feat`, `center_features` and `seed` are removed.
+    `rcit_approx` now takes `"gamma"` (new default), `"saddlepoint"`,
+    `"davies_imhof"` or `"permutation"`, and `num_fourier_feat_xy` defaults to
+    Tetrad's 10.
+  - `"gin"` test: `seed` is removed.
+  - `"basis_function_lrt"` test: `do_one_equation_only` is removed.
   - `"degenerate_gaussian"` and `"mag_degenerate_gaussian_bic"` scores:
-    `structure_prior`
+    `structure_prior` is removed.
 
 # causalDisco 1.3.0
 

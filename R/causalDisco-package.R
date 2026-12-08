@@ -13,12 +13,10 @@
 #'   Maximum memory Java may use, e.g. `options(java.heap.size = "8g")`.
 #'   Default `"2g"`. In interactive sessions you are asked if neither is set.
 #' - `java.processors` (or the `JAVA_PROCESSORS` environment variable) -
-#'   Number of processors Java reports to Tetrad, e.g.
-#'   `options(java.processors = 2)`. Tetrad sizes its thread pools from this,
-#'   and some algorithms always use all of them (e.g. [boss_fci()] with
-#'   Tetrad >= 8.0.0, which ignores `num_threads`). Set it to limit how many
-#'   cores Tetrad uses, for example on a shared machine or when running
-#'   searches in parallel. By default, Java uses all processors.
+#'   Number of processors Java reports to Tetrad, which sizes its thread pools
+#'   from it, e.g. `options(java.processors = 2)`. Use it to limit the cores
+#'   Tetrad uses, e.g. for [boss_fci()], which with Tetrad >= 8.0.0 always
+#'   uses all of them. By default, Java uses all processors.
 #' - `java.parameters` - Other options passed to Java when it starts,
 #'   as in rJava, e.g. `options(java.parameters = "-Xss4m")`.
 #'
