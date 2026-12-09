@@ -62,11 +62,23 @@ file.exists <- NULL
 
   # Check Tetrad installation
   tetrad_status <- verify_tetrad()
-  tetrad_version <- ifelse(
-    tetrad_status$installed,
-    tetrad_status$version,
-    "not installed"
-  )
+  tetrad_line <- if (!tetrad_status$installed) {
+    "  Tetrad version: not installed\n"
+  } else if (!is.null(getOption("causalDisco.tetrad_jar"))) {
+    paste0("  Tetrad JAR: ", tetrad_status$jar, "\n")
+  } else {
+    paste0("  Tetrad version: ", tetrad_status$version, "\n")
+  }
+  search_note <- NULL
+  if (
+    tetrad_status$installed &&
+      tetrad_jar_was_searched(tetrad_status$jar, tetrad_status$version)
+  ) {
+    # Shown in the startup message, so that it can be suppressed with
+    # `suppressPackageStartupMessages()`, instead of by `init_java()`.
+    search_note <- tetrad_jar_search_note(tetrad_status$jar)
+    tetrad_jar_state$search_note_shown <- TRUE
+  }
 
   processors <- tryCatch(
     default_java_processors(),
@@ -102,10 +114,11 @@ file.exists <- NULL
     "  Java heap size requested: ",
     round(heap_gb, 2),
     " GB\n",
-    "  Tetrad version: ",
-    tetrad_version,
-    "\n"
+    tetrad_line
   )
+  if (!is.null(search_note)) {
+    msg <- paste0(msg, "  NOTE: ", gsub("\n", "\n  ", search_note), "\n")
+  }
 
   if (java_initialized) {
     if (abs(current_heap_size - heap_gb) > 0.1) {

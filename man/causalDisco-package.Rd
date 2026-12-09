@@ -16,6 +16,25 @@ If you want to use algorithms from the Java library Tetrad, a Java JDK (>= 21) i
 The Tetrad \code{.jar} file can be downloaded using \code{\link[=install_tetrad]{install_tetrad()}}.
 }
 
+\section{Tetrad options}{
+
+Like the Java options below, set these before loading causalDisco.
+\itemize{
+\item \code{causalDisco.tetrad.version} - The Tetrad version to use. \code{\link[=install_tetrad]{install_tetrad()}}
+installs it, and causalDisco loads \verb{tetrad-gui-<version>-launch.jar} from
+the cache directory.
+\item \code{causalDisco.tetrad_cache} - Directory to install Tetrad in and load it
+from, instead of the default cache directory, e.g.
+\code{options(causalDisco.tetrad_cache = "~/tetrad")}.
+\item \code{causalDisco.tetrad_jar} - Path of a Tetrad JAR to load, e.g. one you
+downloaded or built yourself:
+\code{options(causalDisco.tetrad_jar = "~/tetrad/tetrad-gui-8.0.0-launch.jar")}.
+It is used as given, and takes precedence over the cache directory.
+causalDisco checks which Tetrad features are available in the loaded JAR,
+so \code{causalDisco.tetrad.version} need not match it.
+}
+}
+
 \section{Java options}{
 
 causalDisco starts Java when it is loaded, so these must be set \emph{before}

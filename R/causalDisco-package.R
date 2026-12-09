@@ -4,6 +4,22 @@
 #' If you want to use algorithms from the Java library Tetrad, a Java JDK (>= 21) is required.
 #' The Tetrad `.jar` file can be downloaded using [install_tetrad()].
 #'
+#' @section Tetrad options:
+#' Like the Java options below, set these before loading causalDisco.
+#'
+#' - `causalDisco.tetrad.version` - The Tetrad version to use. [install_tetrad()]
+#'   installs it, and causalDisco loads `tetrad-gui-<version>-launch.jar` from
+#'   the cache directory.
+#' - `causalDisco.tetrad_cache` - Directory to install Tetrad in and load it
+#'   from, instead of the default cache directory, e.g.
+#'   `options(causalDisco.tetrad_cache = "~/tetrad")`.
+#' - `causalDisco.tetrad_jar` - Path of a Tetrad JAR to load, e.g. one you
+#'   downloaded or built yourself:
+#'   `options(causalDisco.tetrad_jar = "~/tetrad/tetrad-gui-8.0.0-launch.jar")`.
+#'   It is used as given, and takes precedence over the cache directory.
+#'   causalDisco checks which Tetrad features are available in the loaded JAR,
+#'   so `causalDisco.tetrad.version` need not match it.
+#'
 #' @section Java options:
 #' causalDisco starts Java when it is loaded, so these must be set *before*
 #' loading the package, e.g. at the top of your script or in your `.Rprofile`.

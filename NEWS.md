@@ -60,6 +60,17 @@
   passed to Java instead of being ignored. Like `java.heap.size`, set them
   before loading causalDisco; see `?causalDisco`.
 
+- New option `causalDisco.tetrad_jar` gives the path of a Tetrad JAR to load,
+  e.g. one you downloaded or built yourself. It takes precedence over the cache
+  directory. See `?causalDisco`.
+
+- Finding a Tetrad JAR not named `tetrad-gui-<version>-launch.jar` by searching
+  the cache directory for `tetrad*.jar` is deprecated; set
+  `causalDisco.tetrad_jar` instead. The startup message, `verify_tetrad()` and
+  `init_java()` say so when this search is used.
+
+- `verify_tetrad()` also returns `jar`, the path of the Tetrad JAR found.
+
 ## Bug fixes
 
 - Tetrad algorithms no longer fail with

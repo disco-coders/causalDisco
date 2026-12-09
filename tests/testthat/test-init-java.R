@@ -18,7 +18,7 @@ test_that("init_java errors when no Tetrad JARs are found", {
 
     expect_error(
       init_java(heap = "2g"),
-      "No Tetrad JAR found",
+      "Tetrad not installed",
       fixed = TRUE
     )
   })
@@ -41,7 +41,10 @@ test_that("init_java loads only the JAR for the configured version", {
     init_java(heap = "2g")
     expect_identical(
       .j_state$class_path,
-      file.path(td, "tetrad-gui-8.0.0-launch.jar")
+      normalizePath(
+        file.path(td, "tetrad-gui-8.0.0-launch.jar"),
+        winslash = "/"
+      )
     )
   })
 })
@@ -61,5 +64,56 @@ test_that("init_java errors on several JARs when none matches the version", {
 
   with_mock_rjava({
     expect_error(init_java(heap = "2g"), "Found several Tetrad JARs")
+  })
+})
+
+test_that("init_java loads the JAR in causalDisco.tetrad_jar", {
+  skip_if_not_installed("rJava")
+  td <- withr::local_tempdir()
+  jar <- file.path(td, "my-tetrad.jar")
+  file.create(jar)
+  file.create(file.path(td, "tetrad-gui-8.0.0-launch.jar"))
+
+  withr::local_options(
+    causalDisco.tetrad_cache = td,
+    causalDisco.tetrad_jar = jar,
+    causalDisco.tetrad.version = "8.0.0"
+  )
+
+  with_mock_rjava({
+    expect_no_message(init_java(heap = "2g"))
+    expect_identical(.j_state$class_path, normalizePath(jar, winslash = "/"))
+  })
+})
+
+test_that("init_java errors when causalDisco.tetrad_jar does not exist", {
+  skip_if_not_installed("rJava")
+  missing <- file.path(withr::local_tempdir(), "missing.jar")
+  withr::local_options(causalDisco.tetrad_jar = missing)
+
+  with_mock_rjava({
+    expect_error(init_java(heap = "2g"), "which is not a file", fixed = TRUE)
+  })
+})
+
+test_that("init_java notes a JAR found by the tetrad*.jar search, once", {
+  skip_if_not_installed("rJava")
+  td <- withr::local_tempdir()
+  jar <- file.path(td, "tetrad-dev.jar")
+  file.create(jar)
+  withr::local_options(
+    causalDisco.tetrad_cache = td,
+    causalDisco.tetrad.version = "8.0.0"
+  )
+  local_reset_tetrad_jar_state()
+
+  with_mock_rjava({
+    expect_message(
+      init_java(heap = "2g"),
+      "options(causalDisco.tetrad_jar = ",
+      fixed = TRUE
+    )
+    expect_identical(.j_state$class_path, normalizePath(jar, winslash = "/"))
+    expect_no_message(init_java(heap = "2g"))
   })
 })

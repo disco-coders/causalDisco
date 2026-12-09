@@ -100,7 +100,7 @@ ask_heap_size <- function() {
 #' @title Initialize Java Virtual Machine for causalDisco
 #' @description
 #' Initializes the JVM and sets heap size and classpath based on the
-#' Tetrad JAR installed via `install_tetrad()`. If the JVM is already initialized,
+#' Tetrad JAR (see `locate_tetrad_jar()`). If the JVM is already initialized,
 #' adds the JAR to the classpath if needed.
 #' Any JVM options in `getOption("java.parameters")` are passed on as well,
 #' before the heap and processor options, so those two take precedence.
@@ -119,15 +119,13 @@ init_java <- function(
   )
 
   version <- getOption("causalDisco.tetrad.version")
-  dir <- get_tetrad_dir(version)
-  jar <- find_tetrad_jar(dir, version)
-  if (length(jar) > 1L) {
-    # Putting several Tetrad JARs on the classpath makes the loaded classes
-    # depend on file order.
-    stop(ambiguous_tetrad_jar_msg(dir, version), call. = FALSE)
+  located <- locate_tetrad_jar(get_tetrad_dir(version), version)
+  if (!is.null(located$problem)) {
+    stop(located$problem, call. = FALSE)
   }
-  if (!length(jar)) {
-    stop("No Tetrad JAR found for version ", version)
+  jar <- located$jar
+  if (tetrad_jar_was_searched(jar, version)) {
+    inform_tetrad_jar_search(jar)
   }
 
   if (rJava::.jniInitialized) {
