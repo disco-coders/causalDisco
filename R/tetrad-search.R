@@ -3633,8 +3633,7 @@ TetradSearch <- R6Class(
         FCIT_STARTS_WITH = start_with_int,
         COMPLETE_RULE_SET_USED = complete_rule_set_used,
         DEPTH = depth,
-        EXCLUDE_SELECTION_BIAS = exclude_selection_bias,
-        MAX_DISCRIMINATING_PATH_LENGTH = max_disc_path_length
+        EXCLUDE_SELECTION_BIAS = exclude_selection_bias
       )
       # Tetrad >= 8.0.0 reads USE_BES_DEFAULT_TRUE instead of USE_BES.
       set_version_specific_params(
@@ -3643,6 +3642,7 @@ TetradSearch <- R6Class(
         legacy_params = list(USE_BES = use_bes),
         v8_params = list(
           USE_BES_DEFAULT_TRUE = use_bes,
+          MAX_DISCRIMINATING_PATH_LENGTH = max_disc_path_length,
           FCIT_CORRECTNESS = correctness_int,
           IMAP_ALPHA = imap_alpha
         ),

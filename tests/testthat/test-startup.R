@@ -248,7 +248,11 @@ test_that("default_java_processors rejects invalid values", {
   withr::local_envvar(JAVA_PROCESSORS = NA)
   for (bad in list("two", 0, 1.5, c(1, 2), -1)) {
     withr::with_options(list(java.processors = bad), {
-      expect_error(default_java_processors(), "single integer >= 1")
+      expect_error(
+        default_java_processors(),
+        "java.processors (or JAVA_PROCESSORS)",
+        fixed = TRUE
+      )
     })
   }
 })

@@ -34,22 +34,18 @@ default_java_processors <- function() {
     "java.processors",
     Sys.getenv("JAVA_PROCESSORS", unset = NA)
   )
-  if (is.null(processors) || is.na(processors) || !nzchar(processors)) {
+  if (
+    is.null(processors) ||
+      (length(processors) == 1L && (is.na(processors) || !nzchar(processors)))
+  ) {
     return(NULL)
   }
   processors <- suppressWarnings(as.numeric(processors))
-  if (
-    length(processors) != 1L ||
-      is.na(processors) ||
-      processors < 1 ||
-      processors != round(processors)
-  ) {
-    stop(
-      "`java.processors` (or `JAVA_PROCESSORS`) must be a single integer ",
-      ">= 1.",
-      call. = FALSE
-    )
-  }
+  checkmate::assert_int(
+    processors,
+    lower = 1,
+    .var.name = "java.processors (or JAVA_PROCESSORS)"
+  )
   as.integer(processors)
 }
 

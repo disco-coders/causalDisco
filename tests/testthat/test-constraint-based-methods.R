@@ -103,7 +103,7 @@ test_that("disco() injects knowledge and validates method type (pc + fci)", {
             {
               res <- disco(num_data, method = m, knowledge = kn)
             },
-            "The Tetrad FCI-family",
+            "The Tetrad FCI algorithm (fci)",
             fixed = TRUE
           )
         } else {
