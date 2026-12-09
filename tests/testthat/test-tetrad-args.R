@@ -139,3 +139,51 @@ test_that("tetrad score argument works (mixed)", {
 
   lapply(tests, function(t) run_ges_test(mix_data, t))
 })
+
+test_that("Tetrad 8.0.0 tests work", {
+  skip_if_no_tetrad()
+  skip_if_tetrad_before_8("Needs Tetrad >= 8.0.0.")
+  data(num_data)
+  data(mix_data)
+  num_data <- num_data[1:200, ]
+  mix_data <- mix_data[1:100, ]
+
+  run_pc_test <- function(data, test) {
+    pc_result <- disco(data, method = pc(engine = "tetrad", test = test))
+    expect_equal(class(pc_result), "Disco")
+  }
+
+  for (test in c("ffci", "gcm", "basis_expanded_gcm", "trff_lr")) {
+    run_pc_test(num_data, test)
+  }
+  for (test in c("ffci", "basis_expanded_gcm", "trff_lr")) {
+    run_pc_test(mix_data, test)
+  }
+})
+
+test_that("Tetrad 8.0.0 scores work", {
+  skip_if_no_tetrad()
+  skip_if_tetrad_before_8("Needs Tetrad >= 8.0.0.")
+  data(num_data)
+  data(mix_data)
+  num_data <- num_data[1:200, ]
+  mix_data <- mix_data[1:100, ]
+
+  run_ges_test <- function(data, score) {
+    ges_result <- disco(data, method = ges(engine = "tetrad", score = score))
+    expect_equal(class(ges_result), "Disco")
+  }
+
+  for (score in c("ffml", "kernel_marginal_likelihood", "trff_bic", "bge")) {
+    run_ges_test(num_data, score)
+  }
+  for (score in c(
+    "ffml",
+    "kernel_marginal_likelihood",
+    "trff_bic",
+    "degenerate_gaussian_bge",
+    "basis_function_bge"
+  )) {
+    run_ges_test(mix_data, score)
+  }
+})

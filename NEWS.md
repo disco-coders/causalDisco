@@ -15,6 +15,14 @@
 
 - `boss_fci()` runs Tetrad's BFCI algorithm, which Tetrad marks as experimental.
 
+- New tests and scores from Tetrad 8.0.0 (they need Tetrad >= 8.0.0):
+  - Tests: `"ffci"` (Fourier features test, also for mixed data), `"gcm"`
+    (Generalized Covariance Measure), `"basis_expanded_gcm"` and `"trff_lr"`
+    (robust random Fourier features likelihood-ratio test).
+  - Scores: `"ffml"` (Fourier features marginal likelihood, also for mixed
+    data), `"kernel_marginal_likelihood"`, `"trff_bic"`, and the BGe scores
+    `"bge"`, `"degenerate_gaussian_bge"` and `"basis_function_bge"`.
+
 - New arguments, defaulting to Tetrad's defaults:
   - `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()`: `correctness` and
     `imap_alpha` (how edge removals are checked), and `do_possible_dsep` and

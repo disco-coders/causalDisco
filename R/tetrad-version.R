@@ -37,6 +37,25 @@ tetrad_v8_or_later <- function() {
   utils::compareVersion(version, "8.0.0") >= 0
 }
 
+#' Stop if a test or score needs Tetrad >= 8.0.0
+#'
+#' @param what Character. The test or score as shown in the message, e.g.
+#'   `'the "ffci" test'`.
+#' @return Invisibly, `NULL`. Called for its error.
+#' @keywords internal
+#' @noRd
+stop_if_tetrad_before_8 <- function(what) {
+  if (!tetrad_v8_or_later()) {
+    stop(
+      what,
+      " requires Tetrad >= 8.0.0. Run `install_tetrad(\"8.0.0\")` and set ",
+      "`options(causalDisco.tetrad.version = \"8.0.0\")` to use it.",
+      call. = FALSE
+    )
+  }
+  invisible(NULL)
+}
+
 #' Warn about arguments the running Tetrad version ignores
 #'
 #' Some Tetrad parameters only exist in some Tetrad versions. Arguments

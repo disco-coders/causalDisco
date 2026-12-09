@@ -207,3 +207,52 @@ test_that("new Tetrad 8.0.0 algorithm arguments are passed to Tetrad", {
     "ignored by Tetrad >= 8.0.0"
   )
 })
+
+test_that("Tetrad 8.0.0 test and score arguments are passed to Tetrad", {
+  skip_if_no_tetrad()
+  skip_if_tetrad_before_8("Needs Tetrad >= 8.0.0.")
+
+  ts <- TetradSearch$new()
+  ts$set_test("ffci", approx = "permutation", ridge = 0.5)
+  expect_identical(ts$params$getInt("rcit.approx"), 4L)
+  expect_equal(ts$params$getDouble("kmlLambda"), 0.5)
+
+  ts$set_test("gcm", regressor = "linear_ridge", num_rff_features = 50)
+  expect_identical(ts$params$getInt("gcmRegressorType"), 1L)
+  expect_identical(ts$params$getInt("gcmRffFeatures"), 50L)
+
+  ts$set_test("basis_expanded_gcm", control_function = TRUE)
+  expect_true(ts$params$getBoolean("gcmControlFunction"))
+
+  ts$set_test("trff_lr", symmetrized = FALSE, ridge = 2)
+  expect_false(ts$params$getBoolean("trffSymmetrized"))
+  expect_equal(ts$params$getDouble("minimaxRidge"), 2)
+
+  ts$set_score("ffml", num_ff_features = 20, interaction_lambda = 1)
+  expect_identical(ts$params$getInt("ffmlFfFeatures"), 20L)
+  expect_equal(ts$params$getDouble("ffmlInteractionLambda"), 1)
+
+  ts$set_score("kernel_marginal_likelihood", jitter = 1e-8)
+  expect_equal(ts$params$getDouble("kmlJitter"), 1e-8)
+
+  ts$set_score("trff_bic", penalty_discount = 3, nu = 10)
+  expect_equal(ts$params$getDouble("penaltyDiscountDefault1"), 3)
+  expect_equal(ts$params$getDouble("trffNu"), 10)
+
+  ts$set_score(
+    "basis_function_bge",
+    alpha_mu = 2,
+    discrete_interaction_order = 2
+  )
+  expect_equal(ts$params$getDouble("bgeAlphaMu"), 2)
+  expect_identical(ts$params$getInt("discreteInteractionOrder"), 2L)
+  expect_true(ts$params$getBoolean("adaptiveBasisSelection"))
+
+  expect_error(ts$set_test("gcm", regressor = "lasso"))
+  expect_error(ts$set_score("bge", alpha_w_offset = 1))
+})
+
+test_that("Tetrad 8.0.0 tests and scores error with older Tetrad", {
+  local_mocked_bindings(tetrad_v8_or_later = function() FALSE)
+  expect_error(stop_if_tetrad_before_8("The \"ffci\" test"), "Tetrad >= 8.0.0")
+})

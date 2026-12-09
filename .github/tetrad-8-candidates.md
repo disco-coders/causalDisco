@@ -1,8 +1,8 @@
 # Tetrad 8.0.0: candidates to add
 
 Algorithms, tests, scores and parameters that are new in Tetrad 8.0.0 and might
-be worth wrapping in causalDisco. Nothing here is implemented yet. Anything
-added should only be offered when `tetrad_v8_or_later()` is `TRUE` (see
+be worth wrapping in causalDisco, and which of them are added. Anything added
+should only be offered when `tetrad_v8_or_later()` is `TRUE` (see
 `R/tetrad-version.R`), so causalDisco keeps working with Tetrad 7.6.10.
 
 "Knowledge" means the Tetrad wrapper implements `AcceptsKnowledge`.
@@ -58,27 +58,36 @@ See the [release notes](https://github.com/cmu-phil/tetrad/releases/tag/v8.0.0)
 
 ## Independence tests
 
-- `FfCi` / `FfCiContinuous` - FFCI, random Fourier feature nonlinear test, also
-  for mixed data. Tetrad's default "general" continuous test. (Items 3, 5.)
-- `Gcm` - Generalized Covariance Measure. (Item 16.)
-- `BasisExpandedGcm` - BE-GCM. (Item 49.)
-- `TRffLrTest` - TRFF, robust nonlinear test. (Items 14, 69.)
-- `StratifiedRank` - rank test pooled over regimes. (Item 81.)
-- `Cord` - documented in the manual (bug fix 68).
+Added: `"ffci"` (`FfCi`), `"gcm"` (`Gcm`), `"basis_expanded_gcm"`
+(`BasisExpandedGcm`) and `"trff_lr"` (`TRffLrTest`).
+
+Not added:
+
+- `Cord` - documented in the manual (bug fix 68), but looks unfinished: the
+  wrapper lists `cordEngine` but never reads it (always engine 3, of 5 "engine
+  versions"), and its fallback defaults (`cordSymmetric = true`,
+  `cordSeed = -1`) disagree with `ParamDescriptions` (`false`, `50`). It also
+  reads its alpha from `alphaDefault0.05`, not `alpha`. Revisit once settled.
+- `StratifiedRank` - rank test pooled over regimes. (Item 81.) Needs a domain
+  column, which Tetrad removes from the variables, so the output graph has one
+  node fewer than the data. Would need special handling in `disco()`.
+- `FfCiContinuous` - hidden from Tetrad's interface; `FfCi` covers continuous
+  data.
 - `ClKciPython`, `ClRcitPython`, `ClFisherZPython` - call causal-learn through
   Python. Probably not: need a Python environment.
 
 ## Scores
 
-- `FfMl` / `FfMlContinuous` - FFML, nonlinear marginal likelihood score, also
-  for mixed data. Tetrad's default "general" continuous score. (Items 4, 5.)
-- `KernelMarginalLikelihoodScore` - KML, slower full-Gram version of FFML.
-  (Items 4, 39.)
-- `TRffBicScore` - TRFF BIC. (Item 15.)
+Added: `"ffml"` (`FfMl`), `"kernel_marginal_likelihood"`
+(`KernelMarginalLikelihoodScore`, experimental), `"trff_bic"` (`TRffBicScore`),
+`"bge"` (`BgeScore`), `"degenerate_gaussian_bge"` (`DegenerateGaussianBgeScore`)
+and `"basis_function_bge"` (`BasisFunctionBgeScore`).
+
+Not added (all hidden from Tetrad's interface):
+
+- `FfMlContinuous`; `FfMl` covers continuous data.
 - `KcvBicScore`, `RffBicScore` - general BIC scores for additive-noise DAG
   search (not for FGES/CPDAG output). (Item 6.)
-- `BgeScore`, `DegenerateGaussianBgeScore`, `BasisFunctionBgeScore` - BGe
-  scores. (Item 55.)
 - `HeavyTailSemBicScore`, `HuangMarginalLikelihoodScore`,
   `BasisFunctionBicScoreTabular`.
 

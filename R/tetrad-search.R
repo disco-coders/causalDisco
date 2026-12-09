@@ -75,6 +75,8 @@ TetradSearch <- R6Class(
     #'      \item \code{"rank_bic"} - Rank-based BIC score.
     #'      \item \code{"sem_bic"} - SEM BIC score.
     #'      \item \code{"zhang_shen_bound"} - Zhang and Shen bound score.
+    #'      \item \code{"bge"} - BGe (Bayesian Gaussian equivalent) score.
+    #'        Requires Tetrad >= 8.0.0.
     #'   }
     #'
     #'   **Discrete - categorical**
@@ -92,6 +94,19 @@ TetradSearch <- R6Class(
     #'      \item \code{"conditional_gaussian"} - Conditional Gaussian BIC score.
     #'      \item \code{"degenerate_gaussian"} - Degenerate Gaussian BIC score.
     #'      \item \code{"mag_degenerate_gaussian_bic"} - MAG Degenerate Gaussian BIC Score.
+    #'      \item \code{"basis_function_bge"} - BGe score for basis-function models.
+    #'        Requires Tetrad >= 8.0.0.
+    #'      \item \code{"degenerate_gaussian_bge"} - Degenerate Gaussian BGe score.
+    #'        Requires Tetrad >= 8.0.0.
+    #'   }
+    #'
+    #'   **General (nonlinear), also for mixed data. Require Tetrad >= 8.0.0**
+    #'   \itemize{
+    #'      \item \code{"ffml"} - Fourier features marginal likelihood score (FFML).
+    #'      \item \code{"kernel_marginal_likelihood"} - Kernel marginal likelihood
+    #'        score (KML). A slower, exact version of \code{"ffml"}.
+    #'      \item \code{"trff_bic"} - Robust (Student-t) random Fourier features
+    #'        BIC score (TRFF).
     #'   }
     #'
     # #'   **General (non-linear Gaussian?)**
@@ -111,6 +126,8 @@ TetradSearch <- R6Class(
     #'     \item \code{"poisson_prior"} - Poisson prior test.
     #'     \item \code{"rank_independence"} - Rank-based independence test.
     #'     \item \code{"sem_bic"} - SEM BIC test.
+    #'     \item \code{"gcm"} - Generalized Covariance Measure (GCM) test.
+    #'       Requires Tetrad >= 8.0.0.
     #'   }
     #'
     #'   **Discrete - categorical**
@@ -126,10 +143,17 @@ TetradSearch <- R6Class(
     #'     \item \code{"gin"} - Generalized Independence Noise test.
     #'     \item \code{"kci"} - Kernel Conditional Independence Test (KCI) by Kun Zhang.
     #'     \item \code{"rcit"} - Randomized Conditional Independence Test (RCIT).
+    #'     \item \code{"ffci"} - Fourier features conditional independence test
+    #'       (FFCI), also for mixed data. Requires Tetrad >= 8.0.0.
+    #'     \item \code{"trff_lr"} - Robust (Student-t) random Fourier features
+    #'       likelihood-ratio test (TRFF), also for mixed data. Requires
+    #'       Tetrad >= 8.0.0.
     #'   }
     #'
     #'   **Mixed Discrete/Gaussian**
     #'   \itemize{
+    #'     \item \code{"basis_expanded_gcm"} - Basis-expanded GCM test (BE-GCM).
+    #'       Requires Tetrad >= 8.0.0.
     #'     \item \code{"basis_function_blocks"} - Basis-function blocks test.
     #'     \item \code{"basis_function_lrt"} - basis-function likelihood-ratio.
     #'     \item \code{"conditional_gaussian"} - Conditional Gaussian test as a likelihood ratio test.
@@ -233,12 +257,15 @@ TetradSearch <- R6Class(
     #' @description Sets the independence test to use in Tetrad.
     #' @param method (character) Name of the test method (e.g., "chi_square", "fisher_z").
     #'   \itemize{
+    #'     \item \code{"basis_expanded_gcm"} - Basis-expanded GCM test (BE-GCM)
     #'     \item \code{"basis_function_blocks"} - Basis-function blocks test
     #'     \item \code{"basis_function_lrt"} - basis-function likelihood-ratio
     #'     \item \code{"chi_square"} - chi-squared test
     #'     \item \code{"conditional_gaussian"} - Mixed discrete/continuous test
     #'     \item \code{"degenerate_gaussian"} - Degenerate Gaussian test as a likelihood ratio test
+    #'     \item \code{"ffci"} - Fourier features conditional independence test (FFCI)
     #'     \item \code{"fisher_z"} - Fisher \(Z\) (partial correlation) test
+    #'     \item \code{"gcm"} - Generalized Covariance Measure (GCM) test
     #'     \item \code{"gin"} - Generalized Independence Noise test
     #'     \item \code{"kci"} - Kernel Conditional Independence Test (KCI) by Kun Zhang
     #'     \item \code{"poisson_prior"} - Poisson prior test
@@ -247,10 +274,31 @@ TetradSearch <- R6Class(
     #'     \item \code{"rcit"} - Randomized Conditional Independence Test (RCIT)
     #'     \item \code{"rank_independence"} - Rank-based independence test
     #'     \item \code{"sem_bic"} - SEM BIC test
+    #'     \item \code{"trff_lr"} - Robust random Fourier features likelihood-ratio test (TRFF)
     #'   }
+    #'   \code{"basis_expanded_gcm"}, \code{"ffci"}, \code{"gcm"} and \code{"trff_lr"} require Tetrad >= 8.0.0.
     #' @param ... Additional arguments passed to the private test-setting methods.
     #'   For the following tests, the following parameters are available:
     #'   \itemize{
+    #'      \item \code{"basis_expanded_gcm"} - Basis-expanded GCM test (BE-GCM).
+    #'       \itemize{
+    #'         \item \code{alpha = 0.05} - Significance level for the
+    #'         independence test,
+    #'         \item \code{truncation_limit = 3} - Legendre basis functions 1
+    #'         through this number are used for the tested variables,
+    #'         \item \code{z_truncation_limit = 0} - Truncation limit of the
+    #'         basis used to regress on the conditioning set. 0 means twice
+    #'         \code{truncation_limit},
+    #'         \item \code{adaptive_basis_selection = TRUE} - If TRUE, drop
+    #'         higher-order basis functions that a BIC screen finds uninformative,
+    #'         \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
+    #'         lambda to the diagonal, < 0 Pseudoinverse,
+    #'         \item \code{num_multiplier_samples = 500} - Number of multiplier
+    #'         bootstrap samples for the p-value. 0 uses a Sidak bound instead,
+    #'         \item \code{control_function = FALSE} - If TRUE, add a control
+    #'         function to the regressions, which can reduce false rejections
+    #'         when conditioning on two or more variables.
+    #'      }
     #'      \item \code{"basis_function_blocks"} - Basis-function blocks test.
     #'       \itemize{
     #'         \item \code{alpha = 0.05} - Significance level for the
@@ -309,6 +357,24 @@ TetradSearch <- R6Class(
     #'         \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
     #'         lambda to the diagonal, < 0 Pseudoinverse.
     #'       }
+    #'       \item \code{"ffci"} - Fourier features conditional independence
+    #'       test (FFCI), for continuous and mixed data.
+    #'       \itemize{
+    #'         \item \code{alpha = 0.05} - Significance level for the
+    #'         independence test,
+    #'         \item \code{approx = "gamma"} - Null approximation method:
+    #'         \code{"gamma"}, \code{"saddlepoint"}, \code{"davies_imhof"}, or
+    #'         \code{"permutation"} (see the \code{"rcit"} test),
+    #'         \item \code{ridge = 1} - Ridge parameter (>= 0),
+    #'         \item \code{bandwidth_multiplier = 1} - Multiplier on the median
+    #'         heuristic kernel bandwidth,
+    #'         \item \code{num_fourier_feat_xy = 10} - Number of random Fourier
+    #'         features for the tested variables X and Y,
+    #'         \item \code{num_fourier_feat_z = 100} - Number of random Fourier
+    #'         features for the conditioning set Z,
+    #'         \item \code{num_permutations = 500} - Number of permutations,
+    #'         used only when \code{approx = "permutation"}.
+    #'       }
     #'       \item \code{"fisher_z"} - Fisher \(Z\) (partial correlation) test
     #'       \itemize{
     #'         \item \code{alpha = 0.05} - Significance level for the independence test,
@@ -318,6 +384,20 @@ TetradSearch <- R6Class(
     #'         \code{"ledoit_wolf"},
     #'         \item \code{regularization_lambda = 1e-8} - Ridge constant used
     #'         when \code{shrinkage_mode = "ridge"}.
+    #'       }
+    #'       \item \code{"gcm"} - Generalized Covariance Measure (GCM) test.
+    #'       Continuous data only.
+    #'       \itemize{
+    #'         \item \code{alpha = 0.05} - Significance level for the
+    #'         independence test,
+    #'         \item \code{regressor = "rff_ridge"} - Regression used for the
+    #'         residuals: \code{"rff_ridge"} (ridge regression on random Fourier
+    #'         features, nonlinear) or \code{"linear_ridge"},
+    #'         \item \code{ridge = 1} - Ridge penalty of the regressions,
+    #'         \item \code{num_rff_features = 200} - Number of random Fourier
+    #'         features (for \code{regressor = "rff_ridge"}),
+    #'         \item \code{rff_sigma = 1} - Kernel bandwidth of the random
+    #'         Fourier features.
     #'       }
     #'       \item \code{"gin"} - Generalized Independence Noise test.
     #'       \itemize{
@@ -413,6 +493,20 @@ TetradSearch <- R6Class(
     #'         \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
     #'         lambda to the diagonal, < 0 Pseudoinverse.
     #'       }
+    #'       \item \code{"trff_lr"} - Robust (Student-t) random Fourier features
+    #'       likelihood-ratio test (TRFF), for continuous and mixed data.
+    #'       \itemize{
+    #'         \item \code{alpha = 0.05} - Significance level for the
+    #'         independence test,
+    #'         \item \code{penalty_discount = 2} - Penalty discount of the
+    #'         underlying TRFF BIC score,
+    #'         \item \code{ridge = 1} - Ridge penalty of the regressions,
+    #'         \item \code{num_ff_features = 100} - Number of Fourier features
+    #'         for nonlinear effects,
+    #'         \item \code{symmetrized = TRUE} - If TRUE, test both directions
+    #'         and report the larger p-value, so the result does not depend on
+    #'         the order of the pair.
+    #'       }
     #'     }
     #' @param use_for_mc (logical) If TRUE, sets this test for the Markov checker \code{mc_test}.
     #' @return Invisibly returns \code{self}, for chaining.
@@ -467,6 +561,18 @@ TetradSearch <- R6Class(
         "basis_function_blocks" = {
           private$use_basis_function_blocks_test(..., use_for_mc = use_for_mc)
         },
+        "ffci" = {
+          private$use_ffci_test(..., use_for_mc = use_for_mc)
+        },
+        "gcm" = {
+          private$use_gcm_test(..., use_for_mc = use_for_mc)
+        },
+        "basis_expanded_gcm" = {
+          private$use_basis_expanded_gcm_test(..., use_for_mc = use_for_mc)
+        },
+        "trff_lr" = {
+          private$use_trff_lr_test(..., use_for_mc = use_for_mc)
+        },
         {
           stop("Unknown test type using tetrad engine: ", method, call. = FALSE)
         }
@@ -478,22 +584,32 @@ TetradSearch <- R6Class(
     #' @param method (character) Name of the score (e.g., "sem_bic", "ebic", "bdeu").
     #'   \itemize{
     #'      \item \code{"bdeu"} - Bayes Dirichlet Equivalent score with uniform priors.
+    #'      \item \code{"basis_function_bge"} - BGe score for basis-function models.
     #'      \item \code{"basis_function_bic"} - BIC score for basis-function models.
     #'          This is a generalization of the Degenerate Gaussian score.
     #'      \item \code{"basis_function_blocks_bic"} - BIC score for mixed data using basis-function models.
     #'      \item \code{"basis_function_sem_bic"} - SEM BIC score for basis-function models.
+    #'      \item \code{"bge"} - BGe (Bayesian Gaussian equivalent) score.
     #'      \item \code{"conditional_gaussian"} - Mixed discrete/continuous BIC score.
     #'      \item \code{"degenerate_gaussian"} - Degenerate Gaussian BIC score.
+    #'      \item \code{"degenerate_gaussian_bge"} - Degenerate Gaussian BGe score.
     #'      \item \code{"discrete_bic"} - BIC score for discrete data.
     #'      \item \code{"ebic"} - Extended BIC score.
+    #'      \item \code{"ffml"} - Fourier features marginal likelihood score (FFML).
     #'      \item \code{"gic"} - Generalized Information Criterion (GIC) score.
+    #'      \item \code{"kernel_marginal_likelihood"} - Kernel marginal likelihood score (KML).
     #'      \item \code{"mag_degenerate_gaussian_bic"} - MAG Degenerate Gaussian BIC Score.
     #       \item \code{"mixed_variable_polynomial"} - Mixed variable polynomial BIC score.
     #'      \item \code{"poisson_prior"} - Poisson prior score.
     #'      \item \code{"rank_bic"} - Rank-based BIC score.
     #'      \item \code{"sem_bic"} - SEM BIC score.
+    #'      \item \code{"trff_bic"} - Robust (Student-t) random Fourier features BIC score (TRFF).
     #'      \item \code{"zhang_shen_bound"} - Zhang and Shen bound score.
     #'   }
+    #'   \code{"basis_function_bge"}, \code{"bge"},
+    #'   \code{"degenerate_gaussian_bge"}, \code{"ffml"},
+    #'   \code{"kernel_marginal_likelihood"} and \code{"trff_bic"} require
+    #'   Tetrad >= 8.0.0.
 
     #' @param ... Additional arguments passed to the private score-setting methods.
     #'    For the following scores, the following parameters are available:
@@ -506,6 +622,20 @@ TetradSearch <- R6Class(
     #'        among the cells in the table,
     #'        \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
     #'        lambda to the diagonal, < 0 Pseudoinverse.
+    #'      }
+    #'      \item \code{"basis_function_bge"} - BGe score for basis-function models.
+    #'      \itemize{
+    #'        \item \code{truncation_limit = 3} - Basis functions 1 through this
+    #'        number will be used,
+    #'        \item \code{adaptive_basis_selection = TRUE} - If TRUE, drop
+    #'        higher-order basis functions that a BIC screen finds uninformative,
+    #'        \item \code{alpha_mu = 1} - Prior precision on the mean
+    #'        (bnlearn's \code{iss.mu}),
+    #'        \item \code{alpha_w_offset = 2} - Degrees of freedom of the
+    #'        Wishart prior above the number of variables (> 1),
+    #'        \item \code{discrete_interaction_order = 1} - Maximum number of
+    #'        discrete parents whose indicators are multiplied to form
+    #'        interactions. 1 means no interactions.
     #'      }
     #'      \item \code{"basis_function_bic"} - BIC score for basis-function models.
     #'      This is a generalization of the Degenerate Gaussian score.
@@ -543,6 +673,13 @@ TetradSearch <- R6Class(
     #'        \item \code{truncation_limit = 3} - Basis functions 1 through this number will be used.
     #'        The Degenerate Gaussian category indicator variables for mixed data are also used.
     #'      }
+    #'      \item \code{"bge"} - BGe (Bayesian Gaussian equivalent) score.
+    #'      \itemize{
+    #'        \item \code{alpha_mu = 1} - Prior precision on the mean
+    #'        (bnlearn's \code{iss.mu}),
+    #'        \item \code{alpha_w_offset = 2} - Degrees of freedom of the
+    #'        Wishart prior above the number of variables (> 1).
+    #'      }
     #'      \item \code{"conditional_gaussian"} - Mixed discrete/continuous BIC score.
     #'      \itemize{
     #'        \item \code{penalty_discount = 1} - Penalty discount. Higher penalty
@@ -573,6 +710,16 @@ TetradSearch <- R6Class(
     #     #'   variables or so, set this to FALSE in order to calculate
     #     #'   covariances on the fly from data.
     #'      }
+    #'      \item \code{"degenerate_gaussian_bge"} - Degenerate Gaussian BGe score.
+    #'      \itemize{
+    #'        \item \code{alpha_mu = 1} - Prior precision on the mean
+    #'        (bnlearn's \code{iss.mu}),
+    #'        \item \code{alpha_w_offset = 2} - Degrees of freedom of the
+    #'        Wishart prior above the number of variables (> 1),
+    #'        \item \code{discrete_interaction_order = 1} - Maximum number of
+    #'        discrete parents whose indicators are multiplied to form
+    #'        interactions. 1 means no interactions.
+    #'      }
     #'      \item \code{"discrete_bic"} - BIC score for discrete data.
     #'      \itemize{
     #'        \item \code{penalty_discount = 2} - Penalty discount. Higher penalty
@@ -591,6 +738,21 @@ TetradSearch <- R6Class(
     #'        \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
     #'        lambda to the diagonal, < 0 Pseudoinverse.
     #'      }
+    #'      \item \code{"ffml"} - Fourier features marginal likelihood score
+    #'      (FFML), for continuous and mixed data.
+    #'      \itemize{
+    #'        \item \code{ridge = 1} - Noise variance (ridge) term of the
+    #'        Gaussian-process marginal likelihood,
+    #'        \item \code{num_ff_features = 50} - Number of Fourier features
+    #'        for nonlinear effects of continuous parents,
+    #'        \item \code{bw_max_rows = 100} - Maximum number of rows used to
+    #'        estimate the median kernel bandwidth,
+    #'        \item \code{cat_rho = 0.5} - Similarity of categories in the
+    #'        categorical kernel (0 to 1). Only used if
+    #'        \code{interaction_lambda > 0},
+    #'        \item \code{interaction_lambda = 0} - Weight of interactions
+    #'        between discrete and continuous parents. 0 means additive.
+    #'      }
     #'      \item \code{"gic"} - Generalized Information Criterion (GIC) score.
     #'      \itemize{
     #'        \item \code{penalty_discount = 2} - Penalty discount. Higher penalty
@@ -607,6 +769,20 @@ TetradSearch <- R6Class(
     #     #'      covariances on the fly from data,
     #'        \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
     #'        lambda to the diagonal, < 0 Pseudoinverse.
+    #'      }
+    #'      \item \code{"kernel_marginal_likelihood"} - Kernel marginal likelihood
+    #'      score (KML), for continuous and mixed data. A slower, exact version
+    #'      of \code{"ffml"}. Tetrad marks it as experimental.
+    #'      \itemize{
+    #'        \item \code{ridge = 1} - Ridge parameter (>= 0),
+    #'        \item \code{bandwidth_multiplier = 1} - Multiplier on the median
+    #'        heuristic kernel bandwidth,
+    #'        \item \code{bw_max_rows = 100} - Maximum number of rows used to
+    #'        estimate the median kernel bandwidth,
+    #'        \item \code{jitter = 1e-10} - Starting jitter for stabilizing the
+    #'        Cholesky decomposition (> 0),
+    #'        \item \code{cat_rho = 0.5} - Similarity of categories in the
+    #'        categorical kernel (0 to 1).
     #'      }
     #'      \item \code{"mag_degenerate_gaussian_bic"} - MAG Degenerate Gaussian BIC Score.
     #'      \itemize{
@@ -649,6 +825,18 @@ TetradSearch <- R6Class(
     #'        \item \code{penalty_discount = 2} - Penalty discount factor used in
     #'        BIC = 2L - ck log N, where c is the penalty. Higher c yield sparser
     #'        graphs.
+    #'      }
+    #'      \item \code{"trff_bic"} - Robust (Student-t) random Fourier features
+    #'      BIC score (TRFF), for continuous and mixed data.
+    #'      \itemize{
+    #'        \item \code{penalty_discount = 1} - Penalty discount. Higher penalty
+    #'        yields sparser graphs,
+    #'        \item \code{ridge = 1e-3} - Ridge penalty of the local models,
+    #'        \item \code{num_ff_features = 100} - Number of Fourier features
+    #'        for nonlinear effects of continuous parents,
+    #'        \item \code{nu = 5} - Degrees of freedom of the Student-t model
+    #'        (2 to 1000). Smaller values are more robust to outliers; large
+    #'        values are close to Gaussian.
     #'      }
     #'      \item \code{"zhang_shen_bound"} - Zhang and Shen bound score.
     #'      \itemize{
@@ -711,6 +899,24 @@ TetradSearch <- R6Class(
         },
         "rank_bic" = {
           private$use_rank_bic_score(...)
+        },
+        "ffml" = {
+          private$use_ffml_score(...)
+        },
+        "kernel_marginal_likelihood" = {
+          private$use_kernel_marginal_likelihood_score(...)
+        },
+        "trff_bic" = {
+          private$use_trff_bic_score(...)
+        },
+        "bge" = {
+          private$use_bge_score(...)
+        },
+        "degenerate_gaussian_bge" = {
+          private$use_degenerate_gaussian_bge_score(...)
+        },
+        "basis_function_bge" = {
+          private$use_basis_function_bge_score(...)
         },
         {
           stop(
@@ -2145,6 +2351,138 @@ TetradSearch <- R6Class(
       )
       self$score <- cast_obj(self$score)
     },
+    # Scores added in Tetrad 8.0.0
+    use_ffml_score = function(
+      ridge = 1,
+      num_ff_features = 50,
+      bw_max_rows = 100,
+      cat_rho = 0.5,
+      interaction_lambda = 0
+    ) {
+      stop_if_tetrad_before_8("The \"ffml\" score")
+      checkmate::assert_number(ridge, lower = 0, finite = TRUE)
+      checkmate::assert_int(num_ff_features, lower = 1)
+      checkmate::assert_int(bw_max_rows, lower = 1)
+      checkmate::assert_number(cat_rho, lower = 0, upper = 1)
+      checkmate::assert_number(interaction_lambda, lower = 0, finite = TRUE)
+
+      self$set_params(
+        FFML_RIDGE = ridge,
+        FFML_FF_FEATURES = num_ff_features,
+        BW_MAX_ROWS = bw_max_rows,
+        CAT_RHO = cat_rho,
+        FFML_INTERACTION_LAMBDA = interaction_lambda
+      )
+      self$score <- rJava::.jnew("edu/cmu/tetrad/algcomparison/score/FfMl")
+      self$score <- cast_obj(self$score)
+    },
+    use_kernel_marginal_likelihood_score = function(
+      ridge = 1,
+      bandwidth_multiplier = 1,
+      bw_max_rows = 100,
+      jitter = 1e-10,
+      cat_rho = 0.5
+    ) {
+      stop_if_tetrad_before_8("The \"kernel_marginal_likelihood\" score")
+      checkmate::assert_number(ridge, lower = 0, finite = TRUE)
+      checkmate::assert_number(bandwidth_multiplier, lower = 0, finite = TRUE)
+      checkmate::assert_int(bw_max_rows, lower = 1)
+      checkmate::assert_number(jitter, lower = 0, finite = TRUE)
+      checkmate::assert_number(cat_rho, lower = 0, upper = 1)
+
+      self$set_params(
+        KML_LAMBDA = ridge,
+        KML_BANDWIDTH_MULTIPLIER = bandwidth_multiplier,
+        BW_MAX_ROWS = bw_max_rows,
+        KML_JITTER = jitter,
+        CAT_RHO = cat_rho
+      )
+      self$score <- rJava::.jnew(
+        "edu/cmu/tetrad/algcomparison/score/KernelMarginalLikelihoodScore"
+      )
+      self$score <- cast_obj(self$score)
+    },
+    use_trff_bic_score = function(
+      penalty_discount = 1,
+      ridge = 1e-3,
+      num_ff_features = 100,
+      nu = 5
+    ) {
+      stop_if_tetrad_before_8("The \"trff_bic\" score")
+      checkmate::assert_number(penalty_discount, lower = 0, finite = TRUE)
+      checkmate::assert_number(ridge, lower = 0, finite = TRUE)
+      checkmate::assert_int(num_ff_features, lower = 1)
+      checkmate::assert_number(nu, lower = 2, upper = 1000)
+
+      self$set_params(
+        PENALTY_DISCOUNT_DEFAULT_1 = penalty_discount,
+        TRFF_RIDGE = ridge,
+        NUM_FF_FEATURES = num_ff_features,
+        TRFF_NU = nu
+      )
+      self$score <- rJava::.jnew(
+        "edu/cmu/tetrad/algcomparison/score/TRffBicScore"
+      )
+      self$score <- cast_obj(self$score)
+    },
+    use_bge_score = function(alpha_mu = 1, alpha_w_offset = 2) {
+      stop_if_tetrad_before_8("The \"bge\" score")
+      checkmate::assert_number(alpha_mu, lower = 1e-4, finite = TRUE)
+      checkmate::assert_number(alpha_w_offset, lower = 1.01, finite = TRUE)
+
+      self$set_params(
+        BGE_ALPHA_MU = alpha_mu,
+        BGE_ALPHA_W_OFFSET = alpha_w_offset
+      )
+      self$score <- rJava::.jnew("edu/cmu/tetrad/algcomparison/score/BgeScore")
+      self$score <- cast_obj(self$score)
+    },
+    use_degenerate_gaussian_bge_score = function(
+      alpha_mu = 1,
+      alpha_w_offset = 2,
+      discrete_interaction_order = 1
+    ) {
+      stop_if_tetrad_before_8("The \"degenerate_gaussian_bge\" score")
+      checkmate::assert_number(alpha_mu, lower = 1e-4, finite = TRUE)
+      checkmate::assert_number(alpha_w_offset, lower = 1.01, finite = TRUE)
+      checkmate::assert_int(discrete_interaction_order, lower = 1)
+
+      self$set_params(
+        BGE_ALPHA_MU = alpha_mu,
+        BGE_ALPHA_W_OFFSET = alpha_w_offset,
+        DISCRETE_INTERACTION_ORDER = discrete_interaction_order
+      )
+      self$score <- rJava::.jnew(
+        "edu/cmu/tetrad/algcomparison/score/DegenerateGaussianBgeScore"
+      )
+      self$score <- cast_obj(self$score)
+    },
+    use_basis_function_bge_score = function(
+      truncation_limit = 3,
+      adaptive_basis_selection = TRUE,
+      alpha_mu = 1,
+      alpha_w_offset = 2,
+      discrete_interaction_order = 1
+    ) {
+      stop_if_tetrad_before_8("The \"basis_function_bge\" score")
+      checkmate::assert_int(truncation_limit, lower = 1)
+      checkmate::assert_logical(adaptive_basis_selection, len = 1)
+      checkmate::assert_number(alpha_mu, lower = 1e-4, finite = TRUE)
+      checkmate::assert_number(alpha_w_offset, lower = 1.01, finite = TRUE)
+      checkmate::assert_int(discrete_interaction_order, lower = 1)
+
+      self$set_params(
+        TRUNCATION_LIMIT = truncation_limit,
+        ADAPTIVE_BASIS_SELECTION = adaptive_basis_selection,
+        BGE_ALPHA_MU = alpha_mu,
+        BGE_ALPHA_W_OFFSET = alpha_w_offset,
+        DISCRETE_INTERACTION_ORDER = discrete_interaction_order
+      )
+      self$score <- rJava::.jnew(
+        "edu/cmu/tetrad/algcomparison/score/BasisFunctionBgeScore"
+      )
+      self$score <- cast_obj(self$score)
+    },
     # Tests
     use_basis_function_lrt_test = function(
       truncation_limit = 3,
@@ -2637,6 +2975,149 @@ TetradSearch <- R6Class(
       set_tetrad_test(
         self,
         "edu/cmu/tetrad/algcomparison/independence/BasisFunctionBlocksIndTest",
+        use_for_mc = use_for_mc
+      )
+    },
+    # Tests added in Tetrad 8.0.0
+    use_ffci_test = function(
+      alpha = 0.05,
+      approx = "gamma",
+      ridge = 1,
+      bandwidth_multiplier = 1,
+      num_fourier_feat_xy = 10,
+      num_fourier_feat_z = 100,
+      num_permutations = 500,
+      use_for_mc = FALSE
+    ) {
+      stop_if_tetrad_before_8("The \"ffci\" test")
+      checkmate::assert_number(alpha, lower = 0, finite = TRUE)
+      checkmate::assert_choice(
+        approx,
+        choices = c("gamma", "saddlepoint", "davies_imhof", "permutation")
+      )
+      checkmate::assert_number(ridge, lower = 0, finite = TRUE)
+      checkmate::assert_number(bandwidth_multiplier, lower = 0, finite = TRUE)
+      checkmate::assert_int(num_fourier_feat_xy, lower = 1)
+      checkmate::assert_int(num_fourier_feat_z, lower = 1)
+      checkmate::assert_int(num_permutations, lower = 1)
+      checkmate::assert_logical(use_for_mc, len = 1)
+      approx_int <- switch(
+        approx,
+        gamma = 1L,
+        saddlepoint = 2L,
+        davies_imhof = 3L,
+        permutation = 4L
+      )
+
+      self$set_params(
+        ALPHA = alpha,
+        RCIT_APPROX = approx_int,
+        KML_LAMBDA = ridge,
+        KML_BANDWIDTH_MULTIPLIER = bandwidth_multiplier,
+        RCIT_NUM_FEATURES_XY = num_fourier_feat_xy,
+        RCIT_NUM_FEATURES_Z = num_fourier_feat_z,
+        RCIT_PERMUTATIONS = num_permutations
+      )
+      set_tetrad_test(
+        self,
+        "edu/cmu/tetrad/algcomparison/independence/FfCi",
+        use_for_mc = use_for_mc
+      )
+    },
+    use_gcm_test = function(
+      alpha = 0.05,
+      regressor = "rff_ridge",
+      ridge = 1,
+      num_rff_features = 200,
+      rff_sigma = 1,
+      use_for_mc = FALSE
+    ) {
+      stop_if_tetrad_before_8("The \"gcm\" test")
+      checkmate::assert_number(alpha, lower = 0, finite = TRUE)
+      checkmate::assert_choice(
+        regressor,
+        choices = c("linear_ridge", "rff_ridge")
+      )
+      checkmate::assert_number(ridge, lower = 0, finite = TRUE)
+      checkmate::assert_int(num_rff_features, lower = 1)
+      checkmate::assert_number(rff_sigma, lower = 1e-6, finite = TRUE)
+      checkmate::assert_logical(use_for_mc, len = 1)
+      regressor_int <- switch(regressor, linear_ridge = 1L, rff_ridge = 2L)
+
+      self$set_params(
+        ALPHA = alpha,
+        GCM_REGRESSOR_TYPE = regressor_int,
+        GCM_RIDGE = ridge,
+        GCM_RFF_FEATURES = num_rff_features,
+        GCM_RFF_SIGMA = rff_sigma
+      )
+      set_tetrad_test(
+        self,
+        "edu/cmu/tetrad/algcomparison/independence/Gcm",
+        use_for_mc = use_for_mc
+      )
+    },
+    use_basis_expanded_gcm_test = function(
+      alpha = 0.05,
+      truncation_limit = 3,
+      z_truncation_limit = 0,
+      adaptive_basis_selection = TRUE,
+      singularity_lambda = 0.0,
+      num_multiplier_samples = 500,
+      control_function = FALSE,
+      use_for_mc = FALSE
+    ) {
+      stop_if_tetrad_before_8("The \"basis_expanded_gcm\" test")
+      checkmate::assert_number(alpha, lower = 0, finite = TRUE)
+      checkmate::assert_int(truncation_limit, lower = 1)
+      checkmate::assert_int(z_truncation_limit, lower = 0)
+      checkmate::assert_logical(adaptive_basis_selection, len = 1)
+      checkmate::assert_number(singularity_lambda, lower = 0, finite = TRUE)
+      checkmate::assert_int(num_multiplier_samples, lower = 0)
+      checkmate::assert_logical(control_function, len = 1)
+      checkmate::assert_logical(use_for_mc, len = 1)
+
+      self$set_params(
+        ALPHA = alpha,
+        TRUNCATION_LIMIT = truncation_limit,
+        GCM_Z_TRUNCATION_LIMIT = z_truncation_limit,
+        ADAPTIVE_BASIS_SELECTION = adaptive_basis_selection,
+        SINGULARITY_LAMBDA = singularity_lambda,
+        GCM_MULTIPLIER_SAMPLES = num_multiplier_samples,
+        GCM_CONTROL_FUNCTION = control_function
+      )
+      set_tetrad_test(
+        self,
+        "edu/cmu/tetrad/algcomparison/independence/BasisExpandedGcm",
+        use_for_mc = use_for_mc
+      )
+    },
+    use_trff_lr_test = function(
+      alpha = 0.05,
+      penalty_discount = 2,
+      ridge = 1,
+      num_ff_features = 100,
+      symmetrized = TRUE,
+      use_for_mc = FALSE
+    ) {
+      stop_if_tetrad_before_8("The \"trff_lr\" test")
+      checkmate::assert_number(alpha, lower = 0, finite = TRUE)
+      checkmate::assert_number(penalty_discount, lower = 0, finite = TRUE)
+      checkmate::assert_number(ridge, lower = 0, finite = TRUE)
+      checkmate::assert_int(num_ff_features, lower = 1)
+      checkmate::assert_logical(symmetrized, len = 1)
+      checkmate::assert_logical(use_for_mc, len = 1)
+
+      self$set_params(
+        ALPHA = alpha,
+        PENALTY_DISCOUNT = penalty_discount,
+        MINIMAX_RIDGE = ridge,
+        MINIMAX_FF_FEATURES = num_ff_features,
+        TRFF_SYMMETRIZED = symmetrized
+      )
+      set_tetrad_test(
+        self,
+        "edu/cmu/tetrad/algcomparison/independence/TRffLrTest",
         use_for_mc = use_for_mc
       )
     },
