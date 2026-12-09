@@ -10,15 +10,19 @@
 #' - `causalDisco.tetrad.version` - The Tetrad version to use. [install_tetrad()]
 #'   installs it, and causalDisco loads `tetrad-gui-<version>-launch.jar` from
 #'   the cache directory.
-#' - `causalDisco.tetrad_cache` - Directory to install Tetrad in and load it
-#'   from, instead of the default cache directory, e.g.
-#'   `options(causalDisco.tetrad_cache = "~/tetrad")`.
-#' - `causalDisco.tetrad_jar` - Path of a Tetrad JAR to load, e.g. one you
+#' - `causalDisco.tetrad_cache` - Where [install_tetrad()] installs Tetrad and
+#'   where causalDisco looks for it, instead of the default cache directory.
+#'   Use it to keep Tetrad somewhere else, e.g. on a cluster with a small home
+#'   directory: `options(causalDisco.tetrad_cache = "/scratch/tetrad")`. All
+#'   versions are kept here, so switching `causalDisco.tetrad.version` still
+#'   works.
+#' - `causalDisco.tetrad_jar` - A specific Tetrad JAR to load, e.g. one you
 #'   downloaded or built yourself:
-#'   `options(causalDisco.tetrad_jar = "~/tetrad/tetrad-gui-8.0.0-launch.jar")`.
-#'   It is used as given, and takes precedence over the cache directory.
-#'   causalDisco checks which Tetrad features are available in the loaded JAR,
-#'   so `causalDisco.tetrad.version` need not match it.
+#'   `options(causalDisco.tetrad_jar = "~/tetrad/my-tetrad.jar")`.
+#'   It is used as given, and takes precedence over
+#'   `causalDisco.tetrad.version` and the cache directory. causalDisco checks
+#'   which Tetrad features are available in the loaded JAR, so
+#'   `causalDisco.tetrad.version` need not match it.
 #'
 #' @section Java options:
 #' causalDisco starts Java when it is loaded, so these must be set *before*
