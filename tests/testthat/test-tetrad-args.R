@@ -153,10 +153,10 @@ test_that("Tetrad 8.0.0 tests work", {
     expect_equal(class(pc_result), "Disco")
   }
 
-  for (test in c("ffci", "gcm", "basis_expanded_gcm", "trff_lr")) {
+  for (test in c("ffci", "gcm", "trff_lr")) {
     run_pc_test(num_data, test)
   }
-  for (test in c("ffci", "basis_expanded_gcm", "trff_lr")) {
+  for (test in c("ffci", "trff_lr")) {
     run_pc_test(mix_data, test)
   }
 })
@@ -174,16 +174,8 @@ test_that("Tetrad 8.0.0 scores work", {
     expect_equal(class(ges_result), "Disco")
   }
 
-  for (score in c("ffml", "kernel_marginal_likelihood", "trff_bic", "bge")) {
-    run_ges_test(num_data, score)
-  }
-  for (score in c(
-    "ffml",
-    "kernel_marginal_likelihood",
-    "trff_bic",
-    "degenerate_gaussian_bge",
-    "basis_function_bge"
-  )) {
+  run_ges_test(num_data, "bge")
+  for (score in c("degenerate_gaussian_bge", "basis_function_bge")) {
     run_ges_test(mix_data, score)
   }
 })

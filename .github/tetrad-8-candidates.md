@@ -58,11 +58,11 @@ See the [release notes](https://github.com/cmu-phil/tetrad/releases/tag/v8.0.0)
 
 ## Independence tests
 
-Added: `"ffci"` (`FfCi`), `"gcm"` (`Gcm`), `"basis_expanded_gcm"`
-(`BasisExpandedGcm`) and `"trff_lr"` (`TRffLrTest`).
+Added: `"ffci"` (`FfCi`), `"gcm"` (`Gcm`) and `"trff_lr"` (`TRffLrTest`).
 
 Not added:
 
+- `BasisExpandedGcm` - marked experimental in Tetrad.
 - `Cord` - documented in the manual (bug fix 68), but looks unfinished: the
   wrapper lists `cordEngine` but never reads it (always engine 3, of 5 "engine
   versions"), and its fallback defaults (`cordSymmetric = true`,
@@ -78,14 +78,15 @@ Not added:
 
 ## Scores
 
-Added: `"ffml"` (`FfMl`), `"kernel_marginal_likelihood"`
-(`KernelMarginalLikelihoodScore`, experimental), `"trff_bic"` (`TRffBicScore`),
-`"bge"` (`BgeScore`), `"degenerate_gaussian_bge"` (`DegenerateGaussianBgeScore`)
-and `"basis_function_bge"` (`BasisFunctionBgeScore`).
+Added: `"bge"` (`BgeScore`), `"degenerate_gaussian_bge"`
+(`DegenerateGaussianBgeScore`) and `"basis_function_bge"`
+(`BasisFunctionBgeScore`).
+
+Not added because Tetrad marks them experimental: `FfMl`, `FfMlContinuous`,
+`KernelMarginalLikelihoodScore`, `TRffBicScore`.
 
 Not added (all hidden from Tetrad's interface):
 
-- `FfMlContinuous`; `FfMl` covers continuous data.
 - `KcvBicScore`, `RffBicScore` - general BIC scores for additive-noise DAG
   search (not for FGES/CPDAG output). (Item 6.)
 - `HeavyTailSemBicScore`, `HuangMarginalLikelihoodScore`,

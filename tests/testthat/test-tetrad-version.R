@@ -221,23 +221,9 @@ test_that("Tetrad 8.0.0 test and score arguments are passed to Tetrad", {
   expect_identical(ts$params$getInt("gcmRegressorType"), 1L)
   expect_identical(ts$params$getInt("gcmRffFeatures"), 50L)
 
-  ts$set_test("basis_expanded_gcm", control_function = TRUE)
-  expect_true(ts$params$getBoolean("gcmControlFunction"))
-
   ts$set_test("trff_lr", symmetrized = FALSE, ridge = 2)
   expect_false(ts$params$getBoolean("trffSymmetrized"))
   expect_equal(ts$params$getDouble("minimaxRidge"), 2)
-
-  ts$set_score("ffml", num_ff_features = 20, interaction_lambda = 1)
-  expect_identical(ts$params$getInt("ffmlFfFeatures"), 20L)
-  expect_equal(ts$params$getDouble("ffmlInteractionLambda"), 1)
-
-  ts$set_score("kernel_marginal_likelihood", jitter = 1e-8)
-  expect_equal(ts$params$getDouble("kmlJitter"), 1e-8)
-
-  ts$set_score("trff_bic", penalty_discount = 3, nu = 10)
-  expect_equal(ts$params$getDouble("penaltyDiscountDefault1"), 3)
-  expect_equal(ts$params$getDouble("trffNu"), 10)
 
   ts$set_score(
     "basis_function_bge",

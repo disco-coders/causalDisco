@@ -91,15 +91,6 @@ This is a generalization of the Degenerate Gaussian score.
 Requires Tetrad >= 8.0.0.
 \item \code{"degenerate_gaussian_bge"} - Degenerate Gaussian BGe score.
 Requires Tetrad >= 8.0.0.
-}
-
-\strong{General (nonlinear), also for mixed data. Require Tetrad >= 8.0.0}
-\itemize{
-\item \code{"ffml"} - Fourier features marginal likelihood score (FFML).
-\item \code{"kernel_marginal_likelihood"} - Kernel marginal likelihood
-score (KML). A slower, exact version of \code{"ffml"}.
-\item \code{"trff_bic"} - Robust (Student-t) random Fourier features
-BIC score (TRFF).
 }}
 
     \item{\code{test}}{Java object holding the independence test selected with
@@ -138,8 +129,6 @@ Tetrad >= 8.0.0.
 
 \strong{Mixed Discrete/Gaussian}
 \itemize{
-\item \code{"basis_expanded_gcm"} - Basis-expanded GCM test (BE-GCM).
-Requires Tetrad >= 8.0.0.
 \item \code{"basis_function_blocks"} - Basis-function blocks test.
 \item \code{"basis_function_lrt"} - basis-function likelihood-ratio.
 \item \code{"conditional_gaussian"} - Conditional Gaussian test as a likelihood ratio test.
@@ -243,7 +232,6 @@ resampling, if that feature was requested.}
     \describe{
       \item{\code{method}}{(character) Name of the test method (e.g., "chi_square", "fisher_z").
 \itemize{
-\item \code{"basis_expanded_gcm"} - Basis-expanded GCM test (BE-GCM)
 \item \code{"basis_function_blocks"} - Basis-function blocks test
 \item \code{"basis_function_lrt"} - basis-function likelihood-ratio
 \item \code{"chi_square"} - chi-squared test
@@ -262,29 +250,10 @@ probabilistic conditional independence judgments.
 \item \code{"sem_bic"} - SEM BIC test
 \item \code{"trff_lr"} - Robust random Fourier features likelihood-ratio test (TRFF)
 }
-\code{"basis_expanded_gcm"}, \code{"ffci"}, \code{"gcm"} and \code{"trff_lr"} require Tetrad >= 8.0.0.}
+\code{"ffci"}, \code{"gcm"} and \code{"trff_lr"} require Tetrad >= 8.0.0.}
       \item{\code{...}}{Additional arguments passed to the private test-setting methods.
 For the following tests, the following parameters are available:
 \itemize{
-\item \code{"basis_expanded_gcm"} - Basis-expanded GCM test (BE-GCM).
-\itemize{
-\item \code{alpha = 0.05} - Significance level for the
-independence test,
-\item \code{truncation_limit = 3} - Legendre basis functions 1
-through this number are used for the tested variables,
-\item \code{z_truncation_limit = 0} - Truncation limit of the
-basis used to regress on the conditioning set. 0 means twice
-\code{truncation_limit},
-\item \code{adaptive_basis_selection = TRUE} - If TRUE, drop
-higher-order basis functions that a BIC screen finds uninformative,
-\item \code{singularity_lambda = 0.0} - Small number >= 0: Add
-lambda to the diagonal, < 0 Pseudoinverse,
-\item \code{num_multiplier_samples = 500} - Number of multiplier
-bootstrap samples for the p-value. 0 uses a Sidak bound instead,
-\item \code{control_function = FALSE} - If TRUE, add a control
-function to the regressions, which can reduce false rejections
-when conditioning on two or more variables.
-}
 \item \code{"basis_function_blocks"} - Basis-function blocks test.
 \itemize{
 \item \code{alpha = 0.05} - Significance level for the
@@ -524,20 +493,15 @@ This is a generalization of the Degenerate Gaussian score.
 \item \code{"degenerate_gaussian_bge"} - Degenerate Gaussian BGe score.
 \item \code{"discrete_bic"} - BIC score for discrete data.
 \item \code{"ebic"} - Extended BIC score.
-\item \code{"ffml"} - Fourier features marginal likelihood score (FFML).
 \item \code{"gic"} - Generalized Information Criterion (GIC) score.
-\item \code{"kernel_marginal_likelihood"} - Kernel marginal likelihood score (KML).
 \item \code{"mag_degenerate_gaussian_bic"} - MAG Degenerate Gaussian BIC Score.
 \item \code{"poisson_prior"} - Poisson prior score.
 \item \code{"rank_bic"} - Rank-based BIC score.
 \item \code{"sem_bic"} - SEM BIC score.
-\item \code{"trff_bic"} - Robust (Student-t) random Fourier features BIC score (TRFF).
 \item \code{"zhang_shen_bound"} - Zhang and Shen bound score.
 }
-\code{"basis_function_bge"}, \code{"bge"},
-\code{"degenerate_gaussian_bge"}, \code{"ffml"},
-\code{"kernel_marginal_likelihood"} and \code{"trff_bic"} require
-Tetrad >= 8.0.0.}
+\code{"basis_function_bge"}, \code{"bge"} and
+\code{"degenerate_gaussian_bge"} require Tetrad >= 8.0.0.}
       \item{\code{...}}{Additional arguments passed to the private score-setting methods.
 For the following scores, the following parameters are available:
 \itemize{
@@ -659,21 +623,6 @@ weights are distributed according to a binomial distribution.
 \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
 lambda to the diagonal, < 0 Pseudoinverse.
 }
-\item \code{"ffml"} - Fourier features marginal likelihood score
-(FFML), for continuous and mixed data.
-\itemize{
-\item \code{ridge = 1} - Noise variance (ridge) term of the
-Gaussian-process marginal likelihood,
-\item \code{num_ff_features = 50} - Number of Fourier features
-for nonlinear effects of continuous parents,
-\item \code{bw_max_rows = 100} - Maximum number of rows used to
-estimate the median kernel bandwidth,
-\item \code{cat_rho = 0.5} - Similarity of categories in the
-categorical kernel (0 to 1). Only used if
-\code{interaction_lambda > 0},
-\item \code{interaction_lambda = 0} - Weight of interactions
-between discrete and continuous parents. 0 means additive.
-}
 \item \code{"gic"} - Generalized Information Criterion (GIC) score.
 \itemize{
 \item \code{penalty_discount = 2} - Penalty discount. Higher penalty
@@ -687,20 +636,6 @@ yields sparser graphs,
 \code{"gic6"} - \eqn{\ln n \ln(p n)}.
 \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
 lambda to the diagonal, < 0 Pseudoinverse.
-}
-\item \code{"kernel_marginal_likelihood"} - Kernel marginal likelihood
-score (KML), for continuous and mixed data. A slower, exact version
-of \code{"ffml"}. Tetrad marks it as experimental.
-\itemize{
-\item \code{ridge = 1} - Ridge parameter (>= 0),
-\item \code{bandwidth_multiplier = 1} - Multiplier on the median
-heuristic kernel bandwidth,
-\item \code{bw_max_rows = 100} - Maximum number of rows used to
-estimate the median kernel bandwidth,
-\item \code{jitter = 1e-10} - Starting jitter for stabilizing the
-Cholesky decomposition (> 0),
-\item \code{cat_rho = 0.5} - Similarity of categories in the
-categorical kernel (0 to 1).
 }
 \item \code{"mag_degenerate_gaussian_bic"} - MAG Degenerate Gaussian BIC Score.
 \itemize{
@@ -733,18 +668,6 @@ Ignored by Tetrad >= 8.0.0,
 \item \code{penalty_discount = 2} - Penalty discount factor used in
 BIC = 2L - ck log N, where c is the penalty. Higher c yield sparser
 graphs.
-}
-\item \code{"trff_bic"} - Robust (Student-t) random Fourier features
-BIC score (TRFF), for continuous and mixed data.
-\itemize{
-\item \code{penalty_discount = 1} - Penalty discount. Higher penalty
-yields sparser graphs,
-\item \code{ridge = 1e-3} - Ridge penalty of the local models,
-\item \code{num_ff_features = 100} - Number of Fourier features
-for nonlinear effects of continuous parents,
-\item \code{nu = 5} - Degrees of freedom of the Student-t model
-(2 to 1000). Smaller values are more robust to outliers; large
-values are close to Gaussian.
 }
 \item \code{"zhang_shen_bound"} - Zhang and Shen bound score.
 \itemize{
