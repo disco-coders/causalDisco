@@ -47,6 +47,12 @@
   - `"basis_function_bic"` score: `singularity_lambda` and
     `do_one_equation_only`.
 
+## Lifecycle changes
+
+- `output_cpdag` in `boss()` and `grasp()` is deprecated and ignored. The DAG
+  these algorithms find is an arbitrary member of its equivalence class, so the
+  output is now always a CPDAG (or an MPDAG with background knowledge).
+
 ## New features
 
 - New option `java.processors` (or environment variable `JAVA_PROCESSORS`)

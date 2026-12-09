@@ -715,8 +715,8 @@ backward equivalence search from the GES algorithm as one of its
 steps,
 \item \code{use_data_order = TRUE} - If TRUE, the data variable
 order should be used for the first initial permutation,
-\item \code{output_cpdag = TRUE} - If TRUE, the DAG output of the
-algorithm is converted to a CPDAG,
+\item \code{output_cpdag} - Deprecated and ignored. The output is
+always a CPDAG (or MPDAG with background knowledge),
 \item \code{num_threads = 1} - Number of threads to use for the
 search,
 \item \code{seed = -1} - Seed for Tetrad's random number generator.
@@ -882,8 +882,8 @@ to find parents; if FALSE, it uses the independence test,
 shuffles variables and parents in random order. This randomness
 is not controlled by \code{set.seed()} or \code{seed}, so set it
 to FALSE for reproducible results,
-\item \code{output_cpdag = TRUE} - If TRUE, the DAG output of the
-algorithm is converted to a CPDAG,
+\item \code{output_cpdag} - Deprecated and ignored. The output is
+always a CPDAG (or MPDAG with background knowledge),
 \item \code{seed = -1} - Seed for Tetrad's random number generator.
 If -1, no seed is set. Ignored by Tetrad >= 8.0.0.
 }

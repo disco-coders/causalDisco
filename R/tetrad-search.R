@@ -858,8 +858,8 @@ TetradSearch <- R6Class(
     #'        steps,
     #'      \item \code{use_data_order = TRUE} - If TRUE, the data variable
     #'       order should be used for the first initial permutation,
-    #'      \item \code{output_cpdag = TRUE} - If TRUE, the DAG output of the
-    #'      algorithm is converted to a CPDAG,
+    #'      \item \code{output_cpdag} - Deprecated and ignored. The output is
+    #'       always a CPDAG (or MPDAG with background knowledge),
     #'      \item \code{num_threads = 1} - Number of threads to use for the
     #'       search,
     #'      \item \code{seed = -1} - Seed for Tetrad's random number generator.
@@ -1147,8 +1147,8 @@ TetradSearch <- R6Class(
     #'       shuffles variables and parents in random order. This randomness
     #'       is not controlled by \code{set.seed()} or \code{seed}, so set it
     #'       to FALSE for reproducible results,
-    #'      \item \code{output_cpdag = TRUE} - If TRUE, the DAG output of the
-    #'       algorithm is converted to a CPDAG,
+    #'      \item \code{output_cpdag} - Deprecated and ignored. The output is
+    #'       always a CPDAG (or MPDAG with background knowledge),
     #'      \item \code{seed = -1} - Seed for Tetrad's random number generator.
     #'       If -1, no seed is set. Ignored by Tetrad >= 8.0.0.
     #'    }
@@ -1296,10 +1296,6 @@ TetradSearch <- R6Class(
     #'       control is not used.
     #'    }
     #    \item \code{"sp"} - Sparsest Permutation algorithm.
-    #     \itemize{
-    #       \item \code{output_cpdag = TRUE} - If TRUE, output a CPDAG, else
-    #       a DAG. Requires Tetrad >= 8.0.0.
-    #     }
     #'   \item \code{"sp_fci"} - Sparsest Permutation using FCI
     #'    \itemize{
     #'      \item \code{max_disc_path_length = -1} - Maximum length for any
@@ -2995,16 +2991,16 @@ TetradSearch <- R6Class(
       num_starts = 1,
       use_bes = TRUE,
       use_data_order = TRUE,
-      output_cpdag = TRUE,
+      output_cpdag = lifecycle::deprecated(),
       num_threads = 1,
       seed = -1,
       use_ils_restarts = FALSE
     ) {
+      warn_output_cpdag_deprecated(output_cpdag, "boss")
       checkmate::assert_int(num_starts, lower = 1)
       checkmate::assert_logical(use_ils_restarts, len = 1)
       checkmate::assert_logical(use_bes, len = 1)
       checkmate::assert_logical(use_data_order, len = 1)
-      checkmate::assert_logical(output_cpdag, len = 1)
       checkmate::assert_int(num_threads, lower = 1)
       checkmate::assert_int(seed)
 
@@ -3012,7 +3008,7 @@ TetradSearch <- R6Class(
         USE_BES = use_bes,
         NUM_STARTS = num_starts,
         USE_DATA_ORDER = use_data_order,
-        OUTPUT_CPDAG = output_cpdag,
+        OUTPUT_CPDAG = TRUE,
         NUM_THREADS = num_threads,
         SEED = seed
       )
@@ -3137,15 +3133,12 @@ TetradSearch <- R6Class(
         self$score
       )
     },
-    set_sp_alg = function(output_cpdag = TRUE) {
-      checkmate::assert_logical(output_cpdag, len = 1)
+    set_sp_alg = function() {
       # Tetrad < 8.0.0 always outputs a CPDAG for SP.
       set_version_specific_params(
         self,
         "the \"sp\" algorithm",
-        v8_params = list(OUTPUT_CPDAG = output_cpdag),
-        v8_args = list(output_cpdag = output_cpdag),
-        v8_defaults = list(output_cpdag = TRUE)
+        v8_params = list(OUTPUT_CPDAG = TRUE)
       )
       self$alg <- rJava::.jnew(
         "edu/cmu/tetrad/algcomparison/algorithm/oracle/cpdag/Sp",
@@ -3162,9 +3155,10 @@ TetradSearch <- R6Class(
       num_starts = 1,
       use_score = TRUE,
       allow_internal_randomness = TRUE,
-      output_cpdag = TRUE,
+      output_cpdag = lifecycle::deprecated(),
       seed = -1
     ) {
+      warn_output_cpdag_deprecated(output_cpdag, "grasp")
       checkmate::assert_int(covered_depth)
       checkmate::assert_int(singular_depth)
       checkmate::assert_int(nonsingular_depth)
@@ -3174,7 +3168,6 @@ TetradSearch <- R6Class(
       checkmate::assert_logical(use_data_order, len = 1)
       checkmate::assert_logical(use_score, len = 1)
       checkmate::assert_logical(allow_internal_randomness, len = 1)
-      checkmate::assert_logical(output_cpdag, len = 1)
 
       checkmate::assert_int(num_starts, lower = 1)
       checkmate::assert_int(seed)
@@ -3189,7 +3182,7 @@ TetradSearch <- R6Class(
         NUM_STARTS = num_starts,
         GRASP_USE_SCORE = use_score,
         ALLOW_INTERNAL_RANDOMNESS = allow_internal_randomness,
-        OUTPUT_CPDAG = output_cpdag
+        OUTPUT_CPDAG = TRUE
       )
       set_version_specific_params(
         self,
@@ -4014,6 +4007,29 @@ fcit_correctness_int <- function(correctness) {
       call. = FALSE
     )
   )
+}
+
+#' Warn that `output_cpdag` is deprecated
+#'
+#' BOSS and GRaSP always output a CPDAG (or MPDAG with background knowledge):
+#' the DAG they find is an arbitrary member of its equivalence class.
+#'
+#' @param output_cpdag The `output_cpdag` argument as passed by the user.
+#' @param alg Name of the user-facing algorithm function.
+#' @keywords internal
+#' @noRd
+warn_output_cpdag_deprecated <- function(output_cpdag, alg) {
+  if (lifecycle::is_present(output_cpdag)) {
+    lifecycle::deprecate_warn(
+      when = "1.4.0",
+      what = paste0(alg, "(output_cpdag)"),
+      details = paste0(
+        "The argument is ignored: the output is always a CPDAG (or MPDAG with ",
+        "background knowledge)."
+      )
+    )
+  }
+  invisible(NULL)
 }
 
 #' Set parameters that only exist in some Tetrad versions

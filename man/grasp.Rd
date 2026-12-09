@@ -104,7 +104,6 @@ grasp_tetrad <- grasp(
   num_starts = 3,
   use_score = FALSE,
   allow_internal_randomness = FALSE,
-  output_cpdag = TRUE,
   seed = 1405
 )
 disco(tpc_example, grasp_tetrad)

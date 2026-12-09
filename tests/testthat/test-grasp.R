@@ -34,8 +34,7 @@ test_that("boss_fci Tetrad algorithm run without error and return correct classe
       use_data_order = FALSE,
       num_starts = 3,
       use_score = FALSE,
-      allow_internal_randomness = FALSE,
-      output_cpdag = TRUE
+      allow_internal_randomness = FALSE
     ) |>
       # Tetrad >= 8.0.0 ignores `seed` for GRaSP
       c(if (!tetrad_v8_or_later()) list(seed = 42)),

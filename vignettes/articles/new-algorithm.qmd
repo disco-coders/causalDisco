@@ -202,14 +202,13 @@ register_tetrad_algorithm(
     self,
     num_starts = 1,
     use_bes = TRUE,
-    use_data_order = TRUE,
-    output_cpdag = TRUE
+    use_data_order = TRUE
   ) {
     self$set_params(
       USE_BES = use_bes,
       NUM_STARTS = num_starts,
       USE_DATA_ORDER = use_data_order,
-      OUTPUT_CPDAG = output_cpdag
+      OUTPUT_CPDAG = TRUE
     )
 
     self$alg <- rJava::.jnew(

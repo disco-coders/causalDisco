@@ -81,7 +81,6 @@ boss_tetrad <- boss(
   num_starts = 2,
   use_bes = FALSE,
   use_data_order = FALSE,
-  output_cpdag = FALSE,
   num_threads = 1,
   seed = 1405
 )
