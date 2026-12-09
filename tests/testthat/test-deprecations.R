@@ -70,7 +70,12 @@ test_that("output_cpdag deprecated in boss() and grasp()", {
   lifecycle::expect_deprecated(
     disco(
       tpc_example,
-      grasp(engine = "tetrad", score = "sem_bic", output_cpdag = FALSE)
+      grasp(
+        engine = "tetrad",
+        score = "sem_bic",
+        test = "fisher_z",
+        output_cpdag = FALSE
+      )
     )
   )
 })
