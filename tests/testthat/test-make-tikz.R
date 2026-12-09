@@ -183,15 +183,19 @@ test_that("make_tikz still accepts the deprecated bend_edges and bend_angle", {
   ))
   expect_true(grepl("(C) edge[link, -Latex] (A)", tikz, fixed = TRUE))
 
-  # bend_edges = TRUE is bend = bend_angle
+  # bend_edges = TRUE is bend = bend_angle; both arguments warn
   lifecycle::expect_deprecated(
-    tikz_old <- make_tikz(
-      cg,
-      layout = layout,
-      full_doc = FALSE,
-      bend_edges = TRUE,
-      bend_angle = 15
-    )
+    lifecycle::expect_deprecated(
+      tikz_old <- make_tikz(
+        cg,
+        layout = layout,
+        full_doc = FALSE,
+        bend_edges = TRUE,
+        bend_angle = 15
+      ),
+      "bend_edges"
+    ),
+    "bend_angle"
   )
   expect_identical(
     tikz_old,

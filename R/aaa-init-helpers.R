@@ -40,12 +40,17 @@ default_java_processors <- function() {
   ) {
     return(NULL)
   }
+  raw <- processors
   processors <- suppressWarnings(as.numeric(processors))
-  checkmate::assert_int(
-    processors,
-    lower = 1,
-    .var.name = "java.processors (or JAVA_PROCESSORS)"
-  )
+  if (!checkmate::test_int(processors, lower = 1)) {
+    stop(
+      "java.processors (or JAVA_PROCESSORS) must be a single integer >= 1, ",
+      "not ",
+      paste(format(raw), collapse = ", "),
+      ".",
+      call. = FALSE
+    )
+  }
   as.integer(processors)
 }
 

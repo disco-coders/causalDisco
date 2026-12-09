@@ -1,6 +1,6 @@
 # causalDisco (development version)
 
-## Tetrad 8.0.0
+## Tetrad updates
 
 - The default Tetrad version is now 8.0.0; run `install_tetrad()` to install it.
   Results can differ from Tetrad 7.6.10 (see the [Tetrad 8.0.0 release
