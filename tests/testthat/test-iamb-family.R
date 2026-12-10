@@ -1,13 +1,6 @@
 test_that("iamb-family bnlearn algorithms run without error and return correct classes", {
   algorithms <- list(
     list(
-      label = "fast_iamb",
-      name = fast_iamb,
-      engine = "bnlearn",
-      test = c("mi_g", "mc_mi_g"),
-      test_args = list(B = 100)
-    ),
-    list(
       label = "iamb",
       name = iamb,
       engine = "bnlearn",
@@ -49,4 +42,19 @@ test_that("iamb-family bnlearn algorithms run without error and return correct c
       suppress_warnings = TRUE
     )
   }
+})
+
+test_that("fast_iamb() is deprecated and falls back to iamb()", {
+  lifecycle::expect_deprecated(
+    m <- fast_iamb(engine = "bnlearn", test = "fisher_z", alpha = 0.05)
+  )
+  expected <- iamb(engine = "bnlearn", test = "fisher_z", alpha = 0.05)
+  expect_equal(disco(tpc_example, m), disco(tpc_example, expected))
+})
+
+test_that("BnlearnSearch$set_alg('fast_iamb') is deprecated and uses iamb", {
+  s <- BnlearnSearch$new()
+  s$set_test("fisher_z", alpha = 0.05)
+  lifecycle::expect_deprecated(s$set_alg("fast_iamb"))
+  expect_true(is.function(s$alg))
 })

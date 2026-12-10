@@ -349,7 +349,7 @@ check_args_and_distribute_args_bnlearn <- function(
     function_name = "check_args_and_distribute_args_bnlearn"
   )
 
-  # Convert algorithm name to match bnlearn function naming convention (e.g., "fast_iamb" to "fast.iamb")
+  # Convert algorithm name to match bnlearn function naming convention (e.g., "inter_iamb" to "inter.iamb")
   alg_period <- gsub("_", ".", alg)
 
   if (!exists(alg_period, envir = asNamespace("bnlearn"))) {

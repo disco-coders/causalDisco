@@ -89,25 +89,9 @@ of Tetrad can then be installed by calling
 causalDisco::install_tetrad()
 ```
 
-To verify everything is set up correctly you can run `verify_tetrad()`:
-
-``` r
-causalDisco::verify_tetrad()
-#> $installed
-#> [1] TRUE
-#> 
-#> $version
-#> [1] "7.6.10"
-#> 
-#> $java_ok
-#> [1] TRUE
-#> 
-#> $java_version
-#> [1] "25.0.2"
-#> 
-#> $message
-#> [1] "Tetrad version 7.6.10 is installed and ready to use."
-```
+To verify everything is set up correctly, run
+`causalDisco::verify_tetrad()`, which reports whether Tetrad and a
+compatible Java version are found.
 
 ## Example
 
@@ -121,9 +105,11 @@ structure. We also show how to incorporate tiered background knowledge.
 library(causalDisco)
 #> causalDisco startup:
 #>   Java heap size requested: 2 GB
-#>   Tetrad version: 7.6.10
+#>   Tetrad version: 8.0.0
 #>   Java successfully initialized with 2 GB.
+#>   Processors available to Java: 14
 #>   To change heap size, set options(java.heap.size = 'Ng') or Sys.setenv(JAVA_HEAP_SIZE = 'Ng') *before* loading.
+#>   To limit the processors Tetrad uses, set options(java.processors = N) or Sys.setenv(JAVA_PROCESSORS = N) *before* loading.
 #>   Restart R to apply changes.
 
 # Load data
@@ -199,9 +185,9 @@ plot(disco_cd_tpc)
 
 <img src="man/figures/README-plot-1.png" alt="A causal graph with the known tiers indicated by vertical positioning of the nodes." width="100%" />
 
-Please see our website for more detailed introductions to the
-package and its features, such as how to incorporate knowledge, run
-causal discovery, and visualize results, here:
+Please see our website for more detailed introductions to the package
+and its features, such as how to incorporate knowledge, run causal
+discovery, and visualize results, here:
 <https://disco-coders.github.io/causalDisco/>
 
 ## Bugs & requests

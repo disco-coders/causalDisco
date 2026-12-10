@@ -16,7 +16,7 @@
 #'  \item [grasp()] - GRaSP algorithm,
 #'  \item [grasp_fci()] - GRaSP-FCI algorithm,
 #'  \item [gs()] - GS algorithm,
-#'  \item [iamb()], [iamb_fdr()], [fast_iamb()], [inter_iamb()] - IAMB algorithms,
+#'  \item [iamb()], [iamb_fdr()], [inter_iamb()] - IAMB algorithms,
 #'  \item [pc()] - PC algorithm,
 #'  \item [sp_fci()] - SP-FCI algorithm,
 #'  \item [tfci()] - TFCI algorithm,

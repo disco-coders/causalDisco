@@ -189,7 +189,6 @@ test_that("bnlearn: algorithm existence, dots handling, and passthrough", {
     "pc.stable",
     "gs",
     "iamb",
-    "fast.iamb",
     "inter.iamb",
     "iamb.fdr",
     "mmpc",

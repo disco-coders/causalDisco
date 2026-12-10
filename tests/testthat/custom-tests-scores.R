@@ -140,14 +140,6 @@ test_that("bnlearn pc, gs, and iamb family work with custom test", {
   result <- disco(tpc_example, iamb_fdr_bnlearn)
   expect_equal(class(result), "Disco")
 
-  fast_iamb_bnlearn <- fast_iamb(
-    engine = "bnlearn",
-    test = my_bnlearn_test,
-    alpha = 0.05
-  )
-  result <- disco(data = tpc_example, method = fast_iamb_bnlearn)
-  expect_equal(class(result), "Disco")
-
   inter_iamb_bnlearn <- inter_iamb(
     engine = "bnlearn",
     test = my_bnlearn_test,

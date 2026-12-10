@@ -37,15 +37,6 @@ iamb_fdr_bnlearn <- iamb_fdr(
 )
 disco(tpc_example, iamb_fdr_bnlearn, knowledge = kn)
 
-##### fast_iamb #####
-
-fast_iamb_bnlearn <- fast_iamb(
-  engine = "bnlearn",
-  test = "fisher_z",
-  alpha = 0.05
-)
-disco(tpc_example, fast_iamb_bnlearn, knowledge = kn)
-
 #### inter_iamb #####
 
 inter_iamb_bnlearn <- inter_iamb(

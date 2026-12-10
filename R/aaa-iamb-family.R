@@ -7,7 +7,9 @@
 #'   \item \code{iamb}: Incremental Association (IAMB)
 #'   \item \code{inter_iamb}: Interleaved Incremental Association (Inter-IAMB)
 #'   \item \code{iamb_fdr}: Incremental Association with FDR (IAMB-FDR)
-#'   \item \code{fast_iamb}: Fast Incremental Association (Fast-IAMB)
+#'   \item \code{fast_iamb}: `r lifecycle::badge("deprecated")` Fast-IAMB is no
+#'     longer provided by \pkg{bnlearn}; \code{fast_iamb()} now runs
+#'     \code{iamb()} with a deprecation warning.
 #' }
 #'
 #' @param engine Character; which engine to use. Must be one of:

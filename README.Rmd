@@ -113,13 +113,8 @@ can then be installed by calling
 causalDisco::install_tetrad()
 ```
 
-To verify everything is set up correctly you can run `verify_tetrad()`:
-
-```{r}
-#| label: check-tetrad-install
-
-causalDisco::verify_tetrad()
-```
+To verify everything is set up correctly, run `causalDisco::verify_tetrad()`,
+which reports whether Tetrad and a compatible Java version are found.
 
 ## Example
 

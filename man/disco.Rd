@@ -20,7 +20,7 @@ algorithm. Available methods are
 \item \code{\link[=grasp]{grasp()}} - GRaSP algorithm,
 \item \code{\link[=grasp_fci]{grasp_fci()}} - GRaSP-FCI algorithm,
 \item \code{\link[=gs]{gs()}} - GS algorithm,
-\item \code{\link[=iamb]{iamb()}}, \code{\link[=iamb_fdr]{iamb_fdr()}}, \code{\link[=fast_iamb]{fast_iamb()}}, \code{\link[=inter_iamb]{inter_iamb()}} - IAMB algorithms,
+\item \code{\link[=iamb]{iamb()}}, \code{\link[=iamb_fdr]{iamb_fdr()}}, \code{\link[=inter_iamb]{inter_iamb()}} - IAMB algorithms,
 \item \code{\link[=pc]{pc()}} - PC algorithm,
 \item \code{\link[=sp_fci]{sp_fci()}} - SP-FCI algorithm,
 \item \code{\link[=tfci]{tfci()}} - TFCI algorithm,

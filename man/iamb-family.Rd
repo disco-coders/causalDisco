@@ -34,7 +34,9 @@ Functions for causal discovery using variants of the Incremental Association alg
 \item \code{iamb}: Incremental Association (IAMB)
 \item \code{inter_iamb}: Interleaved Incremental Association (Inter-IAMB)
 \item \code{iamb_fdr}: Incremental Association with FDR (IAMB-FDR)
-\item \code{fast_iamb}: Fast Incremental Association (Fast-IAMB)
+\item \code{fast_iamb}: \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Fast-IAMB is no
+longer provided by \pkg{bnlearn}; \code{fast_iamb()} now runs
+\code{iamb()} with a deprecation warning.
 }
 }
 \details{
@@ -103,15 +105,6 @@ iamb_fdr_bnlearn <- iamb_fdr(
   alpha = 0.05
 )
 disco(tpc_example, iamb_fdr_bnlearn, knowledge = kn)
-
-##### fast_iamb #####
-
-fast_iamb_bnlearn <- fast_iamb(
-  engine = "bnlearn",
-  test = "fisher_z",
-  alpha = 0.05
-)
-disco(tpc_example, fast_iamb_bnlearn, knowledge = kn)
 
 #### inter_iamb #####
 

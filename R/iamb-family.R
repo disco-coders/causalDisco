@@ -56,21 +56,16 @@ fast_iamb <- function(
   alpha = 0.05,
   ...
 ) {
-  engine <- match.arg(engine)
-
-  make_method(
-    method_name = "fast_iamb",
-    engine = engine,
-    engine_fns = list(
-      bnlearn = function(...) {
-        make_runner(engine = "bnlearn", alg = "fast_iamb", ...)
-      }
-    ),
-    test = test,
-    alpha = alpha,
-    graph_class = "PDAG",
-    ...
+  lifecycle::deprecate_warn(
+    when = "1.4.0",
+    what = "fast_iamb()",
+    with = "iamb()",
+    details = paste(
+      "bnlearn no longer provides Fast-IAMB, so `fast_iamb()` now runs IAMB.",
+      "Results can differ from earlier versions."
+    )
   )
+  iamb(engine = engine, test = test, alpha = alpha, ...)
 }
 
 #' @rdname iamb-family
