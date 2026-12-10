@@ -6,9 +6,11 @@ Source: [`vignettes/articles/new-algorithm.qmd`](https://github.com/disco-coders
 library(causalDisco)
 #> causalDisco startup:
 #>   Java heap size requested: 2 GB
-#>   Tetrad version: 7.6.10
+#>   Tetrad version: 8.0.0
 #>   Java successfully initialized with 2 GB.
+#>   Processors available to Java: 4
 #>   To change heap size, set options(java.heap.size = 'Ng') or Sys.setenv(JAVA_HEAP_SIZE = 'Ng') *before* loading.
+#>   To limit the processors Tetrad uses, set options(java.processors = N) or Sys.setenv(JAVA_PROCESSORS = N) *before* loading.
 #>   Restart R to apply changes.
 ```
 
@@ -158,14 +160,13 @@ register_tetrad_algorithm(
     self,
     num_starts = 1,
     use_bes = TRUE,
-    use_data_order = TRUE,
-    output_cpdag = TRUE
+    use_data_order = TRUE
   ) {
     self$set_params(
       USE_BES = use_bes,
       NUM_STARTS = num_starts,
       USE_DATA_ORDER = use_data_order,
-      OUTPUT_CPDAG = output_cpdag
+      OUTPUT_CPDAG = TRUE
     )
 
     self$alg <- rJava::.jnew(

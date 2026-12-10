@@ -388,7 +388,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <small class="dont-index">Source: <a href="https://github.com/disco-coders/causalDisco/blob/HEAD/R/install-tetrad.R"><code>R/install-tetrad.R</code></a></small>
 </p>
 <section id="description" class="level2"><h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>Check Tetrad Installation</p>
+<p>Checks that Java &gt;= 21 is available and finds the Tetrad JAR: the file in <code>getOption("causalDisco.tetrad_jar")</code> if set, otherwise <code>tetrad-gui-&lt;version&gt;-launch.jar</code> in the directory <code><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./install_tetrad.html">install_tetrad</a>()</code> installs it in. See the Tetrad options in <a href="causalDisco-package.html">causalDisco-package</a>.</p>
 </section><section id="usage" class="level2"><h2 class="anchored" data-anchor-id="usage">Usage</h2>
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./verify_tetrad.html">verify_tetrad</a></span>(<span class="at">version =</span> <span class="fu">getOption</span>(<span class="st">"causalDisco.tetrad.version"</span>))</span></code></pre></div>
@@ -400,7 +400,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <code>version</code>
 </td>
 <td>
-Character. The version of Tetrad to check. Default is the value of <code>getOption("causalDisco.tetrad.version")</code>.
+Character. The version of Tetrad to check. Default is the value of <code>getOption("causalDisco.tetrad.version")</code>. Not used when <code>causalDisco.tetrad_jar</code> is set.
 </td>
 </tr></tbody></table></section><section id="value" class="level2"><h2 class="anchored" data-anchor-id="value">Value</h2>
 <p>A list with elements:</p>
@@ -409,7 +409,10 @@ Character. The version of Tetrad to check. Default is the value of <code>getOpti
 <p><code>installed</code>: Logical, whether Tetrad is installed.</p>
 </li>
 <li>
-<p><code>version</code>: Character or NULL, the installed version if found.</p>
+<p><code>version</code>: Character or NULL, the installed version if found. When <code>causalDisco.tetrad_jar</code> is set, this is <code>version</code> as given, which need not match the JAR.</p>
+</li>
+<li>
+<p><code>jar</code>: Character or NULL, the path of the Tetrad JAR if found.</p>
 </li>
 <li>
 <p><code>java_ok</code>: Logical, whether Java &gt;= 21.</p>
@@ -428,16 +431,19 @@ Character. The version of Tetrad to check. Default is the value of <code>getOpti
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $version</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "7.6.10"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "8.0.0"</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $java_ok</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $jar</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "/home/runner/.cache/R/causalDisco/tetrad_v8.0.0/tetrad-gui-8.0.0-launch.jar"</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $java_version</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "25.0.5.1"</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $java_ok</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $message</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Tetrad version 7.6.10 is installed and ready to use (/home/runner/.cache/R/causalDisco/tetrad_v7.6.10/tetrad-gui-7.6.10-launch.jar)."</span></span></code></pre></div>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $java_version</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "25.0.5.1"</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $message</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Tetrad version 8.0.0 is installed and ready to use (/home/runner/.cache/R/causalDisco/tetrad_v8.0.0/tetrad-gui-8.0.0-launch.jar)."</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
@@ -1262,8 +1268,19 @@ Character. The version of Tetrad to check. Default is the value of <code>getOpti
 <p>Site built with <a href="https://github.com/BjarkeHautop/quartodown">quartodown</a> and <a href="https://quarto.org/">Quarto</a>.</p>
 </div>
   </div>
-</footer><div class="quartodown-tip-payload" hidden><div data-for="t1">
+</footer><div class="quartodown-tip-payload" hidden>
+<div data-for="t1">
 <code class="quartodown-tip-sig"><span class="fu">verify_tetrad</span>(<span class="at">version</span> <span class="at">=</span> <span class="fu">getOption</span>(<span class="st">"causalDisco.tetrad.version"</span>))</code><span class="quartodown-tip-brief">Check Tetrad Installation</span>
-</div></div>
+</div>
+<div data-for="t2">
+<code class="quartodown-tip-sig"><span class="fu">install_tetrad</span>(
+  <span class="at">version</span> <span class="at">=</span> <span class="fu">getOption</span>(<span class="st">"causalDisco.tetrad.version"</span>),
+  <span class="at">dir</span> <span class="at">=</span> <span class="cn">NULL</span>,
+  <span class="at">force</span> <span class="at">=</span> <span class="cn">FALSE</span>,
+  <span class="at">quiet</span> <span class="at">=</span> <span class="cn">FALSE</span>,
+  <span class="at">temp_dir</span> <span class="at">=</span> <span class="cn">FALSE</span>
+)</code><span class="quartodown-tip-brief">Install Tetrad GUI</span>
+</div>
+</div>
 </body>
 </html>

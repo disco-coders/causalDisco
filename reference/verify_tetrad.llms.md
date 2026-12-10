@@ -4,7 +4,7 @@ Source: [`R/install-tetrad.R`](https://github.com/disco-coders/causalDisco/blob/
 
 ## Description
 
-Check Tetrad Installation
+Checks that Java \>= 21 is available and finds the Tetrad JAR: the file in `getOption("causalDisco.tetrad_jar")` if set, otherwise `tetrad-gui-<version>-launch.jar` in the directory [`install_tetrad()`](install_tetrad.llms.md) installs it in. See the Tetrad options in [causalDisco-package](causalDisco-package.llms.md).
 
 ## Usage
 
@@ -16,7 +16,7 @@ verify_tetrad(version = getOption("causalDisco.tetrad.version"))
 
 |  |  |
 |----|----|
-| `version` | Character. The version of Tetrad to check. Default is the value of `getOption("causalDisco.tetrad.version")`. |
+| `version` | Character. The version of Tetrad to check. Default is the value of `getOption("causalDisco.tetrad.version")`. Not used when `causalDisco.tetrad_jar` is set. |
 
 ## Value
 
@@ -24,7 +24,9 @@ A list with elements:
 
 - `installed`: Logical, whether Tetrad is installed.
 
-- `version`: Character or NULL, the installed version if found.
+- `version`: Character or NULL, the installed version if found. When `causalDisco.tetrad_jar` is set, this is `version` as given, which need not match the JAR.
+
+- `jar`: Character or NULL, the path of the Tetrad JAR if found.
 
 - `java_ok`: Logical, whether Java \>= 21.
 
@@ -40,7 +42,10 @@ verify_tetrad()
 #> [1] TRUE
 #> 
 #> $version
-#> [1] "7.6.10"
+#> [1] "8.0.0"
+#> 
+#> $jar
+#> [1] "/home/runner/.cache/R/causalDisco/tetrad_v8.0.0/tetrad-gui-8.0.0-launch.jar"
 #> 
 #> $java_ok
 #> [1] TRUE
@@ -49,5 +54,5 @@ verify_tetrad()
 #> [1] "25.0.5.1"
 #> 
 #> $message
-#> [1] "Tetrad version 7.6.10 is installed and ready to use (/home/runner/.cache/R/causalDisco/tetrad_v7.6.10/tetrad-gui-7.6.10-launch.jar)."
+#> [1] "Tetrad version 8.0.0 is installed and ready to use (/home/runner/.cache/R/causalDisco/tetrad_v8.0.0/tetrad-gui-8.0.0-launch.jar)."
 ```

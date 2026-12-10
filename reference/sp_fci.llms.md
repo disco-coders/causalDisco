@@ -41,73 +41,78 @@ Other causal discovery algorithms: [`boss()`](boss.llms.md), [`boss_fci()`](boss
 ## Examples
 
 ``` r
-data(tpc_example)
+data(num_data)
 
-# Requires Tetrad to be installed
-if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
-  # Recommended path using disco()
-  boss_fci_tetrad <- boss_fci(
-    engine = "tetrad",
-    score = "sem_bic",
-    test = "fisher_z"
-  )
-  disco(tpc_example, boss_fci_tetrad)
+# Recommended path using disco()
+sp_fci_tetrad <- sp_fci(
+  engine = "tetrad",
+  score = "sem_bic",
+  test = "fisher_z"
+)
+disco(tpc_example, sp_fci_tetrad)
+#> <Disco PAG: 6 nodes | 6 edges>
+#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
+#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o-oyouth_x4
+#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
 
-  # or using boss_fci_tetrad directly
-  boss_fci_tetrad(tpc_example)
-}
+# or using sp_fci_tetrad directly
+sp_fci_tetrad(tpc_example)
 #> <Disco UNKNOWN: 6 nodes | 6 edges>
 #>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
 #>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o-oyouth_x4
 #>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
 
 #### With tier knowledge ####
-if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
-  kn <- knowledge(
-    tpc_example,
-    tier(
-      child ~ tidyselect::starts_with("child"),
-      youth ~ tidyselect::starts_with("youth"),
-      oldage ~ tidyselect::starts_with("oldage")
-    )
+kn <- knowledge(
+  tpc_example,
+  tier(
+    child ~ tidyselect::starts_with("child"),
+    youth ~ tidyselect::starts_with("youth"),
+    oldage ~ tidyselect::starts_with("oldage")
   )
+)
 
-  # Recommended path using disco()
-  boss_fci_tetrad <- boss_fci(
-    engine = "tetrad",
-    score = "sem_bic",
-    test = "fisher_z"
-  )
-  disco(tpc_example, boss_fci_tetrad, knowledge = kn)
+# Recommended path using disco()
+sp_fci_tetrad <- sp_fci(
+  engine = "tetrad",
+  score = "sem_bic",
+  test = "fisher_z"
+)
+disco(tpc_example, sp_fci_tetrad, knowledge = kn)
+#> <Disco PAG: 6 nodes | 6 edges | Knowledge: 3 tiers>
+#> Learned graph:
+#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
+#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o->youth_x4
+#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
+#> Knowledge:
+#>   tier(child): child_x1, child_x2
+#>   tier(youth): youth_x3, youth_x4
+#>   tier(oldage): oldage_x5, oldage_x6
 
-  # or using boss_fci_tetrad directly
-  boss_fci_tetrad <- boss_fci_tetrad |> set_knowledge(kn)
-  boss_fci_tetrad(tpc_example)
-}
+# or using sp_fci_tetrad directly
+sp_fci_tetrad <- sp_fci_tetrad |> set_knowledge(kn)
+sp_fci_tetrad(tpc_example)
 #> <Disco UNKNOWN: 6 nodes | 6 edges>
 #>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o-oyouth_x4
+#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o->youth_x4
 #>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
 
 # With all algorithm arguments specified
-if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
-  boss_fci_tetrad <- boss_fci(
-    engine = "tetrad",
-    score = "poisson_prior",
-    test = "rank_independence",
-    depth = 3,
-    max_disc_path_length = 5,
-    use_bes = FALSE,
-    use_heuristic = FALSE,
-    complete_rule_set_used = FALSE,
-    guarantee_pag = TRUE,
-    num_starts = 2,
-    num_threads = 1,
-    exclude_selection_bias = FALSE
-  )
-  disco(tpc_example, boss_fci_tetrad)
-}
-#> <Disco PAG: 6 nodes | 2 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, youth_x4o-ooldage_x6
+sp_fci_tetrad <- sp_fci(
+  engine = "tetrad",
+  score = "poisson_prior",
+  test = "rank_independence",
+  max_disc_path_length = 5,
+  use_heuristic = FALSE,
+  complete_rule_set_used = FALSE,
+  guarantee_pag = TRUE,
+  exclude_selection_bias = FALSE,
+  verbose = FALSE
+)
+disco(num_data, sp_fci_tetrad)
+#> Warning: `guarantee_pag` in `sp_fci()` is ignored by Tetrad >= 8.0.0, which no
+#> longer supports it.
+#> <Disco PAG: 5 nodes | 2 edges>
+#>   nodes: X1, X2, X3, Z, Y
+#>   edges: X1o-oZ, X2o-oX3
 ```

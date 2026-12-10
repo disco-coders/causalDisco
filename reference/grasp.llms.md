@@ -47,75 +47,82 @@ Other causal discovery algorithms: [`boss()`](boss.llms.md), [`boss_fci()`](boss
 ``` r
 data(tpc_example)
 
-# Requires Tetrad to be installed
-if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
-  # Recommended path using disco()
-  grasp_tetrad <- grasp(
-    engine = "tetrad",
-    test = "fisher_z",
-    score = "sem_bic",
-    alpha = 0.05
-  )
-  disco(tpc_example, grasp_tetrad)
+# Recommended path using disco()
+grasp_tetrad <- grasp(
+  engine = "tetrad",
+  test = "fisher_z",
+  score = "sem_bic",
+  alpha = 0.05
+)
+disco(tpc_example, grasp_tetrad)
+#> <Disco CPDAG: 6 nodes | 6 edges>
+#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
+#>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2---youth_x4
+#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 
-  # or using grasp_tetrad directly
-  grasp_tetrad(tpc_example)
-}
+# or using grasp_tetrad directly
+grasp_tetrad(tpc_example)
 #> <Disco UNKNOWN: 6 nodes | 6 edges>
 #>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
 #>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2---youth_x4
 #>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 
 #### With tier knowledge ####
-if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
-  kn <- knowledge(
-    tpc_example,
-    tier(
-      child ~ tidyselect::starts_with("child"),
-      youth ~ tidyselect::starts_with("youth"),
-      oldage ~ tidyselect::starts_with("oldage")
-    )
+kn <- knowledge(
+  tpc_example,
+  tier(
+    child ~ tidyselect::starts_with("child"),
+    youth ~ tidyselect::starts_with("youth"),
+    oldage ~ tidyselect::starts_with("oldage")
   )
+)
 
-  # Recommended path using disco()
-  grasp_tetrad <- grasp(
-    engine = "tetrad",
-    test = "fisher_z",
-    score = "sem_bic",
-    alpha = 0.05
-  )
-  disco(tpc_example, grasp_tetrad, knowledge = kn)
+# Recommended path using disco()
+grasp_tetrad <- grasp(
+  engine = "tetrad",
+  test = "fisher_z",
+  score = "sem_bic",
+  alpha = 0.05
+)
+disco(tpc_example, grasp_tetrad, knowledge = kn)
+#> <Disco MPDAG: 6 nodes | 6 edges | Knowledge: 3 tiers>
+#> Learned graph:
+#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
+#>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2-->youth_x4
+#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
+#> Knowledge:
+#>   tier(child): child_x1, child_x2
+#>   tier(youth): youth_x3, youth_x4
+#>   tier(oldage): oldage_x5, oldage_x6
 
-  # or using grasp_tetrad directly
-  grasp_tetrad <- grasp_tetrad |> set_knowledge(kn)
-  grasp_tetrad(tpc_example)
-}
+# or using grasp_tetrad directly
+grasp_tetrad <- grasp_tetrad |> set_knowledge(kn)
+grasp_tetrad(tpc_example)
 #> <Disco UNKNOWN: 6 nodes | 6 edges>
 #>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
 #>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2-->youth_x4
 #>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 
 # With all algorithm arguments specified
-if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
-  grasp_tetrad <- grasp(
-    engine = "tetrad",
-    test = "poisson_prior",
-    score = "rank_bic",
-    alpha = 0.05,
-    covered_depth = 3,
-    singular_depth = 2,
-    nonsingular_depth = 2,
-    ordered_alg = TRUE,
-    raskutti_uhler = FALSE,
-    use_data_order = FALSE,
-    num_starts = 3,
-    use_score = FALSE,
-    allow_internal_randomness = FALSE,
-    output_cpdag = TRUE,
-    seed = 1405
-  )
-  disco(tpc_example, grasp_tetrad)
-}
+grasp_tetrad <- grasp(
+  engine = "tetrad",
+  test = "poisson_prior",
+  score = "rank_bic",
+  alpha = 0.05,
+  covered_depth = 3,
+  singular_depth = 2,
+  nonsingular_depth = 2,
+  ordered_alg = TRUE,
+  raskutti_uhler = FALSE,
+  use_data_order = FALSE,
+  num_starts = 3,
+  use_score = FALSE,
+  allow_internal_randomness = FALSE,
+  seed = 1405
+)
+disco(tpc_example, grasp_tetrad)
+#> Warning: `seed` in `grasp()` is ignored by Tetrad >= 8.0.0, which no longer
+#> supports it.
 #> <Disco CPDAG: 6 nodes | 6 edges>
 #>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
 #>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2---youth_x4

@@ -47,61 +47,65 @@ Other causal discovery algorithms: [`boss_fci()`](boss_fci.llms.md), [`fci()`](f
 ``` r
 data(tpc_example)
 
-# Requires Tetrad to be installed
-if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
-  # Recommended path using disco()
-  boss_tetrad <- boss(engine = "tetrad", score = "sem_bic")
-  disco(tpc_example, boss_tetrad)
+# Recommended path using disco()
+boss_tetrad <- boss(engine = "tetrad", score = "sem_bic")
+disco(tpc_example, boss_tetrad)
+#> <Disco CPDAG: 6 nodes | 6 edges>
+#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
+#>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2---youth_x4
+#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 
-  # or using boss_tetrad directly
-  boss_tetrad(tpc_example)
-}
+# or using boss_tetrad directly
+boss_tetrad(tpc_example)
 #> <Disco UNKNOWN: 6 nodes | 6 edges>
 #>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
 #>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2---youth_x4
 #>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 
 #### With tier knowledge ####
-if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
-  kn <- knowledge(
-    tpc_example,
-    tier(
-      child ~ tidyselect::starts_with("child"),
-      youth ~ tidyselect::starts_with("youth"),
-      oldage ~ tidyselect::starts_with("oldage")
-    )
+kn <- knowledge(
+  tpc_example,
+  tier(
+    child ~ tidyselect::starts_with("child"),
+    youth ~ tidyselect::starts_with("youth"),
+    oldage ~ tidyselect::starts_with("oldage")
   )
+)
 
-  # Recommended path using disco()
-  boss_tetrad <- boss(engine = "tetrad", score = "sem_bic")
-  disco(tpc_example, boss_tetrad, knowledge = kn)
+# Recommended path using disco()
+boss_tetrad <- boss(engine = "tetrad", score = "sem_bic")
+disco(tpc_example, boss_tetrad, knowledge = kn)
+#> <Disco MPDAG: 6 nodes | 6 edges | Knowledge: 3 tiers>
+#> Learned graph:
+#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
+#>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2-->youth_x4
+#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
+#> Knowledge:
+#>   tier(child): child_x1, child_x2
+#>   tier(youth): youth_x3, youth_x4
+#>   tier(oldage): oldage_x5, oldage_x6
 
-  # or using boss_tetrad directly
-  boss_tetrad <- boss_tetrad |> set_knowledge(kn)
-  boss_tetrad(tpc_example)
-}
+# or using boss_tetrad directly
+boss_tetrad <- boss_tetrad |> set_knowledge(kn)
+boss_tetrad(tpc_example)
 #> <Disco UNKNOWN: 6 nodes | 6 edges>
 #>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
 #>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2-->youth_x4
 #>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 
 # With all algorithm arguments specified
-if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
-  boss_tetrad <- boss(
-    engine = "tetrad",
-    score = "gic",
-    num_starts = 2,
-    use_bes = FALSE,
-    use_data_order = FALSE,
-    output_cpdag = FALSE,
-    num_threads = 1,
-    seed = 1405
-  )
-  disco(tpc_example, boss_tetrad)
-}
-#> The learned graph is not a valid CPDAG because of conflicting edge orientations, which can happen due to statistical errors in finite samples, violations of faithfulness, or latent confounding; it is reported as PDAG instead.
-#> <Disco PDAG: 6 nodes | 6 edges>
+boss_tetrad <- boss(
+  engine = "tetrad",
+  score = "gic",
+  num_starts = 2,
+  use_bes = FALSE,
+  use_data_order = FALSE,
+  num_threads = 1,
+  seed = 1405
+)
+disco(tpc_example, boss_tetrad)
+#> <Disco CPDAG: 6 nodes | 6 edges>
 #>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2-->child_x1, child_x2-->oldage_x5, child_x2-->youth_x4
+#>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2---youth_x4
 #>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 ```

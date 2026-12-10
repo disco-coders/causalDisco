@@ -330,6 +330,8 @@ visitors who prefer it, before Quarto reads the stored choice.
   <ul>
 <li><a href="#description" id="toc-description" class="nav-link active" data-scroll-target="#description">Description</a></li>
   <li><a href="#system-requirements-optional" id="toc-system-requirements-optional" class="nav-link" data-scroll-target="#system-requirements-optional">System requirements (optional)</a></li>
+  <li><a href="#tetrad-options" id="toc-tetrad-options" class="nav-link" data-scroll-target="#tetrad-options">Tetrad options</a></li>
+  <li><a href="#java-options" id="toc-java-options" class="nav-link" data-scroll-target="#java-options">Java options</a></li>
   <li><a href="#authors" id="toc-authors" class="nav-link" data-scroll-target="#authors">Author(s)</a></li>
   <li><a href="#see-also" id="toc-see-also" class="nav-link" data-scroll-target="#see-also">See Also</a></li>
   </ul></nav>
@@ -358,6 +360,32 @@ visitors who prefer it, before Quarto reads the stored choice.
 <p>Tools for causal structure learning from observational data, with emphasis on temporally ordered variables. The package implements the Temporal Peter–Clark (TPC) algorithm (Petersen, Osler &amp; Ekstrøm, 2021; <a href="https://doi.org/10.1093/aje/kwab087">doi:10.1093/aje/kwab087</a>), the Temporal Greedy Equivalence Search (TGES) algorithm (Larsen, Ekstrøm &amp; Petersen, 2025; <a href="https://doi.org/10.48550/arXiv.2502.06232">doi:10.48550/arXiv.2502.06232</a>) and Temporal Fast Causal Inference (TFCI). It provides a unified framework for specifying background knowledge, which can be incorporated into the implemented algorithms from the R packages ‘bnlearn’ (Scutari, 2010; <a href="https://doi.org/10.18637/jss.v035.i03">doi:10.18637/jss.v035.i03</a>) and ‘pcalg’ (Kalish et al., 2012; <a href="https://doi.org/10.18637/jss.v047.i11">doi:10.18637/jss.v047.i11</a>), as well as the Java library ‘Tetrad’ (Scheines et al., 1998; <a href="https://doi.org/10.1207/s15327906mbr3301_3">doi:10.1207/s15327906mbr3301_3</a>). The package further includes utilities for visualization, comparison, and evaluation of graph structures, facilitating performance evaluation and methodological studies.</p>
 </section><section id="system-requirements-optional" class="level2"><h2 class="anchored" data-anchor-id="system-requirements-optional">System requirements (optional)</h2>
 <p>If you want to use algorithms from the Java library Tetrad, a Java JDK (&gt;= 21) is required. The Tetrad <code>.jar</code> file can be downloaded using <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./install_tetrad.html">install_tetrad</a>()</code>.</p>
+</section><section id="tetrad-options" class="level2"><h2 class="anchored" data-anchor-id="tetrad-options">Tetrad options</h2>
+<p>Like the Java options below, set these before loading causalDisco.</p>
+<ul>
+<li>
+<p><code>causalDisco.tetrad.version</code> - The Tetrad version to use. <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./install_tetrad.html">install_tetrad</a>()</code> installs it, and causalDisco loads <code>tetrad-gui-&lt;version&gt;-launch.jar</code> from the cache directory.</p>
+</li>
+<li>
+<p><code>causalDisco.tetrad_cache</code> - Where <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./install_tetrad.html">install_tetrad</a>()</code> installs Tetrad and where causalDisco looks for it, instead of the default cache directory. Use it to keep Tetrad somewhere else, e.g. on a cluster with a small home directory: <code>options(causalDisco.tetrad_cache = "/scratch/tetrad")</code>. All versions are kept here, so switching <code>causalDisco.tetrad.version</code> still works.</p>
+</li>
+<li>
+<p><code>causalDisco.tetrad_jar</code> - A specific Tetrad JAR to load, e.g. one you downloaded or built yourself: <code>options(causalDisco.tetrad_jar = "~/tetrad/my-tetrad.jar")</code>. It is used as given, and takes precedence over <code>causalDisco.tetrad.version</code> and the cache directory. causalDisco checks which Tetrad features are available in the loaded JAR, so <code>causalDisco.tetrad.version</code> need not match it.</p>
+</li>
+</ul></section><section id="java-options" class="level2"><h2 class="anchored" data-anchor-id="java-options">Java options</h2>
+<p>causalDisco starts Java when it is loaded, so these must be set <em>before</em> loading the package, e.g. at the top of your script or in your <code>.Rprofile</code>. To change them later, restart R.</p>
+<ul>
+<li>
+<p><code>java.heap.size</code> (or the <code>JAVA_HEAP_SIZE</code> environment variable) - Maximum memory Java may use, e.g. <code>options(java.heap.size = "8g")</code>. Default <code>"2g"</code>. In interactive sessions you are asked if neither is set.</p>
+</li>
+<li>
+<p><code>java.processors</code> (or the <code>JAVA_PROCESSORS</code> environment variable) - Number of processors Java reports to Tetrad, which sizes its thread pools from it, e.g. <code>options(java.processors = 2)</code>. Use it to limit the cores Tetrad uses, e.g. for <code><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./boss_fci.html">boss_fci</a>()</code>, which with Tetrad &gt;= 8.0.0 always uses all of them. By default, Java uses all processors.</p>
+</li>
+<li>
+<p><code>java.parameters</code> - Other options passed to Java when it starts, as in rJava, e.g. <code>options(java.parameters = "-Xss4m")</code>.</p>
+</li>
+</ul>
+<p>The startup message shows the heap size and number of processors Java uses. If Java was already started by another package, these options have no effect.</p>
 </section><section id="authors" class="level2"><h2 class="anchored" data-anchor-id="authors">Author(s)</h2>
 <p><strong>Maintainer</strong>: Bjarke Hautop Kristensen <a href="mailto:bjarke.kristensen@sund.ku.dk">bjarke.kristensen@sund.ku.dk</a></p>
 <p>Authors:</p>
@@ -1211,7 +1239,8 @@ visitors who prefer it, before Quarto reads the stored choice.
 <p>Site built with <a href="https://github.com/BjarkeHautop/quartodown">quartodown</a> and <a href="https://quarto.org/">Quarto</a>.</p>
 </div>
   </div>
-</footer><div class="quartodown-tip-payload" hidden><div data-for="t1">
+</footer><div class="quartodown-tip-payload" hidden>
+<div data-for="t1">
 <code class="quartodown-tip-sig"><span class="fu">install_tetrad</span>(
   <span class="at">version</span> <span class="at">=</span> <span class="fu">getOption</span>(<span class="st">"causalDisco.tetrad.version"</span>),
   <span class="at">dir</span> <span class="at">=</span> <span class="cn">NULL</span>,
@@ -1219,6 +1248,10 @@ visitors who prefer it, before Quarto reads the stored choice.
   <span class="at">quiet</span> <span class="at">=</span> <span class="cn">FALSE</span>,
   <span class="at">temp_dir</span> <span class="at">=</span> <span class="cn">FALSE</span>
 )</code><span class="quartodown-tip-brief">Install Tetrad GUI</span>
-</div></div>
+</div>
+<div data-for="t2">
+<code class="quartodown-tip-sig"><span class="fu">boss_fci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="st">"tetrad"</span>, score, test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">BOSS-FCI Algorithm for Causal Discovery</span>
+</div>
+</div>
 </body>
 </html>

@@ -4,6 +4,65 @@ Source: [`NEWS.md`](https://github.com/disco-coders/causalDisco/blob/HEAD/NEWS.m
 
 ## causalDisco (development version)
 
+### Tetrad updates
+
+- The default Tetrad version is now 8.0.0; run `install_tetrad()` to install it. Results can differ from Tetrad 7.6.10 (see the [Tetrad 8.0.0 release notes](https://github.com/cmu-phil/tetrad/releases/tag/v8.0.0)). To keep using Tetrad 7.6.10, set `options(causalDisco.tetrad.version = "7.6.10")` before loading causalDisco.
+
+- Tetrad 8.0.0 fixes bugs with required edges in the knowledge: `fci()` no longer warns about them, and `boss()` and `boss_fci()` now accept them. `gfci()`, `grasp_fci()`, `sp_fci()` and `boss_fci()` still warn that they can drop required edges.
+
+- `boss_fci()` runs Tetrad’s BFCI algorithm, which Tetrad marks as experimental.
+
+- New tests and scores from Tetrad 8.0.0 (they need Tetrad \>= 8.0.0):
+
+  - Tests: `"ffci"` (Fourier features test, also for mixed data), `"gcm"` (Generalized Covariance Measure) and `"trff_lr"` (robust random Fourier features likelihood-ratio test).
+  - Scores: the BGe scores `"bge"`, `"degenerate_gaussian_bge"` and `"basis_function_bge"`.
+
+- New arguments, defaulting to Tetrad’s defaults:
+
+  - `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()`: `correctness` and `imap_alpha` (how edge removals are checked), and `do_possible_dsep` and `max_possible_dsep_path_length`.
+  - `pc()`: `order_refinement` and `refinement_alpha`, to refine the result with a permutation search.
+  - `boss()`: `use_ils_restarts`.
+  - `"conditional_gaussian"` score: `min_sample_size_per_cell`.
+
+- Arguments Tetrad 8.0.0 no longer uses: `guarantee_pag` and `use_heuristic` in `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()`; `num_threads` in `boss_fci()` (see `java.processors` below); `start_complete` in `gfci()`; `seed` in `grasp()` and `grasp_fci()`; `gamma` in the `"rank_bic"` score; and `singularity_lambda` in the `"basis_function_lrt"` test.
+
+- Arguments only one Tetrad version uses are ignored by the other, with a warning if set to a non-default value.
+
+- Some arguments that Tetrad 7.6.10 ignored now take effect with Tetrad 8.0.0:
+
+  - `"rcit"` test: all arguments (7.6.10 used only `alpha`).
+  - `"conditional_gaussian"` score: `num_categories_to_discretize` (7.6.10 always used 4).
+  - `"basis_function_bic"` score: `singularity_lambda` and `do_one_equation_only`.
+
+### Lifecycle changes
+
+- `output_cpdag` in `boss()` and `grasp()` is deprecated and ignored. The DAG these algorithms find is an arbitrary member of its equivalence class, so the output is now always a CPDAG (or an MPDAG with background knowledge).
+
+### New features
+
+- New option `java.processors` (or environment variable `JAVA_PROCESSORS`) limits how many processors Tetrad uses. Options in `java.parameters` are now passed to Java instead of being ignored. Like `java.heap.size`, set them before loading causalDisco; see `?causalDisco`.
+
+- New option `causalDisco.tetrad_jar` gives the path of a Tetrad JAR to load, e.g. one you downloaded or built yourself. It takes precedence over the cache directory. See `?causalDisco`.
+
+- Finding a Tetrad JAR not named `tetrad-gui-<version>-launch.jar` by searching the cache directory for `tetrad*.jar` is deprecated; set `causalDisco.tetrad_jar` instead. The startup message, `verify_tetrad()` and `init_java()` say so when this search is used.
+
+- `verify_tetrad()` also returns `jar`, the path of the Tetrad JAR found.
+
+### Bug fixes
+
+- Tetrad algorithms no longer fail with `Value must be a positive integer: -2147483648` when a factor column contains `NA` ([\#70](https://github.com/disco-coders/causalDisco/issues/70)). Missing factor values are now passed to Tetrad as missing.
+
+- `penalty_discount` of the `"gic"` score had no effect: Tetrad always used 2. It now works, and its default changes from 1 to 2, so results with the default are unchanged.
+
+- Removed Tetrad test and score arguments that had no effect, and added the ones Tetrad actually uses:
+
+  - `"fisher_z"` test: `singularity_lambda` is replaced by `shrinkage_mode` (`"none"`, `"ridge"` or `"ledoit_wolf"`) and `regularization_lambda`.
+  - `"kci"` test: `threshold` is replaced by `epsilon`.
+  - `"rcit"` test: `num_feat`, `center_features` and `seed` are removed. `rcit_approx` now takes `"gamma"` (new default), `"saddlepoint"`, `"davies_imhof"` or `"permutation"`, and `num_fourier_feat_xy` defaults to Tetrad’s 10.
+  - `"gin"` test: `seed` is removed.
+  - `"basis_function_lrt"` test: `do_one_equation_only` is removed.
+  - `"degenerate_gaussian"` and `"mag_degenerate_gaussian_bic"` scores: `structure_prior` is removed.
+
 ## causalDisco 1.3.0
 
 ### New features

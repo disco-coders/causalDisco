@@ -33,15 +33,15 @@ The sampled `caugi` object.
 ``` r
 # Simulate a DAG with 5 nodes and 3 edges
 sim_dag(n = 5, m = 3)
-#> <caugi object; 5 nodes, 3 edges; simple: TRUE; session=0x619802202430>
+#> <caugi object; 5 nodes, 3 edges; simple: TRUE; session=0x5e15190d32b0>
 #>   graph_class: DAG
 #>   nodes: V1, V2, V3, V4, V5
-#>   edges: V1-->V3, V3-->V5, V4-->V5
+#>   edges: V1-->V4, V2-->V5, V5-->V3
 
 # Simulate a DAG with 5 nodes and edge creation probability of 0.2
 sim_dag(n = 5, p = 0.2)
-#> <caugi object; 5 nodes, 0 edges; simple: TRUE; session=0x6197fcc1c440>
+#> <caugi object; 5 nodes, 3 edges; simple: TRUE; session=0x5e1514aaee80>
 #>   graph_class: DAG
 #>   nodes: V1, V2, V3, V4, V5
-#>   edges: (none)
+#>   edges: V1-->V2, V3-->V2, V4-->V5
 ```

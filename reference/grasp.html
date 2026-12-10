@@ -455,12 +455,12 @@ Additional arguments passed to the chosen engine (e.g. score and algorithm para
 <p><a href="TetradSearch.html">TetradSearch</a> for <span class="pkg">Tetrad</span>.</p>
 </li>
 </ul></section><section id="recommendation" class="level2"><h2 class="anchored" data-anchor-id="recommendation">Recommendation</h2>
-<p>While it is possible to call the function returned directly with a data frame, we recommend using <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./disco.html">disco</a>()</code>. This provides a consistent interface and handles knowledge integration.</p>
+<p>While it is possible to call the function returned directly with a data frame, we recommend using <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./disco.html">disco</a>()</code>. This provides a consistent interface and handles knowledge integration.</p>
 </section><section id="value" class="level2"><h2 class="anchored" data-anchor-id="value">Value</h2>
 <p>A function that takes a single argument <code>data</code> (a data frame). When called, this function returns a list containing:</p>
 <ul>
 <li>
-<p><code>knowledge</code> A <code>Knowledge</code> object with the background knowledge used in the causal discovery algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./knowledge.html">knowledge</a>()</code> for how to construct it.</p>
+<p><code>knowledge</code> A <code>Knowledge</code> object with the background knowledge used in the causal discovery algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./knowledge.html">knowledge</a>()</code> for how to construct it.</p>
 </li>
 <li>
 <p><code>caugi</code> A <a href="https://caugi.org/reference/caugi.html"><code>caugi::caugi</code></a> object (of class <code>PDAG</code>) representing the learned causal graph from the causal discovery algorithm.</p>
@@ -468,85 +468,92 @@ Additional arguments passed to the chosen engine (e.g. score and algorithm para
 </ul></section><section id="references" class="level2"><h2 class="anchored" data-anchor-id="references">References</h2>
 <p>Lam, W.-Y., Andrews, B., &amp; Ramsey, J. (2022). Greedy Relaxations of the Sparsest Permutation Algorithm. In The 38th Conference on Uncertainty in Artificial Intelligence.</p>
 </section><section id="see-also" class="level2"><h2 class="anchored" data-anchor-id="see-also">See Also</h2>
-<p>Other causal discovery algorithms: <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./boss.html">boss</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="./boss_fci.html">boss_fci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="./fci.html">fci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="./ges.html">ges</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="./gfci.html">gfci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="./grasp_fci.html">grasp_fci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="./gs.html">gs</a>()</code>, <a href="iamb-family.html"><code>iamb-family</code></a>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="./pc.html">pc</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="./rfci.html">rfci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="./sp_fci.html">sp_fci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="./tfci.html">tfci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="./tges.html">tges</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="./tpc.html">tpc</a>()</code></p>
+<p>Other causal discovery algorithms: <code><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="./boss.html">boss</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./boss_fci.html">boss_fci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="./fci.html">fci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="./ges.html">ges</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="./gfci.html">gfci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="./grasp_fci.html">grasp_fci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="./gs.html">gs</a>()</code>, <a href="iamb-family.html"><code>iamb-family</code></a>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="./pc.html">pc</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="./rfci.html">rfci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="./sp_fci.html">sp_fci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="./tfci.html">tfci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="./tges.html">tges</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="./tpc.html">tpc</a>()</code></p>
 </section><section id="examples" class="level2"><h2 class="anchored" data-anchor-id="examples">Examples</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./tpc_example.html">tpc_example</a>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Requires Tetrad to be installed</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./verify_tetrad.html">verify_tetrad</a></span>()<span class="sc">$</span>installed <span class="sc">&amp;&amp;</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./verify_tetrad.html">verify_tetrad</a></span>()<span class="sc">$</span>java_ok) {</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Recommended path using disco()</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  grasp_tetrad <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./grasp.html">grasp</a></span>(</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">engine =</span> <span class="st">"tetrad"</span>,</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">test =</span> <span class="st">"fisher_z"</span>,</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">score =</span> <span class="st">"sem_bic"</span>,</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.05</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./disco.html">disco</a></span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./tpc_example.html">tpc_example</a>, grasp_tetrad)</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># or using grasp_tetrad directly</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">grasp_tetrad</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./tpc_example.html">tpc_example</a>)</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco UNKNOWN: 6 nodes | 6 edges&gt;</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: child_x2---child_x1, child_x2--&gt;oldage_x5, child_x2---youth_x4</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          oldage_x5--&gt;oldage_x6, youth_x3--&gt;oldage_x5, youth_x4--&gt;oldage_x6</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="do">#### With tier knowledge ####</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./verify_tetrad.html">verify_tetrad</a></span>()<span class="sc">$</span>installed <span class="sc">&amp;&amp;</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./verify_tetrad.html">verify_tetrad</a></span>()<span class="sc">$</span>java_ok) {</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  kn <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./knowledge.html">knowledge</a></span>(</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./tpc_example.html">tpc_example</a>,</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tier</span>(</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>      child <span class="sc">~</span> tidyselect<span class="sc">::</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span>(<span class="st">"child"</span>),</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>      youth <span class="sc">~</span> tidyselect<span class="sc">::</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span>(<span class="st">"youth"</span>),</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>      oldage <span class="sc">~</span> tidyselect<span class="sc">::</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span>(<span class="st">"oldage"</span>)</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Recommended path using disco()</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>grasp_tetrad <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./grasp.html">grasp</a></span>(</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"tetrad"</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">"fisher_z"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">score =</span> <span class="st">"sem_bic"</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./disco.html">disco</a></span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./tpc_example.html">tpc_example</a>, grasp_tetrad)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco CPDAG: 6 nodes | 6 edges&gt;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: child_x2---child_x1, child_x2--&gt;oldage_x5, child_x2---youth_x4</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          oldage_x5--&gt;oldage_x6, youth_x3--&gt;oldage_x5, youth_x4--&gt;oldage_x6</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># or using grasp_tetrad directly</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">grasp_tetrad</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./tpc_example.html">tpc_example</a>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco UNKNOWN: 6 nodes | 6 edges&gt;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: child_x2---child_x1, child_x2--&gt;oldage_x5, child_x2---youth_x4</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          oldage_x5--&gt;oldage_x6, youth_x3--&gt;oldage_x5, youth_x4--&gt;oldage_x6</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="do">#### With tier knowledge ####</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>kn <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./knowledge.html">knowledge</a></span>(</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./tpc_example.html">tpc_example</a>,</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tier</span>(</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    child <span class="sc">~</span> tidyselect<span class="sc">::</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span>(<span class="st">"child"</span>),</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    youth <span class="sc">~</span> tidyselect<span class="sc">::</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span>(<span class="st">"youth"</span>),</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    oldage <span class="sc">~</span> tidyselect<span class="sc">::</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span>(<span class="st">"oldage"</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Recommended path using disco()</span></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  grasp_tetrad <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./grasp.html">grasp</a></span>(</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">engine =</span> <span class="st">"tetrad"</span>,</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">test =</span> <span class="st">"fisher_z"</span>,</span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">score =</span> <span class="st">"sem_bic"</span>,</span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.05</span></span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./disco.html">disco</a></span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./tpc_example.html">tpc_example</a>, grasp_tetrad, <span class="at">knowledge =</span> kn)</span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>  <span class="co"># or using grasp_tetrad directly</span></span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>  grasp_tetrad <span class="ot">&lt;-</span> grasp_tetrad <span class="sc">|&gt;</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="./set_knowledge.html">set_knowledge</a></span>(kn)</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">grasp_tetrad</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./tpc_example.html">tpc_example</a>)</span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco UNKNOWN: 6 nodes | 6 edges&gt;</span></span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5</span></span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: child_x2---child_x1, child_x2--&gt;oldage_x5, child_x2--&gt;youth_x4</span></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          oldage_x5--&gt;oldage_x6, youth_x3--&gt;oldage_x5, youth_x4--&gt;oldage_x6</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Recommended path using disco()</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>grasp_tetrad <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./grasp.html">grasp</a></span>(</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"tetrad"</span>,</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">"fisher_z"</span>,</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">score =</span> <span class="st">"sem_bic"</span>,</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./disco.html">disco</a></span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./tpc_example.html">tpc_example</a>, grasp_tetrad, <span class="at">knowledge =</span> kn)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco MPDAG: 6 nodes | 6 edges | Knowledge: 3 tiers&gt;</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Learned graph:</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: child_x2---child_x1, child_x2--&gt;oldage_x5, child_x2--&gt;youth_x4</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          oldage_x5--&gt;oldage_x6, youth_x3--&gt;oldage_x5, youth_x4--&gt;oldage_x6</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Knowledge:</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   tier(child): child_x1, child_x2</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   tier(youth): youth_x3, youth_x4</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   tier(oldage): oldage_x5, oldage_x6</span></span>
 <span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="co"># With all algorithm arguments specified</span></span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./verify_tetrad.html">verify_tetrad</a></span>()<span class="sc">$</span>installed <span class="sc">&amp;&amp;</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./verify_tetrad.html">verify_tetrad</a></span>()<span class="sc">$</span>java_ok) {</span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>  grasp_tetrad <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./grasp.html">grasp</a></span>(</span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">engine =</span> <span class="st">"tetrad"</span>,</span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">test =</span> <span class="st">"poisson_prior"</span>,</span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    <span class="at">score =</span> <span class="st">"rank_bic"</span>,</span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.05</span>,</span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">covered_depth =</span> <span class="dv">3</span>,</span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>    <span class="at">singular_depth =</span> <span class="dv">2</span>,</span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>    <span class="at">nonsingular_depth =</span> <span class="dv">2</span>,</span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>    <span class="at">ordered_alg =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>    <span class="at">raskutti_uhler =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>    <span class="at">use_data_order =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    <span class="at">num_starts =</span> <span class="dv">3</span>,</span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>    <span class="at">use_score =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">allow_internal_randomness =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">output_cpdag =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>    <span class="at">seed =</span> <span class="dv">1405</span></span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./disco.html">disco</a></span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./tpc_example.html">tpc_example</a>, grasp_tetrad)</span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco CPDAG: 6 nodes | 6 edges&gt;</span></span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5</span></span>
-<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: child_x2---child_x1, child_x2--&gt;oldage_x5, child_x2---youth_x4</span></span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          oldage_x5--&gt;oldage_x6, youth_x3--&gt;oldage_x5, youth_x4--&gt;oldage_x6</span></span></code></pre></div>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="co"># or using grasp_tetrad directly</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>grasp_tetrad <span class="ot">&lt;-</span> grasp_tetrad <span class="sc">|&gt;</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./set_knowledge.html">set_knowledge</a></span>(kn)</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="fu">grasp_tetrad</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./tpc_example.html">tpc_example</a>)</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco UNKNOWN: 6 nodes | 6 edges&gt;</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: child_x2---child_x1, child_x2--&gt;oldage_x5, child_x2--&gt;youth_x4</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          oldage_x5--&gt;oldage_x6, youth_x3--&gt;oldage_x5, youth_x4--&gt;oldage_x6</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="co"># With all algorithm arguments specified</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>grasp_tetrad <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./grasp.html">grasp</a></span>(</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"tetrad"</span>,</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">"poisson_prior"</span>,</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>  <span class="at">score =</span> <span class="st">"rank_bic"</span>,</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span>,</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>  <span class="at">covered_depth =</span> <span class="dv">3</span>,</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>  <span class="at">singular_depth =</span> <span class="dv">2</span>,</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>  <span class="at">nonsingular_depth =</span> <span class="dv">2</span>,</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>  <span class="at">ordered_alg =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>  <span class="at">raskutti_uhler =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>  <span class="at">use_data_order =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>  <span class="at">num_starts =</span> <span class="dv">3</span>,</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>  <span class="at">use_score =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>  <span class="at">allow_internal_randomness =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">1405</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./disco.html">disco</a></span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./tpc_example.html">tpc_example</a>, grasp_tetrad)</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning: `seed` in `grasp()` is ignored by Tetrad &gt;= 8.0.0, which no longer</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; supports it.</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco CPDAG: 6 nodes | 6 edges&gt;</span></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: child_x2---child_x1, child_x2--&gt;oldage_x5, child_x2---youth_x4</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          oldage_x5--&gt;oldage_x6, youth_x3--&gt;oldage_x5, youth_x4--&gt;oldage_x6</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
@@ -1379,54 +1386,51 @@ Additional arguments passed to the chosen engine (e.g. score and algorithm para
 <code class="quartodown-tip-sig">tpc_example</code><span class="quartodown-tip-brief">Simulated Life-Course Data</span>
 </div>
 <div data-for="t3">
-<code class="quartodown-tip-sig"><span class="fu">verify_tetrad</span>(<span class="at">version</span> <span class="at">=</span> <span class="fu">getOption</span>(<span class="st">"causalDisco.tetrad.version"</span>))</code><span class="quartodown-tip-brief">Check Tetrad Installation</span>
-</div>
-<div data-for="t4">
 <code class="quartodown-tip-sig"><span class="fu">disco</span>(data, method, <span class="at">knowledge</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Perform Causal Discovery</span>
 </div>
-<div data-for="t5">
+<div data-for="t4">
 <code class="quartodown-tip-sig"><span class="fu">knowledge</span>(...)</code><span class="quartodown-tip-brief">Define Background Knowledge</span>
 </div>
-<div data-for="t6">
+<div data-for="t5">
 <code class="quartodown-tip-sig"><span class="fu">set_knowledge</span>(method, knowledge)</code><span class="quartodown-tip-brief">Set Background Knowledge to Disco Method</span>
 </div>
-<div data-for="t7">
+<div data-for="t6">
 <code class="quartodown-tip-sig"><span class="fu">boss</span>(<span class="at">engine</span> <span class="at">=</span> <span class="st">"tetrad"</span>, score, ...)</code><span class="quartodown-tip-brief">BOSS Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t8">
+<div data-for="t7">
 <code class="quartodown-tip-sig"><span class="fu">boss_fci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="st">"tetrad"</span>, score, test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">BOSS-FCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t9">
+<div data-for="t8">
 <code class="quartodown-tip-sig"><span class="fu">fci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">FCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t10">
+<div data-for="t9">
 <code class="quartodown-tip-sig"><span class="fu">ges</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>), score, ...)</code><span class="quartodown-tip-brief">GES Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t11">
+<div data-for="t10">
 <code class="quartodown-tip-sig"><span class="fu">gfci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="st">"tetrad"</span>, score, test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">GFCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t12">
+<div data-for="t11">
 <code class="quartodown-tip-sig"><span class="fu">grasp_fci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="st">"tetrad"</span>, score, test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">GRaSP-FCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t13">
+<div data-for="t12">
 <code class="quartodown-tip-sig"><span class="fu">gs</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"bnlearn"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">GS Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t14">
+<div data-for="t13">
 <code class="quartodown-tip-sig"><span class="fu">pc</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>, <span class="st">"bnlearn"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">PC Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t15">
+<div data-for="t14">
 <code class="quartodown-tip-sig"><span class="fu">rfci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">RFCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t16">
+<div data-for="t15">
 <code class="quartodown-tip-sig"><span class="fu">sp_fci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="st">"tetrad"</span>, score, test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">SP-FCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t17">
+<div data-for="t16">
 <code class="quartodown-tip-sig"><span class="fu">tfci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"causalDisco"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">TFCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t18">
+<div data-for="t17">
 <code class="quartodown-tip-sig"><span class="fu">tges</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"causalDisco"</span>), score, ...)</code><span class="quartodown-tip-brief">TGES Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t19">
+<div data-for="t18">
 <code class="quartodown-tip-sig"><span class="fu">tpc</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"causalDisco"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">TPC Algorithm for Causal Discovery</span>
 </div>
 </div>

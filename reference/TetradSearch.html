@@ -467,6 +467,9 @@ Original <strong>R</strong> <code>data.frame</code> supplied by the user.
 <li>
 <p><code>"zhang_shen_bound"</code> - Zhang and Shen bound score.</p>
 </li>
+<li>
+<p><code>"bge"</code> - BGe (Bayesian Gaussian equivalent) score. Requires Tetrad &gt;= 8.0.0.</p>
+</li>
 </ul>
 <p><strong>Discrete - categorical</strong></p>
 <ul>
@@ -497,6 +500,12 @@ Original <strong>R</strong> <code>data.frame</code> supplied by the user.
 <li>
 <p><code>"mag_degenerate_gaussian_bic"</code> - MAG Degenerate Gaussian BIC Score.</p>
 </li>
+<li>
+<p><code>"basis_function_bge"</code> - BGe score for basis-function models. Requires Tetrad &gt;= 8.0.0.</p>
+</li>
+<li>
+<p><code>"degenerate_gaussian_bge"</code> - Degenerate Gaussian BGe score. Requires Tetrad &gt;= 8.0.0.</p>
+</li>
 </ul>
 </dd>
 <dt>
@@ -517,6 +526,9 @@ Original <strong>R</strong> <code>data.frame</code> supplied by the user.
 </li>
 <li>
 <p><code>"sem_bic"</code> - SEM BIC test.</p>
+</li>
+<li>
+<p><code>"gcm"</code> - Generalized Covariance Measure (GCM) test. Requires Tetrad &gt;= 8.0.0.</p>
 </li>
 </ul>
 <p><strong>Discrete - categorical</strong></p>
@@ -541,6 +553,12 @@ Original <strong>R</strong> <code>data.frame</code> supplied by the user.
 </li>
 <li>
 <p><code>"rcit"</code> - Randomized Conditional Independence Test (RCIT).</p>
+</li>
+<li>
+<p><code>"ffci"</code> - Fourier features conditional independence test (FFCI), also for mixed data. Requires Tetrad &gt;= 8.0.0.</p>
+</li>
+<li>
+<p><code>"trff_lr"</code> - Robust (Student-t) random Fourier features likelihood-ratio test (TRFF), also for mixed data. Requires Tetrad &gt;= 8.0.0.</p>
 </li>
 </ul>
 <p><strong>Mixed Discrete/Gaussian</strong></p>
@@ -567,40 +585,40 @@ Original <strong>R</strong> <code>data.frame</code> supplied by the user.
 <p><strong>Constraint-based</strong></p>
 <ul>
 <li>
-<p><code>"fci"</code> - FCI algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="./fci.html">fci</a>()</code>.</p>
+<p><code>"fci"</code> - FCI algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./fci.html">fci</a>()</code>.</p>
 </li>
 <li>
-<p><code>"pc"</code> - Peter-Clark (PC) algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./pc.html">pc</a>()</code>.</p>
+<p><code>"pc"</code> - Peter-Clark (PC) algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./pc.html">pc</a>()</code>.</p>
 </li>
 <li>
-<p><code>"rfci"</code> - Restricted FCI algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./rfci.html">rfci</a>()</code>.</p>
+<p><code>"rfci"</code> - Restricted FCI algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="./rfci.html">rfci</a>()</code>.</p>
 </li>
 </ul>
 <p><strong>Hybrid</strong></p>
 <ul>
 <li>
-<p><code>"boss_fci"</code> - BOSS-FCI algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="./boss_fci.html">boss_fci</a>()</code>.</p>
+<p><code>"boss_fci"</code> - BOSS-FCI algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./boss_fci.html">boss_fci</a>()</code>.</p>
 </li>
 <li>
-<p><code>"gfci"</code> - GFCI algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="./gfci.html">gfci</a>()</code>.</p>
+<p><code>"gfci"</code> - GFCI algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="./gfci.html">gfci</a>()</code>.</p>
 </li>
 <li>
-<p><code>"grasp_fci"</code> - GRaSP-FCI algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="./grasp_fci.html">grasp_fci</a>()</code>.</p>
+<p><code>"grasp_fci"</code> - GRaSP-FCI algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="./grasp_fci.html">grasp_fci</a>()</code>.</p>
 </li>
 <li>
-<p><code>"sp_fci"</code> - Sparsest Permutation using FCI. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="./sp_fci.html">sp_fci</a>()</code>.</p>
+<p><code>"sp_fci"</code> - Sparsest Permutation using FCI. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="./sp_fci.html">sp_fci</a>()</code>.</p>
 </li>
 </ul>
 <p><strong>Score-based</strong></p>
 <ul>
 <li>
-<p><code>"boss"</code> - BOSS algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="./boss.html">boss</a>()</code>.</p>
+<p><code>"boss"</code> - BOSS algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="./boss.html">boss</a>()</code>.</p>
 </li>
 <li>
-<p><code>"ges" ("fges")</code> - (Fast) Greedy Equivalence Search (GES) algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="./ges.html">ges</a>()</code>.</p>
+<p><code>"ges" ("fges")</code> - (Fast) Greedy Equivalence Search (GES) algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="./ges.html">ges</a>()</code>.</p>
 </li>
 <li>
-<p><code>"grasp"</code> - GRaSP (Greedy Relations of Sparsest Permutation) algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="./grasp.html">grasp</a>()</code>.</p>
+<p><code>"grasp"</code> - GRaSP (Greedy Relations of Sparsest Permutation) algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="./grasp.html">grasp</a>()</code>.</p>
 </li>
 </ul>
 </dd>
@@ -764,7 +782,13 @@ Arguments
 <p><code>"degenerate_gaussian"</code> - Degenerate Gaussian test as a likelihood ratio test</p>
 </li>
 <li>
+<p><code>"ffci"</code> - Fourier features conditional independence test (FFCI)</p>
+</li>
+<li>
 <p><code>"fisher_z"</code> - Fisher (Z) (partial correlation) test</p>
+</li>
+<li>
+<p><code>"gcm"</code> - Generalized Covariance Measure (GCM) test</p>
 </li>
 <li>
 <p><code>"gin"</code> - Generalized Independence Noise test</p>
@@ -787,7 +811,11 @@ Arguments
 <li>
 <p><code>"sem_bic"</code> - SEM BIC test</p>
 </li>
+<li>
+<p><code>"trff_lr"</code> - Robust random Fourier features likelihood-ratio test (TRFF)</p>
+</li>
 </ul>
+<code>"ffci"</code>, <code>"gcm"</code> and <code>"trff_lr"</code> require Tetrad &gt;= 8.0.0.
 </dd>
 <dt>
 <code>...</code>
@@ -819,10 +847,7 @@ Arguments
 <p><code>alpha = 0.05</code> - Significance level for the likelihood-ratio test,</p>
 </li>
 <li>
-<p><code>singularity_lambda = 0.0</code> - Small number &gt;= 0: Add lambda to the diagonal, &lt; 0 Pseudoinverse,</p>
-</li>
-<li>
-<p><code>do_one_equation_only = FALSE</code> - If TRUE, only one equation should be used when expanding the basis.</p>
+<p><code>singularity_lambda = 0.0</code> - Small number &gt;= 0: Add lambda to the diagonal, &lt; 0 Pseudoinverse. Ignored by Tetrad &gt;= 8.0.0.</p>
 </li>
 </ul>
 </li>
@@ -869,13 +894,62 @@ Arguments
 </ul>
 </li>
 <li>
+<p><code>"ffci"</code> - Fourier features conditional independence test (FFCI), for continuous and mixed data.</p>
+<ul>
+<li>
+<p><code>alpha = 0.05</code> - Significance level for the independence test,</p>
+</li>
+<li>
+<p><code>approx = "gamma"</code> - Null approximation method: <code>"gamma"</code>, <code>"saddlepoint"</code>, <code>"davies_imhof"</code>, or <code>"permutation"</code> (see the <code>"rcit"</code> test),</p>
+</li>
+<li>
+<p><code>ridge = 1</code> - Ridge parameter (&gt;= 0),</p>
+</li>
+<li>
+<p><code>bandwidth_multiplier = 1</code> - Multiplier on the median heuristic kernel bandwidth,</p>
+</li>
+<li>
+<p><code>num_fourier_feat_xy = 10</code> - Number of random Fourier features for the tested variables X and Y,</p>
+</li>
+<li>
+<p><code>num_fourier_feat_z = 100</code> - Number of random Fourier features for the conditioning set Z,</p>
+</li>
+<li>
+<p><code>num_permutations = 500</code> - Number of permutations, used only when <code>approx = "permutation"</code>.</p>
+</li>
+</ul>
+</li>
+<li>
 <p><code>"fisher_z"</code> - Fisher (Z) (partial correlation) test</p>
 <ul>
 <li>
 <p><code>alpha = 0.05</code> - Significance level for the independence test,</p>
 </li>
 <li>
-<p><code>singularity_lambda = 0.0</code> - Small number &gt;= 0: Add lambda to the diagonal, &lt; 0 Pseudoinverse.</p>
+<p><code>shrinkage_mode = "none"</code> - Shrinkage of the covariance matrix: <code>"none"</code>, <code>"ridge"</code> (adds <code>regularization_lambda</code> to the diagonal), or <code>"ledoit_wolf"</code>,</p>
+</li>
+<li>
+<p><code>regularization_lambda = 1e-8</code> - Ridge constant used when <code>shrinkage_mode = "ridge"</code>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><code>"gcm"</code> - Generalized Covariance Measure (GCM) test. Continuous data only.</p>
+<ul>
+<li>
+<p><code>alpha = 0.05</code> - Significance level for the independence test,</p>
+</li>
+<li>
+<p><code>regressor = "rff_ridge"</code> - Regression used for the residuals: <code>"rff_ridge"</code> (ridge regression on random Fourier features, nonlinear) or <code>"linear_ridge"</code>,</p>
+</li>
+<li>
+<p><code>ridge = 1</code> - Ridge penalty of the regressions,</p>
+</li>
+<li>
+<p><code>num_rff_features = 200</code> - Number of random Fourier features (for <code>regressor = "rff_ridge"</code>),</p>
+</li>
+<li>
+<p><code>rff_sigma = 1</code> - Kernel bandwidth of the random Fourier features.</p>
 </li>
 </ul>
 </li>
@@ -893,9 +967,6 @@ Arguments
 </li>
 <li>
 <p><code>gin_ridge = 1e-8</code> - Ridge parameter used when computing residuals. A small number &gt;= 0.</p>
-</li>
-<li>
-<p><code>seed = -1</code> - Random seed for the independence test. If -1, no seed is set.</p>
 </li>
 </ul>
 </li>
@@ -915,7 +986,7 @@ Arguments
 <p><code>num_bootstraps = 1000</code> - Number of bootstrap samples to use for the KCI test. Only used if <code>approximate = FALSE</code>.</p>
 </li>
 <li>
-<p><code>threshold = 1e-3</code> - Threshold for the KCI test. Threshold to determine how many eigenvalues to use – the lower the more (0 to 1).</p>
+<p><code>epsilon = 1e-3</code> - Small positive number used by the test (epsilon in Proposition 5 of Zhang et al., 2012),</p>
 </li>
 <li>
 <p><code>kernel_type = "gaussian"</code> - The type of kernel to use. Available types are <code>"gaussian"</code>, <code>"linear"</code>, or <code>"polynomial"</code>.</p>
@@ -954,37 +1025,28 @@ Arguments
 </ul>
 </li>
 <li>
-<p><code>"rcit"</code> - Randomized Conditional Independence Test (RCIT).</p>
+<p><code>"rcit"</code> - Randomized Conditional Independence Test (RCIT). Tetrad &lt; 8.0.0 only uses <code>alpha</code>.</p>
 <ul>
 <li>
 <p><code>alpha = 0.05</code> - Significance level for the independence test,</p>
 </li>
 <li>
-<p><code>rcit_approx = "lpb4"</code> - Null approximation method. Recognized values are: <code>"lpb4"</code> - Lindsay-Pilla-Basak method with 4 support points, <code>"hbe"</code> - Hall-Buckley-Eagleson method, <code>"gamma"</code> - Gamma (Satterthwaite-Welch), <code>"chi_square"</code> - Chi-square (normalized), <code>"permutation"</code> - Permutation-based (computationally intensive),</p>
+<p><code>rcit_approx = "gamma"</code> - Null approximation method. Recognized values are: <code>"gamma"</code> - Gamma (Satterthwaite) approximation, <code>"saddlepoint"</code> - Saddlepoint (Lugannani-Rice) approximation, <code>"davies_imhof"</code> - Davies/Imhof (exact) inversion, <code>"permutation"</code> - Permutation test (computationally intensive),</p>
 </li>
 <li>
 <p><code>rcit_ridge = 1e-3</code> - Ridge parameter used when computing residuals. A small number &gt;= 0,</p>
 </li>
 <li>
-<p><code>num_feat = 10</code> - Number of random features to use for the regression of X and Y on Z. Values between 5 and 20 often suffice.</p>
-</li>
-<li>
-<p><code>num_fourier_feat_xy = 5</code> - Number of random Fourier features to use for the tested variables X and Y. Small values often suffice (e.g., 3 to 10),</p>
+<p><code>num_fourier_feat_xy = 10</code> - Number of random Fourier features to use for the tested variables X and Y. Small values often suffice (e.g., 3 to 10),</p>
 </li>
 <li>
 <p><code>num_fourier_feat_z = 100</code> - Number of random Fourier features to use for the conditioning set Z. Values between 50 and 300 often suffice,</p>
-</li>
-<li>
-<p><code>center_features = TRUE</code> - If TRUE, center the random features to have mean zero. Recommended for better numerical stability,</p>
 </li>
 <li>
 <p><code>use_rcit = TRUE</code> - If TRUE, use RCIT; if FALSE, use RCoT (Randomized Conditional Correlation Test),</p>
 </li>
 <li>
 <p><code>num_permutations = 500</code> - Number of permutations used for the independence test when <code>rcit_approx = "permutation"</code> is selected.</p>
-</li>
-<li>
-<p><code>seed = -1</code> - Random seed for the independence test. If -1, no seed is set.</p>
 </li>
 </ul>
 </li>
@@ -1007,6 +1069,26 @@ Arguments
 </li>
 <li>
 <p><code>singularity_lambda = 0.0</code> - Small number &gt;= 0: Add lambda to the diagonal, &lt; 0 Pseudoinverse.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><code>"trff_lr"</code> - Robust (Student-t) random Fourier features likelihood-ratio test (TRFF), for continuous and mixed data.</p>
+<ul>
+<li>
+<p><code>alpha = 0.05</code> - Significance level for the independence test,</p>
+</li>
+<li>
+<p><code>penalty_discount = 2</code> - Penalty discount of the underlying TRFF BIC score,</p>
+</li>
+<li>
+<p><code>ridge = 1</code> - Ridge penalty of the regressions,</p>
+</li>
+<li>
+<p><code>num_ff_features = 100</code> - Number of Fourier features for nonlinear effects,</p>
+</li>
+<li>
+<p><code>symmetrized = TRUE</code> - If TRUE, test both directions and report the larger p-value, so the result does not depend on the order of the pair.</p>
 </li>
 </ul>
 </li>
@@ -1052,6 +1134,9 @@ Arguments
 <p><code>"bdeu"</code> - Bayes Dirichlet Equivalent score with uniform priors.</p>
 </li>
 <li>
+<p><code>"basis_function_bge"</code> - BGe score for basis-function models.</p>
+</li>
+<li>
 <p><code>"basis_function_bic"</code> - BIC score for basis-function models. This is a generalization of the Degenerate Gaussian score.</p>
 </li>
 <li>
@@ -1061,10 +1146,16 @@ Arguments
 <p><code>"basis_function_sem_bic"</code> - SEM BIC score for basis-function models.</p>
 </li>
 <li>
+<p><code>"bge"</code> - BGe (Bayesian Gaussian equivalent) score.</p>
+</li>
+<li>
 <p><code>"conditional_gaussian"</code> - Mixed discrete/continuous BIC score.</p>
 </li>
 <li>
 <p><code>"degenerate_gaussian"</code> - Degenerate Gaussian BIC score.</p>
+</li>
+<li>
+<p><code>"degenerate_gaussian_bge"</code> - Degenerate Gaussian BGe score.</p>
 </li>
 <li>
 <p><code>"discrete_bic"</code> - BIC score for discrete data.</p>
@@ -1091,6 +1182,7 @@ Arguments
 <p><code>"zhang_shen_bound"</code> - Zhang and Shen bound score.</p>
 </li>
 </ul>
+<code>"basis_function_bge"</code>, <code>"bge"</code> and <code>"degenerate_gaussian_bge"</code> require Tetrad &gt;= 8.0.0.
 </dd>
 <dt>
 <code>...</code>
@@ -1110,6 +1202,26 @@ Arguments
 </ul>
 </li>
 <li>
+<p><code>"basis_function_bge"</code> - BGe score for basis-function models.</p>
+<ul>
+<li>
+<p><code>truncation_limit = 3</code> - Basis functions 1 through this number will be used,</p>
+</li>
+<li>
+<p><code>adaptive_basis_selection = TRUE</code> - If TRUE, drop higher-order basis functions that a BIC screen finds uninformative,</p>
+</li>
+<li>
+<p><code>alpha_mu = 1</code> - Prior precision on the mean (bnlearn’s <code>iss.mu</code>),</p>
+</li>
+<li>
+<p><code>alpha_w_offset = 2</code> - Degrees of freedom of the Wishart prior above the number of variables (&gt; 1),</p>
+</li>
+<li>
+<p><code>discrete_interaction_order = 1</code> - Maximum number of discrete parents whose indicators are multiplied to form interactions. 1 means no interactions.</p>
+</li>
+</ul>
+</li>
+<li>
 <p><code>"basis_function_bic"</code> - BIC score for basis-function models. This is a generalization of the Degenerate Gaussian score.</p>
 <ul>
 <li>
@@ -1119,10 +1231,10 @@ Arguments
 <p><code>penalty_discount = 2</code> - Penalty discount. Higher penalty yields sparser graphs,</p>
 </li>
 <li>
-<p><code>singularity_lambda = 0.0</code> - Small number &gt;= 0: Add lambda to the diagonal, &lt; 0 Pseudoinverse,</p>
+<p><code>singularity_lambda = 0.0</code> - Small number &gt;= 0: Add lambda to the diagonal, &lt; 0 Pseudoinverse. Requires Tetrad &gt;= 8.0.0,</p>
 </li>
 <li>
-<p><code>do_one_equation_only = FALSE</code> - If TRUE, only one equation should be used when expanding the basis.</p>
+<p><code>do_one_equation_only = FALSE</code> - If TRUE, only one equation should be used when expanding the basis. Requires Tetrad &gt;= 8.0.0.</p>
 </li>
 </ul>
 </li>
@@ -1155,6 +1267,17 @@ Arguments
 </ul>
 </li>
 <li>
+<p><code>"bge"</code> - BGe (Bayesian Gaussian equivalent) score.</p>
+<ul>
+<li>
+<p><code>alpha_mu = 1</code> - Prior precision on the mean (bnlearn’s <code>iss.mu</code>),</p>
+</li>
+<li>
+<p><code>alpha_w_offset = 2</code> - Degrees of freedom of the Wishart prior above the number of variables (&gt; 1).</p>
+</li>
+</ul>
+</li>
+<li>
 <p><code>"conditional_gaussian"</code> - Mixed discrete/continuous BIC score.</p>
 <ul>
 <li>
@@ -1164,10 +1287,13 @@ Arguments
 <p><code>discretize = TRUE</code> - If TRUE for the conditional Gaussian likelihood, when scoring X –&gt; D where X is continuous and D discrete, one should simply discretize X for just those cases. If FALSE, the integration will be exact,</p>
 </li>
 <li>
-<p><code>num_categories_to_discretize = 3</code> - In case the exact algorithm is not used for discrete children and continuous parents is not used, this parameter gives the number of categories to use for this second (discretized) backup copy of the continuous variables,</p>
+<p><code>num_categories_to_discretize = 3</code> - In case the exact algorithm is not used for discrete children and continuous parents is not used, this parameter gives the number of categories to use for this second (discretized) backup copy of the continuous variables. Tetrad &lt; 8.0.0 ignores it and uses 4,</p>
 </li>
 <li>
-<p><code>structure_prior = 0</code> - The default number of parents for any conditional probability table. Higher weight is accorded to tables with about that number of parents. The prior structure weights are distributed according to a binomial distribution.</p>
+<p><code>structure_prior = 0</code> - The default number of parents for any conditional probability table. Higher weight is accorded to tables with about that number of parents. The prior structure weights are distributed according to a binomial distribution,</p>
+</li>
+<li>
+<p><code>min_sample_size_per_cell = 4</code> - Minimum sample size per cell. Requires Tetrad &gt;= 8.0.0.</p>
 </li>
 </ul>
 </li>
@@ -1178,10 +1304,21 @@ Arguments
 <p><code>penalty_discount = 1</code> - Penalty discount. Higher penalty yields sparser graphs,</p>
 </li>
 <li>
-<p><code>structure_prior = 0</code> - The default number of parents for any conditional probability table. Higher weight is accorded to tables with about that number of parents. The prior structure weights are distributed according to a binomial distribution,</p>
+<p><code>singularity_lambda = 0.0</code> - Small number &gt;= 0: Add lambda to the diagonal, &lt; 0 Pseudoinverse.</p>
+</li>
+</ul>
 </li>
 <li>
-<p><code>singularity_lambda = 0.0</code> - Small number &gt;= 0: Add lambda to the diagonal, &lt; 0 Pseudoinverse.</p>
+<p><code>"degenerate_gaussian_bge"</code> - Degenerate Gaussian BGe score.</p>
+<ul>
+<li>
+<p><code>alpha_mu = 1</code> - Prior precision on the mean (bnlearn’s <code>iss.mu</code>),</p>
+</li>
+<li>
+<p><code>alpha_w_offset = 2</code> - Degrees of freedom of the Wishart prior above the number of variables (&gt; 1),</p>
+</li>
+<li>
+<p><code>discrete_interaction_order = 1</code> - Maximum number of discrete parents whose indicators are multiplied to form interactions. 1 means no interactions.</p>
 </li>
 </ul>
 </li>
@@ -1211,10 +1348,10 @@ Arguments
 <p><code>"gic"</code> - Generalized Information Criterion (GIC) score.</p>
 <ul>
 <li>
-<p><code>penalty_discount = 1</code> - Penalty discount. Higher penalty yields sparser graphs,</p>
+<p><code>penalty_discount = 2</code> - Penalty discount. Higher penalty yields sparser graphs,</p>
 </li>
 <li>
-<p><code>sem_gic_rule = "bic"</code> - The following rules are available: <code>"bic"</code> - <span class="math inline">\ln n</span>, <code>"gic2"</code> - <span class="math inline">p n^{1/3}</span>, <code>"ric"</code> - <span class="math inline">2 \ln(p n)</span>, <code>"ricc"</code> - <span class="math inline">2(\ln(p n) + \ln\ln(p n))</span>, <code>"gic6"</code> - <span class="math inline">\ln n \ln(p n)</span>.</p>
+<p><code>sem_gic_rule = "bic"</code> - The following rules are available: <code>"bic"</code> - <span class="math inline">\ln n</span>, <code>"gic2"</code> - <span class="math inline">p n^{1/3}</span>, <code>"ric"</code> - <span class="math inline">2 \ln(p n)</span>, <code>"ricc"</code> - <span class="math inline">2(\ln(p n) + \ln\ln(p n))</span>, <code>"gic5"</code>, and <code>"gic6"</code> - <span class="math inline">\ln n \ln(p n)</span>.</p>
 </li>
 <li>
 <p><code>singularity_lambda = 0.0</code> - Small number &gt;= 0: Add lambda to the diagonal, &lt; 0 Pseudoinverse.</p>
@@ -1225,10 +1362,7 @@ Arguments
 <p><code>"mag_degenerate_gaussian_bic"</code> - MAG Degenerate Gaussian BIC Score.</p>
 <ul>
 <li>
-<p><code>penalty_discount = 1</code> - Penalty discount. Higher penalty yields sparser graphs,</p>
-</li>
-<li>
-<p><code>structure_prior = 0</code> - The default number of parents for any conditional probability table. Higher weight is accorded to tables with about that number of parents. The prior structure weights are distributed according to a binomial distribution,</p>
+<p><code>penalty_discount = 1</code> - Penalty discount. Higher penalty yields sparser graphs.</p>
 </li>
 </ul>
 </li>
@@ -1261,7 +1395,7 @@ Arguments
 <p><code>"rank_bic"</code> - Rank-based BIC score.</p>
 <ul>
 <li>
-<p><code>gamma = 0.8</code> - Gamma parameter for Extended BIC (Chen and Chen, 2008). Between 0 and 1,</p>
+<p><code>gamma = 0.8</code> - Gamma parameter for Extended BIC (Chen and Chen, 2008). Between 0 and 1. Ignored by Tetrad &gt;= 8.0.0,</p>
 </li>
 <li>
 <p><code>penalty_discount = 2</code> - Penalty discount factor used in BIC = 2L - ck log N, where c is the penalty. Higher c yield sparser graphs.</p>
@@ -1330,13 +1464,16 @@ Arguments
 <p><code>use_data_order = TRUE</code> - If TRUE, the data variable order should be used for the first initial permutation,</p>
 </li>
 <li>
-<p><code>output_cpdag = TRUE</code> - If TRUE, the DAG output of the algorithm is converted to a CPDAG,</p>
+<p><code>output_cpdag</code> - Deprecated and ignored. The output is always a CPDAG (or MPDAG with background knowledge),</p>
 </li>
 <li>
 <p><code>num_threads = 1</code> - Number of threads to use for the search,</p>
 </li>
 <li>
-<p><code>seed = -1</code> - Seed for Tetrad’s random number generator. If -1, no seed is set.</p>
+<p><code>seed = -1</code> - Seed for Tetrad’s random number generator. If -1, no seed is set,</p>
+</li>
+<li>
+<p><code>use_ils_restarts = FALSE</code> - If TRUE, restarts after the first perturb the best order found so far (iterated local search, as in FLOP) instead of starting from a new random order. Requires Tetrad &gt;= 8.0.0.</p>
 </li>
 </ul>
 </li>
@@ -1353,24 +1490,37 @@ Arguments
 <p><code>use_bes = TRUE</code> - If TRUE, the algorithm uses the backward equivalence search from the GES algorithm as one of its steps,</p>
 </li>
 <li>
-<p><code>use_heuristic = FALSE</code> - If TRUE, use the max p heuristic version,</p>
+<p><code>use_heuristic = FALSE</code> - If TRUE, use the max p heuristic version. Ignored by Tetrad &gt;= 8.0.0,</p>
 </li>
 <li>
 <p><code>complete_rule_set_used = TRUE</code> - FALSE if the (simpler) final orientation rules set due to P. Spirtes, guaranteeing arrow completeness, should be used; TRUE if the (fuller) set due to J. Zhang, should be used guaranteeing additional tail completeness,</p>
 </li>
 <li>
-<p><code>guarantee_pag = FALSE</code> - Ensure the output is a legal PAG (where feasible),</p>
+<p><code>guarantee_pag = FALSE</code> - Ensure the output is a legal PAG (where feasible). Ignored by Tetrad &gt;= 8.0.0,</p>
 </li>
 <li>
 <p><code>num_starts = 1</code> - The number of times the algorithm should be started from different initializations,</p>
 </li>
 <li>
-<p><code>num_threads = 1</code> - Number of threads to use for the search,</p>
+<p><code>num_threads = 1</code> - Number of threads to use for the search. Ignored by Tetrad &gt;= 8.0.0, which uses all processors available to Java. To limit them, set <code>options(java.processors = N)</code> before loading causalDisco (see <a href="causalDisco-package.html">causalDisco-package</a>),</p>
 </li>
 <li>
-<p><code>exclude_selection_bias = FALSE</code> - If TRUE, exclude the possibility of selection bias.</p>
+<p><code>exclude_selection_bias = FALSE</code> - If TRUE, exclude the possibility of selection bias,</p>
+</li>
+<li>
+<p><code>do_possible_dsep = TRUE</code> - If TRUE, the possible d-sep search is done. Requires Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>max_possible_dsep_path_length = -1</code> - Maximum length of paths searched for possible d-sep sets. Set to -1 for unlimited. Requires Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>correctness = "guarantee_imap"</code> - Which check guards the edge removals. <code>"guarantee_imap"</code> only accepts graphs that are an I-map of the independence test (every separation the graph implies is confirmed by a test at level <code>imap_alpha</code>). <code>"score_step"</code> requires every removal to strictly improve the score (RICF BIC on the MAG); it is a heuristic and needs the <code>"sem_bic"</code> score with <code>structure_prior = 0</code>. <code>"saturating_step"</code> runs a saturating step for stalled removals. Requires Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>imap_alpha = 0.001</code> - Significance level for the tests of the I-map check (<code>correctness = "guarantee_imap"</code>). Requires Tetrad &gt;= 8.0.0.</p>
 </li>
 </ul>
+<p>In Tetrad &gt;= 8.0.0, BOSS-FCI is run as Tetrad’s BFCI algorithm, which Tetrad marks as experimental.</p>
 </li>
 <li>
 <p><code>"fci"</code> - FCI algorithm.</p>
@@ -1437,19 +1587,31 @@ Arguments
 <p><code>complete_rule_set_used = TRUE</code> - FALSE if the (simpler) final orientation rules set due to P. Spirtes, guaranteeing arrow completeness, should be used; TRUE if the (fuller) set due to J. Zhang, should be used guaranteeing additional tail completeness,</p>
 </li>
 <li>
-<p><code>guarantee_pag = FALSE</code> - Ensure the output is a legal PAG (where feasible),</p>
+<p><code>guarantee_pag = FALSE</code> - Ensure the output is a legal PAG (where feasible). Ignored by Tetrad &gt;= 8.0.0,</p>
 </li>
 <li>
-<p><code>use_heuristic = FALSE</code> - If TRUE, use the max p heuristic.</p>
+<p><code>use_heuristic = FALSE</code> - If TRUE, use the max p heuristic. Ignored by Tetrad &gt;= 8.0.0,</p>
 </li>
 <li>
-<p><code>start_complete = FALSE</code> - If TRUE, start from a complete graph,</p>
+<p><code>start_complete = FALSE</code> - If TRUE, start from a complete graph. Ignored by Tetrad &gt;= 8.0.0,</p>
 </li>
 <li>
 <p><code>num_threads = 1</code> - Number of threads to use for the search,</p>
 </li>
 <li>
-<p><code>exclude_selection_bias = FALSE</code> - If TRUE, exclude the possibility of selection bias.</p>
+<p><code>exclude_selection_bias = FALSE</code> - If TRUE, exclude the possibility of selection bias,</p>
+</li>
+<li>
+<p><code>do_possible_dsep = TRUE</code> - If TRUE, the possible d-sep search is done. Requires Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>max_possible_dsep_path_length = -1</code> - Maximum length of paths searched for possible d-sep sets. Set to -1 for unlimited. Requires Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>correctness = "guarantee_imap"</code> - Which check guards the edge removals. <code>"guarantee_imap"</code> only accepts graphs that are an I-map of the independence test (every separation the graph implies is confirmed by a test at level <code>imap_alpha</code>). <code>"score_step"</code> requires every removal to strictly improve the score (RICF BIC on the MAG); it is a heuristic and needs the <code>"sem_bic"</code> score with <code>structure_prior = 0</code>. <code>"saturating_step"</code> runs a saturating step for stalled removals. Requires Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>imap_alpha = 0.001</code> - Significance level for the tests of the I-map check (<code>correctness = "guarantee_imap"</code>). Requires Tetrad &gt;= 8.0.0.</p>
 </li>
 </ul>
 </li>
@@ -1484,10 +1646,10 @@ Arguments
 <p><code>allow_internal_randomness = TRUE</code> - If TRUE, the search shuffles variables and parents in random order. This randomness is not controlled by <code>set.seed()</code> or <code>seed</code>, so set it to FALSE for reproducible results,</p>
 </li>
 <li>
-<p><code>output_cpdag = TRUE</code> - If TRUE, the DAG output of the algorithm is converted to a CPDAG,</p>
+<p><code>output_cpdag</code> - Deprecated and ignored. The output is always a CPDAG (or MPDAG with background knowledge),</p>
 </li>
 <li>
-<p><code>seed = -1</code> - Seed for Tetrad’s random number generator. If -1, no seed is set.</p>
+<p><code>seed = -1</code> - Seed for Tetrad’s random number generator. If -1, no seed is set. Ignored by Tetrad &gt;= 8.0.0.</p>
 </li>
 </ul>
 </li>
@@ -1522,19 +1684,31 @@ Arguments
 <p><code>num_starts = 1</code> - The number of times the algorithm should be started from different initializations. By default, the algorithm will be run through at least once using the initialized parameters,</p>
 </li>
 <li>
-<p><code>guarantee_pag = FALSE</code> - If TRUE, ensure the output is a legal PAG (where feasible),</p>
+<p><code>guarantee_pag = FALSE</code> - If TRUE, ensure the output is a legal PAG (where feasible). Ignored by Tetrad &gt;= 8.0.0,</p>
 </li>
 <li>
 <p><code>use_score = TRUE</code> - Only used when <code>raskutti_uhler = FALSE</code>. If TRUE, Grow-Shrink uses the score to find parents; if FALSE, it uses the independence test,</p>
 </li>
 <li>
-<p><code>use_heuristic = FALSE</code> - If TRUE, use the max p heuristic,</p>
+<p><code>use_heuristic = FALSE</code> - If TRUE, use the max p heuristic. Ignored by Tetrad &gt;= 8.0.0,</p>
 </li>
 <li>
 <p><code>exclude_selection_bias = FALSE</code> - If TRUE, exclude the possibility of selection bias,</p>
 </li>
 <li>
-<p><code>seed = -1</code> - Seed for Tetrad’s random number generator. If -1, no seed is set.</p>
+<p><code>seed = -1</code> - Seed for Tetrad’s random number generator. If -1, no seed is set. Ignored by Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>do_possible_dsep = TRUE</code> - If TRUE, the possible d-sep search is done. Requires Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>max_possible_dsep_path_length = -1</code> - Maximum length of paths searched for possible d-sep sets. Set to -1 for unlimited. Requires Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>correctness = "guarantee_imap"</code> - Which check guards the edge removals. <code>"guarantee_imap"</code> only accepts graphs that are an I-map of the independence test (every separation the graph implies is confirmed by a test at level <code>imap_alpha</code>). <code>"score_step"</code> requires every removal to strictly improve the score (RICF BIC on the MAG); it is a heuristic and needs the <code>"sem_bic"</code> score with <code>structure_prior = 0</code>. <code>"saturating_step"</code> runs a saturating step for stalled removals. Requires Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>imap_alpha = 0.001</code> - Significance level for the tests of the I-map check (<code>correctness = "guarantee_imap"</code>). Requires Tetrad &gt;= 8.0.0.</p>
 </li>
 </ul>
 </li>
@@ -1554,7 +1728,13 @@ Arguments
 <p><code>allow_bidirected = FALSE</code> - If TRUE, collider conflicts are shown as bidirected edges,</p>
 </li>
 <li>
-<p><code>fdr_q = 0</code> - False discovery rate q value. If 0, FDR control is not used.</p>
+<p><code>fdr_q = 0</code> - False discovery rate q value. If 0, FDR control is not used,</p>
+</li>
+<li>
+<p><code>order_refinement = FALSE</code> - If TRUE, a causal order is read off the PC result and refined by a permutation search (GRaSP) using the same independence test, and the CPDAG of the refined order is returned. Requires Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>refinement_alpha = 0.001</code> - Significance level used in the order refinement step (0 uses <code>alpha</code>). Requires Tetrad &gt;= 8.0.0.</p>
 </li>
 </ul>
 </li>
@@ -1585,13 +1765,25 @@ Arguments
 <p><code>complete_rule_set_used = TRUE</code> - FALSE if the (simpler) final orientation rules set due to P. Spirtes, guaranteeing arrow completeness, should be used; TRUE if the (fuller) set due to J. Zhang, should be used guaranteeing additional tail completeness,</p>
 </li>
 <li>
-<p><code>guarantee_pag = FALSE</code> - Ensure the output is a legal PAG (where feasible),</p>
+<p><code>guarantee_pag = FALSE</code> - Ensure the output is a legal PAG (where feasible). Ignored by Tetrad &gt;= 8.0.0,</p>
 </li>
 <li>
-<p><code>use_heuristic = FALSE</code> - If TRUE, use the max p heuristic version,</p>
+<p><code>use_heuristic = FALSE</code> - If TRUE, use the max p heuristic version. Ignored by Tetrad &gt;= 8.0.0,</p>
 </li>
 <li>
-<p><code>exclude_selection_bias = FALSE</code> - If TRUE, exclude the possibility of selection bias.</p>
+<p><code>exclude_selection_bias = FALSE</code> - If TRUE, exclude the possibility of selection bias,</p>
+</li>
+<li>
+<p><code>do_possible_dsep = TRUE</code> - If TRUE, the possible d-sep search is done. Requires Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>max_possible_dsep_path_length = -1</code> - Maximum length of paths searched for possible d-sep sets. Set to -1 for unlimited. Requires Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>correctness = "guarantee_imap"</code> - Which check guards the edge removals. <code>"guarantee_imap"</code> only accepts graphs that are an I-map of the independence test (every separation the graph implies is confirmed by a test at level <code>imap_alpha</code>). <code>"score_step"</code> requires every removal to strictly improve the score (RICF BIC on the MAG); it is a heuristic and needs the <code>"sem_bic"</code> score with <code>structure_prior = 0</code>. <code>"saturating_step"</code> runs a saturating step for stalled removals. Requires Tetrad &gt;= 8.0.0,</p>
+</li>
+<li>
+<p><code>imap_alpha = 0.001</code> - Significance level for the tests of the I-map check (<code>correctness = "guarantee_imap"</code>). Requires Tetrad &gt;= 8.0.0.</p>
 </li>
 </ul>
 </li>
@@ -2076,41 +2268,47 @@ Whether to make a deep clone.
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Generally, we do not recommend using the R6 classes directly, but rather</span></span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co"># use the disco() or any method function, for example pc(), instead.</span></span>
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Requires Tetrad to be installed</span></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./verify_tetrad.html">verify_tetrad</a></span>()<span class="sc">$</span>installed <span class="sc">&amp;&amp;</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./verify_tetrad.html">verify_tetrad</a></span>()<span class="sc">$</span>java_ok) {</span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./num_data.html">num_data</a>)</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Recommended:</span></span>
-<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  my_pc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./pc.html">pc</a></span>(<span class="at">engine =</span> <span class="st">"tetrad"</span>, <span class="at">test =</span> <span class="st">"fisher_z"</span>)</span>
-<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">my_pc</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./num_data.html">num_data</a>)</span>
-<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># or</span></span>
-<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./disco.html">disco</a></span>(<span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./num_data.html">num_data</a>, <span class="at">method =</span> my_pc)</span>
-<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Example with detailed settings:</span></span>
-<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>  my_pc2 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./pc.html">pc</a></span>(</span>
-<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">engine =</span> <span class="st">"tetrad"</span>,</span>
-<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">test =</span> <span class="st">"sem_bic"</span>,</span>
-<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">penalty_discount =</span> <span class="dv">1</span>,</span>
-<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">structure_prior =</span> <span class="dv">1</span>,</span>
-<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">singularity_lambda =</span> <span class="fl">0.1</span></span>
-<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./disco.html">disco</a></span>(<span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./num_data.html">num_data</a>, <span class="at">method =</span> my_pc2)</span>
-<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Using R6 class:</span></span>
-<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./TetradSearch.html">TetradSearch</a><span class="sc">$</span><span class="fu">new</span>()</span>
-<span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a>  s<span class="sc">$</span><span class="fu">set_data</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./num_data.html">num_data</a>)</span>
-<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a>  s<span class="sc">$</span><span class="fu">set_test</span>(<span class="at">method =</span> <span class="st">"fisher_z"</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>)</span>
-<span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a>  s<span class="sc">$</span><span class="fu">set_alg</span>(<span class="st">"pc"</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Recommended:</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>my_pc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./pc.html">pc</a></span>(<span class="at">engine =</span> <span class="st">"tetrad"</span>, <span class="at">test =</span> <span class="st">"fisher_z"</span>)</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="fu">my_pc</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>)</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco UNKNOWN: 5 nodes | 6 edges&gt;</span></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: X1, X2, X3, Z, Y</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: X1--&gt;Y, X1---Z, X2---X3, X2--&gt;Y, X3--&gt;Y, Z--&gt;Y</span></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a><span class="co"># or</span></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./disco.html">disco</a></span>(<span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>, <span class="at">method =</span> my_pc)</span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco CPDAG: 5 nodes | 6 edges&gt;</span></span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: X1, X2, X3, Z, Y</span></span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: X1--&gt;Y, X1---Z, X2---X3, X2--&gt;Y, X3--&gt;Y, Z--&gt;Y</span></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Example with detailed settings:</span></span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a>my_pc2 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./pc.html">pc</a></span>(</span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"tetrad"</span>,</span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">"sem_bic"</span>,</span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">penalty_discount =</span> <span class="dv">1</span>,</span>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">structure_prior =</span> <span class="dv">1</span>,</span>
+<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">singularity_lambda =</span> <span class="fl">0.1</span></span>
+<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./disco.html">disco</a></span>(<span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>, <span class="at">method =</span> my_pc2)</span>
+<span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco CPDAG: 5 nodes | 4 edges&gt;</span></span>
+<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: X1, X2, X3, Z, Y</span></span>
+<span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: X1--&gt;Y, X1---Z, X2---X3, X2--&gt;Y</span></span>
 <span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> s<span class="sc">$</span><span class="fu">run_search</span>()</span>
-<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(g)</span>
-<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-38"><a href="#cb20-38" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco UNKNOWN: 5 nodes | 6 edges&gt;</span></span>
-<span id="cb20-39"><a href="#cb20-39" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: X1, X2, X3, Z, Y</span></span>
-<span id="cb20-40"><a href="#cb20-40" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: X1--&gt;Y, X1---Z, X2---X3, X2--&gt;Y, X3--&gt;Y, Z--&gt;Y</span></span></code></pre></div>
+<span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Using R6 class:</span></span>
+<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./TetradSearch.html">TetradSearch</a><span class="sc">$</span><span class="fu">new</span>()</span>
+<span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_data</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>)</span>
+<span id="cb20-38"><a href="#cb20-38" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_test</span>(<span class="at">method =</span> <span class="st">"fisher_z"</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>)</span>
+<span id="cb20-39"><a href="#cb20-39" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_alg</span>(<span class="st">"pc"</span>)</span>
+<span id="cb20-40"><a href="#cb20-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-41"><a href="#cb20-41" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> s<span class="sc">$</span><span class="fu">run_search</span>()</span>
+<span id="cb20-42"><a href="#cb20-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-43"><a href="#cb20-43" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(g)</span>
+<span id="cb20-44"><a href="#cb20-44" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco UNKNOWN: 5 nodes | 6 edges&gt;</span></span>
+<span id="cb20-45"><a href="#cb20-45" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: X1, X2, X3, Z, Y</span></span>
+<span id="cb20-46"><a href="#cb20-46" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: X1--&gt;Y, X1---Z, X2---X3, X2--&gt;Y, X3--&gt;Y, Z--&gt;Y</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
@@ -2940,42 +3138,39 @@ Whether to make a deep clone.
 <code class="quartodown-tip-sig">TetradSearch</code><span class="quartodown-tip-brief">R6 Interface to Tetrad Search Algorithms</span>
 </div>
 <div data-for="t2">
-<code class="quartodown-tip-sig"><span class="fu">verify_tetrad</span>(<span class="at">version</span> <span class="at">=</span> <span class="fu">getOption</span>(<span class="st">"causalDisco.tetrad.version"</span>))</code><span class="quartodown-tip-brief">Check Tetrad Installation</span>
-</div>
-<div data-for="t3">
 <code class="quartodown-tip-sig">num_data</code><span class="quartodown-tip-brief">Simulated Numerical Data</span>
 </div>
-<div data-for="t4">
+<div data-for="t3">
 <code class="quartodown-tip-sig"><span class="fu">pc</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>, <span class="st">"bnlearn"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">PC Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t5">
+<div data-for="t4">
 <code class="quartodown-tip-sig"><span class="fu">disco</span>(data, method, <span class="at">knowledge</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Perform Causal Discovery</span>
 </div>
-<div data-for="t6">
+<div data-for="t5">
 <code class="quartodown-tip-sig"><span class="fu">fci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">FCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t7">
+<div data-for="t6">
 <code class="quartodown-tip-sig"><span class="fu">rfci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">RFCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t8">
+<div data-for="t7">
 <code class="quartodown-tip-sig"><span class="fu">boss_fci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="st">"tetrad"</span>, score, test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">BOSS-FCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t9">
+<div data-for="t8">
 <code class="quartodown-tip-sig"><span class="fu">gfci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="st">"tetrad"</span>, score, test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">GFCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t10">
+<div data-for="t9">
 <code class="quartodown-tip-sig"><span class="fu">grasp_fci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="st">"tetrad"</span>, score, test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">GRaSP-FCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t11">
+<div data-for="t10">
 <code class="quartodown-tip-sig"><span class="fu">sp_fci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="st">"tetrad"</span>, score, test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">SP-FCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t12">
+<div data-for="t11">
 <code class="quartodown-tip-sig"><span class="fu">boss</span>(<span class="at">engine</span> <span class="at">=</span> <span class="st">"tetrad"</span>, score, ...)</code><span class="quartodown-tip-brief">BOSS Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t13">
+<div data-for="t12">
 <code class="quartodown-tip-sig"><span class="fu">ges</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>), score, ...)</code><span class="quartodown-tip-brief">GES Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t14">
+<div data-for="t13">
 <code class="quartodown-tip-sig"><span class="fu">grasp</span>(<span class="at">engine</span> <span class="at">=</span> <span class="st">"tetrad"</span>, score, test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">GRaSP Algorithm for Causal Discovery</span>
 </div>
 </div>
