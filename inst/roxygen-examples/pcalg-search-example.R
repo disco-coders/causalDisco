@@ -17,7 +17,7 @@ disco(data = num_data, method = my_pc)
 my_pc2 <- pc(
   engine = "pcalg",
   test = "fisher_z",
-  alpha = 0.01,
+  alpha = 0.05,
   m.max = 4,
   skel.method = "original"
 )

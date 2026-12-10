@@ -29,7 +29,7 @@ pc_pcalg <- pc(
 #### Using bnlearn engine with required knowledge ####
 kn <- knowledge(
   tpc_example,
-  starts_with("child") %-->% starts_with("youth")
+  child_x2 %-->% youth_x4
 )
 
 
@@ -49,7 +49,7 @@ pc_bnlearn <- pc(
   alpha = 0.05,
   max.sx = 2,
   debug = FALSE,
-  undirected = TRUE
+  undirected = FALSE
 )
 
 disco(tpc_example, pc_bnlearn)
