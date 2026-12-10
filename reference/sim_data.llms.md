@@ -57,24 +57,24 @@ sim_data <- sim_data(
 
 head(sim_data)
 #> # A tibble: 6 × 3
-#>        A      B       C
-#>    <dbl>  <dbl>   <dbl>
-#> 1  1.57   1.61   0.148 
-#> 2  1.13   2.24  -2.53  
-#> 3 -0.104 -0.393 -0.258 
-#> 4  1.03   1.19  -1.66  
-#> 5  0.769 -0.532  0.0504
-#> 6 -1.95  -1.12  -0.206
+#>          A       B       C
+#>      <dbl>   <dbl>   <dbl>
+#> 1  0.921   -1.26   -0.0708
+#> 2 -0.797   -0.0427  1.55  
+#> 3  1.02    -0.682  -1.17  
+#> 4  1.78    -0.670  -2.20  
+#> 5 -0.343    0.383   0.393 
+#> 6  0.00429 -0.0440  0.256
 attr(sim_data, "generating_model")
 #> $dgp
 #> $dgp$A
-#> rnorm(n, sd = 1.188)
+#> rnorm(n, sd = 1.121)
 #> 
 #> $dgp$B
-#> A * 0.464 + rnorm(n, sd = 0.608)
+#> A * -0.629 + rnorm(n, sd = 0.518)
 #> 
 #> $dgp$C
-#> A * -0.262 + B * -0.395 + rnorm(n, sd = 1.389)
+#> A * -0.202 + B * -0.448 + rnorm(n, sd = 1.317)
 
 # Simulate with custom equation for node C
 sim_data_custom <- sim_data(

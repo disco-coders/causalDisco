@@ -52,6 +52,8 @@ Source: [`NEWS.md`](https://github.com/disco-coders/causalDisco/blob/HEAD/NEWS.m
 
 ### Bug fixes
 
+- `plot()` of a `Knowledge` or `Disco` object no longer starts a blank page before drawing, which left an empty first page when saving to a file (e.g. with `pdf()` or `png()`).
+
 - Tetrad algorithms no longer fail with `Value must be a positive integer: -2147483648` when a factor column contains `NA` ([\#70](https://github.com/disco-coders/causalDisco/issues/70)). Missing factor values are now passed to Tetrad as missing.
 
 - `penalty_discount` of the `"gic"` score had no effect: Tetrad always used 2. It now works, and its default changes from 1 to 2, so results with the default are unchanged.
