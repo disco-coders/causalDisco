@@ -2,7 +2,7 @@ test_that("boss_fci Tetrad algorithm run without error and return correct classe
   skip_if_no_tetrad()
 
   test_that("grasp with raskutti uhler works correctly.", {
-    skip(
+    skip_if_tetrad_before_8(
       "grasp Tetrad with raskutti uhler doesn't respect tier knowledge. See #1954 in Tetrad."
     )
     test_tier_knowledge(
@@ -34,16 +34,17 @@ test_that("boss_fci Tetrad algorithm run without error and return correct classe
       use_data_order = FALSE,
       num_starts = 3,
       use_score = FALSE,
-      allow_internal_randomness = FALSE,
-      output_cpdag = TRUE,
-      seed = 42
-    ),
+      allow_internal_randomness = FALSE
+    ) |>
+      # Tetrad >= 8.0.0 ignores `seed` for GRaSP
+      c(if (!tetrad_v8_or_later()) list(seed = 42)),
     test_args = list(
       poisson_lambda = 2,
       singularity_lambda = 0.1,
-      gamma = 0.5,
       penalty_discount = 3
-    )
+    ) |>
+      # Tetrad >= 8.0.0 ignores `gamma` for the rank BIC score
+      c(if (!tetrad_v8_or_later()) list(gamma = 0.5))
   )
 })
 

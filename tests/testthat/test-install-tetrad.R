@@ -181,14 +181,74 @@ test_that("Successful detection when Java and Tetrad are OK", {
 })
 
 
-test_that("verify_tetrad accepts a single differently named JAR", {
+test_that("verify_tetrad accepts a single differently named JAR, with a note", {
   # Matches init_java(), which loads such a JAR.
   mockery::stub(verify_tetrad, "get_java_version", function() "21.0.1")
   td <- withr::local_tempdir()
-  file.create(file.path(td, "tetrad-gui-7.6.5-launch.jar"))
+  jar <- file.path(td, "tetrad-gui-7.6.5-launch.jar")
+  file.create(jar)
+  jar <- normalizePath(jar, winslash = "/")
   withr::local_options(causalDisco.tetrad_cache = td)
 
-  expect_true(verify_tetrad("7.6.10")$installed)
+  # The note is in the returned message, not shown as a message.
+  expect_no_message(out <- verify_tetrad("7.6.10"))
+  expect_true(out$installed)
+  expect_identical(out$jar, jar)
+  expect_match(out$message, "deprecated", fixed = TRUE)
+  expect_match(
+    out$message,
+    paste0("options(causalDisco.tetrad_jar = \"", jar, "\")"),
+    fixed = TRUE
+  )
+})
+
+
+test_that("verify_tetrad uses the JAR in causalDisco.tetrad_jar", {
+  mockery::stub(verify_tetrad, "get_java_version", function() "21.0.1")
+  td <- withr::local_tempdir()
+  jar <- file.path(td, "my-tetrad.jar")
+  file.create(jar)
+  jar <- normalizePath(jar, winslash = "/")
+  # The cache has a JAR for the version, but the option takes precedence.
+  cache <- withr::local_tempdir()
+  file.create(file.path(cache, "tetrad-gui-1.0-launch.jar"))
+  withr::local_options(
+    causalDisco.tetrad_cache = cache,
+    causalDisco.tetrad_jar = jar
+  )
+
+  expect_no_message(out <- verify_tetrad("1.0"))
+  expect_true(out$installed)
+  expect_identical(out$jar, jar)
+  expect_match(
+    out$message,
+    "set by `options(causalDisco.tetrad_jar)`",
+    fixed = TRUE
+  )
+  expect_no_match(out$message, "version 1.0", fixed = TRUE)
+})
+
+
+test_that("verify_tetrad reports a causalDisco.tetrad_jar that does not exist", {
+  mockery::stub(verify_tetrad, "get_java_version", function() "21.0.1")
+  missing <- file.path(withr::local_tempdir(), "missing.jar")
+  withr::local_options(causalDisco.tetrad_jar = missing)
+
+  out <- verify_tetrad("1.0")
+  expect_false(out$installed)
+  expect_match(out$message, "which is not a file", fixed = TRUE)
+  expect_match(out$message, missing, fixed = TRUE)
+})
+
+
+test_that("verify_tetrad reports a causalDisco.tetrad_jar that is a directory", {
+  mockery::stub(verify_tetrad, "get_java_version", function() "21.0.1")
+  td <- withr::local_tempdir()
+  withr::local_options(causalDisco.tetrad_jar = td)
+
+  out <- verify_tetrad("1.0")
+  expect_false(out$installed)
+  expect_match(out$message, "which is not a file", fixed = TRUE)
 })
 
 

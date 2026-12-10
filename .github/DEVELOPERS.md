@@ -16,66 +16,71 @@ own R6 class. The R6 class is responsible for:
 
 ## 2. Tetrad Engine Information
 
-The Tetrad integration is implemented via `rJava`. Relevant Java source
-locations in the Tetrad repository are:
+The Tetrad integration is implemented via `rJava`. Use the Tetrad source at the
+release tag matching `.default_tetrad_version` in `R/zzz.R`, not the
+`development` branch:
 
-- **Tests**\
-  https://github.com/cmu-phil/tetrad/tree/development/tetrad-lib/src/main/java/edu/cmu/tetrad/algcomparison/independence
-
-- **Scores**\
-  https://github.com/cmu-phil/tetrad/tree/development/tetrad-lib/src/main/java/edu/cmu/tetrad/algcomparison/score
-
-- **Algorithms**\
-  https://github.com/cmu-phil/tetrad/tree/development/tetrad-lib/src/main/java/edu/cmu/tetrad/algcomparison/algorithm
-
-These classes define what is available to be wrapped on the R side. Always
-ensure you are browsing the source corresponding to the current
-`.default_tetrad_version`.
-
-### Adding a New Tetrad Score
-
-#### Finding Score and Test Descriptions in Tetrad
-
-To obtain brief descriptions of scores or tests (as presented in the Tetrad
-GUI): 1. Download and open the Tetrad GUI (the default version) 2. Create a Data
-block and load a `.csv` file 3. Create a Search block 4. Connect the Data block
-to the Search block using an arrow 5. Double-click the Search block 6. Hover
-over the arguments to see short descriptions and parameter hints
-
-These descriptions are often the best reference for concise documentation.
-
-#### Implementing a new score/test
-
-Implementing a new independence test follows the same pattern as implementing a
-new score. Only score registration is documented here.
-
-When adding a new score, it must be registered in **three places** in the
-engine-specific R6 class:
-
-1. **Public field `score`**\
-   Add the score name so it is visible to users.
-
-2. **`set_score()`method**\
-   Add a new case that maps the score name to the corresponding private method.
-
-3. **`...`argument of `set_score()`**\
-   Document and validate any additional parameters accepted by the score.
-
-In the `set_score()` method, add an entry of the form:
-
-```r
-"my_score" <- {
-  private$my_score(..., use_for_mc = mc)
-}
+```bash
+git clone --depth 1 --branch v8.0.0 --filter=blob:none --sparse \
+  https://github.com/cmu-phil/tetrad.git tetrad
+cd tetrad
+git sparse-checkout set tetrad-lib/src/main/java/edu/cmu/tetrad \
+  tetrad-lib/src/main/resources/docs/manual
 ```
 
-Then implement the corresponding private method:
+Tests, scores and algorithms are in `algcomparison/independence`,
+`algcomparison/score` and `algcomparison/algorithm` (under
+`tetrad-lib/src/main/java/edu/cmu/tetrad`). Each class's `getParameters()` lists
+the parameters it reads, by their field names in `util/Params.java` (e.g.
+`BGE_ALPHA_MU` for `"bgeAlphaMu"`). Descriptions, defaults and bounds of all
+parameters are in `docs/manual/parameter.definitions.html`:
+
+```bash
+grep -A12 "=== bgeAlphaMu ===" \
+  tetrad-lib/src/main/resources/docs/manual/parameter.definitions.html
+```
+
+Use those defaults for R arguments, even where a wrapper class falls back to a
+different value in its own code.
+
+Do not wrap classes marked `@Experimental`
+(`grep -rl "@Experimental" .../algcomparison`) or hidden from Tetrad's interface
+(their `@Score`, `@TestOfIndependence` or `@Algorithm` annotation is commented
+out).
+
+### Adding a new Tetrad score or test
+
+Tests are added like scores. In `TetradSearch` (`R/tetrad-search.R`):
+
+1. Add the name to the `score` field documentation.
+2. Add a case to `set_score()`: `"my_score" = { private$use_my_score(...) },`.
+3. Document its arguments under `...` of `set_score()`.
+4. Add the private method:
 
 ```r
-private$my_score <- function(...) {
-  # score-specific setup
-}
+use_my_score = function(penalty_discount = 2) {
+  checkmate::assert_number(penalty_discount, lower = 0, finite = TRUE)
+
+  self$set_params(PENALTY_DISCOUNT = penalty_discount)
+  self$score <- rJava::.jnew("edu/cmu/tetrad/algcomparison/score/MyScore")
+  self$score <- cast_obj(self$score)
+},
 ```
+
+Tests use `set_tetrad_test()` instead of the last two lines and take
+`use_for_mc`. Add a test in `tests/testthat/test-tetrad-args.R` and a NEWS
+entry.
+
+### Updating to a new Tetrad release
+
+1. Go through the [release notes](https://github.com/cmu-phil/tetrad/releases)
+   and record in a file like `.github/tetrad-8-candidates.md` what is new or
+   changed, what was added and why the rest was not.
+2. Bump `.default_tetrad_version` in `R/zzz.R` and run `install_tetrad()`.
+3. Check that every field passed to `set_params()` is still read by the relevant
+   wrapper class. A parameter Tetrad stops reading is silently ignored.
+4. Remove workarounds in `R/alg-bugs.R` for bugs the release fixes.
+5. Update NEWS.md, linking to the release notes.
 
 ## 3. Style Guide
 

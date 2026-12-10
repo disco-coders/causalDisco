@@ -11,43 +11,42 @@ algorithms from \pkg{Tetrad}, run them on an R data set, and retrieve the
 resulting graph or statistics.
 }
 \examples{
+\dontshow{if (verify_tetrad()$installed && verify_tetrad()$java_ok) withAutoprint(\{ # examplesIf}
 ### tetrad_search R6 class examples ###
 
 # Generally, we do not recommend using the R6 classes directly, but rather
 # use the disco() or any method function, for example pc(), instead.
 
-# Requires Tetrad to be installed
-if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
-  data(num_data)
+data(num_data)
 
-  # Recommended:
-  my_pc <- pc(engine = "tetrad", test = "fisher_z")
-  my_pc(num_data)
+# Recommended:
+my_pc <- pc(engine = "tetrad", test = "fisher_z")
+my_pc(num_data)
 
-  # or
-  disco(data = num_data, method = my_pc)
+# or
+disco(data = num_data, method = my_pc)
 
-  # Example with detailed settings:
-  my_pc2 <- pc(
-    engine = "tetrad",
-    test = "sem_bic",
-    penalty_discount = 1,
-    structure_prior = 1,
-    singularity_lambda = 0.1
-  )
-  disco(data = num_data, method = my_pc2)
+# Example with detailed settings:
+my_pc2 <- pc(
+  engine = "tetrad",
+  test = "sem_bic",
+  penalty_discount = 1,
+  structure_prior = 1,
+  singularity_lambda = 0.1
+)
+disco(data = num_data, method = my_pc2)
 
-  # Using R6 class:
-  s <- TetradSearch$new()
+# Using R6 class:
+s <- TetradSearch$new()
 
-  s$set_data(num_data)
-  s$set_test(method = "fisher_z", alpha = 0.05)
-  s$set_alg("pc")
+s$set_data(num_data)
+s$set_test(method = "fisher_z", alpha = 0.05)
+s$set_alg("pc")
 
-  g <- s$run_search()
+g <- s$run_search()
 
-  print(g)
-}
+print(g)
+\dontshow{\}) # examplesIf}
 }
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
@@ -69,6 +68,8 @@ used by \pkg{Tetrad}.}
 \item \code{"rank_bic"} - Rank-based BIC score.
 \item \code{"sem_bic"} - SEM BIC score.
 \item \code{"zhang_shen_bound"} - Zhang and Shen bound score.
+\item \code{"bge"} - BGe (Bayesian Gaussian equivalent) score.
+Requires Tetrad >= 8.0.0.
 }
 
 \strong{Discrete - categorical}
@@ -86,6 +87,10 @@ This is a generalization of the Degenerate Gaussian score.
 \item \code{"conditional_gaussian"} - Conditional Gaussian BIC score.
 \item \code{"degenerate_gaussian"} - Degenerate Gaussian BIC score.
 \item \code{"mag_degenerate_gaussian_bic"} - MAG Degenerate Gaussian BIC Score.
+\item \code{"basis_function_bge"} - BGe score for basis-function models.
+Requires Tetrad >= 8.0.0.
+\item \code{"degenerate_gaussian_bge"} - Degenerate Gaussian BGe score.
+Requires Tetrad >= 8.0.0.
 }}
 
     \item{\code{test}}{Java object holding the independence test selected with
@@ -98,6 +103,8 @@ This is a generalization of the Degenerate Gaussian score.
 \item \code{"poisson_prior"} - Poisson prior test.
 \item \code{"rank_independence"} - Rank-based independence test.
 \item \code{"sem_bic"} - SEM BIC test.
+\item \code{"gcm"} - Generalized Covariance Measure (GCM) test.
+Requires Tetrad >= 8.0.0.
 }
 
 \strong{Discrete - categorical}
@@ -113,6 +120,11 @@ probabilistic conditional independence judgments.
 \item \code{"gin"} - Generalized Independence Noise test.
 \item \code{"kci"} - Kernel Conditional Independence Test (KCI) by Kun Zhang.
 \item \code{"rcit"} - Randomized Conditional Independence Test (RCIT).
+\item \code{"ffci"} - Fourier features conditional independence test
+(FFCI), also for mixed data. Requires Tetrad >= 8.0.0.
+\item \code{"trff_lr"} - Robust (Student-t) random Fourier features
+likelihood-ratio test (TRFF), also for mixed data. Requires
+Tetrad >= 8.0.0.
 }
 
 \strong{Mixed Discrete/Gaussian}
@@ -225,7 +237,9 @@ resampling, if that feature was requested.}
 \item \code{"chi_square"} - chi-squared test
 \item \code{"conditional_gaussian"} - Mixed discrete/continuous test
 \item \code{"degenerate_gaussian"} - Degenerate Gaussian test as a likelihood ratio test
+\item \code{"ffci"} - Fourier features conditional independence test (FFCI)
 \item \code{"fisher_z"} - Fisher \(Z\) (partial correlation) test
+\item \code{"gcm"} - Generalized Covariance Measure (GCM) test
 \item \code{"gin"} - Generalized Independence Noise test
 \item \code{"kci"} - Kernel Conditional Independence Test (KCI) by Kun Zhang
 \item \code{"poisson_prior"} - Poisson prior test
@@ -234,7 +248,9 @@ probabilistic conditional independence judgments.
 \item \code{"rcit"} - Randomized Conditional Independence Test (RCIT)
 \item \code{"rank_independence"} - Rank-based independence test
 \item \code{"sem_bic"} - SEM BIC test
-}}
+\item \code{"trff_lr"} - Robust random Fourier features likelihood-ratio test (TRFF)
+}
+\code{"ffci"}, \code{"gcm"} and \code{"trff_lr"} require Tetrad >= 8.0.0.}
       \item{\code{...}}{Additional arguments passed to the private test-setting methods.
 For the following tests, the following parameters are available:
 \itemize{
@@ -257,9 +273,8 @@ indicator variables for mixed data are also used,
 \item \code{alpha = 0.05} - Significance level for the
 likelihood-ratio test,
 \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
-lambda to the diagonal, < 0 Pseudoinverse,
-\item \code{do_one_equation_only = FALSE} - If TRUE, only one
-equation should be used when expanding the basis.
+lambda to the diagonal, < 0 Pseudoinverse. Ignored by
+Tetrad >= 8.0.0.
 }
 \item \code{"chi_square"} - chi-squared test
 \itemize{
@@ -297,11 +312,47 @@ independence test,
 \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
 lambda to the diagonal, < 0 Pseudoinverse.
 }
+\item \code{"ffci"} - Fourier features conditional independence
+test (FFCI), for continuous and mixed data.
+\itemize{
+\item \code{alpha = 0.05} - Significance level for the
+independence test,
+\item \code{approx = "gamma"} - Null approximation method:
+\code{"gamma"}, \code{"saddlepoint"}, \code{"davies_imhof"}, or
+\code{"permutation"} (see the \code{"rcit"} test),
+\item \code{ridge = 1} - Ridge parameter (>= 0),
+\item \code{bandwidth_multiplier = 1} - Multiplier on the median
+heuristic kernel bandwidth,
+\item \code{num_fourier_feat_xy = 10} - Number of random Fourier
+features for the tested variables X and Y,
+\item \code{num_fourier_feat_z = 100} - Number of random Fourier
+features for the conditioning set Z,
+\item \code{num_permutations = 500} - Number of permutations,
+used only when \code{approx = "permutation"}.
+}
 \item \code{"fisher_z"} - Fisher \(Z\) (partial correlation) test
 \itemize{
 \item \code{alpha = 0.05} - Significance level for the independence test,
-\item \code{singularity_lambda = 0.0} - Small number >= 0: Add
-lambda to the diagonal, < 0 Pseudoinverse.
+\item \code{shrinkage_mode = "none"} - Shrinkage of the covariance
+matrix: \code{"none"}, \code{"ridge"} (adds
+\code{regularization_lambda} to the diagonal), or
+\code{"ledoit_wolf"},
+\item \code{regularization_lambda = 1e-8} - Ridge constant used
+when \code{shrinkage_mode = "ridge"}.
+}
+\item \code{"gcm"} - Generalized Covariance Measure (GCM) test.
+Continuous data only.
+\itemize{
+\item \code{alpha = 0.05} - Significance level for the
+independence test,
+\item \code{regressor = "rff_ridge"} - Regression used for the
+residuals: \code{"rff_ridge"} (ridge regression on random Fourier
+features, nonlinear) or \code{"linear_ridge"},
+\item \code{ridge = 1} - Ridge penalty of the regressions,
+\item \code{num_rff_features = 200} - Number of random Fourier
+features (for \code{regressor = "rff_ridge"}),
+\item \code{rff_sigma = 1} - Kernel bandwidth of the random
+Fourier features.
 }
 \item \code{"gin"} - Generalized Independence Noise test.
 \itemize{
@@ -314,7 +365,6 @@ and \code{"pearson"} - Pearson correlation (for linear),
 \code{"dcor"} backend. If \code{"pearson"} backend is used, this parameter is ignored.
 \item \code{gin_ridge = 1e-8} - Ridge parameter used when computing residuals.
 A small number >= 0.
-\item \code{seed = -1} - Random seed for the independence test. If -1, no seed is set.
 }
 \item \code{"kci"} - Kernel Conditional Independence Test (KCI) by Kun Zhang
 \itemize{
@@ -326,9 +376,8 @@ Gamma approximation algorithm. If FALSE, use the exact,
 scaling factor * Silverman bandwidth.
 \item \code{num_bootstraps = 1000} - Number of bootstrap
 samples to use for the KCI test. Only used if \code{approximate = FALSE}.
-\item \code{threshold = 1e-3} - Threshold for the KCI test.
-Threshold to determine how many eigenvalues to use --
-the lower the more (0 to 1).
+\item \code{epsilon = 1e-3} - Small positive number used by the
+test (epsilon in Proposition 5 of Zhang et al., 2012),
 \item \code{kernel_type = "gaussian"} - The type of kernel to
 use. Available types are \code{"gaussian"}, \code{"linear"}, or
 \code{"polynomial"}.
@@ -356,30 +405,25 @@ size for each conditional probability table in the model and is
 divided equally among the cells in the table.
 }
 \item \code{"rcit"} - Randomized Conditional Independence Test (RCIT).
+Tetrad < 8.0.0 only uses \code{alpha}.
 \itemize{
 \item \code{alpha = 0.05} - Significance level for the
 independence test,
-\item \code{rcit_approx = "lpb4"} - Null approximation method. Recognized values are:
-\code{"lpb4"} - Lindsay-Pilla-Basak method with 4 support points,
-\code{"hbe"} - Hall-Buckley-Eagleson method,
-\code{"gamma"} - Gamma (Satterthwaite-Welch),
-\code{"chi_square"} - Chi-square (normalized),
-\code{"permutation"} - Permutation-based (computationally intensive),
+\item \code{rcit_approx = "gamma"} - Null approximation method. Recognized values are:
+\code{"gamma"} - Gamma (Satterthwaite) approximation,
+\code{"saddlepoint"} - Saddlepoint (Lugannani-Rice) approximation,
+\code{"davies_imhof"} - Davies/Imhof (exact) inversion,
+\code{"permutation"} - Permutation test (computationally intensive),
 \item \code{rcit_ridge = 1e-3} - Ridge parameter used when computing residuals.
 A small number >= 0,
-\item \code{num_feat = 10} - Number of random features to use
-for the regression of X and Y on Z. Values between 5 and 20 often suffice.
-\item \code{num_fourier_feat_xy = 5} - Number of random Fourier features to use for
+\item \code{num_fourier_feat_xy = 10} - Number of random Fourier features to use for
 the tested variables X and Y. Small values often suffice (e.g., 3 to 10),
 \item \code{num_fourier_feat_z = 100} - Number of random Fourier features to use for
 the conditioning set Z. Values between 50 and 300 often suffice,
-\item \code{center_features = TRUE} - If TRUE, center the random features to have mean zero. Recommended
-for better numerical stability,
 \item \code{use_rcit = TRUE} - If TRUE, use RCIT; if FALSE, use RCoT
 (Randomized Conditional Correlation Test),
 \item \code{num_permutations = 500} - Number of permutations used for
 the independence test when \code{rcit_approx = "permutation"} is selected.
-\item \code{seed = -1} - Random seed for the independence test. If -1, no seed is set.
 }
 \item \code{"rank_independence"} - Rank-based independence test.
 \itemize{
@@ -397,6 +441,20 @@ to tables with about that number of parents. The prior structure
 weights are distributed according to a binomial distribution,
 \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
 lambda to the diagonal, < 0 Pseudoinverse.
+}
+\item \code{"trff_lr"} - Robust (Student-t) random Fourier features
+likelihood-ratio test (TRFF), for continuous and mixed data.
+\itemize{
+\item \code{alpha = 0.05} - Significance level for the
+independence test,
+\item \code{penalty_discount = 2} - Penalty discount of the
+underlying TRFF BIC score,
+\item \code{ridge = 1} - Ridge penalty of the regressions,
+\item \code{num_ff_features = 100} - Number of Fourier features
+for nonlinear effects,
+\item \code{symmetrized = TRUE} - If TRUE, test both directions
+and report the larger p-value, so the result does not depend on
+the order of the pair.
 }
 }}
       \item{\code{use_for_mc}}{(logical) If TRUE, sets this test for the Markov checker \code{mc_test}.}
@@ -424,12 +482,15 @@ lambda to the diagonal, < 0 Pseudoinverse.
       \item{\code{method}}{(character) Name of the score (e.g., "sem_bic", "ebic", "bdeu").
 \itemize{
 \item \code{"bdeu"} - Bayes Dirichlet Equivalent score with uniform priors.
+\item \code{"basis_function_bge"} - BGe score for basis-function models.
 \item \code{"basis_function_bic"} - BIC score for basis-function models.
 This is a generalization of the Degenerate Gaussian score.
 \item \code{"basis_function_blocks_bic"} - BIC score for mixed data using basis-function models.
 \item \code{"basis_function_sem_bic"} - SEM BIC score for basis-function models.
+\item \code{"bge"} - BGe (Bayesian Gaussian equivalent) score.
 \item \code{"conditional_gaussian"} - Mixed discrete/continuous BIC score.
 \item \code{"degenerate_gaussian"} - Degenerate Gaussian BIC score.
+\item \code{"degenerate_gaussian_bge"} - Degenerate Gaussian BGe score.
 \item \code{"discrete_bic"} - BIC score for discrete data.
 \item \code{"ebic"} - Extended BIC score.
 \item \code{"gic"} - Generalized Information Criterion (GIC) score.
@@ -438,7 +499,9 @@ This is a generalization of the Degenerate Gaussian score.
 \item \code{"rank_bic"} - Rank-based BIC score.
 \item \code{"sem_bic"} - SEM BIC score.
 \item \code{"zhang_shen_bound"} - Zhang and Shen bound score.
-}}
+}
+\code{"basis_function_bge"}, \code{"bge"} and
+\code{"degenerate_gaussian_bge"} require Tetrad >= 8.0.0.}
       \item{\code{...}}{Additional arguments passed to the private score-setting methods.
 For the following scores, the following parameters are available:
 \itemize{
@@ -451,6 +514,20 @@ among the cells in the table,
 \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
 lambda to the diagonal, < 0 Pseudoinverse.
 }
+\item \code{"basis_function_bge"} - BGe score for basis-function models.
+\itemize{
+\item \code{truncation_limit = 3} - Basis functions 1 through this
+number will be used,
+\item \code{adaptive_basis_selection = TRUE} - If TRUE, drop
+higher-order basis functions that a BIC screen finds uninformative,
+\item \code{alpha_mu = 1} - Prior precision on the mean
+(bnlearn's \code{iss.mu}),
+\item \code{alpha_w_offset = 2} - Degrees of freedom of the
+Wishart prior above the number of variables (> 1),
+\item \code{discrete_interaction_order = 1} - Maximum number of
+discrete parents whose indicators are multiplied to form
+interactions. 1 means no interactions.
+}
 \item \code{"basis_function_bic"} - BIC score for basis-function models.
 This is a generalization of the Degenerate Gaussian score.
 \itemize{
@@ -460,9 +537,11 @@ variables for mixed data are also used,
 \item \code{penalty_discount = 2} - Penalty discount. Higher penalty
 yields sparser graphs,
 \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
-lambda to the diagonal, < 0 Pseudoinverse,
+lambda to the diagonal, < 0 Pseudoinverse. Requires
+Tetrad >= 8.0.0,
 \item \code{do_one_equation_only = FALSE} - If TRUE, only one
-equation should be used when expanding the basis.
+equation should be used when expanding the basis. Requires
+Tetrad >= 8.0.0.
 }
 \item \code{"basis_function_blocks_bic"} - BIC score for mixed data using basis-function models.
 \itemize{
@@ -485,6 +564,13 @@ covariance/correlation matrices for numerical stability,
 \item \code{truncation_limit = 3} - Basis functions 1 through this number will be used.
 The Degenerate Gaussian category indicator variables for mixed data are also used.
 }
+\item \code{"bge"} - BGe (Bayesian Gaussian equivalent) score.
+\itemize{
+\item \code{alpha_mu = 1} - Prior precision on the mean
+(bnlearn's \code{iss.mu}),
+\item \code{alpha_w_offset = 2} - Degrees of freedom of the
+Wishart prior above the number of variables (> 1).
+}
 \item \code{"conditional_gaussian"} - Mixed discrete/continuous BIC score.
 \itemize{
 \item \code{penalty_discount = 1} - Penalty discount. Higher penalty
@@ -497,22 +583,30 @@ If FALSE, the integration will be exact,
 algorithm is not used for discrete children and continuous parents
 is not used, this parameter gives the number of categories to use
 for this second (discretized) backup copy of the continuous
-variables,
+variables. Tetrad < 8.0.0 ignores it and uses 4,
 \item \code{structure_prior = 0} - The default number of parents
 for any conditional probability table. Higher weight is accorded
 to tables with about that number of parents. The prior structure
-weights are distributed according to a binomial distribution.
+weights are distributed according to a binomial distribution,
+\item \code{min_sample_size_per_cell = 4} - Minimum sample size
+per cell. Requires Tetrad >= 8.0.0.
 }
 \item \code{"degenerate_gaussian"} - Degenerate Gaussian BIC score.
 \itemize{
 \item \code{penalty_discount = 1} - Penalty discount. Higher penalty
 yields sparser graphs,
-\item \code{structure_prior = 0} - The default number of parents
-for any conditional probability table. Higher weight is accorded
-to tables with about that number of parents. The prior structure
-weights are distributed according to a binomial distribution,
 \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
 lambda to the diagonal, < 0 Pseudoinverse.
+}
+\item \code{"degenerate_gaussian_bge"} - Degenerate Gaussian BGe score.
+\itemize{
+\item \code{alpha_mu = 1} - Prior precision on the mean
+(bnlearn's \code{iss.mu}),
+\item \code{alpha_w_offset = 2} - Degrees of freedom of the
+Wishart prior above the number of variables (> 1),
+\item \code{discrete_interaction_order = 1} - Maximum number of
+discrete parents whose indicators are multiplied to form
+interactions. 1 means no interactions.
 }
 \item \code{"discrete_bic"} - BIC score for discrete data.
 \itemize{
@@ -531,13 +625,14 @@ lambda to the diagonal, < 0 Pseudoinverse.
 }
 \item \code{"gic"} - Generalized Information Criterion (GIC) score.
 \itemize{
-\item \code{penalty_discount = 1} - Penalty discount. Higher penalty
+\item \code{penalty_discount = 2} - Penalty discount. Higher penalty
 yields sparser graphs,
 \item \code{sem_gic_rule = "bic"} - The following rules are available:
 \code{"bic"} - \eqn{\ln n},
 \code{"gic2"} - \eqn{p n^{1/3}},
 \code{"ric"} - \eqn{2 \ln(p n)},
 \code{"ricc"} - \eqn{2(\ln(p n) + \ln\ln(p n))},
+\code{"gic5"}, and
 \code{"gic6"} - \eqn{\ln n \ln(p n)}.
 \item \code{singularity_lambda = 0.0} - Small number >= 0: Add
 lambda to the diagonal, < 0 Pseudoinverse.
@@ -545,11 +640,7 @@ lambda to the diagonal, < 0 Pseudoinverse.
 \item \code{"mag_degenerate_gaussian_bic"} - MAG Degenerate Gaussian BIC Score.
 \itemize{
 \item \code{penalty_discount = 1} - Penalty discount. Higher penalty
-yields sparser graphs,
-\item \code{structure_prior = 0} - The default number of parents
-for any conditional probability table. Higher weight is accorded
-to tables with about that number of parents. The prior structure
-weights are distributed according to a binomial distribution,
+yields sparser graphs.
 }
 \item \code{"poisson_prior"} - Poisson prior score.
 \itemize{
@@ -572,7 +663,8 @@ lambda to the diagonal, < 0 Pseudoinverse.
 }
 \item \code{"rank_bic"} - Rank-based BIC score.
 \itemize{
-\item \code{gamma = 0.8} - Gamma parameter for Extended BIC (Chen and Chen, 2008). Between 0 and 1,
+\item \code{gamma = 0.8} - Gamma parameter for Extended BIC (Chen and Chen, 2008). Between 0 and 1.
+Ignored by Tetrad >= 8.0.0,
 \item \code{penalty_discount = 2} - Penalty discount factor used in
 BIC = 2L - ck log N, where c is the penalty. Higher c yield sparser
 graphs.
@@ -623,12 +715,16 @@ backward equivalence search from the GES algorithm as one of its
 steps,
 \item \code{use_data_order = TRUE} - If TRUE, the data variable
 order should be used for the first initial permutation,
-\item \code{output_cpdag = TRUE} - If TRUE, the DAG output of the
-algorithm is converted to a CPDAG,
+\item \code{output_cpdag} - Deprecated and ignored. The output is
+always a CPDAG (or MPDAG with background knowledge),
 \item \code{num_threads = 1} - Number of threads to use for the
 search,
 \item \code{seed = -1} - Seed for Tetrad's random number generator.
-If -1, no seed is set.
+If -1, no seed is set,
+\item \code{use_ils_restarts = FALSE} - If TRUE, restarts after the
+first perturb the best order found so far (iterated local search,
+as in FLOP) instead of starting from a new random order. Requires
+Tetrad >= 8.0.0.
 }
 \item \code{"boss_fci"} - BOSS-FCI algorithm.
 \itemize{
@@ -640,20 +736,42 @@ discriminating path. Set to -1 for unlimited,
 backward equivalence search from the GES algorithm as one of its
 steps,
 \item \code{use_heuristic = FALSE} - If TRUE, use the max p heuristic
-version,
+version. Ignored by Tetrad >= 8.0.0,
 \item \code{complete_rule_set_used = TRUE} -  FALSE if the (simpler)
 final orientation rules set due to P. Spirtes, guaranteeing arrow
 completeness, should be used; TRUE if the (fuller) set due to
 J. Zhang, should be used guaranteeing additional tail completeness,
 \item \code{guarantee_pag = FALSE} - Ensure the output is a legal PAG
-(where feasible),
+(where feasible). Ignored by Tetrad >= 8.0.0,
 \item \code{num_starts = 1} - The number of times the algorithm
 should be started from different initializations,
 \item \code{num_threads = 1} - Number of threads to use for the
-search,
+search. Ignored by Tetrad >= 8.0.0, which uses all processors
+available to Java. To limit them, set
+\code{options(java.processors = N)} before loading causalDisco (see
+\link{causalDisco-package}),
 \item \code{exclude_selection_bias = FALSE} - If TRUE, exclude the
-possibility of selection bias.
+possibility of selection bias,
+\item \code{do_possible_dsep = TRUE} - If TRUE, the possible d-sep
+search is done. Requires Tetrad >= 8.0.0,
+\item \code{max_possible_dsep_path_length = -1} - Maximum length of
+paths searched for possible d-sep sets. Set to -1 for unlimited.
+Requires Tetrad >= 8.0.0,
+\item \code{correctness = "guarantee_imap"} - Which check guards the
+edge removals. \code{"guarantee_imap"} only accepts graphs that are
+an I-map of the independence test (every separation the graph implies
+is confirmed by a test at level \code{imap_alpha}).
+\code{"score_step"} requires every removal to strictly improve the
+score (RICF BIC on the MAG); it is a heuristic and needs the
+\code{"sem_bic"} score with \code{structure_prior = 0}.
+\code{"saturating_step"} runs a saturating step for stalled removals.
+Requires Tetrad >= 8.0.0,
+\item \code{imap_alpha = 0.001} - Significance level for the tests of
+the I-map check (\code{correctness = "guarantee_imap"}). Requires
+Tetrad >= 8.0.0.
 }
+In Tetrad >= 8.0.0, BOSS-FCI is run as Tetrad's BFCI algorithm, which
+Tetrad marks as experimental.
 \item \code{"fci"} - FCI algorithm.
 \itemize{
 \item \code{depth = -1} - Maximum size of conditioning set.
@@ -709,14 +827,32 @@ final orientation rules set due to P. Spirtes, guaranteeing arrow
 completeness, should be used; TRUE if the (fuller) set due to
 J. Zhang, should be used guaranteeing additional tail completeness,
 \item \code{guarantee_pag = FALSE} - Ensure the output is a legal
-PAG (where feasible),
-\item \code{use_heuristic = FALSE} - If TRUE, use the max p heuristic.
+PAG (where feasible). Ignored by Tetrad >= 8.0.0,
+\item \code{use_heuristic = FALSE} - If TRUE, use the max p
+heuristic. Ignored by Tetrad >= 8.0.0,
 \item \code{start_complete = FALSE} - If TRUE, start from a complete
-graph,
+graph. Ignored by Tetrad >= 8.0.0,
 \item \code{num_threads = 1} - Number of threads to use for the
 search,
 \item \code{exclude_selection_bias = FALSE} - If TRUE, exclude the
-possibility of selection bias.
+possibility of selection bias,
+\item \code{do_possible_dsep = TRUE} - If TRUE, the possible d-sep
+search is done. Requires Tetrad >= 8.0.0,
+\item \code{max_possible_dsep_path_length = -1} - Maximum length of
+paths searched for possible d-sep sets. Set to -1 for unlimited.
+Requires Tetrad >= 8.0.0,
+\item \code{correctness = "guarantee_imap"} - Which check guards the
+edge removals. \code{"guarantee_imap"} only accepts graphs that are
+an I-map of the independence test (every separation the graph implies
+is confirmed by a test at level \code{imap_alpha}).
+\code{"score_step"} requires every removal to strictly improve the
+score (RICF BIC on the MAG); it is a heuristic and needs the
+\code{"sem_bic"} score with \code{structure_prior = 0}.
+\code{"saturating_step"} runs a saturating step for stalled removals.
+Requires Tetrad >= 8.0.0,
+\item \code{imap_alpha = 0.001} - Significance level for the tests of
+the I-map check (\code{correctness = "guarantee_imap"}). Requires
+Tetrad >= 8.0.0.
 }
 \item \code{"grasp"} - GRaSP (Greedy Relations of Sparsest Permutation)
 algorithm.
@@ -746,10 +882,10 @@ to find parents; if FALSE, it uses the independence test,
 shuffles variables and parents in random order. This randomness
 is not controlled by \code{set.seed()} or \code{seed}, so set it
 to FALSE for reproducible results,
-\item \code{output_cpdag = TRUE} - If TRUE, the DAG output of the
-algorithm is converted to a CPDAG,
+\item \code{output_cpdag} - Deprecated and ignored. The output is
+always a CPDAG (or MPDAG with background knowledge),
 \item \code{seed = -1} - Seed for Tetrad's random number generator.
-If -1, no seed is set.
+If -1, no seed is set. Ignored by Tetrad >= 8.0.0.
 }
 \item \code{"grasp_fci"} - GRaSP-FCI algorithm. Combines GRaSP and FCI.
 \itemize{
@@ -778,16 +914,33 @@ should be started from different initializations. By default, the
 algorithm will be run through at least once using the initialized
 parameters,
 \item \code{guarantee_pag = FALSE} - If TRUE, ensure the output is a
-legal PAG (where feasible),
+legal PAG (where feasible). Ignored by Tetrad >= 8.0.0,
 \item \code{use_score = TRUE} - Only used when
 \code{raskutti_uhler = FALSE}. If TRUE, Grow-Shrink uses the score
 to find parents; if FALSE, it uses the independence test,
 \item \code{use_heuristic = FALSE} - If TRUE, use the max p
-heuristic,
+heuristic. Ignored by Tetrad >= 8.0.0,
 \item \code{exclude_selection_bias = FALSE} - If TRUE, exclude the
 possibility of selection bias,
 \item \code{seed = -1} - Seed for Tetrad's random number generator.
-If -1, no seed is set.
+If -1, no seed is set. Ignored by Tetrad >= 8.0.0,
+\item \code{do_possible_dsep = TRUE} - If TRUE, the possible d-sep
+search is done. Requires Tetrad >= 8.0.0,
+\item \code{max_possible_dsep_path_length = -1} - Maximum length of
+paths searched for possible d-sep sets. Set to -1 for unlimited.
+Requires Tetrad >= 8.0.0,
+\item \code{correctness = "guarantee_imap"} - Which check guards the
+edge removals. \code{"guarantee_imap"} only accepts graphs that are
+an I-map of the independence test (every separation the graph implies
+is confirmed by a test at level \code{imap_alpha}).
+\code{"score_step"} requires every removal to strictly improve the
+score (RICF BIC on the MAG); it is a heuristic and needs the
+\code{"sem_bic"} score with \code{structure_prior = 0}.
+\code{"saturating_step"} runs a saturating step for stalled removals.
+Requires Tetrad >= 8.0.0,
+\item \code{imap_alpha = 0.001} - Significance level for the tests of
+the I-map check (\code{correctness = "guarantee_imap"}). Requires
+Tetrad >= 8.0.0.
 }
 
 \item \code{"pc"} - Peter-Clark (PC) algorithm
@@ -808,7 +961,14 @@ the separating set with the highest p-value,
 \item \code{allow_bidirected = FALSE} - If TRUE, collider conflicts
 are shown as bidirected edges,
 \item \code{fdr_q = 0} - False discovery rate q value. If 0, FDR
-control is not used.
+control is not used,
+\item \code{order_refinement = FALSE} - If TRUE, a causal order is
+read off the PC result and refined by a permutation search (GRaSP)
+using the same independence test, and the CPDAG of the refined
+order is returned. Requires Tetrad >= 8.0.0,
+\item \code{refinement_alpha = 0.001} - Significance level used
+in the order refinement step (0 uses \code{alpha}). Requires
+Tetrad >= 8.0.0.
 }
 \item \code{"rfci"} - Restricted FCI algorithm
 \itemize{
@@ -830,10 +990,28 @@ final orientation rules set due to P. Spirtes, guaranteeing arrow
 completeness, should be used; TRUE if the (fuller) set due to
 J. Zhang, should be used guaranteeing additional tail completeness,
 \item \code{guarantee_pag = FALSE} - Ensure the output is a legal
-PAG (where feasible),
-\item \code{use_heuristic = FALSE} - If TRUE, use the max p heuristic version,
+PAG (where feasible). Ignored by Tetrad >= 8.0.0,
+\item \code{use_heuristic = FALSE} - If TRUE, use the max p
+heuristic version. Ignored by Tetrad >= 8.0.0,
 \item \code{exclude_selection_bias = FALSE} - If TRUE, exclude the
-possibility of selection bias.
+possibility of selection bias,
+\item \code{do_possible_dsep = TRUE} - If TRUE, the possible d-sep
+search is done. Requires Tetrad >= 8.0.0,
+\item \code{max_possible_dsep_path_length = -1} - Maximum length of
+paths searched for possible d-sep sets. Set to -1 for unlimited.
+Requires Tetrad >= 8.0.0,
+\item \code{correctness = "guarantee_imap"} - Which check guards the
+edge removals. \code{"guarantee_imap"} only accepts graphs that are
+an I-map of the independence test (every separation the graph implies
+is confirmed by a test at level \code{imap_alpha}).
+\code{"score_step"} requires every removal to strictly improve the
+score (RICF BIC on the MAG); it is a heuristic and needs the
+\code{"sem_bic"} score with \code{structure_prior = 0}.
+\code{"saturating_step"} runs a saturating step for stalled removals.
+Requires Tetrad >= 8.0.0,
+\item \code{imap_alpha = 0.001} - Significance level for the tests of
+the I-map check (\code{correctness = "guarantee_imap"}). Requires
+Tetrad >= 8.0.0.
 }
 }}
     }

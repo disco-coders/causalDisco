@@ -21,8 +21,9 @@ tetrad_cache_dir <- function(
 #' Find the Tetrad JAR(s) in a directory
 #'
 #' Prefers the JAR named `tetrad-gui-<version>-launch.jar`. If that does not
-#' exist, falls back to any `tetrad*.jar` in `dir` (e.g. a manually downloaded
-#' JAR in a directory set with `options(causalDisco.tetrad_cache)`).
+#' exist, falls back to any `tetrad*.jar` in `dir`. This fallback is deprecated
+#' in favour of `options(causalDisco.tetrad_jar)`; see
+#' `tetrad_jar_search_note()`.
 #' @param dir Character. Directory to search, or `NULL`.
 #' @param version Character. The Tetrad version.
 #' @return A character vector of JAR paths: length 0 if none were found,
@@ -36,7 +37,7 @@ find_tetrad_jar <- function(
   if (is.null(dir) || !length(dir) || !dir.exists(dir)) {
     return(character(0))
   }
-  jar <- file.path(dir, paste0("tetrad-gui-", version, "-launch.jar"))
+  jar <- file.path(dir, tetrad_jar_name(version))
   if (file.exists(jar)) {
     return(jar)
   }
@@ -48,6 +49,65 @@ find_tetrad_jar <- function(
   )
 }
 
+#' File name `install_tetrad()` gives the Tetrad JAR for a version
+#' @keywords internal
+#' @noRd
+tetrad_jar_name <- function(version) {
+  paste0("tetrad-gui-", version, "-launch.jar")
+}
+
+#' Was the Tetrad JAR found by the deprecated `tetrad*.jar` search?
+#'
+#' @param jar Character. The JAR path in use.
+#' @param version Character. The Tetrad version.
+#' @return `TRUE` if `causalDisco.tetrad_jar` is unset and `jar` is not named
+#'   `tetrad-gui-<version>-launch.jar`, otherwise `FALSE`.
+#' @keywords internal
+#' @noRd
+tetrad_jar_was_searched <- function(
+  jar,
+  version = getOption("causalDisco.tetrad.version")
+) {
+  is.null(getOption("causalDisco.tetrad_jar")) &&
+    basename(jar) != tetrad_jar_name(version)
+}
+
+#' Note about a Tetrad JAR found by the deprecated `tetrad*.jar` search
+#' @param jar Character. The JAR path found.
+#' @return A character string.
+#' @keywords internal
+#' @noRd
+tetrad_jar_search_note <- function(jar) {
+  paste0(
+    "Using ",
+    jar,
+    ", found by searching its directory for tetrad*.jar. This search is ",
+    "deprecated and will be removed; set\n",
+    "  options(causalDisco.tetrad_jar = \"",
+    jar,
+    "\")\n",
+    "to keep using this JAR."
+  )
+}
+
+#' Session state for messages about the Tetrad JAR
+#' @keywords internal
+#' @noRd
+tetrad_jar_state <- new.env(parent = emptyenv())
+
+#' Show `tetrad_jar_search_note()` as a message, once per session
+#' @param jar Character. The JAR path found.
+#' @return Invisibly, `NULL`.
+#' @keywords internal
+#' @noRd
+inform_tetrad_jar_search <- function(jar) {
+  if (!isTRUE(tetrad_jar_state$search_note_shown)) {
+    tetrad_jar_state$search_note_shown <- TRUE
+    message("causalDisco: ", tetrad_jar_search_note(jar))
+  }
+  invisible(NULL)
+}
+
 #' Message for a directory with several Tetrad JARs but none for `version`
 #' @keywords internal
 #' @noRd
@@ -55,11 +115,61 @@ ambiguous_tetrad_jar_msg <- function(dir, version) {
   paste0(
     "Found several Tetrad JARs in ",
     dir,
-    " but none named tetrad-gui-",
-    version,
-    "-launch.jar. Keep only one, or set ",
-    "`options(causalDisco.tetrad.version)` to match one of them."
+    " but none named ",
+    tetrad_jar_name(version),
+    ". Set `options(causalDisco.tetrad_jar)` to the JAR to use."
   )
+}
+
+#' Locate the Tetrad JAR to use
+#'
+#' Uses `getOption("causalDisco.tetrad_jar")` if set. Otherwise looks in `dir`
+#' with `find_tetrad_jar()`.
+#' @param dir Character. Directory to search, or `NULL`.
+#' @param version Character. The Tetrad version.
+#' @return A list with `jar`, the normalized JAR path (`NULL` if none can be
+#'   used), and `problem`, a message saying why not (`NULL` if `jar` is found).
+#' @keywords internal
+#' @noRd
+locate_tetrad_jar <- function(
+  dir,
+  version = getOption("causalDisco.tetrad.version")
+) {
+  jar <- getOption("causalDisco.tetrad_jar")
+  if (!is.null(jar)) {
+    if (
+      !is.character(jar) ||
+        length(jar) != 1L ||
+        !file.exists(jar) ||
+        dir.exists(jar)
+    ) {
+      return(list(
+        jar = NULL,
+        problem = paste0(
+          "`causalDisco.tetrad_jar` is set to ",
+          paste(format(jar), collapse = ", "),
+          ", which is not a file."
+        )
+      ))
+    }
+  } else {
+    jar <- find_tetrad_jar(dir, version)
+    if (length(jar) > 1L) {
+      # Putting several Tetrad JARs on the classpath makes the loaded classes
+      # depend on file order.
+      return(list(
+        jar = NULL,
+        problem = ambiguous_tetrad_jar_msg(dir, version)
+      ))
+    }
+    if (!length(jar)) {
+      return(list(
+        jar = NULL,
+        problem = "Tetrad not installed. Run install_tetrad()."
+      ))
+    }
+  }
+  list(jar = normalizePath(jar, winslash = "/"), problem = NULL)
 }
 
 #' Directory holding the Tetrad JAR for a version
@@ -119,11 +229,20 @@ get_java_version <- function() {
 
 
 #' Check Tetrad Installation
+#'
+#' Checks that Java >= 21 is available and finds the Tetrad JAR: the file in
+#' `getOption("causalDisco.tetrad_jar")` if set, otherwise
+#' `tetrad-gui-<version>-launch.jar` in the directory [install_tetrad()]
+#' installs it in. See the Tetrad options in [causalDisco-package].
 #' @param version Character. The version of Tetrad to check.
 #'  Default is the value of `getOption("causalDisco.tetrad.version")`.
+#'  Not used when `causalDisco.tetrad_jar` is set.
 #' @return A list with elements:
 #'  - `installed`: Logical, whether Tetrad is installed.
-#'  - `version`: Character or NULL, the installed version if found.
+#'  - `version`: Character or NULL, the installed version if found. When
+#'    `causalDisco.tetrad_jar` is set, this is `version` as given, which need
+#'    not match the JAR.
+#'  - `jar`: Character or NULL, the path of the Tetrad JAR if found.
 #'  - `java_ok`: Logical, whether Java >= 21.
 #'  - `java_version`: Character, the installed Java version.
 #'  - `message`: Character, a message describing the status.
@@ -135,10 +254,11 @@ verify_tetrad <- function(
 ) {
   tetrad_dir <- get_tetrad_dir(version)
 
-  out <- function(installed, java_ok, java_version, message) {
+  out <- function(installed, java_ok, java_version, message, jar = NULL) {
     list(
       installed = installed,
       version = if (installed) version else NULL,
+      jar = jar,
       java_ok = java_ok,
       java_version = java_version,
       message = message
@@ -165,30 +285,21 @@ verify_tetrad <- function(
   }
 
   # ---- Tetrad check ----
-  jar <- find_tetrad_jar(tetrad_dir, version)
-
-  if (!length(jar)) {
-    return(out(
-      FALSE,
-      TRUE,
-      java_version,
-      "Tetrad not installed. Run install_tetrad()."
-    ))
+  located <- locate_tetrad_jar(tetrad_dir, version)
+  if (!is.null(located$problem)) {
+    return(out(FALSE, TRUE, java_version, located$problem))
   }
+  jar <- located$jar
 
-  if (length(jar) > 1L) {
-    return(out(
-      FALSE,
-      TRUE,
-      java_version,
-      ambiguous_tetrad_jar_msg(tetrad_dir, version)
-    ))
-  }
-
-  out(
-    TRUE,
-    TRUE,
-    java_version,
+  msg <- if (!is.null(getOption("causalDisco.tetrad_jar"))) {
+    paste0(
+      "Using the Tetrad JAR ",
+      jar,
+      ", set by `options(causalDisco.tetrad_jar)`."
+    )
+  } else if (tetrad_jar_was_searched(jar, version)) {
+    tetrad_jar_search_note(jar)
+  } else {
     paste0(
       "Tetrad version ",
       version,
@@ -196,7 +307,9 @@ verify_tetrad <- function(
       jar,
       ")."
     )
-  )
+  }
+
+  out(TRUE, TRUE, java_version, msg, jar = jar)
 }
 
 #' Install Tetrad GUI
@@ -421,6 +534,16 @@ install_tetrad <- function(
 
   if (!quiet) {
     message("Checksum confirmed. Cached at: ", jar_path)
+    tetrad_jar <- getOption("causalDisco.tetrad_jar")
+    if (!is.null(tetrad_jar)) {
+      message(
+        "Note: `options(causalDisco.tetrad_jar)` is set, so causalDisco ",
+        "loads ",
+        paste(format(tetrad_jar), collapse = ", "),
+        " instead of this JAR. Unset it with ",
+        "`options(causalDisco.tetrad_jar = NULL)` to use this one."
+      )
+    }
     message(
       "Please note: Tetrad is distributed under its own license. ",
       "See license and copyright details at https://github.com/cmu-phil/tetrad"

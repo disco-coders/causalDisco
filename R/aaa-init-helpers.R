@@ -16,6 +16,44 @@ default_heap <- function() {
   if (is.na(heap)) "2g" else heap
 }
 
+#' @title Number of processors Java may use
+#'
+#' @description
+#' Reads the number of processors the Java Virtual Machine should report to
+#' Tetrad, from `getOption("java.processors")` or else the `JAVA_PROCESSORS`
+#' environment variable. Tetrad sizes its thread pools from this number, and
+#' some Tetrad algorithms (e.g. BFCI, used by `boss_fci()` with Tetrad >=
+#' 8.0.0) always use all of them.
+#'
+#' @returns An integer >= 1, or `NULL` if neither is set (Java then uses all
+#'   processors).
+#' @noRd
+#' @keywords internal
+default_java_processors <- function() {
+  processors <- getOption(
+    "java.processors",
+    Sys.getenv("JAVA_PROCESSORS", unset = NA)
+  )
+  if (
+    is.null(processors) ||
+      (length(processors) == 1L && (is.na(processors) || !nzchar(processors)))
+  ) {
+    return(NULL)
+  }
+  raw <- processors
+  processors <- suppressWarnings(as.numeric(processors))
+  if (!checkmate::test_int(processors, lower = 1)) {
+    stop(
+      "java.processors (or JAVA_PROCESSORS) must be a single integer >= 1, ",
+      "not ",
+      paste(format(raw), collapse = ", "),
+      ".",
+      call. = FALSE
+    )
+  }
+  as.integer(processors)
+}
+
 # nocov start
 
 #' @title Read a line from the console
@@ -62,27 +100,32 @@ ask_heap_size <- function() {
 #' @title Initialize Java Virtual Machine for causalDisco
 #' @description
 #' Initializes the JVM and sets heap size and classpath based on the
-#' Tetrad JAR installed via `install_tetrad()`. If the JVM is already initialized,
+#' Tetrad JAR (see `locate_tetrad_jar()`). If the JVM is already initialized,
 #' adds the JAR to the classpath if needed.
+#' Any JVM options in `getOption("java.parameters")` are passed on as well,
+#' before the heap and processor options, so those two take precedence.
 #' @param heap A string specifying the JVM heap size (e.g., "2g" for 2 GB).
+#' @param processors Integer or `NULL`. Number of processors Java reports to
+#'   Tetrad (`-XX:ActiveProcessorCount`). `NULL` uses all processors.
 #' @noRd
 #' @keywords internal
-init_java <- function(heap = default_heap()) {
+init_java <- function(
+  heap = default_heap(),
+  processors = default_java_processors()
+) {
   .check_if_pkgs_are_installed(
     pkgs = "rJava",
     function_name = "init_java"
   )
 
   version <- getOption("causalDisco.tetrad.version")
-  dir <- get_tetrad_dir(version)
-  jar <- find_tetrad_jar(dir, version)
-  if (length(jar) > 1L) {
-    # Putting several Tetrad JARs on the classpath makes the loaded classes
-    # depend on file order.
-    stop(ambiguous_tetrad_jar_msg(dir, version), call. = FALSE)
+  located <- locate_tetrad_jar(get_tetrad_dir(version), version)
+  if (!is.null(located$problem)) {
+    stop(located$problem, call. = FALSE)
   }
-  if (!length(jar)) {
-    stop("No Tetrad JAR found for version ", version)
+  jar <- located$jar
+  if (tetrad_jar_was_searched(jar, version)) {
+    inform_tetrad_jar_search(jar)
   }
 
   if (rJava::.jniInitialized) {
@@ -90,8 +133,26 @@ init_java <- function(heap = default_heap()) {
       rJava::.jaddClassPath(jar)
     }
   } else {
-    rJava::.jinit(parameters = paste0("-Xmx", heap), classpath = jar)
+    rJava::.jinit(
+      parameters = java_parameters(heap, processors),
+      classpath = jar
+    )
   }
+}
+
+#' @title JVM options used to start Java
+#' @param heap A string specifying the JVM heap size (e.g., "2g" for 2 GB).
+#' @param processors Integer or `NULL`. Number of processors Java reports.
+#' @returns A character vector of JVM options: the user's
+#'   `getOption("java.parameters")`, then the heap and processor options.
+#' @noRd
+#' @keywords internal
+java_parameters <- function(heap, processors = NULL) {
+  c(
+    getOption("java.parameters"),
+    paste0("-Xmx", heap),
+    if (!is.null(processors)) paste0("-XX:ActiveProcessorCount=", processors)
+  )
 }
 
 #' @title Parse heap size string
@@ -138,7 +199,10 @@ parse_heap_gb <- function(x) {
 #'
 #' @returns A numeric value representing the current heap size in gigabytes.
 #'
-#' @example inst/roxygen-examples/current_heap_gb-example.R
+#' @examplesIf verify_tetrad()$installed && verify_tetrad()$java_ok
+#' # Returns an integer number of gigabytes on the heap (rough calculation)
+#' # Requires rjava to be initialized
+#' current_heap_gb()
 #' @noRd
 #' @keywords internal
 current_heap_gb <- function() {
@@ -150,6 +214,20 @@ current_heap_gb <- function() {
   )
   rt <- rJava::.jcall("java/lang/Runtime", "Ljava/lang/Runtime;", "getRuntime")
   (rJava::.jcall(rt, "J", "maxMemory") / 1e9) |> round()
+}
+
+#' @title Number of processors available to Java
+#' @returns An integer: what `Runtime.availableProcessors()` returns in the
+#'   running JVM, which Tetrad uses to size its thread pools.
+#' @noRd
+#' @keywords internal
+current_java_processors <- function() {
+  .check_if_pkgs_are_installed(
+    pkgs = "rJava",
+    function_name = "current_java_processors"
+  )
+  rt <- rJava::.jcall("java/lang/Runtime", "Ljava/lang/Runtime;", "getRuntime")
+  rJava::.jcall(rt, "I", "availableProcessors")
 }
 
 #' @title Check if required packages are installed

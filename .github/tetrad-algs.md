@@ -99,4 +99,5 @@ score/test requirements, and nonstandard outputs.
 
 ### Implement
 
-- `CDNOD-BOSS` (score-based) (coming in 7.6.11?)
+- `CDNOD-BOSS` (score-based) (available in Tetrad 8.0.0, see
+  `tetrad-8-candidates.md`)

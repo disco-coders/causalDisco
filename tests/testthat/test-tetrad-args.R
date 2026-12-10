@@ -52,7 +52,12 @@ test_that("tetrad test argument works (mixed)", {
       pc_method <- pc(engine = "tetrad", test = test, num_permutations = 10)
     }
     if (test == "rcot") {
-      pc_method <- pc(engine = "tetrad", test = "rcit", use_rcit = FALSE)
+      # use_rcit is only understood by Tetrad >= 8.0.0
+      pc_method <- if (tetrad_v8_or_later()) {
+        pc(engine = "tetrad", test = "rcit", use_rcit = FALSE)
+      } else {
+        pc(engine = "tetrad", test = "rcit")
+      }
     }
     pc_result <- disco(data, method = pc_method)
     expect_equal(class(pc_result), "Disco")
@@ -138,4 +143,44 @@ test_that("tetrad score argument works (mixed)", {
   )
 
   lapply(tests, function(t) run_ges_test(mix_data, t))
+})
+
+test_that("Tetrad 8.0.0 tests work", {
+  skip_if_no_tetrad()
+  skip_if_tetrad_before_8("Needs Tetrad >= 8.0.0.")
+  data(num_data)
+  data(mix_data)
+  num_data <- num_data[1:200, ]
+  mix_data <- mix_data[1:100, ]
+
+  run_pc_test <- function(data, test) {
+    pc_result <- disco(data, method = pc(engine = "tetrad", test = test))
+    expect_equal(class(pc_result), "Disco")
+  }
+
+  for (test in c("ffci", "gcm", "trff_lr")) {
+    run_pc_test(num_data, test)
+  }
+  for (test in c("ffci", "trff_lr")) {
+    run_pc_test(mix_data, test)
+  }
+})
+
+test_that("Tetrad 8.0.0 scores work", {
+  skip_if_no_tetrad()
+  skip_if_tetrad_before_8("Needs Tetrad >= 8.0.0.")
+  data(num_data)
+  data(mix_data)
+  num_data <- num_data[1:200, ]
+  mix_data <- mix_data[1:100, ]
+
+  run_ges_test <- function(data, score) {
+    ges_result <- disco(data, method = ges(engine = "tetrad", score = score))
+    expect_equal(class(ges_result), "Disco")
+  }
+
+  run_ges_test(num_data, "bge")
+  for (score in c("degenerate_gaussian_bge", "basis_function_bge")) {
+    run_ges_test(mix_data, score)
+  }
 })

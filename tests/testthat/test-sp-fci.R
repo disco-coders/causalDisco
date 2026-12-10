@@ -16,9 +16,8 @@ test_that("sp_fci Tetrad algorithm run without error and return correct classes"
   )
 
   test_that("required works", {
-    skip(
-      "sp_fci Tetrad does not yet support required background knowledge correctly."
-    )
+    # Also broken in Tetrad 8.0.0, see https://github.com/cmu-phil/tetrad/issues/1984
+    skip("sp_fci Tetrad can drop required edges (all Tetrad versions).")
     test_required_knowledge(
       alg_fun = sp_fci,
       engine = "tetrad",
@@ -32,13 +31,16 @@ test_that("sp_fci Tetrad algorithm run without error and return correct classes"
     engine = "tetrad",
     score = "poisson_prior",
     test = "rank_independence",
-    alg_args = list(
-      max_disc_path_length = 5,
-      use_heuristic = FALSE,
-      complete_rule_set_used = FALSE,
-      guarantee_pag = TRUE,
-      exclude_selection_bias = TRUE,
-      verbose = FALSE
+    alg_args = c(
+      list(
+        max_disc_path_length = 5,
+        complete_rule_set_used = FALSE,
+        exclude_selection_bias = TRUE,
+        verbose = FALSE
+      ),
+      star_fci_version_args(
+        list(use_heuristic = FALSE, guarantee_pag = TRUE)
+      )
     )
   )
 

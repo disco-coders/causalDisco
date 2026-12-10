@@ -16,9 +16,8 @@ test_that("grasp_fci Tetrad algorithm run without error and return correct class
   )
 
   test_that("required works", {
-    skip(
-      "grasp_fci Tetrad does not yet support required background knowledge correctly."
-    )
+    # Also broken in Tetrad 8.0.0, see https://github.com/cmu-phil/tetrad/issues/1984
+    skip("grasp_fci Tetrad can drop required edges (all Tetrad versions).")
     test_required_knowledge(
       alg_fun = grasp_fci,
       engine = "tetrad",
@@ -41,12 +40,12 @@ test_that("grasp_fci Tetrad algorithm run without error and return correct class
       raskutti_uhler = TRUE,
       use_data_order = FALSE,
       num_starts = 3,
-      guarantee_pag = TRUE,
       use_score = FALSE,
-      use_heuristic = TRUE,
-      exclude_selection_bias = TRUE,
-      seed = 1405
-    )
+      exclude_selection_bias = TRUE
+    ) |>
+      c(star_fci_version_args(
+        list(guarantee_pag = TRUE, use_heuristic = TRUE, seed = 1405)
+      ))
   )
 
   test_additional_test_or_score_args(
@@ -57,8 +56,9 @@ test_that("grasp_fci Tetrad algorithm run without error and return correct class
     test_args = list(
       poisson_lambda = 2,
       singularity_lambda = 0.1,
-      gamma = 0.5,
       penalty_discount = 3
-    )
+    ) |>
+      # Tetrad >= 8.0.0 ignores `gamma` for the rank BIC score
+      c(if (!tetrad_v8_or_later()) list(gamma = 0.5))
   )
 })

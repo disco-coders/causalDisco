@@ -51,69 +51,63 @@ from the causal discovery algorithm.
 }
 
 \examples{
+\dontshow{if (verify_tetrad()$installed && verify_tetrad()$java_ok) withAutoprint(\{ # examplesIf}
 data(tpc_example)
 
-# Requires Tetrad to be installed
-if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
-  # Recommended path using disco()
-  grasp_tetrad <- grasp(
-    engine = "tetrad",
-    test = "fisher_z",
-    score = "sem_bic",
-    alpha = 0.05
-  )
-  disco(tpc_example, grasp_tetrad)
+# Recommended path using disco()
+grasp_tetrad <- grasp(
+  engine = "tetrad",
+  test = "fisher_z",
+  score = "sem_bic",
+  alpha = 0.05
+)
+disco(tpc_example, grasp_tetrad)
 
-  # or using grasp_tetrad directly
-  grasp_tetrad(tpc_example)
-}
+# or using grasp_tetrad directly
+grasp_tetrad(tpc_example)
 
 #### With tier knowledge ####
-if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
-  kn <- knowledge(
-    tpc_example,
-    tier(
-      child ~ tidyselect::starts_with("child"),
-      youth ~ tidyselect::starts_with("youth"),
-      oldage ~ tidyselect::starts_with("oldage")
-    )
+kn <- knowledge(
+  tpc_example,
+  tier(
+    child ~ tidyselect::starts_with("child"),
+    youth ~ tidyselect::starts_with("youth"),
+    oldage ~ tidyselect::starts_with("oldage")
   )
+)
 
-  # Recommended path using disco()
-  grasp_tetrad <- grasp(
-    engine = "tetrad",
-    test = "fisher_z",
-    score = "sem_bic",
-    alpha = 0.05
-  )
-  disco(tpc_example, grasp_tetrad, knowledge = kn)
+# Recommended path using disco()
+grasp_tetrad <- grasp(
+  engine = "tetrad",
+  test = "fisher_z",
+  score = "sem_bic",
+  alpha = 0.05
+)
+disco(tpc_example, grasp_tetrad, knowledge = kn)
 
-  # or using grasp_tetrad directly
-  grasp_tetrad <- grasp_tetrad |> set_knowledge(kn)
-  grasp_tetrad(tpc_example)
-}
+# or using grasp_tetrad directly
+grasp_tetrad <- grasp_tetrad |> set_knowledge(kn)
+grasp_tetrad(tpc_example)
 
 # With all algorithm arguments specified
-if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
-  grasp_tetrad <- grasp(
-    engine = "tetrad",
-    test = "poisson_prior",
-    score = "rank_bic",
-    alpha = 0.05,
-    covered_depth = 3,
-    singular_depth = 2,
-    nonsingular_depth = 2,
-    ordered_alg = TRUE,
-    raskutti_uhler = FALSE,
-    use_data_order = FALSE,
-    num_starts = 3,
-    use_score = FALSE,
-    allow_internal_randomness = FALSE,
-    output_cpdag = TRUE,
-    seed = 1405
-  )
-  disco(tpc_example, grasp_tetrad)
-}
+grasp_tetrad <- grasp(
+  engine = "tetrad",
+  test = "poisson_prior",
+  score = "rank_bic",
+  alpha = 0.05,
+  covered_depth = 3,
+  singular_depth = 2,
+  nonsingular_depth = 2,
+  ordered_alg = TRUE,
+  raskutti_uhler = FALSE,
+  use_data_order = FALSE,
+  num_starts = 3,
+  use_score = FALSE,
+  allow_internal_randomness = FALSE,
+  seed = 1405
+)
+disco(tpc_example, grasp_tetrad)
+\dontshow{\}) # examplesIf}
 }
 \references{
 Lam, W.-Y., Andrews, B., & Ramsey, J. (2022). Greedy Relaxations of the Sparsest Permutation Algorithm.

@@ -16,7 +16,8 @@ test_that("boss_fci Tetrad algorithm run without error and return correct classe
   )
 
   test_that("required works", {
-    skip("boss_fci Tetrad runs forever with required. See #1950 in Tetrad.")
+    # Also broken in Tetrad 8.0.0, see https://github.com/cmu-phil/tetrad/issues/1984
+    skip("boss_fci Tetrad can drop required edges (all Tetrad versions).")
     test_required_knowledge(
       alg_fun = boss_fci,
       engine = "tetrad",
@@ -30,16 +31,18 @@ test_that("boss_fci Tetrad algorithm run without error and return correct classe
     engine = "tetrad",
     score = "poisson_prior",
     test = "rank_independence",
-    alg_args = list(
-      depth = 3,
-      max_disc_path_length = 5,
-      use_bes = FALSE,
-      use_heuristic = FALSE,
-      complete_rule_set_used = FALSE,
-      guarantee_pag = TRUE,
-      num_starts = 2,
-      num_threads = 2,
-      exclude_selection_bias = TRUE
+    alg_args = c(
+      list(
+        depth = 3,
+        max_disc_path_length = 5,
+        use_bes = FALSE,
+        complete_rule_set_used = FALSE,
+        num_starts = 2,
+        exclude_selection_bias = TRUE
+      ),
+      star_fci_version_args(
+        list(use_heuristic = FALSE, guarantee_pag = TRUE, num_threads = 2)
+      )
     )
   )
 

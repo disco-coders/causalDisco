@@ -19,7 +19,7 @@ This requires \code{rJava}. This is used internally, when setting knowledge with
 internally, when using the \code{\link[=disco]{disco()}} function with knowledge given.
 }
 \examples{
-# convert to Tetrad Knowledge via rJava
+\dontshow{if (verify_tetrad()$installed && verify_tetrad()$java_ok) withAutoprint(\{ # examplesIf}
 data(tpc_example)
 
 kn <- knowledge(
@@ -32,8 +32,10 @@ kn <- knowledge(
   child_x1 \%-->\% youth_x3
 )
 
-jk <- try(as_tetrad_knowledge(kn)) # will run only if rJava/JVM available
-try(print(jk)) # prints a Java reference if successful
+# convert to Tetrad Knowledge via rJava
+jk <- as_tetrad_knowledge(kn)
+print(jk) # prints a Java reference
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Other knowledge helpers:

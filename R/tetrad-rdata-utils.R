@@ -14,7 +14,33 @@
 #' continuous variables, as Tetrad does not support ordinal variables. If set
 #' to `FALSE`, this means that integer columns are treated as unordered factors.
 #'
-#' @example inst/roxygen-examples/rdata_to_tetrad_data-example.R
+#' @examplesIf verify_tetrad()$installed && verify_tetrad()$java_ok
+#' set.seed(1405)
+#' my_df <- data.frame(
+#'   cont = rnorm(6),
+#'   disc = factor(as.integer(sample(0:2, 6, replace = TRUE)))
+#' )
+#'
+#' # R -> Tetrad (DataSet)
+#' jds <- rdata_to_tetrad(my_df, int_cols_as_cont = FALSE)
+#' rJava::.jinstanceof(jds, "edu/cmu/tetrad/data/DataSet") # should be TRUE
+#'
+#' # Tetrad (DataSet) -> R
+#' df_roundtrip <- tetrad_data_to_rdata(jds)
+#' str(df_roundtrip)
+#'
+#' # Check types are preserved: cont is numeric (double), disc is integer
+#' checkmate::assert_numeric(df_roundtrip$cont)
+#' checkmate::assert_factor(df_roundtrip$disc)
+#'
+#' # Numeric columns should match (up to tolerance)
+#' checkmate::assert_true(isTRUE(all.equal(my_df$cont, df_roundtrip$cont)))
+#'
+#' # Factor columns should match exactly when coerced to integers
+#' checkmate::assert_true(identical(
+#'   as.integer(my_df$disc),
+#'   as.integer(df_roundtrip$disc)
+#' ))
 #'
 #' @return A Tetrad Java object representing the data frame.
 #'
@@ -108,6 +134,10 @@ rdata_to_tetrad <- function(df, int_cols_as_cont = TRUE) {
       # Convert factor levels to integer codes (1-based in R, 0-based in Java)
       int_col <- as.integer(col)
       int_col <- int_col - 1L # Convert to 0-based
+      # Tetrad codes a missing discrete value as -99
+      # (DiscreteVariable.MISSING_VALUE). R's NA_integer_ arrives in Java as
+      # Integer.MIN_VALUE, which Tetrad rejects.
+      int_col[is.na(int_col)] <- -99L
       cont_data[[j]] <- rJava::.jnull("[D") # null double[] for continuous
       disc_data[[j]] <- rJava::.jarray(as.integer(int_col), dispatch = TRUE)
     } else {
@@ -142,7 +172,8 @@ rdata_to_tetrad <- function(df, int_cols_as_cont = TRUE) {
 #'
 #' @details
 #' Continuous variables become `double`, discrete variables become `integer`.
-#' Missing values (`null`, `Double.NaN`, or `Integer.MIN_VALUE`) are converted
+#' Missing values (`null`, `Double.NaN`, `Integer.MIN_VALUE`, or Tetrad's
+#' discrete missing code `-99`) are converted
 #' to the corresponding typed `NA`. Unknown variable kinds fall back to
 #' character with `NA_character_` for missing entries.
 #'
@@ -153,7 +184,33 @@ rdata_to_tetrad <- function(df, int_cols_as_cont = TRUE) {
 #'
 #' @param data A Java object of class `edu.cmu.tetrad.data.DataSet`.
 #'
-#' @example inst/roxygen-examples/rdata_to_tetrad_data-example.R
+#' @examplesIf verify_tetrad()$installed && verify_tetrad()$java_ok
+#' set.seed(1405)
+#' my_df <- data.frame(
+#'   cont = rnorm(6),
+#'   disc = factor(as.integer(sample(0:2, 6, replace = TRUE)))
+#' )
+#'
+#' # R -> Tetrad (DataSet)
+#' jds <- rdata_to_tetrad(my_df, int_cols_as_cont = FALSE)
+#' rJava::.jinstanceof(jds, "edu/cmu/tetrad/data/DataSet") # should be TRUE
+#'
+#' # Tetrad (DataSet) -> R
+#' df_roundtrip <- tetrad_data_to_rdata(jds)
+#' str(df_roundtrip)
+#'
+#' # Check types are preserved: cont is numeric (double), disc is integer
+#' checkmate::assert_numeric(df_roundtrip$cont)
+#' checkmate::assert_factor(df_roundtrip$disc)
+#'
+#' # Numeric columns should match (up to tolerance)
+#' checkmate::assert_true(isTRUE(all.equal(my_df$cont, df_roundtrip$cont)))
+#'
+#' # Factor columns should match exactly when coerced to integers
+#' checkmate::assert_true(identical(
+#'   as.integer(my_df$disc),
+#'   as.integer(df_roundtrip$disc)
+#' ))
 #'
 #' @return
 #' A data frame with the same dimensions and names as `data`.
@@ -260,7 +317,11 @@ tetrad_data_to_rdata <- function(data) {
 
       miss_double <- is_double && isTRUE(is.nan(dbl_val))
       miss_integer <- is_integer &&
-        isTRUE(is.na(int_val) || int_val == .Machine$integer.min)
+        isTRUE(
+          is.na(int_val) ||
+            int_val == .Machine$integer.min ||
+            int_val == -99L
+        )
       is_missing <- isTRUE(is_null || miss_double || miss_integer)
 
       if (is_missing) {

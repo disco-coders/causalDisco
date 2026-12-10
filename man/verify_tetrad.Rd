@@ -8,20 +8,27 @@ verify_tetrad(version = getOption("causalDisco.tetrad.version"))
 }
 \arguments{
 \item{version}{Character. The version of Tetrad to check.
-Default is the value of \code{getOption("causalDisco.tetrad.version")}.}
+Default is the value of \code{getOption("causalDisco.tetrad.version")}.
+Not used when \code{causalDisco.tetrad_jar} is set.}
 }
 \value{
 A list with elements:
 \itemize{
 \item \code{installed}: Logical, whether Tetrad is installed.
-\item \code{version}: Character or NULL, the installed version if found.
+\item \code{version}: Character or NULL, the installed version if found. When
+\code{causalDisco.tetrad_jar} is set, this is \code{version} as given, which need
+not match the JAR.
+\item \code{jar}: Character or NULL, the path of the Tetrad JAR if found.
 \item \code{java_ok}: Logical, whether Java >= 21.
 \item \code{java_version}: Character, the installed Java version.
 \item \code{message}: Character, a message describing the status.
 }
 }
 \description{
-Check Tetrad Installation
+Checks that Java >= 21 is available and finds the Tetrad JAR: the file in
+\code{getOption("causalDisco.tetrad_jar")} if set, otherwise
+\verb{tetrad-gui-<version>-launch.jar} in the directory \code{\link[=install_tetrad]{install_tetrad()}}
+installs it in. See the Tetrad options in \link{causalDisco-package}.
 }
 \examples{
 verify_tetrad()

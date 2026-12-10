@@ -1,7 +1,7 @@
 #' Default Tetrad version used in the package
 #' @keywords internal
 #' @noRd
-.default_tetrad_version <- "7.6.10"
+.default_tetrad_version <- "8.0.0"
 
 # package global variables
 causalDisco <- new.env(parent = emptyenv())
@@ -62,20 +62,46 @@ file.exists <- NULL
 
   # Check Tetrad installation
   tetrad_status <- verify_tetrad()
-  tetrad_version <- ifelse(
-    tetrad_status$installed,
-    tetrad_status$version,
-    "not installed"
+  tetrad_line <- if (!tetrad_status$installed) {
+    "  Tetrad version: not installed\n"
+  } else if (!is.null(getOption("causalDisco.tetrad_jar"))) {
+    paste0("  Tetrad JAR: ", tetrad_status$jar, "\n")
+  } else {
+    paste0("  Tetrad version: ", tetrad_status$version, "\n")
+  }
+  search_note <- NULL
+  if (
+    tetrad_status$installed &&
+      tetrad_jar_was_searched(tetrad_status$jar, tetrad_status$version)
+  ) {
+    # Shown in the startup message, so that it can be suppressed with
+    # `suppressPackageStartupMessages()`, instead of by `init_java()`.
+    search_note <- tetrad_jar_search_note(tetrad_status$jar)
+    tetrad_jar_state$search_note_shown <- TRUE
+  }
+
+  processors <- tryCatch(
+    default_java_processors(),
+    error = function(e) {
+      packageStartupMessage(
+        "causalDisco: ",
+        conditionMessage(e),
+        " Ignoring it, so Java uses all processors."
+      )
+      NULL
+    }
   )
 
   current_heap_size <- NA
+  current_processors <- NA
   java_initialized <- FALSE
 
   if (tetrad_status$installed) {
     try(
       {
-        init_java(heap = paste0(heap_gb, "g"))
+        init_java(heap = paste0(heap_gb, "g"), processors = processors)
         current_heap_size <- current_heap_gb()
+        current_processors <- current_java_processors()
         java_initialized <- TRUE
       },
       silent = TRUE
@@ -88,10 +114,11 @@ file.exists <- NULL
     "  Java heap size requested: ",
     round(heap_gb, 2),
     " GB\n",
-    "  Tetrad version: ",
-    tetrad_version,
-    "\n"
+    tetrad_line
   )
+  if (!is.null(search_note)) {
+    msg <- paste0(msg, "  NOTE: ", gsub("\n", "\n  ", search_note), "\n")
+  }
 
   if (java_initialized) {
     if (abs(current_heap_size - heap_gb) > 0.1) {
@@ -111,6 +138,23 @@ file.exists <- NULL
         " GB.\n"
       )
     }
+    if (!is.null(processors) && current_processors != processors) {
+      msg <- paste0(
+        msg,
+        "  WARNING: Java uses ",
+        current_processors,
+        " processors but you requested ",
+        processors,
+        ". Restart R to change the processors.\n"
+      )
+    } else {
+      msg <- paste0(
+        msg,
+        "  Processors available to Java: ",
+        current_processors,
+        "\n"
+      )
+    }
   } else if (tetrad_status$installed) {
     msg <- paste0(
       msg,
@@ -127,6 +171,8 @@ file.exists <- NULL
     msg,
     "  To change heap size, set options(java.heap.size = 'Ng') or ",
     "Sys.setenv(JAVA_HEAP_SIZE = 'Ng') *before* loading.\n",
+    "  To limit the processors Tetrad uses, set options(java.processors = N) ",
+    "or Sys.setenv(JAVA_PROCESSORS = N) *before* loading.\n",
     "  Restart R to apply changes.\n"
   )
 

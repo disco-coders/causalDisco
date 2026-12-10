@@ -57,3 +57,25 @@ test_that("directed_as_undirected deprecated in PcalgSearch$set_knowledge", {
     s$set_knowledge(kn, directed_as_undirected = TRUE)
   )
 })
+
+test_that("output_cpdag deprecated in boss() and grasp()", {
+  skip_if_no_tetrad()
+  data(tpc_example)
+  lifecycle::expect_deprecated(
+    disco(
+      tpc_example,
+      boss(engine = "tetrad", score = "sem_bic", output_cpdag = FALSE)
+    )
+  )
+  lifecycle::expect_deprecated(
+    disco(
+      tpc_example,
+      grasp(
+        engine = "tetrad",
+        score = "sem_bic",
+        test = "fisher_z",
+        output_cpdag = FALSE
+      )
+    )
+  )
+})
