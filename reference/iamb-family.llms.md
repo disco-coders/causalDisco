@@ -12,7 +12,7 @@ Functions for causal discovery using variants of the Incremental Association alg
 
 - `iamb_fdr`: Incremental Association with FDR (IAMB-FDR)
 
-- `fast_iamb`: Fast Incremental Association (Fast-IAMB)
+- `fast_iamb`: [![\[Deprecated\]](../man/figures/lifecycle-deprecated.svg)](https://lifecycle.r-lib.org/articles/stages.html#deprecated) Fast-IAMB is no longer provided by bnlearn; `fast_iamb()` now runs `iamb()` with a deprecation warning.
 
 ## Usage
 
@@ -117,28 +117,6 @@ iamb_fdr_bnlearn <- iamb_fdr(
   alpha = 0.05
 )
 disco(tpc_example, iamb_fdr_bnlearn, knowledge = kn)
-#> <Disco MPDAG: 6 nodes | 9 edges | Knowledge: 4 required>
-#> Learned graph:
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x1---child_x2, child_x1-->youth_x3, child_x1-->youth_x4
-#>          child_x2-->oldage_x5, child_x2-->youth_x3, child_x2-->youth_x4
-#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
-#> Knowledge:
-#>   vars: child_x1, child_x2, oldage_x5, oldage_x6, youth_x3, youth_x4
-#>   required:
-#>     child_x1-->youth_x3 + youth_x4
-#>     child_x2-->youth_x3 + youth_x4
-
-##### fast_iamb #####
-
-fast_iamb_bnlearn <- fast_iamb(
-  engine = "bnlearn",
-  test = "fisher_z",
-  alpha = 0.05
-)
-disco(tpc_example, fast_iamb_bnlearn, knowledge = kn)
-#> Warning in bnlearn(data = x, cluster = cluster, whitelist = whitelist,
-#> blacklist = blacklist, : fast.iamb() is deprecated and will be removed in 2027.
 #> <Disco MPDAG: 6 nodes | 9 edges | Knowledge: 4 required>
 #> Learned graph:
 #>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5

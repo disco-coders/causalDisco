@@ -66,9 +66,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script><link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-643ee9e9f2368af6b83efdab4bc74a7b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b20e0f35c8620035e5693f162ac09fe0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-643ee9e9f2368af6b83efdab4bc74a7b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -418,95 +418,79 @@ visitors who prefer it, before Quarto reads the stored choice.
 <div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>causalDisco<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/install_tetrad.html">install_tetrad</a></span>()</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
-<p>To verify everything is set up correctly you can run <code><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/verify_tetrad.html">verify_tetrad</a>()</code>:</p>
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>causalDisco<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/verify_tetrad.html">verify_tetrad</a></span>()</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $installed</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $version</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "7.6.10"</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $java_ok</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $java_version</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "25.0.2"</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $message</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Tetrad version 7.6.10 is installed and ready to use."</span></span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
+<p>To verify everything is set up correctly, run <code>causalDisco::<a class="quartodown-tip-ref" data-quartodown-tip="t8" href="reference/verify_tetrad.html">verify_tetrad</a>()</code>, which reports whether Tetrad and a compatible Java version are found.</p>
 </section></section><section id="example" class="level2"><h2 class="anchored" data-anchor-id="example">Example</h2>
 <p>With causalDisco you can currently run causal discovery algorithms from the package causalDisco itself, the R packages bnlearn and pcalg, and the Java library Tetrad with a consistent syntax. Here we provide a simple example of how to use these different backends with the same code structure. We also show how to incorporate tiered background knowledge.</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://disco-coders.github.io/causalDisco/">causalDisco</a>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; causalDisco startup:</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Java heap size requested: 2 GB</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Tetrad version: 7.6.10</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Java successfully initialized with 2 GB.</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   To change heap size, set options(java.heap.size = 'Ng') or Sys.setenv(JAVA_HEAP_SIZE = 'Ng') *before* loading.</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Restart R to apply changes.</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Load data</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/tpc_example.html">tpc_example</a>)</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>pcalg_ges <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/ges.html">ges</a></span>(</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"pcalg"</span>, <span class="co"># Use the pcalg implementation</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">score =</span> <span class="st">"sem_bic"</span> <span class="co"># Use BIC score for the GES algorithm</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>disco_pcalg_ges <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/disco.html">disco</a></span>(<span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/tpc_example.html">tpc_example</a>, <span class="at">method =</span> pcalg_ges)</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<a href="https://disco-coders.github.io/causalDisco/">causalDisco</a>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; causalDisco startup:</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Java heap size requested: 2 GB</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Tetrad version: 8.0.0</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Java successfully initialized with 2 GB.</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Processors available to Java: 14</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   To change heap size, set options(java.heap.size = 'Ng') or Sys.setenv(JAVA_HEAP_SIZE = 'Ng') *before* loading.</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   To limit the processors Tetrad uses, set options(java.processors = N) or Sys.setenv(JAVA_PROCESSORS = N) *before* loading.</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Restart R to apply changes.</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Load data</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/tpc_example.html">tpc_example</a>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>pcalg_ges <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/ges.html">ges</a></span>(</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"pcalg"</span>, <span class="co"># Use the pcalg implementation</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">score =</span> <span class="st">"sem_bic"</span> <span class="co"># Use BIC score for the GES algorithm</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>disco_pcalg_ges <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/disco.html">disco</a></span>(<span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/tpc_example.html">tpc_example</a>, <span class="at">method =</span> pcalg_ges)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p>We can also pass background knowledge to the engines that support it. Here we use tiered knowledge, which is a common way to encode temporal ordering of variables. We use tidyselect syntax to select variables for each tier, but you can also use explicit variable names or regular expressions.</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>kn <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="reference/knowledge.html">knowledge</a></span>(</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/tpc_example.html">tpc_example</a>,</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tier</span>(</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    child <span class="sc">~</span> <span class="fu">starts_with</span>(<span class="st">"child"</span>),</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    youth <span class="sc">~</span> <span class="fu">starts_with</span>(<span class="st">"youth"</span>),</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    old <span class="sc">~</span> <span class="fu">starts_with</span>(<span class="st">"old"</span>)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>cd_tpc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="reference/tpc.html">tpc</a></span>(</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"causalDisco"</span>, <span class="co"># Use the causalDisco implementation</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">"fisher_z"</span>, <span class="co"># Use Fisher's Z test for conditional independence</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span> <span class="co"># Significance level for the test</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>disco_cd_tpc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/disco.html">disco</a></span>(<span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/tpc_example.html">tpc_example</a>, <span class="at">method =</span> cd_tpc, <span class="at">knowledge =</span> kn)</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>bnlearn_pc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="reference/pc.html">pc</a></span>(</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"bnlearn"</span>, <span class="co"># Use the bnlearn implementation</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">"cor"</span>, <span class="co"># Use Pearson correlation test for conditional independence</span></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>disco_bnlearn_pc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/disco.html">disco</a></span>(</span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/tpc_example.html">tpc_example</a>,</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> bnlearn_pc,</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">knowledge =</span> kn</span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>kn <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/knowledge.html">knowledge</a></span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/tpc_example.html">tpc_example</a>,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tier</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    child <span class="sc">~</span> <span class="fu">starts_with</span>(<span class="st">"child"</span>),</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    youth <span class="sc">~</span> <span class="fu">starts_with</span>(<span class="st">"youth"</span>),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    old <span class="sc">~</span> <span class="fu">starts_with</span>(<span class="st">"old"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>cd_tpc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="reference/tpc.html">tpc</a></span>(</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"causalDisco"</span>, <span class="co"># Use the causalDisco implementation</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">"fisher_z"</span>, <span class="co"># Use Fisher's Z test for conditional independence</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span> <span class="co"># Significance level for the test</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>disco_cd_tpc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/disco.html">disco</a></span>(<span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/tpc_example.html">tpc_example</a>, <span class="at">method =</span> cd_tpc, <span class="at">knowledge =</span> kn)</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>bnlearn_pc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="reference/pc.html">pc</a></span>(</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"bnlearn"</span>, <span class="co"># Use the bnlearn implementation</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">"cor"</span>, <span class="co"># Use Pearson correlation test for conditional independence</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>disco_bnlearn_pc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/disco.html">disco</a></span>(</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/tpc_example.html">tpc_example</a>,</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> bnlearn_pc,</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">knowledge =</span> kn</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p>To use algorithms from Tetrad, you need to have Java and Tetrad set up correctly as described in the installation instructions above. Then you can specify the Tetrad engine in the same way as for the other backends:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/verify_tetrad.html">verify_tetrad</a></span>()<span class="sc">$</span>installed <span class="sc">&amp;&amp;</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/verify_tetrad.html">verify_tetrad</a></span>()<span class="sc">$</span>java_ok) {</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  tetrad_pc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="reference/pc.html">pc</a></span>(</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">engine =</span> <span class="st">"tetrad"</span>, <span class="co"># Use the Tetrad implementation</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">test =</span> <span class="st">"conditional_gaussian"</span>, <span class="co"># Use conditional Gaussian test</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.05</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  disco_tetrad_pc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/disco.html">disco</a></span>(</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/tpc_example.html">tpc_example</a>,</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> tetrad_pc,</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">knowledge =</span> kn</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="reference/verify_tetrad.html">verify_tetrad</a></span>()<span class="sc">$</span>installed <span class="sc">&amp;&amp;</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="reference/verify_tetrad.html">verify_tetrad</a></span>()<span class="sc">$</span>java_ok) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  tetrad_pc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="reference/pc.html">pc</a></span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">engine =</span> <span class="st">"tetrad"</span>, <span class="co"># Use the Tetrad implementation</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">test =</span> <span class="st">"conditional_gaussian"</span>, <span class="co"># Use conditional Gaussian test</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.05</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  disco_tetrad_pc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/disco.html">disco</a></span>(</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/tpc_example.html">tpc_example</a>,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> tetrad_pc,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">knowledge =</span> kn</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p>You can visualize the resulting causal graph using the <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="reference/plot.html">plot</a>()</code> function:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="reference/plot.html">plot</a></span>(disco_cd_tpc)</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="reference/plot.html">plot</a></span>(disco_cd_tpc)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p><img src="man/figures/README-plot-1.png" alt="A causal graph with the known tiers indicated by vertical positioning of the nodes." width="100%"></p>
@@ -1364,25 +1348,25 @@ visitors who prefer it, before Quarto reads the stored choice.
 )</code><span class="quartodown-tip-brief">Install Tetrad GUI</span>
 </div>
 <div data-for="t2">
-<code class="quartodown-tip-sig"><span class="fu">verify_tetrad</span>(<span class="at">version</span> <span class="at">=</span> <span class="fu">getOption</span>(<span class="st">"causalDisco.tetrad.version"</span>))</code><span class="quartodown-tip-brief">Check Tetrad Installation</span>
-</div>
-<div data-for="t3">
 <code class="quartodown-tip-sig">tpc_example</code><span class="quartodown-tip-brief">Simulated Life-Course Data</span>
 </div>
-<div data-for="t4">
+<div data-for="t3">
 <code class="quartodown-tip-sig"><span class="fu">ges</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>), score, ...)</code><span class="quartodown-tip-brief">GES Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t5">
+<div data-for="t4">
 <code class="quartodown-tip-sig"><span class="fu">disco</span>(data, method, <span class="at">knowledge</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Perform Causal Discovery</span>
 </div>
-<div data-for="t6">
+<div data-for="t5">
 <code class="quartodown-tip-sig"><span class="fu">knowledge</span>(...)</code><span class="quartodown-tip-brief">Define Background Knowledge</span>
 </div>
-<div data-for="t7">
+<div data-for="t6">
 <code class="quartodown-tip-sig"><span class="fu">tpc</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"causalDisco"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">TPC Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t8">
+<div data-for="t7">
 <code class="quartodown-tip-sig"><span class="fu">pc</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>, <span class="st">"bnlearn"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">PC Algorithm for Causal Discovery</span>
+</div>
+<div data-for="t8">
+<code class="quartodown-tip-sig"><span class="fu">verify_tetrad</span>(<span class="at">version</span> <span class="at">=</span> <span class="fu">getOption</span>(<span class="st">"causalDisco.tetrad.version"</span>))</code><span class="quartodown-tip-brief">Check Tetrad Installation</span>
 </div>
 <div data-for="t9">
 <code class="quartodown-tip-sig">plot</code><span class="quartodown-tip-brief">Plot Method for causalDisco Objects</span>

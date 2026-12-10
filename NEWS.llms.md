@@ -36,6 +36,8 @@ Source: [`NEWS.md`](https://github.com/disco-coders/causalDisco/blob/HEAD/NEWS.m
 
 ### Lifecycle changes
 
+- `fast_iamb()` is deprecated because bnlearn removed Fast-IAMB. It now gives a deprecation warning and fallsback to `iamb()`.
+
 - `output_cpdag` in `boss()` and `grasp()` is deprecated and ignored. The DAG these algorithms find is an arbitrary member of its equivalence class, so the output is now always a CPDAG (or an MPDAG with background knowledge).
 
 ### New features

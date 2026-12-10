@@ -66,9 +66,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script><link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-643ee9e9f2368af6b83efdab4bc74a7b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b20e0f35c8620035e5693f162ac09fe0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-643ee9e9f2368af6b83efdab4bc74a7b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -112,14 +112,14 @@ visitors who prefer it, before Quarto reads the stored choice.
 })();
 </script><meta property="og:title" content="IAMB Family of Causal Discovery Algorithms – causalDisco 1.3.0.9000">
 <meta property="og:description" content="Tools for Causal Discovery on Observational Data">
-<meta property="og:image" content="https://disco-coders.github.io/causalDisco/man/figures/logo.png">
+<meta property="og:image" content="https://disco-coders.github.io/causalDisco/man/figures/lifecycle-deprecated.svg">
 <meta property="og:site_name" content="causalDisco 1.3.0.9000">
-<meta property="og:image:height" content="270">
-<meta property="og:image:width" content="240">
+<meta property="og:image:alt" content="[Deprecated]">
 <meta name="twitter:title" content="IAMB Family of Causal Discovery Algorithms – causalDisco 1.3.0.9000">
 <meta name="twitter:description" content="Tools for Causal Discovery on Observational Data">
-<meta name="twitter:image" content="https://disco-coders.github.io/causalDisco/man/figures/logo.png">
+<meta name="twitter:image" content="https://disco-coders.github.io/causalDisco/man/figures/lifecycle-deprecated.svg">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image:alt" content="[Deprecated]">
 </head>
 <body class="nav-fixed quarto-light">
 <a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -404,7 +404,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <p><code>iamb_fdr</code>: Incremental Association with FDR (IAMB-FDR)</p>
 </li>
 <li>
-<p><code>fast_iamb</code>: Fast Incremental Association (Fast-IAMB)</p>
+<p><code>fast_iamb</code>: <a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated"><img src="../man/figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a> Fast-IAMB is no longer provided by <span class="pkg">bnlearn</span>; <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./iamb-family.html">fast_iamb</a>()</code> now runs <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./iamb-family.html">iamb</a>()</code> with a deprecation warning.</p>
 </li>
 </ul></section><section id="usage" class="level2"><h2 class="anchored" data-anchor-id="usage">Usage</h2>
 <div class="code-copy-outer-scaffold">
@@ -553,47 +553,25 @@ Additional arguments passed to the chosen engine (e.g., test or algorithm parame
 <span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     child_x1--&gt;youth_x3 + youth_x4</span></span>
 <span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     child_x2--&gt;youth_x3 + youth_x4</span></span>
 <span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="do">##### fast_iamb #####</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="do">#### inter_iamb #####</span></span>
 <span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>fast_iamb_bnlearn <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./iamb-family.html">fast_iamb</a></span>(</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>inter_iamb_bnlearn <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./iamb-family.html">inter_iamb</a></span>(</span>
 <span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"bnlearn"</span>,</span>
 <span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">"fisher_z"</span>,</span>
 <span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span></span>
 <span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./disco.html">disco</a></span>(<a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./tpc_example.html">tpc_example</a>, fast_iamb_bnlearn, <span class="at">knowledge =</span> kn)</span>
-<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning in bnlearn(data = x, cluster = cluster, whitelist = whitelist,</span></span>
-<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; blacklist = blacklist, : fast.iamb() is deprecated and will be removed in 2027.</span></span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco MPDAG: 6 nodes | 9 edges | Knowledge: 4 required&gt;</span></span>
-<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Learned graph:</span></span>
-<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5</span></span>
-<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: child_x1---child_x2, child_x1--&gt;youth_x3, child_x1--&gt;youth_x4</span></span>
-<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          child_x2--&gt;oldage_x5, child_x2--&gt;youth_x3, child_x2--&gt;youth_x4</span></span>
-<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          oldage_x5--&gt;oldage_x6, youth_x3--&gt;oldage_x5, youth_x4--&gt;oldage_x6</span></span>
-<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Knowledge:</span></span>
-<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   vars: child_x1, child_x2, oldage_x5, oldage_x6, youth_x3, youth_x4</span></span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   required:</span></span>
-<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     child_x1--&gt;youth_x3 + youth_x4</span></span>
-<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     child_x2--&gt;youth_x3 + youth_x4</span></span>
-<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a><span class="do">#### inter_iamb #####</span></span>
-<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>inter_iamb_bnlearn <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./iamb-family.html">inter_iamb</a></span>(</span>
-<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"bnlearn"</span>,</span>
-<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">"fisher_z"</span>,</span>
-<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span></span>
-<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./disco.html">disco</a></span>(<a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./tpc_example.html">tpc_example</a>, inter_iamb_bnlearn, <span class="at">knowledge =</span> kn)</span>
-<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco MPDAG: 6 nodes | 9 edges | Knowledge: 4 required&gt;</span></span>
-<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Learned graph:</span></span>
-<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5</span></span>
-<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: child_x1---child_x2, child_x1--&gt;youth_x3, child_x1--&gt;youth_x4</span></span>
-<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          child_x2--&gt;oldage_x5, child_x2--&gt;youth_x3, child_x2--&gt;youth_x4</span></span>
-<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          oldage_x5--&gt;oldage_x6, youth_x3--&gt;oldage_x5, youth_x4--&gt;oldage_x6</span></span>
-<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Knowledge:</span></span>
-<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   vars: child_x1, child_x2, oldage_x5, oldage_x6, youth_x3, youth_x4</span></span>
-<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   required:</span></span>
-<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     child_x1--&gt;youth_x3 + youth_x4</span></span>
-<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     child_x2--&gt;youth_x3 + youth_x4</span></span></code></pre></div>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./disco.html">disco</a></span>(<a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./tpc_example.html">tpc_example</a>, inter_iamb_bnlearn, <span class="at">knowledge =</span> kn)</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco MPDAG: 6 nodes | 9 edges | Knowledge: 4 required&gt;</span></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Learned graph:</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: child_x1---child_x2, child_x1--&gt;youth_x3, child_x1--&gt;youth_x4</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          child_x2--&gt;oldage_x5, child_x2--&gt;youth_x3, child_x2--&gt;youth_x4</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          oldage_x5--&gt;oldage_x6, youth_x3--&gt;oldage_x5, youth_x4--&gt;oldage_x6</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Knowledge:</span></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   vars: child_x1, child_x2, oldage_x5, oldage_x6, youth_x3, youth_x4</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   required:</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     child_x1--&gt;youth_x3 + youth_x4</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     child_x2--&gt;youth_x3 + youth_x4</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
