@@ -346,20 +346,64 @@ test_that("equalize_node_padding gives all nodes the same radius", {
   cg <- caugi::caugi(A %-->% LongVariableName, LongVariableName %-->% C)
   ns <- equalize_node_padding(cg, list(padding = 3))
 
+  # The paddings are grid units, evaluated on the device the plot is drawn on.
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off(), add = TRUE)
+  to_mm <- function(u) grid::convertWidth(u, "mm", valueOnly = TRUE)
+
   labels <- c("A", "LongVariableName", "C")
-  widths <- vapply(
-    labels,
-    function(lbl) {
-      grid::convertWidth(grid::stringWidth(lbl), "mm", valueOnly = TRUE)
-    },
-    numeric(1)
-  )
-  pads <- vapply(labels, function(lbl) ns$by_node[[lbl]]$padding, numeric(1))
+  widths <- vapply(labels, function(lbl) to_mm(grid::stringWidth(lbl)), 1)
+  pads <- vapply(labels, function(lbl) to_mm(ns$by_node[[lbl]]$padding), 1)
   radii <- 0.5 * widths + pads
 
   expect_equal(unname(radii), rep(max(radii), 3))
-  expect_equal(ns$by_node$LongVariableName$padding, 3)
-  expect_true(ns$by_node$A$padding > 3)
+  expect_equal(unname(pads["LongVariableName"]), 3)
+  expect_true(pads[["A"]] > 3)
+})
+
+test_that("equalize_node_padding accepts unit paddings", {
+  cg <- caugi::caugi(A %-->% LongVariableName)
+  ns <- equalize_node_padding(
+    cg,
+    list(by_node = list(A = list(padding = grid::unit(5, "cm"))))
+  )
+
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off(), add = TRUE)
+  to_mm <- function(u) grid::convertWidth(u, "mm", valueOnly = TRUE)
+  radius <- function(lbl) {
+    0.5 * to_mm(grid::stringWidth(lbl)) + to_mm(ns$by_node[[lbl]]$padding)
+  }
+  expect_equal(radius("A"), radius("LongVariableName"))
+  expect_equal(radius("A"), 0.5 * to_mm(grid::stringWidth("A")) + 50)
+})
+
+test_that("plotting to a file writes a single page", {
+  data(tpc_example)
+  kn <- knowledge(
+    tpc_example,
+    tier(
+      child ~ starts_with("child"),
+      youth ~ starts_with("youth"),
+      oldage ~ starts_with("oldage")
+    ),
+    child_x1 %-->% youth_x3
+  )
+  fit <- disco(
+    tpc_example,
+    tpc(engine = "causalDisco", test = "fisher_z"),
+    knowledge = remove_edge(kn, child_x1, youth_x3)
+  )
+
+  count_pages <- function(draw) {
+    dir <- withr::local_tempdir()
+    grDevices::png(file.path(dir, "page-%d.png"))
+    draw()
+    grDevices::dev.off()
+    length(list.files(dir))
+  }
+  expect_equal(count_pages(function() print(plot(kn))), 1L)
+  expect_equal(count_pages(function() print(plot(fit))), 1L)
 })
 
 test_that("equalize_node_padding keeps user by_node styles", {
@@ -369,7 +413,7 @@ test_that("equalize_node_padding keeps user by_node styles", {
     list(by_node = list(A = list(fill = "red")))
   )
   expect_identical(ns$by_node$A$fill, "red")
-  expect_true(is.numeric(ns$by_node$A$padding))
+  expect_true(grid::is.unit(ns$by_node$A$padding))
 })
 
 test_that("equal_node_size argument works for Knowledge and Disco plots", {

@@ -453,37 +453,26 @@ equalize_node_padding <- function(cg, node_style) {
   by_node <- node_style$by_node %||% list()
 
   # caugi evaluates stringWidth() in the node's own gpar context, so measure
-  # with the same font settings.
+  # with the same font settings. grobWidth() of a textGrob uses the grob's own
+  # gpar, whatever the context it is evaluated in.
   font_fields <- c("fontsize", "fontface", "fontfamily", "font", "cex")
-  widths_mm <- vapply(
-    labels,
-    function(lbl) {
-      style <- utils::modifyList(global, by_node[[lbl]] %||% list())
-      gp <- do.call(grid::gpar, style[intersect(names(style), font_fields)])
-      tg <- grid::textGrob(lbl, gp = gp)
-      grid::convertWidth(grid::grobWidth(tg), "mm", valueOnly = TRUE)
-    },
-    numeric(1)
-  )
-  paddings <- vapply(
-    labels,
-    function(lbl) {
-      p <- by_node[[lbl]]$padding %||% global$padding %||% 2
-      as.numeric(p)
-    },
-    numeric(1)
-  )
+  half_widths <- lapply(labels, function(lbl) {
+    style <- utils::modifyList(global, by_node[[lbl]] %||% list())
+    gp <- do.call(grid::gpar, style[intersect(names(style), font_fields)])
+    0.5 * grid::grobWidth(grid::textGrob(lbl, gp = gp))
+  })
+  # caugi treats a numeric padding as millimetres; unit() leaves units as is.
+  paddings <- lapply(labels, function(lbl) {
+    grid::unit(by_node[[lbl]]$padding %||% global$padding %||% 2, "mm")
+  })
 
-  half_extent <- 0.5 * widths_mm + paddings
-  target <- max(half_extent)
-  new_padding <- target - 0.5 * widths_mm
+  target <- do.call(max, Map(`+`, half_widths, paddings))
 
   for (i in seq_along(labels)) {
     lbl <- labels[i]
-    by_node[[lbl]] <- utils::modifyList(
-      by_node[[lbl]] %||% list(),
-      list(padding = new_padding[[i]])
-    )
+    entry <- by_node[[lbl]] %||% list()
+    entry$padding <- target - half_widths[[i]]
+    by_node[[lbl]] <- entry
   }
   node_style$by_node <- by_node
   node_style
