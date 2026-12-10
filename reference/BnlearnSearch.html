@@ -66,9 +66,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script><link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-643ee9e9f2368af6b83efdab4bc74a7b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b20e0f35c8620035e5693f162ac09fe0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-643ee9e9f2368af6b83efdab4bc74a7b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -947,26 +947,20 @@ Whether to make a deep clone.
 <span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./disco.html">disco</a></span>(<span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>, <span class="at">method =</span> my_iamb)</span>
-<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning in vstruct.apply(arcs = arcs, vs = vs, nodes = nodes, debug = debug):</span></span>
-<span id="cb11-49"><a href="#cb11-49" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; vstructure X1 -&gt; Y &lt;- X2 is not applicable, because one or both arcs are</span></span>
-<span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; oriented in the opposite direction.</span></span>
-<span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning in vstruct.apply(arcs = arcs, vs = vs, nodes = nodes, debug = debug):</span></span>
-<span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; vstructure X1 -&gt; Y &lt;- X3 is not applicable, because one or both arcs are</span></span>
-<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; oriented in the opposite direction.</span></span>
-<span id="cb11-54"><a href="#cb11-54" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco CPDAG: 5 nodes | 5 edges&gt;</span></span>
-<span id="cb11-55"><a href="#cb11-55" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: X1, X2, X3, Z, Y</span></span>
-<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: X2---X3, X2---Y, X3---Y, Y--&gt;X1, Z--&gt;X1</span></span>
-<span id="cb11-57"><a href="#cb11-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-58"><a href="#cb11-58" aria-hidden="true" tabindex="-1"></a><span class="co"># Using R6 class:</span></span>
-<span id="cb11-59"><a href="#cb11-59" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./BnlearnSearch.html">BnlearnSearch</a><span class="sc">$</span><span class="fu">new</span>()</span>
+<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco CPDAG: 5 nodes | 6 edges&gt;</span></span>
+<span id="cb11-49"><a href="#cb11-49" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: X1, X2, X3, Z, Y</span></span>
+<span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: X1--&gt;Y, X1--&gt;Z, X2---X3, X2--&gt;Y, X3--&gt;Y, Y--&gt;Z</span></span>
+<span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a><span class="co"># Using R6 class:</span></span>
+<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./BnlearnSearch.html">BnlearnSearch</a><span class="sc">$</span><span class="fu">new</span>()</span>
+<span id="cb11-54"><a href="#cb11-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-55"><a href="#cb11-55" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_data</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>)</span>
+<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_test</span>(<span class="at">method =</span> <span class="st">"fisher_z"</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>)</span>
+<span id="cb11-57"><a href="#cb11-57" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_alg</span>(<span class="st">"pc"</span>)</span>
+<span id="cb11-58"><a href="#cb11-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-59"><a href="#cb11-59" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> s<span class="sc">$</span><span class="fu">run_search</span>()</span>
 <span id="cb11-60"><a href="#cb11-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-61"><a href="#cb11-61" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_data</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>)</span>
-<span id="cb11-62"><a href="#cb11-62" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_test</span>(<span class="at">method =</span> <span class="st">"fisher_z"</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>)</span>
-<span id="cb11-63"><a href="#cb11-63" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_alg</span>(<span class="st">"pc"</span>)</span>
-<span id="cb11-64"><a href="#cb11-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-65"><a href="#cb11-65" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> s<span class="sc">$</span><span class="fu">run_search</span>()</span>
-<span id="cb11-66"><a href="#cb11-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-67"><a href="#cb11-67" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./plot.html">plot</a></span>(g)</span></code></pre></div>
+<span id="cb11-61"><a href="#cb11-61" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./plot.html">plot</a></span>(g)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <div class="cell-output-display">

@@ -88,39 +88,30 @@ pc_pcalg <- pc(
 #### Using bnlearn engine with required knowledge ####
 kn <- knowledge(
   tpc_example,
-  starts_with("child") %-->% starts_with("youth")
+  child_x2 %-->% youth_x4
 )
 
 
 # Recommended path using disco()
 pc_bnlearn <- pc(engine = "bnlearn", test = "fisher_z", alpha = 0.05)
 disco(tpc_example, pc_bnlearn, knowledge = kn)
-#> Warning in vstruct.apply(arcs = arcs, vs = vs, nodes = nodes, debug = debug):
-#> vstructure youth_x4 -> oldage_x6 <- oldage_x5 is not applicable, because one or
-#> both arcs are oriented in the opposite direction.
-#> <Disco MPDAG: 6 nodes | 9 edges | Knowledge: 4 required>
+#> <Disco MPDAG: 6 nodes | 6 edges | Knowledge: 1 required>
 #> Learned graph:
 #>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x1---child_x2, child_x1-->youth_x3, child_x1-->youth_x4
-#>          child_x2---oldage_x5, child_x2-->youth_x3, child_x2-->youth_x4
-#>          oldage_x5---oldage_x6, oldage_x5-->youth_x3, oldage_x6-->youth_x4
+#>   edges: child_x1---child_x2, child_x2-->oldage_x5, child_x2-->youth_x4
+#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 #> Knowledge:
 #>   vars: child_x1, child_x2, oldage_x5, oldage_x6, youth_x3, youth_x4
 #>   required:
-#>     child_x1-->youth_x3 + youth_x4
-#>     child_x2-->youth_x3 + youth_x4
+#>     child_x2-->youth_x4
 
 # or using pc_bnlearn directly
 pc_bnlearn <- pc_bnlearn |> set_knowledge(kn)
 pc_bnlearn(tpc_example)
-#> Warning in vstruct.apply(arcs = arcs, vs = vs, nodes = nodes, debug = debug):
-#> vstructure youth_x4 -> oldage_x6 <- oldage_x5 is not applicable, because one or
-#> both arcs are oriented in the opposite direction.
-#> <Disco PDAG: 6 nodes | 9 edges>
+#> <Disco PDAG: 6 nodes | 6 edges>
 #>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x1---child_x2, child_x1-->youth_x3, child_x1-->youth_x4
-#>          child_x2---oldage_x5, child_x2-->youth_x3, child_x2-->youth_x4
-#>          oldage_x5---oldage_x6, oldage_x5-->youth_x3, oldage_x6-->youth_x4
+#>   edges: child_x1---child_x2, child_x2-->oldage_x5, child_x2-->youth_x4
+#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 
 
 # With all algorithm arguments specified
@@ -130,15 +121,14 @@ pc_bnlearn <- pc(
   alpha = 0.05,
   max.sx = 2,
   debug = FALSE,
-  undirected = TRUE
+  undirected = FALSE
 )
 
 disco(tpc_example, pc_bnlearn)
-#> The learned graph is not a valid CPDAG because of conflicting edge orientations, which can happen due to statistical errors in finite samples, violations of faithfulness, or latent confounding; it is reported as PDAG instead.
-#> <Disco PDAG: 6 nodes | 6 edges>
+#> <Disco CPDAG: 6 nodes | 6 edges>
 #>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x1---child_x2, child_x2---oldage_x5, child_x2---youth_x4
-#>          oldage_x5---oldage_x6, oldage_x5---youth_x3, oldage_x6---youth_x4
+#>   edges: child_x1---child_x2, child_x2-->oldage_x5, child_x2---youth_x4
+#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 
 #### Using tetrad engine with tier knowledge ####
 # Requires Tetrad to be installed

@@ -312,16 +312,15 @@ disco(data = num_data, method = my_pc)
 my_pc2 <- pc(
   engine = "pcalg",
   test = "fisher_z",
-  alpha = 0.01,
+  alpha = 0.05,
   m.max = 4,
   skel.method = "original"
 )
 
 disco(data = num_data, method = my_pc2)
-#> The learned graph is not a valid CPDAG because of conflicting edge orientations, which can happen due to statistical errors in finite samples, violations of faithfulness, or latent confounding; it is reported as PDAG instead.
-#> <Disco PDAG: 5 nodes | 5 edges>
+#> <Disco CPDAG: 5 nodes | 6 edges>
 #>   nodes: X1, X2, X3, Z, Y
-#>   edges: X1-->Y, X2---X3, X2-->Y, X3-->Y, Z-->X1
+#>   edges: X1-->Y, X1---Z, X2---X3, X2-->Y, X3-->Y, Z-->Y
 
 # With knowledge
 
@@ -332,10 +331,10 @@ kn <- knowledge(
 )
 
 disco(data = num_data, method = my_pc2, knowledge = kn)
-#> <Disco MPDAG: 5 nodes | 5 edges | Knowledge: 2 forbidden>
+#> <Disco MPDAG: 5 nodes | 6 edges | Knowledge: 2 forbidden>
 #> Learned graph:
 #>   nodes: X1, X2, X3, Z, Y
-#>   edges: X1-->Y, X2---X3, X2-->Y, X3-->Y, Z-->X1
+#>   edges: X1-->Y, X1---Z, X2---X3, X2-->Y, X3-->Y, Z-->Y
 #> Knowledge:
 #>   vars: X1, X2, X3, Y, Z
 #>   forbidden:

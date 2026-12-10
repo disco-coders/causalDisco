@@ -397,15 +397,9 @@ my_iamb <- iamb(
 )
 
 disco(data = num_data, method = my_iamb)
-#> Warning in vstruct.apply(arcs = arcs, vs = vs, nodes = nodes, debug = debug):
-#> vstructure X1 -> Y <- X2 is not applicable, because one or both arcs are
-#> oriented in the opposite direction.
-#> Warning in vstruct.apply(arcs = arcs, vs = vs, nodes = nodes, debug = debug):
-#> vstructure X1 -> Y <- X3 is not applicable, because one or both arcs are
-#> oriented in the opposite direction.
-#> <Disco CPDAG: 5 nodes | 5 edges>
+#> <Disco CPDAG: 5 nodes | 6 edges>
 #>   nodes: X1, X2, X3, Z, Y
-#>   edges: X2---X3, X2---Y, X3---Y, Y-->X1, Z-->X1
+#>   edges: X1-->Y, X1-->Z, X2---X3, X2-->Y, X3-->Y, Y-->Z
 
 # Using R6 class:
 s <- BnlearnSearch$new()
