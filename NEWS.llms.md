@@ -48,6 +48,8 @@ Source: [`NEWS.md`](https://github.com/disco-coders/causalDisco/blob/HEAD/NEWS.m
 
 - Finding a Tetrad JAR not named `tetrad-gui-<version>-launch.jar` by searching the cache directory for `tetrad*.jar` is deprecated; set `causalDisco.tetrad_jar` instead. The startup message, `verify_tetrad()` and `init_java()` say so when this search is used.
 
+- With `options(causalDisco.tetrad_cache = )` set, `install_tetrad()` now installs each Tetrad version in its own folder in that directory (e.g. `tetrad_v8.0.0`), like the default cache directory. If you set this option with an earlier version of causalDisco, run `install_tetrad()` again, or move location of Tetrad JAR.
+
 - `verify_tetrad()` also returns `jar`, the path of the Tetrad JAR found.
 
 ### Bug fixes

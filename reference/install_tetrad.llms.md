@@ -23,7 +23,7 @@ install_tetrad(
 |  |  |
 |----|----|
 | `version` | Character; the Tetrad version to install. Default is `getOption("causalDisco.tetrad.version")`. |
-| `dir` | Character; the directory where the JAR should be installed. If `NULL` (default), the JAR is installed in the cache directory for `version`, i.e. `tools::R_user_dir("causalDisco/tetrad_v<version>", which = "cache")`, or in `getOption("causalDisco.tetrad_cache")` if that option is set. The directory will be created if it does not exist. |
+| `dir` | Character; the directory where the JAR should be installed. If `NULL` (default), the JAR is installed in the cache directory for `version`, i.e. `tools::R_user_dir("causalDisco/tetrad_v<version>", which = "cache")`, or in `<getOption("causalDisco.tetrad_cache")>/tetrad_v<version>` if that option is set. The directory will be created if it does not exist. |
 | `force` | Logical; if `TRUE`, forces re-download even if the JAR already exists. Default is `FALSE`. |
 | `quiet` | Logical; if `FALSE`, shows progress and messages about downloading and checksum verification. Default is `FALSE`. |
 | `temp_dir` | Logical; if `TRUE`, installs the JAR in a temporary directory instead of the cache. Default is `FALSE`. |
