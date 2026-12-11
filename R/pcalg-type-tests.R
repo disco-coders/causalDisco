@@ -39,7 +39,8 @@
     )
   }
 
-  g_square_switch <- function(x, y, S, suff_stat) {
+  g_square_switch <- function(x, y, conditioning_set, suff_stat) {
+    S <- conditioning_set
     dm <- suff_stat$dm
     if (is.null(dm)) {
       stop("g_square requires suff_stat$dm.", call. = FALSE)

@@ -313,6 +313,29 @@ test_that("tpc and tfci run end-to-end and return disco", {
   expect_s3_class(res_tfci, "Disco")
 })
 
+test_that("tpc and tfci run with g_square on categorical data via disco()", {
+  data(cat_data)
+  kn <- knowledge(
+    cat_data,
+    tier(
+      1 ~ X1 + X2,
+      2 ~ X3 + Z + Y
+    )
+  )
+
+  # pcalg warns that n is too small for G^2 with large conditioning sets
+  res_tfci <- suppressWarnings(
+    disco(cat_data, tfci("causalDisco", test = "g_square"), kn)
+  )
+  expect_s3_class(res_tfci, "Disco")
+
+  # pcalg warns that n is too small for G^2 with large conditioning sets
+  res_tpc <- suppressWarnings(
+    disco(cat_data, tpc("causalDisco", test = "g_square"), kn)
+  )
+  expect_s3_class(res_tpc, "Disco")
+})
+
 test_that("tges runs with TemporalBIC (Gaussian) and TemporalBDeu (categorical)", {
   set.seed(1405)
   gdf <- matrix(rnorm(100), ncol = 4) |> as.data.frame()
