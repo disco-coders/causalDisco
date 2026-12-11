@@ -145,9 +145,9 @@ constraint_based_prepare_inputs <- function(
   # Wrap test function to ensure it has camelCase argument for pcalg
   internal_test <- test
   if ("suff_stat" %in% names(formals(test))) {
-    # wrap snake_case -> camelCase
+    # wrap snake_case -> camelCase.
     internal_test <- function(x, y, S, suffStat) {
-      test(x, y, conditioning_set = S, suff_stat = suffStat)
+      test(x, y, S, suffStat)
     }
   }
 
