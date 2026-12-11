@@ -438,7 +438,8 @@ visitors who prefer it, before Quarto reads the stored choice.
 <li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="reference/verify_tetrad.html">verify_tetrad</a>()</code> also returns <code>jar</code>, the path of the Tetrad JAR found.</p></li>
 </ul></section><section id="bug-fixes" class="level3"><h3 class="anchored" data-anchor-id="bug-fixes">Bug fixes</h3>
 <ul>
-<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="reference/plot.html">plot</a>()</code> of a <code>Knowledge</code> or <code>Disco</code> object no longer starts a blank page before drawing, which left an empty first page when saving to a file (e.g. with <code>pdf()</code> or <code>png()</code>).</p></li>
+<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="reference/tpc.html">tpc</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="reference/tfci.html">tfci</a>()</code> with the <code>"causalDisco"</code> engine no longer fail with <code>unused argument (conditioning_set = S)</code> when <code>test = "g_square"</code> (<a href="https://github.com/disco-coders/causalDisco/issues/84">#84</a>, <a href="https://github.com/disco-coders/causalDisco/issues/86">#86</a>).</p></li>
+<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="reference/plot.html">plot</a>()</code> of a <code>Knowledge</code> or <code>Disco</code> object no longer starts a blank page before drawing, which left an empty first page when saving to a file (e.g. with <code>pdf()</code> or <code>png()</code>).</p></li>
 <li><p>Tetrad algorithms no longer fail with <code>Value must be a positive integer: -2147483648</code> when a factor column contains <code>NA</code> (<a href="https://github.com/disco-coders/causalDisco/issues/70">#70</a>). Missing factor values are now passed to Tetrad as missing.</p></li>
 <li><p><code>penalty_discount</code> of the <code>"gic"</code> score had no effect: Tetrad always used 2. It now works, and its default changes from 1 to 2, so results with the default are unchanged.</p></li>
 <li>
@@ -461,7 +462,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </ul></section></section><section id="causaldisco-1.3.0" class="level2"><h2 class="anchored" data-anchor-id="causaldisco-1.3.0">causalDisco 1.3.0</h2>
 <section id="new-features-1" class="level3"><h3 class="anchored" data-anchor-id="new-features-1">New features</h3>
 <ul>
-<li><p>Added <code>max_lag()</code> / <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="reference/set_max_lag.html">set_max_lag</a>()</code> to <code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="reference/knowledge.html">knowledge</a>()</code>, which forbids edges between variables that are more than a given number of tiers apart. <code>max_lag()</code> is set inside <code>tier()</code>, alongside its formulas: <code>tier(1 ~ V1, 2 ~ V2, max_lag(1))</code>.</p></li>
+<li><p>Added <code>max_lag()</code> / <code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="reference/set_max_lag.html">set_max_lag</a>()</code> to <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="reference/knowledge.html">knowledge</a>()</code>, which forbids edges between variables that are more than a given number of tiers apart. <code>max_lag()</code> is set inside <code>tier()</code>, alongside its formulas: <code>tier(1 ~ V1, 2 ~ V2, max_lag(1))</code>.</p></li>
 <li>
 <p>Tetrad algorithms now expose more of Tetrad’s parameters, all defaulting to Tetrad’s own defaults:</p>
 <ul>
@@ -474,23 +475,23 @@ visitors who prefer it, before Quarto reads the stored choice.
 <li>
 <code><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="reference/fci.html">fci</a>()</code> gains <code>collider_orientation_style</code>, <code>do_possible_dsep</code>, <code>exclude_selection_bias</code> and <code>fdr_q</code>.</li>
 <li>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="reference/rfci.html">rfci</a>()</code> gains <code>exclude_selection_bias</code> and <code>fdr_q</code>.</li>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="reference/rfci.html">rfci</a>()</code> gains <code>exclude_selection_bias</code> and <code>fdr_q</code>.</li>
 <li>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="reference/ges.html">ges</a>()</code> gains <code>num_threads</code>; <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/boss.html">boss</a>()</code> gains <code>num_threads</code> and <code>seed</code>.</li>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t20" href="reference/ges.html">ges</a>()</code> gains <code>num_threads</code>; <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/boss.html">boss</a>()</code> gains <code>num_threads</code> and <code>seed</code>.</li>
 <li>
 <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/boss_fci.html">boss_fci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/gfci.html">gfci</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="reference/sp_fci.html">sp_fci</a>()</code> gain <code>exclude_selection_bias</code>.</li>
 </ul>
 </li>
-<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="reference/plot.html">plot</a>()</code> gains <code>equal_node_size</code>. By default, all nodes are now drawn the same size, fitted to the longest label. Use <code>equal_node_size = FALSE</code> for the previous behaviour, where each node is sized to its own label.</p></li>
-<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="reference/tpc_run.html">tpc_run</a>()</code> now supports <code>orientation_method = "standard"</code> and <code>"maj_rule"</code>.</p></li>
+<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="reference/plot.html">plot</a>()</code> gains <code>equal_node_size</code>. By default, all nodes are now drawn the same size, fitted to the longest label. Use <code>equal_node_size = FALSE</code> for the previous behaviour, where each node is sized to its own label.</p></li>
+<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t21" href="reference/tpc_run.html">tpc_run</a>()</code> now supports <code>orientation_method = "standard"</code> and <code>"maj_rule"</code>.</p></li>
 <li>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t20" href="reference/make_tikz.html">make_tikz</a>()</code> gains:</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t22" href="reference/make_tikz.html">make_tikz</a>()</code> gains:</p>
 <ul>
 <li>
 <code>style = "classic"</code>: plain-text nodes, gray tier bands, and a time axis.</li>
 <li>
 <code>node_labels</code> and <code>tier_labels</code> for LaTeX labels, e.g. <code>c(X1 = "$X_1$")</code>.</li>
-<li>Edges that would pass through another node are bent around it, as in <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="reference/plot.html">plot</a>()</code>, and bent edges leaving a node together are spread apart. An edge whose bend would pass through a node is bent the other way, or by the nearest angle to <code>bend</code> that clears it. <code>edge_style = list(route = FALSE)</code> turns both adjustments off.</li>
+<li>Edges that would pass through another node are bent around it, as in <code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="reference/plot.html">plot</a>()</code>, and bent edges leaving a node together are spread apart. An edge whose bend would pass through a node is bent the other way, or by the nearest angle to <code>bend</code> that clears it. <code>edge_style = list(route = FALSE)</code> turns both adjustments off.</li>
 <li>
 <code>bend</code> sets the bend of all edges in degrees (<code>0</code> = straight, negative = the other way), or of individual edges with a list, e.g. <code>list(default = 20, A = list(B = 0))</code>.</li>
 <li>The output defines named styles (<code>var</code>, <code>link</code>, <code>tier</code>, <code>tier label</code>) instead of <code>every node</code>/<code>every path</code>, which also styled the tiers.</li>
@@ -498,15 +499,15 @@ visitors who prefer it, before Quarto reads the stored choice.
 </li>
 </ul></section><section id="lifecycle-changes-1" class="level3"><h3 class="anchored" data-anchor-id="lifecycle-changes-1">Lifecycle changes</h3>
 <ul>
-<li><p><code>orientation_method = "maj.rule"</code> in <code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="reference/tpc_run.html">tpc_run</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t21" href="reference/tfci_run.html">tfci_run</a>()</code> is deprecated in favour of <code>"maj_rule"</code>.</p></li>
-<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t20" href="reference/make_tikz.html">make_tikz</a>(bend_edges, bend_angle)</code> are deprecated in favour of <code>bend</code>: <code>bend_edges = TRUE, bend_angle = 15</code> is now <code>bend = 15</code>, and <code>bend_edges = FALSE</code> is <code>bend = 0</code>.</p></li>
+<li><p><code>orientation_method = "maj.rule"</code> in <code><a class="quartodown-tip-ref" data-quartodown-tip="t21" href="reference/tpc_run.html">tpc_run</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t23" href="reference/tfci_run.html">tfci_run</a>()</code> is deprecated in favour of <code>"maj_rule"</code>.</p></li>
+<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t22" href="reference/make_tikz.html">make_tikz</a>(bend_edges, bend_angle)</code> are deprecated in favour of <code>bend</code>: <code>bend_edges = TRUE, bend_angle = 15</code> is now <code>bend = 15</code>, and <code>bend_edges = FALSE</code> is <code>bend = 0</code>.</p></li>
 </ul></section><section id="bug-fixes-1" class="level3"><h3 class="anchored" data-anchor-id="bug-fixes-1">Bug fixes</h3>
 <ul>
 <li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="reference/verify_tetrad.html">verify_tetrad</a>()</code> no longer reports Tetrad as not installed after a successful <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/install_tetrad.html">install_tetrad</a>()</code> when the <code>TETRAD_DIR</code> environment variable is set. The (undocumented) <code>TETRAD_DIR</code> is no longer used; set <code>options(causalDisco.tetrad_cache = )</code> to use a custom directory instead.</p></li>
-<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t20" href="reference/make_tikz.html">make_tikz</a>()</code> now draws PAG edge marks (<code>o-&gt;</code>, <code>o-o</code>, <code>--o</code>) instead of warning.</p></li>
-<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t20" href="reference/make_tikz.html">make_tikz</a>()</code> with bent edges now bends edges in both directions (<code>A --&gt; B</code>, <code>B --&gt; A</code>) to opposite sides instead of drawing them on top of each other.</p></li>
+<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t22" href="reference/make_tikz.html">make_tikz</a>()</code> now draws PAG edge marks (<code>o-&gt;</code>, <code>o-o</code>, <code>--o</code>) instead of warning.</p></li>
+<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t22" href="reference/make_tikz.html">make_tikz</a>()</code> with bent edges now bends edges in both directions (<code>A --&gt; B</code>, <code>B --&gt; A</code>) to opposite sides instead of drawing them on top of each other.</p></li>
 <li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/install_tetrad.html">install_tetrad</a>(version = )</code> now saves a non-default Tetrad version in its own cache directory instead of the default version’s, and Java loads only the JAR for the configured version.</p></li>
-<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="reference/tpc_run.html">tpc_run</a>()</code> now orients conservatively by default, as documented; it previously used standard orientation.</p></li>
+<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t21" href="reference/tpc_run.html">tpc_run</a>()</code> now orients conservatively by default, as documented; it previously used standard orientation.</p></li>
 <li>
 <p>Removed Tetrad algorithm arguments that Tetrad ignored, so setting them had no effect:</p>
 <ul>
@@ -514,9 +515,9 @@ visitors who prefer it, before Quarto reads the stored choice.
 <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="reference/pc.html">pc</a>()</code>: <code>conflict_rule</code>, <code>guarantee_cpdag</code>
 </li>
 <li>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="reference/ges.html">ges</a>()</code>: <code>parallelized</code> (use <code>num_threads</code>)</li>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t20" href="reference/ges.html">ges</a>()</code>: <code>parallelized</code> (use <code>num_threads</code>)</li>
 <li>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="reference/rfci.html">rfci</a>()</code>: <code>stable_fas</code>, <code>complete_rule_set_used</code>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="reference/rfci.html">rfci</a>()</code>: <code>stable_fas</code>, <code>complete_rule_set_used</code>
 </li>
 <li>
 <code><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="reference/grasp_fci.html">grasp_fci</a>()</code>: <code>stable_fas</code>, <code>covered_depth</code>
@@ -533,26 +534,26 @@ visitors who prefer it, before Quarto reads the stored choice.
 </ul></section></section><section id="causaldisco-1.2.1" class="level2"><h2 class="anchored" data-anchor-id="causaldisco-1.2.1">causalDisco 1.2.1</h2>
 <section id="new-features-2" class="level3"><h3 class="anchored" data-anchor-id="new-features-2">New features</h3>
 <ul>
-<li><p>Added support for the RFCI algorithm via <code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="reference/rfci.html">rfci</a>()</code>, interfacing with implementations from pcalg and Tetrad.</p></li>
-<li><p>The infix edge operators <code>%--&gt;%</code> and <code>%!--&gt;%</code> in <code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="reference/knowledge.html">knowledge</a>()</code> now accept <code>+</code> on both sides to specify multiple variables, e.g. <code>A + B %--&gt;% C + D</code> is equivalent to <code>c(A, B) %--&gt;% c(C, D)</code>.</p></li>
-<li><p>The infix edge operators <code>%--&gt;%</code> and <code>%!--&gt;%</code> in <code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="reference/knowledge.html">knowledge</a>()</code> now support tidyselect set operations such as <code>!</code>, <code>&amp;</code>, and <code>|</code> on either side, e.g. <code>child_x1 %!--&gt;% !starts_with("child")</code>.</p></li>
-<li><p>You can now plug a fully custom, user-written search algorithm into the causalDisco engine and run it through <code><a class="quartodown-tip-ref" data-quartodown-tip="t22" href="reference/disco.html">disco</a>()</code> (via <code>CausalDiscoSearch$set_alg()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t23" href="reference/make_method.html">make_method</a>()</code>). See the “Extending causalDisco with new algorithms” article for a worked example.</p></li>
-<li><p>Added <code><a class="quartodown-tip-ref" data-quartodown-tip="t24" href="reference/register_engine.html">register_engine</a>()</code>, which lets you plug in an entirely new engine backend (i.e. one not built on bnlearn, causalDisco, pcalg, or Tetrad) so. See the “Extending causalDisco with new algorithms” article for a worked example.</p></li>
+<li><p>Added support for the RFCI algorithm via <code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="reference/rfci.html">rfci</a>()</code>, interfacing with implementations from pcalg and Tetrad.</p></li>
+<li><p>The infix edge operators <code>%--&gt;%</code> and <code>%!--&gt;%</code> in <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="reference/knowledge.html">knowledge</a>()</code> now accept <code>+</code> on both sides to specify multiple variables, e.g. <code>A + B %--&gt;% C + D</code> is equivalent to <code>c(A, B) %--&gt;% c(C, D)</code>.</p></li>
+<li><p>The infix edge operators <code>%--&gt;%</code> and <code>%!--&gt;%</code> in <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="reference/knowledge.html">knowledge</a>()</code> now support tidyselect set operations such as <code>!</code>, <code>&amp;</code>, and <code>|</code> on either side, e.g. <code>child_x1 %!--&gt;% !starts_with("child")</code>.</p></li>
+<li><p>You can now plug a fully custom, user-written search algorithm into the causalDisco engine and run it through <code><a class="quartodown-tip-ref" data-quartodown-tip="t24" href="reference/disco.html">disco</a>()</code> (via <code>CausalDiscoSearch$set_alg()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t25" href="reference/make_method.html">make_method</a>()</code>). See the “Extending causalDisco with new algorithms” article for a worked example.</p></li>
+<li><p>Added <code><a class="quartodown-tip-ref" data-quartodown-tip="t26" href="reference/register_engine.html">register_engine</a>()</code>, which lets you plug in an entirely new engine backend (i.e. one not built on bnlearn, causalDisco, pcalg, or Tetrad) so. See the “Extending causalDisco with new algorithms” article for a worked example.</p></li>
 </ul></section><section id="deprecated" class="level3"><h3 class="anchored" data-anchor-id="deprecated">Deprecated</h3>
 <ul>
 <li><p>The <code>summary()</code> methods for <code>Knowledge</code> and <code>Disco</code> objects are deprecated; use <code>print()</code> instead.</p></li>
-<li><p>The <code>directed_as_undirected</code> argument of <code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="reference/tpc_run.html">tpc_run</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t21" href="reference/tfci_run.html">tfci_run</a>()</code>, and <code>CausalDiscoSearch$set_knowledge()</code> is deprecated and ignored; see the related bug-fix entry below for the new handling of directed forbidden edges.</p></li>
-<li><p>The internal-only <code>directed_as_undirected_knowledge</code> argument of <code><a class="quartodown-tip-ref" data-quartodown-tip="t25" href="reference/make_runner.html">make_runner</a>()</code> has been removed, and the <code>directed_as_undirected</code> argument of <code>PcalgSearch$set_knowledge()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t26" href="reference/as_pcalg_constraints.html">as_pcalg_constraints</a>()</code> is deprecated and ignored.</p></li>
-<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t26" href="reference/as_pcalg_constraints.html">as_pcalg_constraints</a>()</code> no longer returns a <code>fixed_edges</code> matrix. pcalg’s <code>fixedEdges</code> argument only protects an undirected adjacency in the skeleton, so a directed required edge (<code>A %--&gt;% B</code>) cannot be honored through it.</p></li>
+<li><p>The <code>directed_as_undirected</code> argument of <code><a class="quartodown-tip-ref" data-quartodown-tip="t21" href="reference/tpc_run.html">tpc_run</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t23" href="reference/tfci_run.html">tfci_run</a>()</code>, and <code>CausalDiscoSearch$set_knowledge()</code> is deprecated and ignored; see the related bug-fix entry below for the new handling of directed forbidden edges.</p></li>
+<li><p>The internal-only <code>directed_as_undirected_knowledge</code> argument of <code><a class="quartodown-tip-ref" data-quartodown-tip="t27" href="reference/make_runner.html">make_runner</a>()</code> has been removed, and the <code>directed_as_undirected</code> argument of <code>PcalgSearch$set_knowledge()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t28" href="reference/as_pcalg_constraints.html">as_pcalg_constraints</a>()</code> is deprecated and ignored.</p></li>
+<li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t28" href="reference/as_pcalg_constraints.html">as_pcalg_constraints</a>()</code> no longer returns a <code>fixed_edges</code> matrix. pcalg’s <code>fixedEdges</code> argument only protects an undirected adjacency in the skeleton, so a directed required edge (<code>A %--&gt;% B</code>) cannot be honored through it.</p></li>
 </ul></section><section id="bug-fixes-2" class="level3"><h3 class="anchored" data-anchor-id="bug-fixes-2">Bug fixes</h3>
 <ul>
-<li><p>Fixed <code><a class="quartodown-tip-ref" data-quartodown-tip="t27" href="reference/tpc.html">tpc</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t28" href="reference/tfci.html">tfci</a>()</code> silently treating directed forbidden edges as undirected: forbidding <code>i %!--&gt;% j</code> also forbidden <code>j !--&gt; i</code>. Forbidden edges now follow the same rule as the pcalg engine: both directions must be supplied explicitly, otherwise an error is raised. The exception is if the <code>Knowledge</code> forbidden knowledge is equivalent to tiered knowledge.</p></li>
-<li><p>Fixed <code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="reference/knowledge.html">knowledge</a>()</code> dropping variables from <code>tier()</code> formulas when infix edge operators (<code>%--&gt;%</code>, <code>%!--&gt;%</code>) appeared before the <code>tier()</code> call and had already registered some (but not all) of the tier’s variables. This only affected the no-data-frame form of <code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="reference/knowledge.html">knowledge</a>()</code>.</p></li>
+<li><p>Fixed <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="reference/tpc.html">tpc</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="reference/tfci.html">tfci</a>()</code> silently treating directed forbidden edges as undirected: forbidding <code>i %!--&gt;% j</code> also forbidden <code>j !--&gt; i</code>. Forbidden edges now follow the same rule as the pcalg engine: both directions must be supplied explicitly, otherwise an error is raised. The exception is if the <code>Knowledge</code> forbidden knowledge is equivalent to tiered knowledge.</p></li>
+<li><p>Fixed <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="reference/knowledge.html">knowledge</a>()</code> dropping variables from <code>tier()</code> formulas when infix edge operators (<code>%--&gt;%</code>, <code>%!--&gt;%</code>) appeared before the <code>tier()</code> call and had already registered some (but not all) of the tier’s variables. This only affected the no-data-frame form of <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="reference/knowledge.html">knowledge</a>()</code>.</p></li>
 </ul></section><section id="improvements" class="level3"><h3 class="anchored" data-anchor-id="improvements">Improvements</h3>
 <ul>
 <li><p>The <code>print()</code> methods for <code>Knowledge</code> and <code>Disco</code> objects now give a more concise and readable summary.</p></li>
 <li><p><code>Disco</code> objects now store an attribute <code>graph_class</code> of the actual learned graph class.</p></li>
-<li><p><code>Knowledge</code> objects generated from <code><a class="quartodown-tip-ref" data-quartodown-tip="t16" href="reference/knowledge.html">knowledge</a>()</code> now verifies the knowledge for requires edges doesn’t contain a directed cycle.</p></li>
+<li><p><code>Knowledge</code> objects generated from <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="reference/knowledge.html">knowledge</a>()</code> now verifies the knowledge for requires edges doesn’t contain a directed cycle.</p></li>
 <li><p>Improved the documentation.</p></li>
 <li><p>Reduced the number of package dependencies.</p></li>
 </ul></section><section id="other-changes" class="level3"><h3 class="anchored" data-anchor-id="other-changes">Other changes</h3>
@@ -564,10 +565,10 @@ visitors who prefer it, before Quarto reads the stored choice.
 <li><p>Exports <code><a class="quartodown-tip-ref" data-quartodown-tip="t29" href="reference/list_registered_tetrad_algorithms.html">list_registered_tetrad_algorithms</a>()</code> to view the custom registered Tetrad algorithms.</p></li>
 <li><p>Allows the user to specify custom conditional independence tests for use with the engines bnlearn, causalDisco, and pcalg. The custom test should have the signature <code>function(x, y, conditioning_set, suff_stat)</code> (optionally with an additional <code>args</code> argument for additional parameters), and return a p-value. See the documentation and the associated vignette for details.</p></li>
 <li><p>Added support for micd tests such as <code>micd::gaussCItestMI()</code> for pcalg and causalDisco engine. See all the new available tests in <code><a class="quartodown-tip-ref" data-quartodown-tip="t30" href="reference/PcalgSearch.html">?PcalgSearch</a></code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t31" href="reference/CausalDiscoSearch.html">?CausalDiscoSearch</a></code> under the test field.</p></li>
-<li><p>Simplified the interface for extending causalDisco with new algorithms. Exports <code><a class="quartodown-tip-ref" data-quartodown-tip="t23" href="reference/make_method.html">make_method</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t25" href="reference/make_runner.html">make_runner</a>()</code> to do this. Please see the documentation and the associated vignette for details.</p></li>
+<li><p>Simplified the interface for extending causalDisco with new algorithms. Exports <code><a class="quartodown-tip-ref" data-quartodown-tip="t25" href="reference/make_method.html">make_method</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t27" href="reference/make_runner.html">make_runner</a>()</code> to do this. Please see the documentation and the associated vignette for details.</p></li>
 </ul></section><section id="improvements-1" class="level3"><h3 class="anchored" data-anchor-id="improvements-1">Improvements</h3>
 <ul>
-<li><p>Improved speed of <code><a class="quartodown-tip-ref" data-quartodown-tip="t28" href="reference/tfci.html">tfci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t32" href="reference/tges.html">tges</a>()</code>, and <code><a class="quartodown-tip-ref" data-quartodown-tip="t27" href="reference/tpc.html">tpc</a>()</code> algorithms by at least 3x, and often much more.</p></li>
+<li><p>Improved speed of <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="reference/tfci.html">tfci</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t32" href="reference/tges.html">tges</a>()</code>, and <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="reference/tpc.html">tpc</a>()</code> algorithms by at least 3x, and often much more.</p></li>
 <li><p>Updated <code><a class="quartodown-tip-ref" data-quartodown-tip="t33" href="reference/knowledge_to_caugi.html">knowledge_to_caugi</a>()</code> to include information about required and forbidden edges in the output.</p></li>
 <li><p>Improve documentation for many functions.</p></li>
 </ul></section></section><section id="causaldisco-1.0.1" class="level2"><h2 class="anchored" data-anchor-id="causaldisco-1.0.1">causalDisco 1.0.1</h2>
@@ -1459,21 +1460,27 @@ visitors who prefer it, before Quarto reads the stored choice.
 <code class="quartodown-tip-sig"><span class="fu">verify_tetrad</span>(<span class="at">version</span> <span class="at">=</span> <span class="fu">getOption</span>(<span class="st">"causalDisco.tetrad.version"</span>))</code><span class="quartodown-tip-brief">Check Tetrad Installation</span>
 </div>
 <div data-for="t14">
-<code class="quartodown-tip-sig">plot</code><span class="quartodown-tip-brief">Plot Method for causalDisco Objects</span>
+<code class="quartodown-tip-sig"><span class="fu">tpc</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"causalDisco"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">TPC Algorithm for Causal Discovery</span>
 </div>
 <div data-for="t15">
-<code class="quartodown-tip-sig"><span class="fu">set_max_lag</span>(kn, max_lag)</code><span class="quartodown-tip-brief">Set a Maximum Tier Lag on Knowledge</span>
+<code class="quartodown-tip-sig"><span class="fu">tfci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"causalDisco"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">TFCI Algorithm for Causal Discovery</span>
 </div>
 <div data-for="t16">
-<code class="quartodown-tip-sig"><span class="fu">knowledge</span>(...)</code><span class="quartodown-tip-brief">Define Background Knowledge</span>
+<code class="quartodown-tip-sig">plot</code><span class="quartodown-tip-brief">Plot Method for causalDisco Objects</span>
 </div>
 <div data-for="t17">
-<code class="quartodown-tip-sig"><span class="fu">rfci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">RFCI Algorithm for Causal Discovery</span>
+<code class="quartodown-tip-sig"><span class="fu">set_max_lag</span>(kn, max_lag)</code><span class="quartodown-tip-brief">Set a Maximum Tier Lag on Knowledge</span>
 </div>
 <div data-for="t18">
-<code class="quartodown-tip-sig"><span class="fu">ges</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>), score, ...)</code><span class="quartodown-tip-brief">GES Algorithm for Causal Discovery</span>
+<code class="quartodown-tip-sig"><span class="fu">knowledge</span>(...)</code><span class="quartodown-tip-brief">Define Background Knowledge</span>
 </div>
 <div data-for="t19">
+<code class="quartodown-tip-sig"><span class="fu">rfci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">RFCI Algorithm for Causal Discovery</span>
+</div>
+<div data-for="t20">
+<code class="quartodown-tip-sig"><span class="fu">ges</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>), score, ...)</code><span class="quartodown-tip-brief">GES Algorithm for Causal Discovery</span>
+</div>
+<div data-for="t21">
 <code class="quartodown-tip-sig"><span class="fu">tpc_run</span>(
   <span class="at">data</span> <span class="at">=</span> <span class="cn">NULL</span>,
   <span class="at">knowledge</span> <span class="at">=</span> <span class="cn">NULL</span>,
@@ -1487,7 +1494,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <span class="co"># ... 3 more lines</span>
 )</code><span class="quartodown-tip-brief">Run the TPC Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t20">
+<div data-for="t22">
 <code class="quartodown-tip-sig"><span class="fu">make_tikz</span>(
   x,
   ...,
@@ -1501,7 +1508,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <span class="co"># ... 2 more lines</span>
 )</code><span class="quartodown-tip-brief">Generate TikZ Code from a Causal Graph</span>
 </div>
-<div data-for="t21">
+<div data-for="t23">
 <code class="quartodown-tip-sig"><span class="fu">tfci_run</span>(
   <span class="at">data</span> <span class="at">=</span> <span class="cn">NULL</span>,
   <span class="at">knowledge</span> <span class="at">=</span> <span class="cn">NULL</span>,
@@ -1515,10 +1522,10 @@ visitors who prefer it, before Quarto reads the stored choice.
   <span class="co"># ... 3 more lines</span>
 )</code><span class="quartodown-tip-brief">Run the TFCI Algorithm for Causal Discovery</span>
 </div>
-<div data-for="t22">
+<div data-for="t24">
 <code class="quartodown-tip-sig"><span class="fu">disco</span>(data, method, <span class="at">knowledge</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Perform Causal Discovery</span>
 </div>
-<div data-for="t23">
+<div data-for="t25">
 <code class="quartodown-tip-sig"><span class="fu">make_method</span>(
   method_name,
   engine,
@@ -1530,24 +1537,18 @@ visitors who prefer it, before Quarto reads the stored choice.
   ...
 )</code><span class="quartodown-tip-brief">Create a Custom Causal Discovery Method</span>
 </div>
-<div data-for="t24">
+<div data-for="t26">
 <code class="quartodown-tip-sig"><span class="fu">register_engine</span>(name, make_runner_fn, <span class="at">pkgs</span> <span class="at">=</span> <span class="fu">character</span>(<span class="dv">0</span>))</code><span class="quartodown-tip-brief">Register a New Engine</span>
 </div>
-<div data-for="t25">
+<div data-for="t27">
 <code class="quartodown-tip-sig"><span class="fu">make_runner</span>(engine, alg, <span class="at">test</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">alpha</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">score</span> <span class="at">=</span> <span class="cn">NULL</span>, ...)</code><span class="quartodown-tip-brief">Create a Custom Runner for a Causal Discovery Algorithm</span>
 </div>
-<div data-for="t26">
+<div data-for="t28">
 <code class="quartodown-tip-sig"><span class="fu">as_pcalg_constraints</span>(
   kn,
   <span class="at">labels</span> <span class="at">=</span> kn<span class="sc">$</span>vars<span class="sc">$</span>var,
   <span class="at">directed_as_undirected</span> <span class="at">=</span> lifecycle<span class="sc">::</span><span class="fu">deprecated</span>()
 )</code><span class="quartodown-tip-brief">Convert Knowledge to pcalg Knowledge</span>
-</div>
-<div data-for="t27">
-<code class="quartodown-tip-sig"><span class="fu">tpc</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"causalDisco"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">TPC Algorithm for Causal Discovery</span>
-</div>
-<div data-for="t28">
-<code class="quartodown-tip-sig"><span class="fu">tfci</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"causalDisco"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">TFCI Algorithm for Causal Discovery</span>
 </div>
 <div data-for="t29">
 <code class="quartodown-tip-sig"><span class="fu">list_registered_tetrad_algorithms</span>()</code><span class="quartodown-tip-brief">List Registered Tetrad Algorithms</span>
