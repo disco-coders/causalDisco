@@ -76,6 +76,9 @@
 
 ## Bug fixes
 
+- `tpc()` and `tfci()` with the `"causalDisco"` engine no longer fail with
+  `unused argument (conditioning_set = S)` when `test = "g_square"` (#84, #86).
+
 - `plot()` of a `Knowledge` or `Disco` object no longer starts a blank page
   before drawing, which left an empty first page when saving to a file (e.g.
   with `pdf()` or `png()`).
