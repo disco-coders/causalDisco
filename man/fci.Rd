@@ -27,8 +27,8 @@ several engines.
 \details{
 For specific details on the supported tests and parameters for each engine, see:
 \itemize{
-\item \link{TetradSearch} for \pkg{Tetrad},
-\item \link{PcalgSearch} for \pkg{pcalg}.
+\item \link{TetradDiscovery} for \pkg{Tetrad},
+\item \link{PcalgDiscovery} for \pkg{pcalg}.
 }
 }
 \section{Recommendation}{

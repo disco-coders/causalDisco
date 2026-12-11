@@ -27,7 +27,7 @@ new_disco_method <- function(builder, name, engine, graph_class) {
 #' and distributes them appropriately to the search object. It ensures that the arguments are valid for the given
 #' engine and algorithm, and then sets them on the search object.
 #'
-#' @param search R6 object, either `TetradSearch`, `BnlearnSearch`, `PcalgSearch`, or `CausalDiscoSearch`.
+#' @param search R6 object, either `TetradDiscovery`, `BnlearnDiscovery`, `PcalgDiscovery`, or `CausalDiscoDiscovery`.
 #' @param args List of arguments to distribute
 #' @param engine Engine identifier, either "tetrad", "bnlearn", "pcalg", or "causalDisco"
 #' @param alg Algorithm name
@@ -95,8 +95,8 @@ engine_registry_env <- new.env(parent = emptyenv())
 #' Register a New Engine
 #'
 #' The built-in engines ("bnlearn", "causalDisco", "pcalg", "tetrad") are
-#' backed by R6 search classes ([BnlearnSearch], [CausalDiscoSearch],
-#' [PcalgSearch], [TetradSearch]) that [make_runner()] knows how to build and
+#' backed by R6 search classes ([BnlearnDiscovery], [CausalDiscoDiscovery],
+#' [PcalgDiscovery], [TetradDiscovery]) that [make_runner()] knows how to build and
 #' configure. `register_engine()` lets you plug in a backend for a package
 #' that isn't one of the built-ins, so that it can be selected by name from
 #' [make_runner()] the same way as a built-in engine.

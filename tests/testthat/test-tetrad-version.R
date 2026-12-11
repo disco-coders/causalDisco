@@ -97,7 +97,7 @@ test_that("Star-FCI arguments added in Tetrad 8.0.0 are passed to Tetrad", {
   skip_if_no_tetrad()
   skip_if_tetrad_before_8("Needs Tetrad >= 8.0.0.")
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_test("fisher_z")
   ts$set_score("sem_bic")
   ts$set_alg(
@@ -113,7 +113,7 @@ test_that("Star-FCI arguments added in Tetrad 8.0.0 are passed to Tetrad", {
   expect_identical(ts$params$getInt("maxPossibleSepPathLength"), 3L)
 
   # boss_fci and fcit read `use_bes` from a new parameter in Tetrad 8.0.0
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_test("fisher_z")
   ts$set_score("sem_bic")
   ts$set_alg("boss_fci", use_bes = FALSE)
@@ -129,7 +129,7 @@ test_that("rcit approximation is passed to Tetrad as an integer", {
   skip_if_no_tetrad()
   skip_if_tetrad_before_8("Tetrad < 8.0.0 only uses alpha for RCIT.")
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_test("rcit", rcit_approx = "permutation")
   expect_identical(ts$params$getInt("rcit.approx"), 4L)
 })
@@ -137,11 +137,11 @@ test_that("rcit approximation is passed to Tetrad as an integer", {
 test_that("arguments map to the Tetrad parameters Tetrad reads", {
   skip_if_no_tetrad()
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_score("gic", penalty_discount = 3)
   expect_equal(ts$params$getDouble("penaltyDiscount"), 3)
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_test(
     "fisher_z",
     shrinkage_mode = "ledoit_wolf",
@@ -150,7 +150,7 @@ test_that("arguments map to the Tetrad parameters Tetrad reads", {
   expect_identical(ts$params$getInt("shrinkageMode"), 3L)
   expect_equal(ts$params$getDouble("regularizationLambda"), 0.1)
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_test("kci", epsilon = 0.01)
   expect_equal(ts$params$getDouble("kciEpsilon"), 0.01)
 })
@@ -158,7 +158,7 @@ test_that("arguments map to the Tetrad parameters Tetrad reads", {
 test_that("arguments Tetrad never used are removed", {
   skip_if_no_tetrad()
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   expect_error(ts$set_test("fisher_z", singularity_lambda = 0.1), "unused")
   expect_error(ts$set_test("kci", threshold = 0.01), "unused")
   expect_error(ts$set_test("gin", seed = 1), "unused")
@@ -184,7 +184,7 @@ test_that("new Tetrad 8.0.0 algorithm arguments are passed to Tetrad", {
   skip_if_no_tetrad()
   skip_if_tetrad_before_8("Needs Tetrad >= 8.0.0.")
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_test("fisher_z")
   ts$set_score("sem_bic")
   ts$set_alg("pc", order_refinement = TRUE, refinement_alpha = 0.01)
@@ -194,11 +194,11 @@ test_that("new Tetrad 8.0.0 algorithm arguments are passed to Tetrad", {
   ts$set_alg("boss", use_ils_restarts = TRUE)
   expect_true(ts$params$getBoolean("useIlsRestarts"))
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_score("conditional_gaussian", min_sample_size_per_cell = 6)
   expect_identical(ts$params$getInt("minSampleSizePerCell"), 6L)
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_score("basis_function_sem_bic", jitter = 0.01)
   expect_equal(ts$params$getDouble("singularityLambda"), 0.01)
 
@@ -212,7 +212,7 @@ test_that("Tetrad 8.0.0 test and score arguments are passed to Tetrad", {
   skip_if_no_tetrad()
   skip_if_tetrad_before_8("Needs Tetrad >= 8.0.0.")
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_test("ffci", approx = "permutation", ridge = 0.5)
   expect_identical(ts$params$getInt("rcit.approx"), 4L)
   expect_equal(ts$params$getDouble("kmlLambda"), 0.5)

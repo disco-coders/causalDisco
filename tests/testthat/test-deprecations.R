@@ -42,17 +42,17 @@ test_that("directed_as_undirected deprecated in tpc_run and tfci_run", {
   )
 })
 
-test_that("directed_as_undirected deprecated in CausalDiscoSearch$set_knowledge", {
+test_that("directed_as_undirected deprecated in CausalDiscoDiscovery$set_knowledge", {
   kn <- knowledge(A %-->% B)
-  s <- CausalDiscoSearch$new()
+  s <- CausalDiscoDiscovery$new()
   lifecycle::expect_deprecated(
     s$set_knowledge(kn, directed_as_undirected = TRUE)
   )
 })
 
-test_that("directed_as_undirected deprecated in PcalgSearch$set_knowledge", {
+test_that("directed_as_undirected deprecated in PcalgDiscovery$set_knowledge", {
   kn <- knowledge(A %-->% B)
-  s <- PcalgSearch$new()
+  s <- PcalgDiscovery$new()
   lifecycle::expect_deprecated(
     s$set_knowledge(kn, directed_as_undirected = TRUE)
   )
@@ -78,4 +78,19 @@ test_that("output_cpdag deprecated in boss() and grasp()", {
       )
     )
   )
+})
+
+test_that("*Search R6 classes are deprecated aliases of *Discovery", {
+  for (cls in c("CausalDisco", "Pcalg", "Bnlearn")) {
+    old <- get(paste0(cls, "Search"))
+    new <- paste0(cls, "Discovery")
+    lifecycle::expect_deprecated(s <- old$new())
+    expect_s3_class(s, new)
+  }
+})
+
+test_that("TetradSearch is a deprecated alias of TetradDiscovery", {
+  skip_if_no_tetrad()
+  lifecycle::expect_deprecated(s <- TetradSearch$new())
+  expect_s3_class(s, "TetradDiscovery")
 })

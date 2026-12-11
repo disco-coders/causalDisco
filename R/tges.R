@@ -13,7 +13,7 @@
 #' (e.g. test or algorithm parameters).
 #'
 #' @details
-#' For specific details on the supported scores, see [CausalDiscoSearch]. For additional parameters
+#' For specific details on the supported scores, see [CausalDiscoDiscovery]. For additional parameters
 #' passed via \code{...}, see [tges_run()].
 #'
 #' @example inst/roxygen-examples/tges-example.R

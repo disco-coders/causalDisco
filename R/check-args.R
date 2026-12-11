@@ -4,7 +4,7 @@
 #' This function checks if the provided arguments are valid for the specified
 #' engine and algorithm, and distributes them accordingly.
 #'
-#' @param search An object of class \code{TetradSearch}
+#' @param search An object of class \code{TetradDiscovery}
 #' (required if engine is "tetrad").
 #' @param args A named list of arguments to be checked and distributed.
 #' @param engine The engine to be used
@@ -41,7 +41,7 @@ check_args_and_distribute_args <- function(
 
   if (is.null(search) && engine == "tetrad") {
     stop(
-      "TetradSearch object must be provided for Tetrad engine.",
+      "TetradDiscovery object must be provided for Tetrad engine.",
       call. = FALSE
     )
   }
@@ -73,7 +73,7 @@ check_args_and_distribute_args <- function(
   )
 }
 
-#' Check arguments and distribute them to TetradSearch class functions
+#' Check arguments and distribute them to TetradDiscovery class functions
 #'
 #' @keywords internal
 #' @noRd
@@ -96,7 +96,7 @@ check_args_and_distribute_args_tetrad <- function(
     stop("Neither test or score is specified.", call. = FALSE)
   }
 
-  # Verbose will be passed directly to TetradSearch class.
+  # Verbose will be passed directly to TetradDiscovery class.
   if ("verbose" %in% names(args)) {
     search$set_verbose(args[["verbose"]])
     args$verbose <- NULL
@@ -335,7 +335,7 @@ check_args_and_distribute_args_causalDisco <- function(
   )
 }
 
-#' @title Check arguments for BnlearnSearch class functions
+#' @title Check arguments for BnlearnDiscovery class functions
 #'
 #' @keywords internal
 #' @noRd

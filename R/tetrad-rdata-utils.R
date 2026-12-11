@@ -3,7 +3,7 @@
 #' @description \code{tetrad_rdata_utils} provides functions to convert between
 #' R data frames and Tetrad Java objects.
 #'
-#' @details This function is made to be used internally with the TetradSearch
+#' @details This function is made to be used internally with the TetradDiscovery
 #' class. The function will copy the data into the Java heap, so be careful with
 #' larger data frames. This function was provided by Joseph Ramsey, and slightly
 #' modified by Frederik Fabricius-Bjerre.

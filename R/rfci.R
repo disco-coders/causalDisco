@@ -17,8 +17,8 @@
 #' @details
 #' For specific details on the supported tests and parameters for each engine, see:
 #' \itemize{
-#'  \item [TetradSearch] for \pkg{Tetrad},
-#'  \item [PcalgSearch] for \pkg{pcalg}.
+#'  \item [TetradDiscovery] for \pkg{Tetrad},
+#'  \item [PcalgDiscovery] for \pkg{pcalg}.
 #' }
 #'
 #' @example inst/roxygen-examples/rfci-example.R

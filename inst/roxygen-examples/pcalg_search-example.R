@@ -16,7 +16,7 @@ disco(data = tpc_example, method = my_pc)
 # Example with detailed settings:
 
 # Using R6 class:
-s <- PcalgSearch$new()
+s <- PcalgDiscovery$new()
 
 s$set_test(method = "fisher_z", alpha = 0.05)
 s$set_data(tpc_example)

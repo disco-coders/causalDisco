@@ -23,7 +23,7 @@ tfci(engine = c("causalDisco"), test, alpha = 0.05, ...)
 Run the temporal FCI algorithm for causal discovery using causalDisco.
 }
 \details{
-For specific details on the supported tests, see \link{CausalDiscoSearch}. For additional parameters passed
+For specific details on the supported tests, see \link{CausalDiscoDiscovery}. For additional parameters passed
 via \code{...}, see \code{\link[=tfci_run]{tfci_run()}}.
 }
 \section{Recommendation}{

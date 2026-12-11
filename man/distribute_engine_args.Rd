@@ -7,7 +7,7 @@
 distribute_engine_args(search, args, engine, alg)
 }
 \arguments{
-\item{search}{R6 object, either \code{TetradSearch}, \code{BnlearnSearch}, \code{PcalgSearch}, or \code{CausalDiscoSearch}.}
+\item{search}{R6 object, either \code{TetradDiscovery}, \code{BnlearnDiscovery}, \code{PcalgDiscovery}, or \code{CausalDiscoDiscovery}.}
 
 \item{args}{List of arguments to distribute}
 

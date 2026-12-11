@@ -1,7 +1,7 @@
 # See https://github.com/r-lib/roxygen2/issues/1158 for why this is needed
 #' @title R6 Interface to Tetrad Search Algorithms
 #'
-#' @name TetradSearch
+#' @name TetradDiscovery
 #'
 #' @examplesIf verify_tetrad()$installed && verify_tetrad()$java_ok
 #' ### tetrad_search R6 class examples ###
@@ -29,7 +29,7 @@
 #' disco(data = num_data, method = my_pc2)
 #'
 #' # Using R6 class:
-#' s <- TetradSearch$new()
+#' s <- TetradDiscovery$new()
 #'
 #' s$set_data(num_data)
 #' s$set_test(method = "fisher_z", alpha = 0.05)
@@ -49,12 +49,12 @@ NULL
 #' resulting graph or statistics.
 #'
 #' @docType class
-#' @name TetradSearch
-#' @rdname TetradSearch
+#' @name TetradDiscovery
+#' @rdname TetradDiscovery
 #' @importFrom R6 R6Class
 #' @export
-TetradSearch <- R6Class(
-  "TetradSearch",
+TetradDiscovery <- R6Class(
+  "TetradDiscovery",
   public = list(
     #' @field data Java object that stores the (possibly converted) data set
     #'  used by \pkg{Tetrad}.
@@ -220,14 +220,14 @@ TetradSearch <- R6Class(
     #' @field mc_ind_results Java \code{List} with Markov-checker test results.
     mc_ind_results = NULL,
 
-    #' @description Initializes the \code{TetradSearch} object, creating new Java objects for
+    #' @description Initializes the \code{TetradDiscovery} object, creating new Java objects for
     #'   \code{knowledge} and \code{params}.
     initialize = function() {
       .check_if_pkgs_are_installed(
         pkgs = c(
           "rJava"
         ),
-        function_name = "TetradSearch"
+        function_name = "TetradDiscovery"
       )
 
       if (!rJava::.jniInitialized) {
@@ -4039,7 +4039,7 @@ warn_output_cpdag_deprecated <- function(output_cpdag, alg) {
 #' Tetrad versions, `v8_params` are not set (their `Params` fields may not
 #' exist), and a warning is given if any of `v8_args` differs from its default.
 #'
-#' @param self A `TetradSearch` object.
+#' @param self A `TetradDiscovery` object.
 #' @param fn Character. Name of the algorithm or test, used in warnings.
 #' @param v8_params Named list of `Params` field names and values to set with
 #'   Tetrad >= 8.0.0.

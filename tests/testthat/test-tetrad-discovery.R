@@ -18,8 +18,8 @@ test_that("knowledge helper builds tiered/required/forbidden objects and casts t
   tk <- as_tetrad_knowledge(kn$combi_kn)
   expect_jobj(tk)
 
-  # TetradSearch should accept it without complaint
-  ts <- TetradSearch$new()
+  # TetradDiscovery should accept it without complaint
+  ts <- TetradDiscovery$new()
   expect_no_condition(ts$set_knowledge(kn$combi_kn))
   expect_jobj(ts$get_knowledge())
 })
@@ -32,11 +32,11 @@ test_that("Java and Tetrad JARs are ready", {
 
 
 # ──────────────────────────────────────────────────────────────────────────────
-# TetradSearch constructor sets defaults correctly
+# TetradDiscovery constructor sets defaults correctly
 # ──────────────────────────────────────────────────────────────────────────────
 
-test_that("TetradSearch constructor sets defaults correctly", {
-  ts <- TetradSearch$new()
+test_that("TetradDiscovery constructor sets defaults correctly", {
+  ts <- TetradDiscovery$new()
 
   # java-side objects exist
   expect_jobj(ts$knowledge)
@@ -64,7 +64,7 @@ test_that("TetradSearch constructor sets defaults correctly", {
 # ──────────────────────────────────────────────────────────────────────────────
 
 test_that("set_test accepts known tests and rejects unknown; use_for_mc path sets mc_test", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   expect_no_condition(ts$set_test("fisher_z", alpha = 0.05))
   expect_no_condition(ts$set_test("chi_square", use_for_mc = TRUE))
   expect_jobj(ts$mc_test)
@@ -76,7 +76,7 @@ test_that("set_test accepts known tests and rejects unknown; use_for_mc path set
 })
 
 test_that("set_score accepts known scores and rejects unknown", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   expect_no_condition(ts$set_score("sem_bic"))
   expect_no_condition(ts$set_score("discrete_bic"))
 
@@ -88,19 +88,19 @@ test_that("set_score accepts known scores and rejects unknown", {
 
 test_that("set_alg enforces prerequisites for score-only, test-only, and both", {
   # score-only alg requires score
-  ts1 <- TetradSearch$new()
+  ts1 <- TetradDiscovery$new()
   expect_error(ts1$set_alg("fges"), "No score is set")
   ts1$set_score("sem_bic")
   expect_no_condition(ts1$set_alg("fges"))
 
   # test-only alg requires test
-  ts2 <- TetradSearch$new()
+  ts2 <- TetradDiscovery$new()
   expect_error(ts2$set_alg("pc"), "No test is set")
   ts2$set_test("fisher_z")
   expect_no_condition(ts2$set_alg("pc"))
 
   # both-required alg needs both
-  ts3 <- TetradSearch$new()
+  ts3 <- TetradDiscovery$new()
   ts3$set_score("discrete_bic")
   expect_error(ts3$set_alg("gfci"), "No test is set")
   ts3$set_test("chi_square")
@@ -108,7 +108,7 @@ test_that("set_alg enforces prerequisites for score-only, test-only, and both", 
 })
 
 test_that("set_alg warns when background knowledge is set but algorithm ignores it", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   data(num_data)
   kn <- make_knowledge_test_object(num_data)
 
@@ -121,7 +121,7 @@ test_that("set_alg warns when background knowledge is set but algorithm ignores 
 })
 
 test_that("set_knowledge attaches and propagates to existing algorithm", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   data(num_data)
   kn <- make_knowledge_test_object(num_data)
 
@@ -134,7 +134,7 @@ test_that("set_knowledge attaches and propagates to existing algorithm", {
 })
 
 test_that("set_knowledge propagates to an already-set algorithm", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   data(num_data)
   kn <- make_knowledge_test_object(num_data)
 
@@ -146,12 +146,12 @@ test_that("set_knowledge propagates to an already-set algorithm", {
 
 test_that("warning about ignored knowledge only fires when knowledge is set", {
   # no knowledge -> no warning
-  ts0 <- TetradSearch$new()
+  ts0 <- TetradDiscovery$new()
   ts0$set_score("sem_bic")
   expect_no_condition(ts0$set_alg("restricted_boss"))
 
   # with knowledge -> warning
-  ts1 <- TetradSearch$new()
+  ts1 <- TetradDiscovery$new()
   data(num_data)
   kn <- make_knowledge_test_object(num_data)
   ts1$set_score("sem_bic")
@@ -164,7 +164,7 @@ test_that("warning about ignored knowledge only fires when knowledge is set", {
 
 
 test_that("set_params() accepts numeric, logical, and character values", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
 
   # should not error; also covers the character → Java String path
   expect_no_condition(
@@ -176,14 +176,14 @@ test_that("set_params() accepts numeric, logical, and character values", {
 })
 
 test_that("set_verbose() forwards to params without error and errors when not bool", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   expect_no_condition(ts$set_verbose(FALSE))
   expect_no_condition(ts$set_verbose(TRUE))
   expect_error(ts$set_verbose(2))
 })
 
 test_that("set_time_lag() accepts integers and rejects non-integers or negative numbers", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   expect_no_condition(ts$set_time_lag(0))
   expect_error(ts$set_time_lag(0.5))
   expect_error(ts$set_time_lag(-1))
@@ -191,7 +191,7 @@ test_that("set_time_lag() accepts integers and rejects non-integers or negative 
 })
 
 test_that("set_params() accepts pre-wrapped Java objects (else-branch coverage)", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
 
   # Pass a java.lang.Boolean so it skips the R-type guards
   jbool <- rJava::.jnew("java/lang/Boolean", TRUE)
@@ -230,7 +230,7 @@ test_that("all known scores can be set without error", {
   )
 
   purrr::walk(scores, \(s) {
-    ts <- TetradSearch$new()
+    ts <- TetradDiscovery$new()
     expect_no_condition(ts$set_score(s))
   })
 })
@@ -249,19 +249,19 @@ test_that("all known tests can be set without error (and use_for_mc path sets mc
 
   # plain set
   purrr::walk(tests, \(tst) {
-    ts <- TetradSearch$new()
+    ts <- TetradDiscovery$new()
     expect_no_condition(ts$set_test(tst))
   })
 
   # one explicit use_for_mc=TRUE path to cover mc_test
   purrr::walk(tests, \(tst) {
-    ts <- TetradSearch$new()
+    ts <- TetradDiscovery$new()
     expect_no_condition(ts$set_test(tst, use_for_mc = TRUE))
   })
 })
 
 test_that("unknown method names error clearly", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   expect_error(
     ts$set_score("definitely_not_a_score"),
     "Unknown score type using tetrad engine"
@@ -288,12 +288,12 @@ test_that("set_alg() succeeds for score-only algorithms when a score is set and 
   )
 
   purrr::walk(score_only, \(alg) {
-    ts <- TetradSearch$new()
+    ts <- TetradDiscovery$new()
     ts$set_score("sem_bic")
     expect_no_condition(ts$set_alg(alg))
   })
   purrr::walk(score_only, \(alg) {
-    ts <- TetradSearch$new()
+    ts <- TetradDiscovery$new()
     expect_error(ts$set_alg(alg))
   })
 })
@@ -310,12 +310,12 @@ test_that("set_alg() succeeds for test-only algorithms when a test is set and fa
   )
 
   purrr::walk(test_only, \(alg) {
-    ts <- TetradSearch$new()
+    ts <- TetradDiscovery$new()
     ts$set_test("fisher_z")
     expect_no_condition(ts$set_alg(alg))
   })
   purrr::walk(test_only, \(alg) {
-    ts <- TetradSearch$new()
+    ts <- TetradDiscovery$new()
     expect_error(ts$set_alg(alg))
   })
 })
@@ -332,18 +332,18 @@ test_that("set_alg() succeeds for algorithms that require both score and test an
   )
 
   purrr::walk(both_required, \(alg) {
-    ts <- TetradSearch$new()
+    ts <- TetradDiscovery$new()
     ts$set_score("sem_bic")
     ts$set_test("fisher_z")
     expect_no_condition(ts$set_alg(alg))
   })
   purrr::walk(both_required, \(alg) {
-    ts <- TetradSearch$new()
+    ts <- TetradDiscovery$new()
     ts$set_test("fisher_z")
     expect_error(ts$set_alg(alg))
   })
   purrr::walk(both_required, \(alg) {
-    ts <- TetradSearch$new()
+    ts <- TetradDiscovery$new()
     ts$set_score("sem_bic")
     expect_error(ts$set_alg(alg))
   })
@@ -358,7 +358,7 @@ test_that("set_alg() succeeds for algorithms with no explicit precheck", {
   )
 
   purrr::walk(loose, \(alg) {
-    ts <- TetradSearch$new()
+    ts <- TetradDiscovery$new()
     expect_no_condition(ts$set_alg(alg))
   })
 })
@@ -376,7 +376,7 @@ test_that("set_alg() warns when background knowledge is set for algorithms that 
   data(num_data)
 
   purrr::walk(no_background_algorithms, \(alg) {
-    ts <- TetradSearch$new()
+    ts <- TetradDiscovery$new()
     kn_list <- make_knowledge_test_object(num_data)
     ts$set_knowledge(kn_list$combi_kn)
     ts$set_score("sem_bic")
@@ -389,7 +389,7 @@ test_that("set_alg() warns when background knowledge is set for algorithms that 
 
 test_that("get_parameters_for_function() returns names for an algorithm", {
   # alg branch
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   pars <- ts$get_parameters_for_function("fges", alg = TRUE)
   expect_type(pars, "character")
   expect_true(length(pars) >= 1)
@@ -397,7 +397,7 @@ test_that("get_parameters_for_function() returns names for an algorithm", {
 
 test_that("get_parameters_for_function() returns names for a score", {
   # score branch: matches ^(set_|use_)sem_bic(_score)?$
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   pars <- ts$get_parameters_for_function("sem_bic", score = TRUE)
   expect_type(pars, "character")
   expect_true(length(pars) >= 1)
@@ -405,14 +405,14 @@ test_that("get_parameters_for_function() returns names for a score", {
 
 test_that("get_parameters_for_function() returns names for a test", {
   # test branch: matches ^(set_|use_)fisher_z(_test)?$
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   pars <- ts$get_parameters_for_function("fisher_z", test = TRUE)
   expect_type(pars, "character")
   expect_true(length(pars) >= 1)
 })
 
 test_that("get_parameters_for_function() errors when there is no match", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   expect_error(
     ts$get_parameters_for_function("this_pattern_matches_nothing", alg = TRUE),
     "There is 0 matches to the function pattern"
@@ -420,7 +420,7 @@ test_that("get_parameters_for_function() errors when there is no match", {
 })
 
 test_that("get_parameters_for_function() enforces exclusivity of flags", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   expect_error(
     ts$get_parameters_for_function("fges", score = TRUE, alg = TRUE),
     "\\(Exclusively\\) one of them should be TRUE\\."
@@ -428,7 +428,7 @@ test_that("get_parameters_for_function() enforces exclusivity of flags", {
 })
 
 test_that("get_parameters_for_function() errors if no flag is TRUE", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   expect_error(
     ts$get_parameters_for_function("fges"),
     "Score is: FALSE, test is: FALSE, and alg is: FALSE. (Exclusively) one of them should be TRUE",
@@ -442,14 +442,14 @@ test_that("get_parameters_for_function() errors if no flag is TRUE", {
 
 test_that("run_search() errors when pieces are missing", {
   # no data
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_score("sem_bic")
   ts$set_alg("fges")
   expect_error(ts$run_search(), "No data is set", fixed = TRUE)
 
   # data but no algorithm
   data(num_data)
-  ts2 <- TetradSearch$new()
+  ts2 <- TetradDiscovery$new()
   ts2$set_data(num_data)
   expect_error(ts2$run_search(), "No algorithm is set", fixed = TRUE)
 })
@@ -457,7 +457,7 @@ test_that("run_search() errors when pieces are missing", {
 test_that("FGES pipeline runs; toggles populate outputs; accessors work", {
   data(num_data)
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_data(num_data)
   ts$set_score("sem_bic")
   ts$set_alg("fges")
@@ -494,7 +494,7 @@ test_that("FGES pipeline runs; toggles populate outputs; accessors work", {
 test_that("run_search(num_data) works instead of using set_data(num_data)", {
   data(num_data)
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_score("sem_bic")
   ts$set_alg("fges")
 
@@ -518,7 +518,7 @@ test_that("run_search(num_data) works instead of using set_data(num_data)", {
 test_that("getters work after a run", {
   data(num_data)
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_data(num_data)
   ts$set_score("sem_bic")
   ts$set_alg("fges")
@@ -550,7 +550,7 @@ test_that("getters work after a run", {
 test_that("get_dot() and get_amat() cover explicit java_obj + cast_obj branch", {
   data(num_data)
 
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_data(num_data)
   ts$set_score("sem_bic")
   ts$set_alg("fges")
@@ -609,7 +609,7 @@ test_that("algorithm setters only set parameters that the Tetrad wrapper uses", 
   }
 
   for (alg in algs) {
-    ts <- TetradSearch$new()
+    ts <- TetradDiscovery$new()
     ts$set_test("fisher_z")
     ts$set_score("sem_bic")
     before <- java_strings(ts$params$getParametersNames())
@@ -628,7 +628,7 @@ test_that("algorithm setters only set parameters that the Tetrad wrapper uses", 
 })
 
 test_that("collider_orientation_style is validated", {
-  ts <- TetradSearch$new()
+  ts <- TetradDiscovery$new()
   ts$set_test("fisher_z")
   expect_no_condition(ts$set_alg("pc", collider_orientation_style = "sepsets"))
   expect_error(

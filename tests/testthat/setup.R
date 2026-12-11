@@ -33,7 +33,7 @@ if (!tetrad_installed) {
 ## GA workflows uses .github/workflows/install-tetrad.R
 ## Tetrad sometimes seems to sometimes have CPU wall time > 2.5
 ## (not allowed on CRAN). Only when initializing Java this seems to happen?
-## E.g. I had a CRAN note appear on debian because user+system in TetradSearch examples was 2.8s,
+## E.g. I had a CRAN note appear on debian because user+system in TetradDiscovery examples was 2.8s,
 ## and it elapsed 1.1sec, and 2.8/1.1 > 2.5.
 
 # if (java_ok && !tetrad_installed) {

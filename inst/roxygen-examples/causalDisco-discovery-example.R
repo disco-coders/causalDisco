@@ -27,7 +27,7 @@ plot(result)
 # Using R6 class:
 
 # --- Constraint-based: TPC ----------------------------------------------------
-s_tpc <- CausalDiscoSearch$new()
+s_tpc <- CausalDiscoDiscovery$new()
 s_tpc$set_params(list(verbose = FALSE))
 s_tpc$set_test("fisher_z", alpha = 0.2)
 s_tpc$set_alg("tpc")
@@ -42,7 +42,7 @@ res_tfci <- s_tpc$run_search()
 print(res_tfci)
 
 # --- Score-based: TGES --------------------------------------------------------
-s_tges <- CausalDiscoSearch$new()
+s_tges <- CausalDiscoDiscovery$new()
 s_tges$set_score("tbic") # Gaussian temporal score
 s_tges$set_alg("tges")
 s_tges$set_data(tpc_example, set_suff_stat = FALSE) # suff stat not used for TGES
@@ -60,7 +60,7 @@ my_alg <- function(data, knowledge, suff_stat) {
   )
 }
 
-s_custom <- CausalDiscoSearch$new()
+s_custom <- CausalDiscoDiscovery$new()
 s_custom$set_test("reg")
 s_custom$set_knowledge(kn)
 s_custom$set_alg(my_alg) # type = "constraint" by default
@@ -71,18 +71,18 @@ print(res_custom)
 # --- Intentional error demonstrations ----------------------------------------
 
 # run_search() without setting an algorithm
-try(CausalDiscoSearch$new()$run_search(tpc_example))
+try(CausalDiscoDiscovery$new()$run_search(tpc_example))
 
 # set_suff_stat() requires data and test first
-s_err <- CausalDiscoSearch$new()
+s_err <- CausalDiscoDiscovery$new()
 try(s_err$set_suff_stat()) # no data & no test
 s_err$set_data(tpc_example, set_suff_stat = FALSE)
 try(s_err$set_suff_stat()) # no test
 
 # unknown test / score / algorithm
-try(CausalDiscoSearch$new()$set_test("not_a_test"))
-try(CausalDiscoSearch$new()$set_score("not_a_score"))
-try(CausalDiscoSearch$new()$set_alg("not_an_alg"))
+try(CausalDiscoDiscovery$new()$set_test("not_a_test"))
+try(CausalDiscoDiscovery$new()$set_score("not_a_score"))
+try(CausalDiscoDiscovery$new()$set_alg("not_an_alg"))
 
 # set_knowledge() requires a `Knowledge` object
-try(CausalDiscoSearch$new()$set_knowledge(list(not = "Knowledge")))
+try(CausalDiscoDiscovery$new()$set_knowledge(list(not = "Knowledge")))

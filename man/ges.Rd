@@ -25,8 +25,8 @@ one of several engines.
 \details{
 For specific details on the supported scores, and parameters for each engine, see:
 \itemize{
-\item \link{TetradSearch} for \pkg{Tetrad} (note, Tetrad refers to it as "fges"),
-\item \link{PcalgSearch} for \pkg{pcalg}.
+\item \link{TetradDiscovery} for \pkg{Tetrad} (note, Tetrad refers to it as "fges"),
+\item \link{PcalgDiscovery} for \pkg{pcalg}.
 }
 }
 \section{Recommendation}{

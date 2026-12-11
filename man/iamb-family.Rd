@@ -43,7 +43,7 @@ longer provided by \pkg{bnlearn}; \code{fast_iamb()} now runs
 Each function supports the same engines and parameters. For details on tests
 and parameters for each engine, see:
 \itemize{
-\item \link{BnlearnSearch} for \pkg{bnlearn}.
+\item \link{BnlearnDiscovery} for \pkg{bnlearn}.
 }
 }
 \section{Recommendation}{

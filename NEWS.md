@@ -49,6 +49,11 @@
 
 ## Lifecycle changes
 
+- The R6 classes `BnlearnSearch`, `CausalDiscoSearch`, `PcalgSearch` and
+  `TetradSearch` are renamed to `BnlearnDiscovery`, `CausalDiscoDiscovery`,
+  `PcalgDiscovery` and `TetradDiscovery`. The old names still work but are
+  deprecated.
+
 - `fast_iamb()` is deprecated because bnlearn removed Fast-IAMB. It now gives a
   deprecation warning and fallsback to `iamb()`.
 

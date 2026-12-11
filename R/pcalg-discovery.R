@@ -1,24 +1,24 @@
 # See https://github.com/r-lib/roxygen2/issues/1158 for why this is needed
-#' @title R6 Interface to causalDisco Search Algorithms
+#' @title R6 Interface to pcalg Search Algorithms
 #'
-#' @name CausalDiscoSearch
+#' @name PcalgDiscovery
 #'
-#' @example inst/roxygen-examples/causalDisco-search-example.R
+#' @example inst/roxygen-examples/pcalg-discovery-example.R
 NULL
 
-#' @title R6 Interface to causalDisco Search Algorithms
+#' @title R6 Interface to pcalg Search Algorithms
 #'
-#' @description This class implements the search algorithms from the \pkg{causalDisco}
-#' package, which wraps and adds temporal order to \pkg{pcalg} algorithms.
-#' It allows to set the data, sufficient statistics, test, score, and algorithm.
+#' @description
+#' A wrapper that lets you drive \pkg{pcalg} algorithms within the \pkg{causalDisco} framework.
+#' For arguments to the test, score, and algorithm, see the \pkg{pcalg} documentation, which we link to
+#' in the respective sections below.
+#'
+#' @rdname PcalgDiscovery
 #'
 #' @importFrom R6 R6Class
-#'
-#' @rdname CausalDiscoSearch
-#'
-#' @export CausalDiscoSearch
-CausalDiscoSearch <- R6::R6Class(
-  "CausalDiscoSearch",
+#' @export PcalgDiscovery
+PcalgDiscovery <- R6::R6Class(
+  "PcalgDiscovery",
   public = list(
     #' @template data-field
     data = NULL,
@@ -27,10 +27,11 @@ CausalDiscoSearch <- R6::R6Class(
     #'  when data is set. Can be set with \code{$set_score()}. Recognized values
     #'  are:
     #'  \itemize{
-    #'     \item \code{"tbic"} - Temporal BIC score for Gaussian data.
-    #'     See [TemporalBIC].
-    #'     \item \code{"tbdeu"} - Temporal BDeu score for discrete data.
-    #'     See [TemporalBDeu].
+    #'     \item \code{"sem_bic"} - BIC score for Gaussian observed data.
+    #'     See [pcalg::GaussL0penObsScore-class].
+    #'     \item \code{"sem_bic_int"} - BIC score for Gaussian data from jointly
+    #'     interventional and observational Gaussian data.
+    #'     See [pcalg::GaussL0penIntScore-class].
     #'     }
     score = NULL,
 
@@ -38,7 +39,7 @@ CausalDiscoSearch <- R6::R6Class(
     #'  Can be set with \code{$set_test()}. Recognized values are:
     #'  \itemize{
     #'    \item \code{"fisher_z"} - Fisher Z test for Gaussian data.
-    #'    See [cor_test()].
+    #'    See [pcalg::gaussCItest()].
     #'    \item \code{"fisher_z_twd"} - Fisher Z test for Gaussian data with test-wise deletion.
     #'    See [micd::gaussCItwd()].
     #'    \item \code{"fisher_z_mi"} - Fisher Z test for Gaussian data with multiple imputation.
@@ -67,51 +68,60 @@ CausalDiscoSearch <- R6::R6Class(
     #' @field alg A function that will be used to run the search algorithm.
     #' Can be set with \code{$set_alg()}. Recognized values are:
     #' \itemize{
-    #'   \item \code{"tfci"} - TFCI algorithm.
-    #'   See [tfci()].
-    #'   \item \code{"tges"} - TGES algorithm.
-    #'   See [tges()].
-    #'   \item \code{"tpc"}  - TPC algorithm.
-    #'   See [tpc()].
+    #'   \item \code{"fci"} - FCI algorithm. See [fci()] and the underlying [pcalg::fci()].
+    #'   \item \code{"ges"} - GES algorithm. See [ges()] and the underlying [pcalg::ges()].
+    #'   \item \code{"pc"} - PC algorithm. See [pc()] and the underlying [pcalg::pc()].
+    #'   \item \code{"rfci"} - RFCI algorithm. See [rfci()] and the underlying [pcalg::rfci()].
     #' }
-    #' Can also be a user-defined function; see \code{$set_alg()} for details.
     alg = NULL,
 
     #' @field params A list of parameters for the test and algorithm.
     #' Can be set with \code{$set_params()}.
-    #' TODO: not secure yet in terms of distributing arguments.
-    #' Use with caution.
+    #' The parameters are passed to the test and algorithm functions.
     params = NULL,
 
     #' @field suff_stat Sufficient statistic. The format and contents of the
     #' sufficient statistic depends on which test is being used.
     suff_stat = NULL,
 
-    #' @field knowledge A `Knowledge` object holding background knowledge.
+    #' @field continuous Logical; whether the sufficient statistic is for a
+    #' continuous test. If both continuous and discrete are `TRUE`, the
+    #' sufficient statistic is build for a mixed test.
+    continuous = NULL,
+
+    #' @field discrete Logical; whether the sufficient statistic is for a
+    #' discrete test. If both continuous and discrete are `TRUE`, the sufficient
+    #' statistic is build for a mixed test.
+    discrete = NULL,
+
+    #' @field knowledge A list of fixed constraints for the search algorithm. Note, that
+    #' pcalg only works with symmetric knowledge. Thus, the only allowed types of knowledge
+    #' is forbidden edges in both directions.
     knowledge = NULL,
 
+    #' @field adapt_df Logical; whether to adapt the degrees of freedom
+    #' for discrete tests.
+    adapt_df = TRUE,
+
     #' @description
-    #' Constructor for the `CausalDiscoSearch` class.
+    #' Constructor for the `PcalgDiscovery` class.
     initialize = function() {
       .check_if_pkgs_are_installed(
         pkgs = c(
           "pcalg",
           "purrr",
-          "R6",
-          "rlang",
-          "stats",
-          "utils"
+          "rlang"
         ),
-        class_name = "CausalDiscoSearch"
+        class_name = "PcalgDiscovery"
       )
 
       self$data <- NULL
       self$score <- NULL
       self$test <- NULL
       self$knowledge <- NULL
-      self$params <- list(
-        na_method = "none"
-      )
+      self$params <- list()
+      self$adapt_df <- TRUE
+      self$suff_stat <- NULL
     },
 
     #' @description
@@ -119,28 +129,7 @@ CausalDiscoSearch <- R6::R6Class(
     #'
     #' @param params A list of parameters to set.
     set_params = function(params) {
-      if (is.null(params)) {
-        return(invisible(self))
-      }
-      reserved <- c(
-        "data",
-        "suff_stat",
-        "Knowledge",
-        "score",
-        "test",
-        "labels"
-      )
-      bad <- intersect(names(params), reserved)
-      if (length(bad)) {
-        stop(
-          "These parameters are reserved and cannot be set via set_params(): ",
-          paste(bad, collapse = ", "),
-          call. = FALSE
-        )
-      }
-      # allow overriding default output/na_method/verbose/etc.
-      self$params <- utils::modifyList(self$params, params)
-      invisible(self)
+      self$params <- params
     },
 
     #' @description
@@ -148,13 +137,12 @@ CausalDiscoSearch <- R6::R6Class(
     #'
     #' @param data A `data.frame` or a `matrix` containing the data.
     #' @param set_suff_stat Logical; whether to set the sufficient statistic.
+    #' for the data.
     set_data = function(data, set_suff_stat = TRUE) {
       self$data <- data
       if (set_suff_stat) {
         self$set_suff_stat()
       }
-
-      invisible(self)
     },
 
     #' @description
@@ -176,15 +164,18 @@ CausalDiscoSearch <- R6::R6Class(
       if (is.null(private$test_key)) {
         stop("Test must be set before sufficient statistic.", call. = FALSE)
       }
-
+      if (!is.logical(self$adapt_df)) {
+        stop("adapt_df must be a logical.", call. = FALSE)
+      }
       out <- .get_pcalg_test_from_string(
         method = private$test_key,
         X = self$data,
-        suff_stat = TRUE
+        suff_stat = TRUE,
+        adaptDF = self$adapt_df,
+        nlev = NULL
       )
       self$test <- out$method
       self$suff_stat <- out$suff_stat
-      invisible(self)
     },
 
     #' @description
@@ -218,8 +209,9 @@ CausalDiscoSearch <- R6::R6Class(
     ) {
       if (!is.null(alpha)) {
         self$params$alpha <- alpha
+      } else {
+        stop("alpha must be set before using tests", call. = FALSE)
       }
-
       if (is.function(method)) {
         if (!is.null(args)) {
           self$test <- function(x, y, conditioning_set, suff_stat) {
@@ -243,9 +235,7 @@ CausalDiscoSearch <- R6::R6Class(
         private$user_suff_stat_fun <- suff_stat_fun
         return(invisible(self))
       }
-
-      method <- tolower(method)
-      private$test_key <- method
+      private$test_key <- tolower(method)
 
       if (!is.null(self$data)) {
         self$set_suff_stat()
@@ -256,7 +246,6 @@ CausalDiscoSearch <- R6::R6Class(
         )
         self$test <- out$method
       }
-      invisible(self)
     },
 
     #' @description
@@ -266,180 +255,122 @@ CausalDiscoSearch <- R6::R6Class(
     #' @param params A list of parameters to pass to the score function.
     set_score = function(method, params = list()) {
       method <- tolower(method)
-      allowed <- c("tbic", "tbdeu")
+      allowed <- c("sem_bic", "sem_bic_int")
       if (!(method %in% allowed)) {
-        stop(
-          "Unknown score type using causalDisco engine: ",
-          method,
-          call. = FALSE
-        )
+        stop("Unknown score type using pcalg engine: ", method, call. = FALSE)
       }
-
-      private$score_method <- method
-      private$score_params <- if (is.null(params)) list() else params
-
-      private$score_function <- function() {
+      # Function that will be used to build the score, when data is set
+      return_pcalg_score <- function() {
         if (is.null(self$data)) {
           stop("Data must be set before score.", call. = FALSE)
         }
-
-        if (identical(private$score_method, "tbic")) {
-          # Gaussian temporal score
-          return(rlang::exec(
-            "new",
-            Class = "TemporalBIC",
-            data = self$data,
-            nodes = colnames(self$data),
-            knowledge = self$knowledge,
-            !!!private$score_params
-          ))
-        }
-
-        if (identical(private$score_method, "tbdeu")) {
-          # Categorical temporal score
-          return(rlang::exec(
-            "new",
-            Class = "TemporalBDeu",
-            data = self$data,
-            nodes = colnames(self$data),
-            knowledge = self$knowledge,
-            !!!private$score_params
-          ))
-        }
-
-        stop("Internal: unsupported score method.", call. = FALSE)
+        switch(
+          method,
+          "sem_bic" = {
+            score <- rlang::exec(
+              "new",
+              Class = "GaussL0penObsScore",
+              data = self$data,
+              !!!params
+            )
+          },
+          "sem_bic_int" = {
+            score <- rlang::exec(
+              "new",
+              Class = "GaussL0penIntScore",
+              data = self$data,
+              !!!params
+            )
+          }
+        )
+        score
       }
-
-      invisible(self)
+      private$score_function <- return_pcalg_score
     },
 
     #' @description
     #' Sets the algorithm for the search.
     #'
-    #' @param method `r lifecycle::badge("experimental")`
-    #'
-    #' A string specifying the type of algorithm to use.
-    #'
-    #' Can also be a user-defined function implementing a full search
-    #' algorithm. Its required signature depends on \code{type}:
-    #' \itemize{
-    #'   \item \code{type = "constraint"} (default) - signature
-    #'   \code{function(data, knowledge, suff_stat, ...)}, analogous to
-    #'   [tpc_run()] and [tfci_run()].
-    #'   \item \code{type = "score"} - signature \code{function(score, ...)},
-    #'   analogous to [tges_run()].
-    #' }
-    #' Optionally, the function's signature can also include an \code{args}
-    #' parameter, which is a list of additional arguments to pass to the
-    #' algorithm function. If \code{args} is provided, the function should have
-    #' the signature \code{function(data, knowledge, suff_stat, args)} (or
-    #' \code{function(score, args)} for \code{type = "score"}), and the
-    #' \code{args} parameter will be passed to the algorithm function.
-    #'
-    #' EXPERIMENTAL: user-defined algorithm syntax is subject to change.
-    #' @param type Only used if \code{method} is a user-defined function.
-    #' One of \code{"constraint"} (default) or \code{"score"}, specifying
-    #' whether the algorithm is constraint-based (called with
-    #' \code{data}/\code{knowledge}/\code{suff_stat}) or score-based (called
-    #' with \code{score}).
-    #' @param args A list of additional arguments to pass to the algorithm.
-    #' Only needed if \code{method} is a user-defined function with an
-    #' \code{args} parameter in its signature.
-    set_alg = function(method, type = c("constraint", "score"), args = NULL) {
-      if (is.function(method)) {
-        type <- match.arg(type)
-
-        if (!is.null(args)) {
-          self$alg <- if (identical(type, "constraint")) {
-            function(data, knowledge, suff_stat) {
-              method(data, knowledge, suff_stat, args = args)
-            }
-          } else {
-            function(score) {
-              method(score, args = args)
-            }
-          }
-        } else {
-          self$alg <- method
-        }
-
-        private$alg_method <- "custom-alg"
-        private$alg_family <- type
-        return(invisible(self))
-      }
-
+    #' @param method A string specifying the type of algorithm to use.
+    set_alg = function(method) {
       method <- tolower(method)
-      private$alg_method <- method
-
       switch(
         method,
-        "tpc" = {
+        "pc" = {
           if (is.null(self$test)) {
             stop("No test is set. Use set_test() first.", call. = FALSE)
           }
           self$alg <- purrr::partial(
-            tpc_run,
-            test = self$test,
+            pcalg::pc,
+            indepTest = self$test,
             !!!self$params
           )
-          private$alg_family <- "constraint"
         },
-        "tfci" = {
+        "fci" = {
           if (is.null(self$test)) {
             stop("No test is set. Use set_test() first.", call. = FALSE)
           }
           self$alg <- purrr::partial(
-            tfci_run,
-            test = self$test,
+            pcalg::fci,
+            indepTest = self$test,
             !!!self$params
           )
-          private$alg_family <- "constraint"
         },
-        "tges" = {
+        "ges" = {
+          # Score will be set when we use run_search()
           self$alg <- purrr::partial(
-            tges_run,
-            verbose = isTRUE(self$params$verbose)
+            pcalg::ges,
+            !!!self$params
           )
-          private$alg_family <- "score"
         },
-        stop(
-          "Unknown method type using causalDisco engine: ",
-          method,
-          call. = FALSE
-        )
+        "rfci" = {
+          if (is.null(self$test)) {
+            stop("No test is set. Use set_test() first.", call. = FALSE)
+          }
+          self$alg <- purrr::partial(
+            pcalg::rfci,
+            indepTest = self$test,
+            !!!self$params
+          )
+        },
+        stop("Unknown method type using pcalg engine: ", method, call. = FALSE)
       )
-
-      invisible(self)
     },
 
     #' @description
+    #' Sets the knowledge for the search algorithm. Due to the nature of pcalg,
+    #' we cannot set knowledge before we run it on data. So we set the function
+    #' that will be used to build the fixed constraints, but it can first be
+    #' done when data is provided.
     #'
-    #' Sets the background knowledge for the search with a `Knowledge` object.
-    #'
-    #' @param kn A `Knowledge` object.
+    #' @param knowledge_obj A `Knowledge` object that contains the fixed constraints.
     #' @param directed_as_undirected `r lifecycle::badge("deprecated")` This
     #' argument no longer has any effect and will be removed in a future
-    #' release. Directed forbidden edges are now resolved using tier
-    #' information, or must be specified in both directions.
-    #' @seealso [knowledge()].
+    #' release. Specify directed edges in both directions in [knowledge()]
+    #' instead.
     set_knowledge = function(
-      kn,
+      knowledge_obj,
       directed_as_undirected = lifecycle::deprecated()
     ) {
       if (lifecycle::is_present(directed_as_undirected)) {
         lifecycle::deprecate_warn(
           when = "1.2.0",
-          what = "CausalDiscoSearch$set_knowledge(directed_as_undirected)",
+          what = "PcalgDiscovery$set_knowledge(directed_as_undirected)",
           details = paste0(
-            "The argument is ignored. Directed forbidden edges are now ",
-            "resolved using tier information, or must be specified in both ",
-            "directions."
+            "The argument is ignored. Specify directed edges in both ",
+            "directions in knowledge() instead."
           )
         )
       }
-      is_knowledge(kn)
-      self$knowledge <- kn
-      invisible(self)
+      is_knowledge(knowledge_obj)
+
+      private$knowledge_function <- function() {
+        if (is.null(self$data)) {
+          stop("Data must be set before knowledge.", call. = FALSE)
+        }
+        labels <- colnames(self$data)
+        as_pcalg_constraints(knowledge_obj, labels)
+      }
     },
 
     #' @description
@@ -457,8 +388,8 @@ CausalDiscoSearch <- R6::R6Class(
       }
       if (is.null(self$data)) {
         stop(
-          "No data is set. Use set_data() first or pass data to ",
-          "run_search().",
+          "No data is set. ",
+          "Use set_data() first or input data directly into run_search().",
           call. = FALSE
         )
       }
@@ -466,41 +397,70 @@ CausalDiscoSearch <- R6::R6Class(
         stop("No algorithm is set. Use set_alg() first.", call. = FALSE)
       }
 
-      # constraint-based path
-      if (!identical(private$alg_family, "score")) {
+      # If score_function is NULL, then we are not using a score-based algorithm
+      if (is.null(private$score_function)) {
         if (is.null(self$suff_stat) && set_suff_stat) {
           stop(
             "No sufficient statistic is set. Use set_data() first.",
             call. = FALSE
           )
         }
-        res <- self$alg(
-          data = self$data,
-          knowledge = self$knowledge,
-          suff_stat = self$suff_stat
-        )
-        res
-      } else {
-        # score-based path (tges)
-        if (is.null(private$score_function)) {
-          stop("No score is set. Use set_score() first.", call. = FALSE)
+        if (!is.null(private$knowledge_function)) {
+          # If knowledge is set, we now need to call the function
+          # to get the fixed constraints.
+          self$knowledge <- private$knowledge_function()
+          if (inherits(self$data, "mids")) {
+            labels <- colnames(mice::complete(self$data, action = 1))
+          } else {
+            labels <- colnames(self$data)
+          }
+          result <- self$alg(
+            suffStat = self$suff_stat,
+            labels = labels,
+            fixedGaps = self$knowledge$fixed_gaps
+          )
+        } else {
+          if (inherits(self$data, "mids")) {
+            labels <- colnames(mice::complete(self$data, action = 1))
+          } else {
+            labels <- colnames(self$data)
+          }
+          result <- self$alg(
+            suffStat = self$suff_stat,
+            labels = labels
+          )
         }
-        self$score <- private$score_function()
-
-        res <- self$alg(
-          score = self$score
-        )
-        res
+        # score_function is not null, so we are using a score-based algorithm
+      } else {
+        if (!is.null(private$knowledge_function)) {
+          # If knowledge is set, we now need to call the function
+          # to get the fixed constraints.
+          self$knowledge <- private$knowledge_function()
+          self$score <- private$score_function()
+          result <- self$alg(
+            self$score,
+            fixedGaps = self$knowledge$fixed_gaps
+          )
+        } else {
+          self$score <- private$score_function()
+          result <- self$alg(
+            self$score
+          )
+        }
       }
+      out <- if (is.list(result) && !is.null(result$essgraph)) {
+        # if ges output
+        result$essgraph
+      } else {
+        result
+      }
+      as_disco(out)
     }
   ),
   private = list(
-    alg_method = NULL, # "tpc", "tfci", "tges", or "custom-alg"
-    alg_family = NULL, # "constraint" or "score"
-    test_key = NULL,
-    score_method = NULL,
-    score_params = NULL,
+    knowledge_function = NULL,
     score_function = NULL,
+    test_key = NULL,
     user_suff_stat_fun = NULL
   )
 )

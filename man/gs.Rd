@@ -24,7 +24,7 @@ Run the Grow-Shrink algorithm for causal discovery using one of several engines.
 \details{
 For specific details on the supported tests and parameters for each engine, see:
 \itemize{
-\item \link{BnlearnSearch} for \pkg{bnlearn}.
+\item \link{BnlearnDiscovery} for \pkg{bnlearn}.
 }
 }
 \section{Recommendation}{

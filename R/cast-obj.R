@@ -1,7 +1,7 @@
 #' Cast a Java object to a superclass
 #'
 #' This function takes a Java object and casts it to a superclass, so it can be
-#' used in the Tetrad Search class.
+#' used in the `TetradDiscovery` class.
 #'
 #' @param obj A Java object to be cast.
 #' @noRd
@@ -9,7 +9,7 @@
 #'
 #' @examplesIf verify_tetrad()$installed && verify_tetrad()$java_ok
 #' # This is an example of how to use the cast_obj() function to cast a Java object
-#' # The function is internal and is used in the TetradSearch class.
+#' # The function is internal and is used in the TetradDiscovery class.
 #'
 #' # Initialize JVM if needed (no-op if already initialized)
 #' if (!isTRUE(rJava::.jniInitialized)) {
