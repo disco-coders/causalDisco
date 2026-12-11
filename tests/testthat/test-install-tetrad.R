@@ -1,8 +1,10 @@
 test_that("get_tetrad_dir returns the cache directory", {
-  cache <- withr::local_tempdir()
-  withr::local_options(causalDisco.tetrad_cache = cache)
+  root <- withr::local_tempdir()
+  cache <- file.path(root, "tetrad_v1.0")
+  dir.create(cache)
+  withr::local_options(causalDisco.tetrad_cache = root)
 
-  expect_equal(get_tetrad_dir(), cache)
+  expect_equal(get_tetrad_dir("1.0"), cache)
 })
 
 test_that("get_tetrad_dir ignores the TETRAD_DIR environment variable", {
@@ -11,9 +13,11 @@ test_that("get_tetrad_dir ignores the TETRAD_DIR environment variable", {
   # reported Tetrad as not installed.
   env_dir <- withr::local_tempdir()
   file.create(file.path(env_dir, "tetrad-gui-1.0-launch.jar"))
-  cache <- withr::local_tempdir()
+  root <- withr::local_tempdir()
+  cache <- file.path(root, "tetrad_v1.0")
+  dir.create(cache)
   withr::local_envvar(TETRAD_DIR = env_dir)
-  withr::local_options(causalDisco.tetrad_cache = cache)
+  withr::local_options(causalDisco.tetrad_cache = root)
 
   expect_equal(get_tetrad_dir("1.0"), cache)
 })
@@ -184,11 +188,13 @@ test_that("Successful detection when Java and Tetrad are OK", {
 test_that("verify_tetrad accepts a single differently named JAR, with a note", {
   # Matches init_java(), which loads such a JAR.
   mockery::stub(verify_tetrad, "get_java_version", function() "21.0.1")
-  td <- withr::local_tempdir()
+  root <- withr::local_tempdir()
+  td <- file.path(root, "tetrad_v7.6.10")
+  dir.create(td)
   jar <- file.path(td, "tetrad-gui-7.6.5-launch.jar")
   file.create(jar)
   jar <- normalizePath(jar, winslash = "/")
-  withr::local_options(causalDisco.tetrad_cache = td)
+  withr::local_options(causalDisco.tetrad_cache = root)
 
   # The note is in the returned message, not shown as a message.
   expect_no_message(out <- verify_tetrad("7.6.10"))
@@ -255,10 +261,12 @@ test_that("verify_tetrad reports a causalDisco.tetrad_jar that is a directory", 
 test_that("verify_tetrad finds a JAR installed by install_tetrad despite TETRAD_DIR", {
   mockery::stub(verify_tetrad, "get_java_version", function() "21.0.1")
   env_dir <- withr::local_tempdir()
-  cache <- withr::local_tempdir()
+  root <- withr::local_tempdir()
+  cache <- file.path(root, "tetrad_v1.0")
+  dir.create(cache)
   file.create(file.path(cache, "tetrad-gui-1.0-launch.jar"))
   withr::local_envvar(TETRAD_DIR = env_dir)
-  withr::local_options(causalDisco.tetrad_cache = cache)
+  withr::local_options(causalDisco.tetrad_cache = root)
 
   expect_true(verify_tetrad("1.0")$installed)
 })
@@ -387,11 +395,11 @@ test_that("tetrad_cache_dir gives each version its own directory", {
   expect_identical(tetrad_cache_dir(), dir_b)
 })
 
-test_that("tetrad_cache_dir uses the causalDisco.tetrad_cache override for all versions", {
+test_that("tetrad_cache_dir puts each version in its own directory under causalDisco.tetrad_cache", {
   td <- file.path(tempdir(), "override_cache")
   withr::local_options(causalDisco.tetrad_cache = td)
-  expect_identical(tetrad_cache_dir("7.6.10"), td)
-  expect_identical(tetrad_cache_dir("8.0.0"), td)
+  expect_identical(tetrad_cache_dir("7.6.10"), file.path(td, "tetrad_v7.6.10"))
+  expect_identical(tetrad_cache_dir("8.0.0"), file.path(td, "tetrad_v8.0.0"))
 })
 
 test_that("install_tetrad installs a non-default version in that version's directory", {

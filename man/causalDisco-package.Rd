@@ -26,9 +26,9 @@ the cache directory.
 \item \code{causalDisco.tetrad_cache} - Where \code{\link[=install_tetrad]{install_tetrad()}} installs Tetrad and
 where causalDisco looks for it, instead of the default cache directory.
 Use it to keep Tetrad somewhere else, e.g. on a cluster with a small home
-directory: \code{options(causalDisco.tetrad_cache = "/scratch/tetrad")}. All
-versions are kept here, so switching \code{causalDisco.tetrad.version} still
-works.
+directory: \code{options(causalDisco.tetrad_cache = "/scratch/tetrad")}. Each
+version gets its own folder in it (e.g. \verb{/scratch/tetrad/tetrad_v8.0.0}),
+so switching \code{causalDisco.tetrad.version} still works.
 \item \code{causalDisco.tetrad_jar} - A specific Tetrad JAR to load, e.g. one you
 downloaded or built yourself:
 \code{options(causalDisco.tetrad_jar = "~/tetrad/my-tetrad.jar")}.

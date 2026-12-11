@@ -13,20 +13,8 @@ if (nzchar(Sys.getenv("CAUSALDISCO_TETRAD_VERSION"))) {
   options(causalDisco.tetrad.version = Sys.getenv("CAUSALDISCO_TETRAD_VERSION"))
 }
 
-version <- getOption("causalDisco.tetrad.version")
-
-# ---------------------------------
-# Versioned cache directory
-# ---------------------------------
-cache_subdir <- paste0("causalDisco/tetrad_v", version)
-
-causalDisco$cache_dir <- tools::R_user_dir(cache_subdir, which = 'cache')
-if (!dir.exists(causalDisco$cache_dir)) {
-  dir.create(causalDisco$cache_dir, recursive = TRUE)
-}
-
-options(causalDisco.tetrad_cache = causalDisco$cache_dir)
-
+# install_tetrad() installs in the versioned cache directory used by the
+# package (see tetrad_cache_dir()).
 library(digest)
 
 install_tetrad()

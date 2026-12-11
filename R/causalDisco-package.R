@@ -13,9 +13,9 @@
 #' - `causalDisco.tetrad_cache` - Where [install_tetrad()] installs Tetrad and
 #'   where causalDisco looks for it, instead of the default cache directory.
 #'   Use it to keep Tetrad somewhere else, e.g. on a cluster with a small home
-#'   directory: `options(causalDisco.tetrad_cache = "/scratch/tetrad")`. All
-#'   versions are kept here, so switching `causalDisco.tetrad.version` still
-#'   works.
+#'   directory: `options(causalDisco.tetrad_cache = "/scratch/tetrad")`. Each
+#'   version gets its own folder in it (e.g. `/scratch/tetrad/tetrad_v8.0.0`),
+#'   so switching `causalDisco.tetrad.version` still works.
 #' - `causalDisco.tetrad_jar` - A specific Tetrad JAR to load, e.g. one you
 #'   downloaded or built yourself:
 #'   `options(causalDisco.tetrad_jar = "~/tetrad/my-tetrad.jar")`.

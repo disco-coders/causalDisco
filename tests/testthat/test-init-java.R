@@ -26,14 +26,15 @@ test_that("init_java errors when no Tetrad JARs are found", {
 
 test_that("init_java loads only the JAR for the configured version", {
   skip_if_not_installed("rJava")
-  td <- file.path(tempdir(), "init_java_two_jars")
-  dir.create(td, showWarnings = FALSE)
-  withr::defer(unlink(td, recursive = TRUE))
+  root <- file.path(tempdir(), "init_java_two_jars")
+  td <- file.path(root, "tetrad_v8.0.0")
+  dir.create(td, recursive = TRUE, showWarnings = FALSE)
+  withr::defer(unlink(root, recursive = TRUE))
   file.create(file.path(td, "tetrad-gui-7.6.10-launch.jar"))
   file.create(file.path(td, "tetrad-gui-8.0.0-launch.jar"))
 
   withr::local_options(
-    causalDisco.tetrad_cache = td,
+    causalDisco.tetrad_cache = root,
     causalDisco.tetrad.version = "8.0.0"
   )
 
@@ -51,14 +52,15 @@ test_that("init_java loads only the JAR for the configured version", {
 
 test_that("init_java errors on several JARs when none matches the version", {
   skip_if_not_installed("rJava")
-  td <- file.path(tempdir(), "init_java_ambiguous")
-  dir.create(td, showWarnings = FALSE)
-  withr::defer(unlink(td, recursive = TRUE))
+  root <- file.path(tempdir(), "init_java_ambiguous")
+  td <- file.path(root, "tetrad_v8.0.0")
+  dir.create(td, recursive = TRUE, showWarnings = FALSE)
+  withr::defer(unlink(root, recursive = TRUE))
   file.create(file.path(td, "tetrad-a.jar"))
   file.create(file.path(td, "tetrad-b.jar"))
 
   withr::local_options(
-    causalDisco.tetrad_cache = td,
+    causalDisco.tetrad_cache = root,
     causalDisco.tetrad.version = "8.0.0"
   )
 
@@ -98,11 +100,13 @@ test_that("init_java errors when causalDisco.tetrad_jar does not exist", {
 
 test_that("init_java notes a JAR found by the tetrad*.jar search, once", {
   skip_if_not_installed("rJava")
-  td <- withr::local_tempdir()
+  root <- withr::local_tempdir()
+  td <- file.path(root, "tetrad_v8.0.0")
+  dir.create(td)
   jar <- file.path(td, "tetrad-dev.jar")
   file.create(jar)
   withr::local_options(
-    causalDisco.tetrad_cache = td,
+    causalDisco.tetrad_cache = root,
     causalDisco.tetrad.version = "8.0.0"
   )
   local_reset_tetrad_jar_state()

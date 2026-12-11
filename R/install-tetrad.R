@@ -2,8 +2,8 @@
 #'
 #' Each Tetrad version is cached in its own directory,
 #' `tools::R_user_dir("causalDisco/tetrad_v<version>", which = "cache")`.
-#' Setting the option `causalDisco.tetrad_cache` overrides this with a single
-#' directory used for all versions (the JAR file names contain the version).
+#' Setting the option `causalDisco.tetrad_cache` moves the cache root: each
+#' version is then cached in `<causalDisco.tetrad_cache>/tetrad_v<version>`.
 #' @param version Character. The Tetrad version.
 #' @return The directory path (which need not exist).
 #' @keywords internal
@@ -11,11 +11,12 @@
 tetrad_cache_dir <- function(
   version = getOption("causalDisco.tetrad.version")
 ) {
+  subdir <- paste0("tetrad_v", version)
   override <- getOption("causalDisco.tetrad_cache")
   if (!is.null(override)) {
-    return(override)
+    return(file.path(override, subdir))
   }
-  tools::R_user_dir(paste0("causalDisco/tetrad_v", version), which = "cache")
+  tools::R_user_dir(file.path("causalDisco", subdir), which = "cache")
 }
 
 #' Find the Tetrad JAR(s) in a directory
@@ -174,15 +175,14 @@ locate_tetrad_jar <- function(
 
 #' Directory holding the Tetrad JAR for a version
 #'
-#' The cache directory for `version` (where [install_tetrad()] installs it), or
-#' `getOption("causalDisco.tetrad_cache")` if set.
+#' The cache directory for `version` (where [install_tetrad()] installs it).
 #' @param version Character. The Tetrad version.
 #' @return The directory path, or `NULL` if it does not exist.
 #' @keywords internal
 #' @noRd
 get_tetrad_dir <- function(version = getOption("causalDisco.tetrad.version")) {
   cache <- tetrad_cache_dir(version)
-  if (!is.null(cache) && dir.exists(cache)) {
+  if (dir.exists(cache)) {
     return(cache)
   }
   NULL
@@ -326,7 +326,8 @@ verify_tetrad <- function(
 #'   `NULL` (default), the JAR is installed in the cache directory for
 #'   `version`, i.e.
 #'   `tools::R_user_dir("causalDisco/tetrad_v<version>", which = "cache")`, or
-#'   in `getOption("causalDisco.tetrad_cache")` if that option is set. The
+#'   in `<getOption("causalDisco.tetrad_cache")>/tetrad_v<version>` if that
+#'   option is set. The
 #'   directory will be created if it does not exist.
 #' @param force Logical; if `TRUE`, forces re-download even if the JAR already
 #'   exists. Default is `FALSE`.

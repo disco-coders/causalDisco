@@ -20,7 +20,8 @@ install_tetrad(
 \code{NULL} (default), the JAR is installed in the cache directory for
 \code{version}, i.e.
 \code{tools::R_user_dir("causalDisco/tetrad_v<version>", which = "cache")}, or
-in \code{getOption("causalDisco.tetrad_cache")} if that option is set. The
+in \verb{<getOption("causalDisco.tetrad_cache")>/tetrad_v<version>} if that
+option is set. The
 directory will be created if it does not exist.}
 
 \item{force}{Logical; if \code{TRUE}, forces re-download even if the JAR already
