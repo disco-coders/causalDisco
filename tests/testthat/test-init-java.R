@@ -18,7 +18,7 @@ test_that("init_java errors when no Tetrad JARs are found", {
 
     expect_error(
       init_java(heap = "2g"),
-      "Tetrad not installed",
+      "not found (looked for tetrad-gui-",
       fixed = TRUE
     )
   })

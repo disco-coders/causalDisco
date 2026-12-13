@@ -57,6 +57,30 @@ tetrad_jar_name <- function(version) {
   paste0("tetrad-gui-", version, "-launch.jar")
 }
 
+#' Message for when no Tetrad JAR is found
+#'
+#' Says where the JAR was looked for, and how to point causalDisco to a JAR
+#' installed manually.
+#' @param version Character. The Tetrad version.
+#' @keywords internal
+#' @noRd
+tetrad_not_found_msg <- function(version) {
+  jar_name <- tetrad_jar_name(version)
+  paste0(
+    "Tetrad ",
+    version,
+    " not found (looked for ",
+    jar_name,
+    " in ",
+    tetrad_cache_dir(version),
+    "). Run install_tetrad(), or if you installed Tetrad manually, point ",
+    "causalDisco to the JAR with ",
+    "options(causalDisco.tetrad_jar = \"/path/to/",
+    jar_name,
+    "\")."
+  )
+}
+
 #' Was the Tetrad JAR found by the deprecated `tetrad*.jar` search?
 #'
 #' @param jar Character. The JAR path in use.
@@ -166,7 +190,7 @@ locate_tetrad_jar <- function(
     if (!length(jar)) {
       return(list(
         jar = NULL,
-        problem = "Tetrad not installed. Run install_tetrad()."
+        problem = tetrad_not_found_msg(version)
       ))
     }
   }
