@@ -187,7 +187,7 @@ test_that("fci pcalg disco errors on tier knowledge", {
   )
   expect_error(
     disco(data = tpc_example, method = pcalg_fci, knowledge = kn),
-    regexp = "pcalg does not support directed tier constraints."
+    regexp = "\\* tiered knowledge"
   )
 })
 
@@ -207,7 +207,7 @@ test_that("fci pcalg disco errors on required background knowledge", {
   )
   expect_error(
     disco(data = tpc_example, method = pcalg_fci, knowledge = kn),
-    regexp = "cannot represent required edges"
+    regexp = "\\* required edges"
   )
 })
 
@@ -226,7 +226,7 @@ test_that("fci pcalg disco respects forbidden background knowledge", {
   )
   expect_error(
     disco(data = tpc_example, method = pcalg_fci, knowledge = kn),
-    regexp = "pcalg does not support asymmetric edges."
+    regexp = "\\* one-way forbidden edges"
   )
 
   kn <- knowledge(
