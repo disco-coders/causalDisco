@@ -343,10 +343,9 @@ resolve_tikz_bend_by_edge <- function(bend_by_edge, from, to) {
         logical(1)
       ))
   ) {
-    stop(
-      "`bend` must be a single number or a named list of edges, ",
-      "e.g. `list(default = 20, A = list(B = 0))`.",
-      call. = FALSE
+    cli::cli_abort(
+      "`bend` must be a single number or a named list of edges, e.g. `list(default = 20, A = list(B = 0))`.",
+      call = NULL
     )
   }
 
@@ -357,10 +356,7 @@ resolve_tikz_bend_by_edge <- function(bend_by_edge, from, to) {
     for (t in names(bend_by_edge[[f]])) {
       angle <- bend_by_edge[[f]][[t]]
       if (!is.numeric(angle) || length(angle) != 1 || !is.finite(angle)) {
-        stop(
-          sprintf("`bend$%s$%s` must be a single number.", f, t),
-          call. = FALSE
-        )
+        cli::cli_abort("`bend${f}${t}` must be a single number.", call = NULL)
       }
       k <- paste(f, t, sep = "\r")
       if (any(key == k)) {
@@ -373,12 +369,9 @@ resolve_tikz_bend_by_edge <- function(bend_by_edge, from, to) {
     }
   }
   if (length(unknown) > 0) {
-    stop(
-      sprintf(
-        "`bend` contains edges that are not in the graph: %s",
-        paste(unknown, collapse = ", ")
-      ),
-      call. = FALSE
+    cli::cli_abort(
+      "`bend` contains edges that are not in the graph: {paste(unknown, collapse = ', ')}",
+      call = NULL
     )
   }
   out

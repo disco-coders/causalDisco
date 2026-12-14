@@ -292,13 +292,10 @@ classic_tier_lines <- function(layout, tier_label_pos, tier_labels) {
   allowed <- if (columns) c("below", "above") else c("left", "right")
   tier_label_pos <- tier_label_pos %||% allowed[1]
   if (!tier_label_pos %in% allowed) {
-    stop(
-      sprintf(
-        "With `style = \"classic\"` and tiers laid out as %s, `tier_label_pos` must be %s.",
-        layout$orientation,
-        paste0("\"", allowed, "\"", collapse = " or ")
-      ),
-      call. = FALSE
+    allowed_txt <- paste0("\"", allowed, "\"", collapse = " or ")
+    cli::cli_abort(
+      "With `style = \"classic\"` and tiers laid out as {layout$orientation}, `tier_label_pos` must be {allowed_txt}.",
+      call = NULL
     )
   }
 

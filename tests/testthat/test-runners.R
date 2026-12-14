@@ -9,8 +9,8 @@ test_that("make_runner errors with an informative message for an unknown engine"
     make_runner(engine = "not-an-engine", alg = "pc"),
     paste0(
       "Unknown engine: 'not-an-engine'. Supported engines are: ",
-      "causalDisco, pcalg, bnlearn, tetrad. ",
-      "Use register_engine\\(\\) to add support for a new engine\\."
+      "causalDisco, pcalg, bnlearn, and tetrad\\.\n",
+      "i Use register_engine\\(\\) to add support for a new engine\\."
     )
   )
 })
@@ -22,7 +22,7 @@ test_that("make_runner lists registered engines in the unknown-engine error", {
 
   expect_error(
     make_runner(engine = "still-not-an-engine", alg = "pc"),
-    "Supported engines are: causalDisco, pcalg, bnlearn, tetrad, my_engine",
+    "Supported engines are: causalDisco, pcalg, bnlearn, tetrad, and my_engine",
     fixed = TRUE
   )
 })

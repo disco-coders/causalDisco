@@ -43,12 +43,9 @@ default_java_processors <- function() {
   raw <- processors
   processors <- suppressWarnings(as.numeric(processors))
   if (!checkmate::test_int(processors, lower = 1)) {
-    stop(
-      "java.processors (or JAVA_PROCESSORS) must be a single integer >= 1, ",
-      "not ",
-      paste(format(raw), collapse = ", "),
-      ".",
-      call. = FALSE
+    cli::cli_abort(
+      "java.processors (or JAVA_PROCESSORS) must be a single integer >= 1, not {paste(format(raw), collapse = ', ')}.",
+      call = NULL
     )
   }
   as.integer(processors)
@@ -93,7 +90,7 @@ ask_heap_size <- function() {
     if (grepl("^[1-9][0-9]*$", answer)) {
       return(paste0(answer, "g"))
     }
-    message("Please enter a positive integer such as 4, 8, 16, etc.")
+    cli::cli_inform("Please enter a positive integer such as 4, 8, 16, etc.")
   }
 }
 
@@ -121,7 +118,7 @@ init_java <- function(
   version <- getOption("causalDisco.tetrad.version")
   located <- locate_tetrad_jar(get_tetrad_dir(version), version)
   if (!is.null(located$problem)) {
-    stop(located$problem, call. = FALSE)
+    cli::cli_abort("{located$problem}", call = NULL)
   }
   jar <- located$jar
   if (tetrad_jar_was_searched(jar, version)) {
@@ -181,12 +178,8 @@ parse_heap_gb <- function(x) {
     return(as.double(sub("m(b)?$", "", x)) / 1024)
   }
 
-  stop(
-    "Heap string \"",
-    x,
-    "\" not recognised. ",
-    "Specify a number (integer or decimal) followed by 'g' (gigabytes) ",
-    "or 'm' (megabytes), e.g. \"4g\" or \"4096m\"."
+  cli::cli_abort(
+    "Heap string \"{x}\" not recognised. Specify a number (integer or decimal) followed by 'g' (gigabytes) or 'm' (megabytes), e.g. \"4g\" or \"4096m\"."
   )
 }
 
@@ -254,10 +247,9 @@ current_java_processors <- function() {
   checkmate::assert_character(pkgs, min.len = 1)
 
   if (is.null(function_name) && is.null(class_name)) {
-    stop(
-      "Either function_name or class_name must be provided for ",
-      ".check_if_pkgs_are_installed()",
-      call. = FALSE
+    cli::cli_abort(
+      "Either function_name or class_name must be provided for .check_if_pkgs_are_installed()",
+      call = NULL
     )
   }
   not_installed <- pkgs[
@@ -271,25 +263,23 @@ current_java_processors <- function() {
 
   if (!is.null(function_name)) {
     if (length(not_installed) > 0) {
-      msg <- paste0(
-        "The following packages are required for `",
-        function_name,
-        "()` but are not installed: \n       [",
-        paste(not_installed, collapse = ", "),
-        "].\n       Please install them with install.packages()."
+      cli::cli_abort(
+        c(
+          "The following packages are required for `{function_name}()` but are not installed: {.pkg {not_installed}}.",
+          i = "Please install them with `install.packages()`."
+        ),
+        call = NULL
       )
-      stop(msg, call. = FALSE)
     }
   } else if (!is.null(class_name)) {
     if (length(not_installed) > 0) {
-      msg <- paste0(
-        "The following packages are required for the R6 class `",
-        class_name,
-        "` but are not installed: \n       [",
-        paste(not_installed, collapse = ", "),
-        "].\n       Please install them with install.packages()."
+      cli::cli_abort(
+        c(
+          "The following packages are required for the R6 class `{class_name}` but are not installed: {.pkg {not_installed}}.",
+          i = "Please install them with `install.packages()`."
+        ),
+        call = NULL
       )
-      stop(msg, call. = FALSE)
     }
   }
   invisible(TRUE)

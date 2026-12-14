@@ -223,53 +223,50 @@ check_method_knowledge_support <- function(method, knowledge) {
     )
     engines[ok]
   }
-  format_alternatives <- function(cand, engines, heading) {
-    if (!length(engines)) {
-      return(character(0))
-    }
-    paste0(
-      "\n",
-      heading,
-      ":\n  * ",
-      paste0(cand, "(engine = \"", engines, "\")", collapse = "\n  * ")
-    )
+  engine_calls <- function(cand) {
+    engines <- supported_engines(cand)
+    if (length(engines)) paste0(cand, "(engine = \"", engines, "\")")
   }
 
-  alternatives <- format_alternatives(
-    method_name,
-    supported_engines(method_name),
-    "Same algorithm with an engine that supports all of the supplied knowledge"
-  )
+  alternatives <- character(0)
+  same_algorithm <- engine_calls(method_name)
+  if (length(same_algorithm)) {
+    alternatives <- c(
+      i = paste(
+        "Same algorithm with an engine that supports all of the supplied",
+        "knowledge:"
+      ),
+      .cli_bullets(same_algorithm, style = "code")
+    )
+  }
   counterpart <- .temporal_counterparts[method_name]
   if (!is.na(counterpart)) {
-    is_temporal <- method_name %in% c("tpc", "tfci", "tges")
-    alternatives <- c(
-      alternatives,
-      format_alternatives(
-        counterpart,
-        supported_engines(counterpart),
-        paste0(
+    counterpart_algorithm <- engine_calls(counterpart)
+    if (length(counterpart_algorithm)) {
+      is_temporal <- method_name %in% c("tpc", "tfci", "tges")
+      alternatives <- c(
+        alternatives,
+        i = paste(
           if (is_temporal) "Non-temporal" else "Temporal",
-          " algorithm that supports all of the supplied knowledge"
-        )
+          "algorithm that supports all of the supplied knowledge:"
+        ),
+        .cli_bullets(counterpart_algorithm, style = "code")
       )
+    }
+  }
+  if (!length(alternatives)) {
+    alternatives <- c(
+      i = "Remove the unsupported knowledge or use another method."
     )
   }
 
-  msg <- paste0(
-    method_name,
-    "(engine = \"",
-    engine,
-    "\") does not support the following knowledge:\n  * ",
-    paste(.knowledge_types[unsupported], collapse = "\n  * ")
+  method_call <- paste0(method_name, "(engine = \"", engine, "\")")
+  cli::cli_abort(
+    c(
+      "{.code {method_call}} does not support the following knowledge:",
+      .cli_bullets(.knowledge_types[unsupported], "x"),
+      alternatives
+    ),
+    call = NULL
   )
-  msg <- if (length(alternatives)) {
-    paste0(msg, paste(alternatives, collapse = ""))
-  } else {
-    paste0(
-      msg,
-      "\nRemove the unsupported knowledge or use another method."
-    )
-  }
-  stop(msg, call. = FALSE)
 }

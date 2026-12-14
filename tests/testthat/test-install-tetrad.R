@@ -205,7 +205,7 @@ test_that("verify_tetrad accepts a single differently named JAR, with a note", {
   expect_match(out$message, "deprecated", fixed = TRUE)
   expect_match(
     out$message,
-    paste0("options(causalDisco.tetrad_jar = \"", jar, "\")"),
+    paste0("options(causalDisco.tetrad_jar=\"", jar, "\")"),
     fixed = TRUE
   )
 })

@@ -73,7 +73,7 @@ test_that("ges(): disco() injects knowledge and validates method type", {
       # pcalg can't use required edges
       expect_error(
         disco(num_data, method = m, knowledge = kn),
-        "\\* required edges"
+        "required edges"
       )
     } else {
       res <- disco(num_data, method = m, knowledge = kn)

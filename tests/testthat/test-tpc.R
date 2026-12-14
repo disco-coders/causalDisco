@@ -60,7 +60,7 @@ test_that("tpc causalDisco errors on required background knowledge", {
   my_tpc <- tpc(engine = "causalDisco", test = "fisher_z")
   expect_error(
     disco(data = tpc_example, method = my_tpc, knowledge = kn),
-    "\\* required edges"
+    "required edges"
   )
 })
 
@@ -198,6 +198,6 @@ test_that("tpc causalDisco infers tiers from tier-shaped forbidden knowledge", {
   my_tpc <- tpc(engine = "causalDisco", test = "fisher_z")
   expect_error(
     disco(data = tpc_example, method = my_tpc, knowledge = kn_bad),
-    "\\* one-way forbidden edges"
+    "one-way forbidden edges"
   )
 })

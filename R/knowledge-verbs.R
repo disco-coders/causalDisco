@@ -30,11 +30,12 @@ add_vars <- function(kn, vars) {
   missing <- setdiff(vars, kn$vars$var)
 
   if (kn$frozen && length(missing)) {
-    stop(
-      "Unknown variable(s): [",
-      paste(missing, collapse = ", "),
-      "]\nThey are not present in the data frame provided to this Knowledge object.",
-      call. = FALSE
+    cli::cli_abort(
+      c(
+        "Unknown variable(s): [{paste(missing, collapse = ', ')}]",
+        i = "They are not present in the data frame provided to this Knowledge object."
+      ),
+      call = NULL
     )
   }
 
@@ -80,16 +81,16 @@ add_tier <- function(kn, tier, before = NULL, after = NULL) {
   after_sup <- !missing(after)
 
   if (before_sup && after_sup) {
-    stop("Cannot supply both `before` and `after`.", call. = FALSE)
+    cli::cli_abort("Cannot supply both `before` and `after`.", call = NULL)
   }
 
   # capture the new label
   tier_expr <- rlang::enexpr(tier)
 
   if (length(tier_expr) != 1L) {
-    stop(
+    cli::cli_abort(
       "`tier` must be a single non-empty label or a non-negative numeric literal.",
-      call. = FALSE
+      call = NULL
     )
   }
   tier_val <- tryCatch(
@@ -99,9 +100,9 @@ add_tier <- function(kn, tier, before = NULL, after = NULL) {
 
   if (!is.symbol(tier_expr)) {
     if (is.null(tier_expr) || is.na(tier_expr)) {
-      stop(
+      cli::cli_abort(
         "`tier` must be a single non-empty label or a non-negative numeric literal.",
-        call. = FALSE
+        call = NULL
       )
     }
   }
@@ -115,12 +116,12 @@ add_tier <- function(kn, tier, before = NULL, after = NULL) {
   }
 
   if (length(label) != 1L || is.na(label) || !nzchar(label)) {
-    stop("`tier` must be a non-empty label.", call. = FALSE)
+    cli::cli_abort("`tier` must be a non-empty label.", call = NULL)
   }
 
   # duplicate?
   if (label %in% kn$tiers$label) {
-    stop(sprintf("Tier label `%s` already exists.", label), call. = FALSE)
+    cli::cli_abort("Tier label `{label}` already exists.", call = NULL)
   }
 
   tiers_exist <- nrow(kn$tiers) > 0L
@@ -128,9 +129,9 @@ add_tier <- function(kn, tier, before = NULL, after = NULL) {
   # no tiers yet
   if (!tiers_exist) {
     if (before_sup || after_sup) {
-      stop(
+      cli::cli_abort(
         "`before`/`after` cannot be used when there are no existing tiers.",
-        call. = FALSE
+        call = NULL
       )
     }
     kn$tiers <- dplyr::bind_rows(kn$tiers, tibble::tibble(label = label))
@@ -141,10 +142,9 @@ add_tier <- function(kn, tier, before = NULL, after = NULL) {
 
   # must supply exactly one of before/after
   if ((before_sup + after_sup) != 1L) {
-    stop(
-      "Once the Knowledge object already has tiers, supply exactly one of ",
-      "`before` or `after`.",
-      call. = FALSE
+    cli::cli_abort(
+      "Once the Knowledge object already has tiers, supply exactly one of `before` or `after`.",
+      call = NULL
     )
   }
 
@@ -157,9 +157,9 @@ add_tier <- function(kn, tier, before = NULL, after = NULL) {
 
   pos <- match(anchor_lbl, kn$tiers$label)
   if (is.na(pos)) {
-    stop(
-      sprintf("`%s` does not refer to an existing tier.", anchor_lbl),
-      call. = FALSE
+    cli::cli_abort(
+      "`{anchor_lbl}` does not refer to an existing tier.",
+      call = NULL
     )
   }
 
@@ -208,12 +208,12 @@ add_to_tier <- function(kn, ...) {
 
   specs <- rlang::list2(...)
   if (!length(specs)) {
-    stop("add_to_tier() needs at least one two-sided formula.")
+    cli::cli_abort("add_to_tier() needs at least one two-sided formula.")
   }
 
   for (fml in specs) {
     if (!rlang::is_formula(fml, lhs = TRUE)) {
-      stop("Each argument must be a two-sided formula.")
+      cli::cli_abort("Each argument must be a two-sided formula.")
     }
 
     lhs_expr <- rlang::f_lhs(fml)
@@ -222,12 +222,9 @@ add_to_tier <- function(kn, ...) {
 
     # tier must already exist
     if (!tier_label %in% kn$tiers$label) {
-      stop(
-        sprintf(
-          "Tier `%s` does not exist. Create it first with add_tier().",
-          tier_label
-        ),
-        call. = FALSE
+      cli::cli_abort(
+        "Tier `{tier_label}` does not exist. Create it first with add_tier().",
+        call = NULL
       )
     }
 
@@ -244,13 +241,9 @@ add_to_tier <- function(kn, ...) {
     clash <- !is.na(current) & current != tier_label
     if (any(clash)) {
       bad <- vars[clash]
-      stop(
-        sprintf(
-          "Cannot reassign variable(s) [%s] to tier `%s` using add_to_tier().\n",
-          paste(bad, collapse = ", "),
-          tier_label
-        ),
-        call. = FALSE
+      cli::cli_abort(
+        "Cannot reassign variable(s) [{paste(bad, collapse = ', ')}] to tier `{tier_label}` using add_to_tier().",
+        call = NULL
       )
     }
 
@@ -307,7 +300,10 @@ forbid_edge <- function(kn, ...) {
 
   dots <- rlang::enquos(...)
   if (!length(dots)) {
-    stop("forbid_edge() needs at least one two-sided formula.", call. = FALSE)
+    cli::cli_abort(
+      "forbid_edge() needs at least one two-sided formula.",
+      call = NULL
+    )
   }
 
   for (formula in dots) {
@@ -342,7 +338,10 @@ require_edge <- function(kn, ...) {
 
   dots <- rlang::enquos(...)
   if (!length(dots)) {
-    stop("require_edge() needs at least one two-sided formula.", call. = FALSE)
+    cli::cli_abort(
+      "require_edge() needs at least one two-sided formula.",
+      call = NULL
+    )
   }
 
   for (formula in dots) {
@@ -460,7 +459,7 @@ remove_vars <- function(kn, ...) {
   vars <- unique(unlist(vars_list, use.names = FALSE))
 
   if (length(vars) == 0L) {
-    stop("remove_vars() matched no variables.", call. = FALSE)
+    cli::cli_abort("remove_vars() matched no variables.", call = NULL)
   }
 
   # drop them from the var table
@@ -516,10 +515,7 @@ remove_edge <- function(kn, from, to) {
   )
 
   if (nrow(matched) == 0L) {
-    stop(
-      sprintf("Edge from '%s' to '%s' does not exist.", from, to),
-      call. = FALSE
-    )
+    cli::cli_abort("Edge from '{from}' to '{to}' does not exist.", call = NULL)
   }
 
   # drop the edge
@@ -617,10 +613,9 @@ set_max_lag <- function(kn, max_lag) {
   is_knowledge(kn)
 
   if (nrow(kn$tiers) == 0L) {
-    stop(
-      "set_max_lag() requires tiers to be defined first. ",
-      "Use tier() or add_tier() to create tiers.",
-      call. = FALSE
+    cli::cli_abort(
+      "set_max_lag() requires tiers to be defined first. Use tier() or add_tier() to create tiers.",
+      call = NULL
     )
   }
 
@@ -628,13 +623,8 @@ set_max_lag <- function(kn, max_lag) {
 
   n_gaps <- nrow(kn$tiers) - 1L
   if (max_lag >= n_gaps) {
-    warning(
-      sprintf(
-        "max_lag = %d is >= the number of tier gaps (%d); it has no effect.",
-        max_lag,
-        n_gaps
-      ),
-      call. = FALSE
+    cli::cli_warn(
+      "max_lag = {max_lag} is >= the number of tier gaps ({n_gaps}); it has no effect."
     )
   }
 
@@ -836,7 +826,7 @@ seq_tiers <- function(tiers, vars) {
       !identical(vars_expr, quote(i)) &&
       !grepl("{i}", deparse(vars_expr), fixed = TRUE)
   ) {
-    stop("`vars` must contain the placeholder `i`.", call. = FALSE)
+    cli::cli_abort("`vars` must contain the placeholder `i`.", call = NULL)
   }
 
   # recursively substitute `i` or "{i}" helper

@@ -72,16 +72,14 @@ sim_data <- function(
 ) {
   caugi::is_caugi(cg, throw_error = TRUE)
   if (cg@graph_class != "DAG") {
-    stop(
-      "`simulate_data` currently only supports DAGs. ",
-      "Graph class is: ",
-      cg@graph_class,
-      call. = FALSE
+    cli::cli_abort(
+      "`simulate_data` currently only supports DAGs. Graph class is: {cg@graph_class}",
+      call = NULL
     )
   }
   cg <- caugi::build(cg)
   if (caugi::is_empty_caugi(cg)) {
-    stop("Cannot simulate data from an empty graph", call. = FALSE)
+    cli::cli_abort("Cannot simulate data from an empty graph", call = NULL)
   }
 
   if (!is.null(seed)) {
@@ -106,11 +104,7 @@ sim_data <- function(
   if (length(eq_names) > 0L) {
     unknown <- setdiff(eq_names, node_names)
     if (length(unknown) > 0L) {
-      stop(
-        "Unknown node(s) in equations: ",
-        paste(unknown, collapse = ", "),
-        call. = FALSE
-      )
+      cli::cli_abort("Unknown node(s) in equations: {unknown}", call = NULL)
     }
   }
 
@@ -257,7 +251,7 @@ sim_dag <- function(
   n_args_supplied <- sum(!sapply(list(m, p), is.null))
 
   if (n_args_supplied != 1) {
-    stop("Exactly one of 'm' or 'p' must be supplied.")
+    cli::cli_abort("Exactly one of 'm' or 'p' must be supplied.")
   }
   checkmate::assert_int(n, lower = 1)
   checkmate::assert(

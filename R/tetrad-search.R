@@ -540,7 +540,10 @@ TetradSearch <- R6Class(
           private$use_trff_lr_test(..., use_for_mc = use_for_mc)
         },
         {
-          stop("Unknown test type using tetrad engine: ", method, call. = FALSE)
+          cli::cli_abort(
+            "Unknown test type using tetrad engine: {method}",
+            call = NULL
+          )
         }
       )
       invisible(self)
@@ -830,10 +833,9 @@ TetradSearch <- R6Class(
           private$use_basis_function_bge_score(...)
         },
         {
-          stop(
-            "Unknown score type using tetrad engine: ",
-            method,
-            call. = FALSE
+          cli::cli_abort(
+            "Unknown score type using tetrad engine: {method}",
+            call = NULL
           )
         }
       )
@@ -1343,214 +1345,241 @@ TetradSearch <- R6Class(
         method,
         "fges" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           private$set_fges_alg(...)
         },
         "fges_mb" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           private$set_fges_mb_alg(...)
         },
         "boss" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           private$set_boss_alg(...)
         },
         "restricted_boss" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           if (!rJava::.jcall(self$knowledge, "Z", "isEmpty")) {
-            warning(
-              "Background knowledge is set.",
-              " This algorithm does not use background knowledge.",
-              call. = FALSE
+            cli::cli_warn(
+              "Background knowledge is set. This algorithm does not use background knowledge."
             )
           }
           private$set_restricted_boss_alg(...)
         },
         "cstar" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           if (!rJava::.jcall(self$knowledge, "Z", "isEmpty")) {
-            warning(
-              "Background knowledge is set.",
-              " This algorithm does not use background knowledge.",
-              call. = FALSE
+            cli::cli_warn(
+              "Background knowledge is set. This algorithm does not use background knowledge."
             )
           }
           private$set_cstar_alg(...)
         },
         "sp" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           private$set_sp_alg(...)
         },
         "grasp" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           private$set_grasp_alg(...)
         },
         "pc" = {
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           private$set_pc_alg(...)
         },
         "cpc" = {
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           private$set_cpc_alg(...)
         },
         "pc_max" = {
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           private$set_pc_max_alg(...)
         },
         "fci" = {
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           private$set_fci_alg(...)
         },
         "rfci" = {
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           private$set_rfci_alg(...)
         },
         "cfci" = {
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           private$set_cfci_alg(...)
         },
         "gfci" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           private$set_gfci_alg(...)
         },
         "boss_fci" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           private$set_boss_fci_alg(...)
         },
         "fcit" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           private$set_fcit_alg(...)
         },
         "grasp_fci" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           private$set_grasp_fci_alg(...)
         },
         "sp_fci" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           private$set_sp_fci_alg(...)
         },
         "ica_lingam" = {
           if (!rJava::.jcall(self$knowledge, "Z", "isEmpty")) {
-            warning(
-              "Background knowledge is set.",
-              "This algorithm does not use background knowledge.",
-              call. = FALSE
+            cli::cli_warn(
+              "Background knowledge is set. This algorithm does not use background knowledge."
             )
           }
           private$set_ica_lingam_alg(...)
         },
         "ica_lingd" = {
           if (!rJava::.jcall(self$knowledge, "Z", "isEmpty")) {
-            warning(
-              "Background knowledge is set.",
-              "This algorithm does not use background knowledge.",
-              call. = FALSE
+            cli::cli_warn(
+              "Background knowledge is set. This algorithm does not use background knowledge."
             )
           }
           private$set_ica_lingd_alg(...)
         },
         "fask" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           private$set_fask_alg(...)
         },
         "ccd" = {
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           if (!rJava::.jcall(self$knowledge, "Z", "isEmpty")) {
-            warning(
-              "Background knowledge is set.",
-              "This algorithm does not use background knowledge.",
-              call. = FALSE
+            cli::cli_warn(
+              "Background knowledge is set. This algorithm does not use background knowledge."
             )
           }
           private$set_ccd_alg(...)
         },
         "direct_lingam" = {
           if (is.null(self$score)) {
-            stop("No score is set. Use set_score() first.", call. = FALSE)
+            cli::cli_abort(
+              "No score is set. Use set_score() first.",
+              call = NULL
+            )
           }
           if (!rJava::.jcall(self$knowledge, "Z", "isEmpty")) {
-            warning(
-              "Background knowledge is set.",
-              "This algorithm does not use background knowledge.",
-              call. = FALSE
+            cli::cli_warn(
+              "Background knowledge is set. This algorithm does not use background knowledge."
             )
           }
           private$set_direct_lingam_alg(...)
         },
         "dagma" = {
           if (!rJava::.jcall(self$knowledge, "Z", "isEmpty")) {
-            warning(
-              "Background knowledge is set.",
-              "This algorithm does not use background knowledge.",
-              call. = FALSE
+            cli::cli_warn(
+              "Background knowledge is set. This algorithm does not use background knowledge."
             )
           }
           private$set_dagma_alg(...)
         },
         {
-          stop(
-            "Unknown method type using tetrad engine: ",
-            method,
-            call. = FALSE
+          cli::cli_abort(
+            "Unknown method type using tetrad engine: {method}",
+            call = NULL
           )
         }
       )
@@ -1627,15 +1656,9 @@ TetradSearch <- R6Class(
 
       # Check if exclusively one of score, test, or alg is TRUE
       if (sum(c(score, test, alg)) != 1) {
-        stop(
-          "Score is: ",
-          score,
-          ", test is: ",
-          test,
-          ", and alg is: ",
-          alg,
-          ". (Exclusively) one of them should be TRUE.",
-          call. = FALSE
+        cli::cli_abort(
+          "Score is: {score}, test is: {test}, and alg is: {alg}. (Exclusively) one of them should be TRUE.",
+          call = NULL
         )
       }
       if (score) {
@@ -1653,28 +1676,20 @@ TetradSearch <- R6Class(
       private_names <- ls(envir = as.environment(private))
       matched_function <- base::Filter(is_private_method, private_names)
       if (length(matched_function) != 1) {
-        if (length(matched_function) > 1) {
-          # this is an extra precaution, which cannot be triggered currently,
-          # but is nice to have for extra security.
-          # nocov start
-          error_message_suffix <- paste0(
-            "\n  Matches: ",
-            paste(matched_function, collapse = ", ")
-          ) # nocov end
-        } else {
-          error_message_suffix <- ""
-        }
-        stop(
-          paste0(
-            "There is ",
-            length(matched_function),
-            " matches to the function pattern: ",
-            fn_pattern,
-            "\n  This is probably a misspecification of either a algorithm, test, or score.",
-            "\n  There should be (only) a single match.",
-            error_message_suffix
+        cli::cli_abort(
+          c(
+            "There are {length(matched_function)} matches to the function pattern: {fn_pattern}",
+            i = "This is probably a misspecification of either an algorithm, test, or score.",
+            i = "There should be (only) a single match.",
+            # this is an extra precaution, which cannot be triggered currently,
+            # but is nice to have for extra security.
+            # nocov start
+            if (length(matched_function) > 1) {
+              c("*" = "Matches: {matched_function}")
+            }
+            # nocov end
           ),
-          call. = FALSE
+          call = NULL
         )
       }
       names(formals(matched_function, envir = as.environment(private)))
@@ -1698,13 +1713,13 @@ TetradSearch <- R6Class(
         self$set_data(data, int_cols_as_cont)
       }
       if (is.null(self$data)) {
-        stop(
+        cli::cli_abort(
           "No data is set. Use set_data() first or input data directly into run_search().",
-          call. = FALSE
+          call = NULL
         )
       }
       if (is.null(self$alg)) {
-        stop("No algorithm is set. Use set_alg() first.", call. = FALSE)
+        cli::cli_abort("No algorithm is set. Use set_alg() first.", call = NULL)
       }
       # run the search
       self$java <- self$alg$search(self$data, self$params)
@@ -1960,7 +1975,9 @@ TetradSearch <- R6Class(
       checkmate::assert_number(singularity_lambda, lower = 0, finite = TRUE)
       checkmate::assert_logical(precompute_covariances, len = 1)
       if (!precompute_covariances) {
-        warning("`precompute_covariances = FALSE` doesn't work properly yet.")
+        cli::cli_warn(
+          "`precompute_covariances = FALSE` doesn't work properly yet."
+        )
         precompute_covariances <- TRUE
       }
 
@@ -1999,7 +2016,9 @@ TetradSearch <- R6Class(
       checkmate::assert_number(singularity_lambda, lower = 0, finite = TRUE)
       checkmate::assert_logical(precompute_covariances, len = 1)
       if (!precompute_covariances) {
-        warning("`precompute_covariances = FALSE` doesn't work properly yet.")
+        cli::cli_warn(
+          "`precompute_covariances = FALSE` doesn't work properly yet."
+        )
         precompute_covariances <- TRUE
       }
 
@@ -2022,7 +2041,9 @@ TetradSearch <- R6Class(
       checkmate::assert_number(singularity_lambda, lower = 0, finite = TRUE)
       checkmate::assert_character(sem_gic_rule)
       if (!precompute_covariances) {
-        warning("`precompute_covariances = FALSE` doesn't work properly yet.")
+        cli::cli_warn(
+          "`precompute_covariances = FALSE` doesn't work properly yet."
+        )
         precompute_covariances <- TRUE
       }
       sem_gic_rule_int <- switch(
@@ -2033,13 +2054,12 @@ TetradSearch <- R6Class(
         "ricc" = 4L,
         "gic5" = 5L,
         "gic6" = 6L,
-        stop(
-          "Unsupported `sem_gic_rule` input:",
-          sem_gic_rule,
-          "\n",
-          "Supported values are: 'bic', 'gic2', 'ric', 'ricc', 'gic5', and ",
-          "'gic6'.",
-          call. = FALSE
+        cli::cli_abort(
+          c(
+            "Unsupported `sem_gic_rule` input: {sem_gic_rule}",
+            i = "Supported values are: 'bic', 'gic2', 'ric', 'ricc', 'gic5', and 'gic6'."
+          ),
+          call = NULL
         )
       )
       self$set_params(
@@ -2058,7 +2078,9 @@ TetradSearch <- R6Class(
       checkmate::assert_number(penalty_discount, lower = 0, finite = TRUE)
       checkmate::assert_logical(precompute_covariances, len = 1)
       if (!precompute_covariances) {
-        warning("`precompute_covariances = FALSE` doesn't work properly yet.")
+        cli::cli_warn(
+          "`precompute_covariances = FALSE` doesn't work properly yet."
+        )
         precompute_covariances <- TRUE
       }
 
@@ -2108,7 +2130,9 @@ TetradSearch <- R6Class(
       checkmate::assert_number(singularity_lambda, lower = 0, finite = TRUE)
       checkmate::assert_logical(precompute_covariances, len = 1)
       if (!precompute_covariances) {
-        warning("`precompute_covariances = FALSE` doesn't work properly yet.")
+        cli::cli_warn(
+          "`precompute_covariances = FALSE` doesn't work properly yet."
+        )
         precompute_covariances <- TRUE
       }
 
@@ -2135,7 +2159,9 @@ TetradSearch <- R6Class(
       checkmate::assert_choice(sem_bic_rule, choices = c(1, 2))
       checkmate::assert_logical(precompute_covariances, len = 1)
       if (!precompute_covariances) {
-        warning("`precompute_covariances = FALSE` doesn't work properly yet.")
+        cli::cli_warn(
+          "`precompute_covariances = FALSE` doesn't work properly yet."
+        )
         precompute_covariances <- TRUE
       }
 
@@ -2160,7 +2186,9 @@ TetradSearch <- R6Class(
       checkmate::assert_number(singularity_lambda, lower = 0, finite = TRUE)
       checkmate::assert_logical(precompute_covariances, len = 1)
       if (!precompute_covariances) {
-        warning("`precompute_covariances = FALSE` doesn't work properly yet.")
+        cli::cli_warn(
+          "`precompute_covariances = FALSE` doesn't work properly yet."
+        )
         precompute_covariances <- TRUE
       }
 
@@ -2189,12 +2217,12 @@ TetradSearch <- R6Class(
         legendre = 1L,
         hermite = 2L,
         chebyshev = 3L,
-        stop(
-          "Unsupported `basis_type` input: ",
-          basis_type,
-          "\n",
-          "Supported values are: 'polynomial', 'legendre', 'hermite', and 'chebyshev'.",
-          call. = FALSE
+        cli::cli_abort(
+          c(
+            "Unsupported `basis_type` input: {basis_type}",
+            i = "Supported values are: 'polynomial', 'legendre', 'hermite', and 'chebyshev'."
+          ),
+          call = NULL
         )
       )
 
@@ -2389,7 +2417,9 @@ TetradSearch <- R6Class(
       checkmate::assert_number(singularity_lambda, lower = 0, finite = TRUE)
       checkmate::assert_logical(precompute_covariances, len = 1)
       if (!precompute_covariances) {
-        warning("`precompute_covariances = FALSE` doesn't work properly yet.")
+        cli::cli_warn(
+          "`precompute_covariances = FALSE` doesn't work properly yet."
+        )
         precompute_covariances <- TRUE
       }
       checkmate::assert_logical(use_for_mc, len = 1)
@@ -2420,12 +2450,12 @@ TetradSearch <- R6Class(
         tolower(cell_table_type),
         ad = 1L,
         count = 2L,
-        stop(
-          "Unsupported `cell_table_type` input: ",
-          cell_table_type,
-          "\n",
-          "Supported values are: 'ad' and 'count'.",
-          call. = FALSE
+        cli::cli_abort(
+          c(
+            "Unsupported `cell_table_type` input: {cell_table_type}",
+            i = "Supported values are: 'ad' and 'count'."
+          ),
+          call = NULL
         )
       )
       self$set_params(
@@ -2454,12 +2484,12 @@ TetradSearch <- R6Class(
         tolower(cell_table_type),
         ad = 1L,
         count = 2L,
-        stop(
-          "Unsupported `cell_table_type` input: ",
-          cell_table_type,
-          "\n",
-          "Supported values are: 'ad' and 'count'.",
-          call. = FALSE
+        cli::cli_abort(
+          c(
+            "Unsupported `cell_table_type` input: {cell_table_type}",
+            i = "Supported values are: 'ad' and 'count'."
+          ),
+          call = NULL
         )
       )
       self$set_params(
@@ -2608,11 +2638,12 @@ TetradSearch <- R6Class(
         hermite2 = 3L,
         legendre = 4L,
         chebyshev = 5L,
-        stop(
-          "Unsupported `basis_type` input: ",
-          basis_type,
-          "\nSupported values are: 'polynomial', 'hermite1', 'hermite2', 'legendre', 'chebyshev'.",
-          call. = FALSE
+        cli::cli_abort(
+          c(
+            "Unsupported `basis_type` input: {basis_type}",
+            i = "Supported values are: 'polynomial', 'hermite1', 'hermite2', 'legendre', 'chebyshev'."
+          ),
+          call = NULL
         )
       )
 
@@ -2744,7 +2775,9 @@ TetradSearch <- R6Class(
       checkmate::assert_logical(precompute_covariances, len = 1)
       checkmate::assert_logical(use_for_mc, len = 1)
       if (!precompute_covariances) {
-        warning("`precompute_covariances = FALSE` doesn't work properly yet.")
+        cli::cli_warn(
+          "`precompute_covariances = FALSE` doesn't work properly yet."
+        )
         precompute_covariances <- TRUE
       }
 
@@ -2793,12 +2826,12 @@ TetradSearch <- R6Class(
         legendre = 1L,
         hermite = 2L,
         chebyshev = 3L,
-        stop(
-          "Unsupported `basis_type` input: ",
-          basis_type,
-          "\n",
-          "Supported values are: 'polynomial', 'legendre', 'hermite', and 'chebyshev'.",
-          call. = FALSE
+        cli::cli_abort(
+          c(
+            "Unsupported `basis_type` input: {basis_type}",
+            i = "Supported values are: 'polynomial', 'legendre', 'hermite', and 'chebyshev'."
+          ),
+          call = NULL
         )
       )
       self$set_params(
@@ -2966,12 +2999,12 @@ TetradSearch <- R6Class(
         adj = 2L,
         mb_dags = 3L,
         semdir_paths = 4L,
-        stop(
-          "Unsupported `trimming_style` input: ",
-          trimming_style,
-          "\n",
-          "Supported values are: 'none', 'adj', 'mb_dags' or 'semdir_paths'.",
-          call. = FALSE
+        cli::cli_abort(
+          c(
+            "Unsupported `trimming_style` input: {trimming_style}",
+            i = "Supported values are: 'none', 'adj', 'mb_dags' or 'semdir_paths'."
+          ),
+          call = NULL
         )
       )
       self$set_params(
@@ -3045,12 +3078,12 @@ TetradSearch <- R6Class(
         adj = 2L,
         mb_dags = 3L,
         semdir_paths = 4L,
-        stop(
-          "Unsupported `trimming_style` input: ",
-          trimming_style,
-          "\n",
-          "Supported values are: 'none', 'adj', 'mb_dags' or 'semdir_paths'.",
-          call. = FALSE
+        cli::cli_abort(
+          c(
+            "Unsupported `trimming_style` input: {trimming_style}",
+            i = "Supported values are: 'none', 'adj', 'mb_dags' or 'semdir_paths'."
+          ),
+          call = NULL
         )
       )
 
@@ -3093,12 +3126,12 @@ TetradSearch <- R6Class(
         tolower(sample_style),
         subsample = 1L,
         bootstrap = 2L,
-        stop(
-          "Unsupported `sample_style` input: ",
-          sample_style,
-          "\n",
-          "Supported values are: 'subsample' or 'bootstrap'.",
-          call. = FALSE
+        cli::cli_abort(
+          c(
+            "Unsupported `sample_style` input: {sample_style}",
+            i = "Supported values are: 'subsample' or 'bootstrap'."
+          ),
+          call = NULL
         )
       )
       cpdag_algorithm_int <- switch(
@@ -3107,12 +3140,12 @@ TetradSearch <- R6Class(
         fges = 2L,
         boss = 3L,
         restricted_boss = 4L,
-        stop(
-          "Unsupported `cpdag_algorithm` input: ",
-          cpdag_algorithm,
-          "\n",
-          "Supported values are: 'pc', 'fges', 'boss', or 'restricted_boss'.",
-          call. = FALSE
+        cli::cli_abort(
+          c(
+            "Unsupported `cpdag_algorithm` input: {cpdag_algorithm}",
+            i = "Supported values are: 'pc', 'fges', 'boss', or 'restricted_boss'."
+          ),
+          call = NULL
         )
       )
       self$set_params(
@@ -3304,9 +3337,9 @@ TetradSearch <- R6Class(
 
       checkmate::assert_number(max_disc_path_length, finite = TRUE)
       if (!(max_disc_path_length >= 0 || max_disc_path_length == -1)) {
-        stop(
+        cli::cli_abort(
           "`max_disc_path_length` must be >= 0 or equal to -1.",
-          call. = FALSE
+          call = NULL
         )
       }
 
@@ -3346,9 +3379,9 @@ TetradSearch <- R6Class(
 
       checkmate::assert_number(max_disc_path_length, finite = TRUE)
       if (!(max_disc_path_length >= 0 || max_disc_path_length == -1)) {
-        stop(
+        cli::cli_abort(
           "`max_disc_path_length` must be >= 0 or equal to -1.",
-          call. = FALSE
+          call = NULL
         )
       }
 
@@ -3378,9 +3411,9 @@ TetradSearch <- R6Class(
 
       checkmate::assert_number(max_disc_path_length, finite = TRUE)
       if (!(max_disc_path_length >= 0 || max_disc_path_length == -1)) {
-        stop(
+        cli::cli_abort(
           "`max_disc_path_length` must be >= 0 or equal to -1.",
-          call. = FALSE
+          call = NULL
         )
       }
 
@@ -3425,9 +3458,9 @@ TetradSearch <- R6Class(
 
       checkmate::assert_number(max_disc_path_length, finite = TRUE)
       if (!(max_disc_path_length >= 0 || max_disc_path_length == -1)) {
-        stop(
+        cli::cli_abort(
           "`max_disc_path_length` must be >= 0 or equal to -1.",
-          call. = FALSE
+          call = NULL
         )
       }
 
@@ -3502,9 +3535,9 @@ TetradSearch <- R6Class(
     ) {
       checkmate::assert_int(max_disc_path_length)
       if (!(max_disc_path_length >= 0 || max_disc_path_length == -1)) {
-        stop(
+        cli::cli_abort(
           "`max_disc_path_length` must be >= 0 or equal to -1.",
-          call. = FALSE
+          call = NULL
         )
       }
 
@@ -3605,19 +3638,18 @@ TetradSearch <- R6Class(
         grasp = 2L,
         sp = 3L,
         complete = 4L,
-        stop(
-          "Unsupported `start_with` input: ",
-          start_with,
-          "
-",
-          "Supported values are: 'boss', 'grasp', 'sp', or 'complete'.",
-          call. = FALSE
+        cli::cli_abort(
+          c(
+            "Unsupported `start_with` input: {start_with}",
+            i = "Supported values are: 'boss', 'grasp', 'sp', or 'complete'."
+          ),
+          call = NULL
         )
       )
       if (start_with_int == 4L && !tetrad_v8_or_later()) {
-        stop(
+        cli::cli_abort(
           "`start_with = \"complete\"` requires Tetrad >= 8.0.0.",
-          call. = FALSE
+          call = NULL
         )
       }
       self$set_params(
@@ -3681,9 +3713,9 @@ TetradSearch <- R6Class(
       checkmate::assert_int(depth, lower = -1)
       checkmate::assert_int(max_disc_path_length)
       if (!(max_disc_path_length >= 0 || max_disc_path_length == -1)) {
-        stop(
+        cli::cli_abort(
           "`max_disc_path_length` must be >= 0 or equal to -1.",
-          call. = FALSE
+          call = NULL
         )
       }
       checkmate::assert_int(singular_depth)
@@ -3769,9 +3801,9 @@ TetradSearch <- R6Class(
     ) {
       checkmate::assert_int(max_disc_path_length)
       if (!(max_disc_path_length >= 0 || max_disc_path_length == -1)) {
-        stop(
+        cli::cli_abort(
           "`max_disc_path_length` must be >= 0 or equal to -1.",
-          call. = FALSE
+          call = NULL
         )
       }
 
@@ -3975,12 +4007,12 @@ collider_orientation_style_int <- function(style) {
     sepsets = 1L,
     conservative = 2L,
     max_p = 3L,
-    stop(
-      "Unsupported `collider_orientation_style` input: ",
-      style,
-      "\n",
-      "Supported values are: 'sepsets', 'conservative', or 'max_p'.",
-      call. = FALSE
+    cli::cli_abort(
+      c(
+        "Unsupported `collider_orientation_style` input: {style}",
+        i = "Supported values are: 'sepsets', 'conservative', or 'max_p'."
+      ),
+      call = NULL
     )
   )
 }
@@ -3998,13 +4030,12 @@ fcit_correctness_int <- function(correctness) {
     guarantee_imap = 1L,
     score_step = 2L,
     saturating_step = 3L,
-    stop(
-      "Unsupported `correctness` input: ",
-      correctness,
-      "\n",
-      "Supported values are: 'guarantee_imap', 'score_step', or ",
-      "'saturating_step'.",
-      call. = FALSE
+    cli::cli_abort(
+      c(
+        "Unsupported `correctness` input: {correctness}",
+        i = "Supported values are: 'guarantee_imap', 'score_step', or 'saturating_step'."
+      ),
+      call = NULL
     )
   )
 }

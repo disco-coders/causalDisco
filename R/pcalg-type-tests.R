@@ -43,7 +43,7 @@
     S <- conditioning_set
     dm <- suff_stat$dm
     if (is.null(dm)) {
-      stop("g_square requires suff_stat$dm.", call. = FALSE)
+      cli::cli_abort("g_square requires suff_stat$dm.", call = NULL)
     }
     cols <- c(x, y, S)
     lev <- if (!is.null(suff_stat$nlev)) {
@@ -79,14 +79,17 @@
     ),
     "g_square_twd" = .decorate_test(micd::disCItwd, missing_mode = "na"),
     "g_square_mi" = .decorate_test(micd::disMItest, missing_mode = "mi"),
-    stop(paste0("Unknown method: ", method), call. = FALSE)
+    cli::cli_abort("Unknown method: {method}", call = NULL)
   )
 
   if (!suff_stat) {
     return(list(method = fun, suff_stat = NULL))
   }
   if (is.null(X)) {
-    stop("X must be provided to compute sufficient statistic.", call. = FALSE)
+    cli::cli_abort(
+      "X must be provided to compute sufficient statistic.",
+      call = NULL
+    )
   }
   suff <- .get_suff_stat(
     X = X,
@@ -129,11 +132,14 @@
     "fisher_z_mi" = {
       if (inherits(X, "mids")) {
         if (!requireNamespace("mice", quietly = TRUE)) {
-          stop("Package 'mice' is required but not installed.", call. = FALSE)
+          cli::cli_abort(
+            "Package 'mice' is required but not installed.",
+            call = NULL
+          )
         }
         X <- mice::complete(X, action = "all")
       } else {
-        stop("fisher_z_mi requires a mids object.", call. = FALSE)
+        cli::cli_abort("fisher_z_mi requires a mids object.", call = NULL)
       }
       C <- lapply(X, stats::cor)
       n <- nrow(X[[1]])
@@ -152,12 +158,18 @@
     "g_square_mi" = {
       if (inherits(X, "mids")) {
         if (!requireNamespace("mice", quietly = TRUE)) {
-          stop("Package 'mice' is required but not installed.", call. = FALSE)
+          cli::cli_abort(
+            "Package 'mice' is required but not installed.",
+            call = NULL
+          )
         }
         X <- mice::complete(X, action = "all")
       }
       if (!is.list(X)) {
-        stop("disMItest requires a list or a mids object.", call. = FALSE)
+        cli::cli_abort(
+          "disMItest requires a list or a mids object.",
+          call = NULL
+        )
       }
       X
     },
@@ -175,12 +187,18 @@
     "conditional_gaussian_mi" = {
       if (inherits(X, "mids")) {
         if (!requireNamespace("mice", quietly = TRUE)) {
-          stop("Package 'mice' is required but not installed.", call. = FALSE)
+          cli::cli_abort(
+            "Package 'mice' is required but not installed.",
+            call = NULL
+          )
         }
         X <- mice::complete(X, action = "all")
       }
       if (!is.list(X)) {
-        stop("mixMItest requires a list or a mids object.", call. = FALSE)
+        cli::cli_abort(
+          "mixMItest requires a list or a mids object.",
+          call = NULL
+        )
       }
       X
     },
@@ -191,7 +209,7 @@
       binary <- vapply(df, .classify_binary, logical(1))
       list(data = df, binary = binary)
     },
-    stop("Unknown method: ", method, call. = FALSE)
+    cli::cli_abort("Unknown method: {method}", call = NULL)
   )
 }
 

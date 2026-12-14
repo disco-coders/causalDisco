@@ -45,7 +45,7 @@
 confusion <- function(truth, est, type = c("adj", "dir")) {
   type <- match.arg(type)
   if (!inherits(est, "caugi::caugi") || !inherits(truth, "caugi::caugi")) {
-    stop("Both inputs must be caugi objects.", call. = FALSE)
+    cli::cli_abort("Both inputs must be caugi objects.", call = NULL)
   }
   caugi::same_nodes(truth, est, throw_error = truth)
 
@@ -56,9 +56,9 @@ confusion <- function(truth, est, type = c("adj", "dir")) {
     attr(est_amat, "graph_class") != "PDAG" ||
       attr(truth_amat, "graph_class") != "PDAG"
   ) {
-    stop(
+    cli::cli_abort(
       "Confusion matrix only supports `-->` and `---` edges (PDAG).",
-      call. = FALSE
+      call = NULL
     )
   }
 
@@ -145,14 +145,10 @@ evaluate <- function(truth, est, metrics = "all") {
     for (slot in names(metrics)) {
       invalid <- setdiff(metrics[[slot]], .metric_registry[[slot]])
       if (length(invalid) > 0) {
-        stop(
-          sprintf(
-            "Invalid %s metric(s): %s. Must be one of: %s",
-            slot,
-            paste(invalid, collapse = ", "),
-            paste(.metric_registry[[slot]], collapse = ", ")
-          ),
-          call. = FALSE
+        valid <- .metric_registry[[slot]]
+        cli::cli_abort(
+          "Invalid {slot} metric(s): {paste(invalid, collapse = ', ')}. Must be one of: {paste(valid, collapse = ', ')}",
+          call = NULL
         )
       }
     }

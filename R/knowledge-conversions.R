@@ -140,45 +140,46 @@ as_pcalg_constraints <- function(
   is_knowledge(kn)
 
   if (!all(is.na(kn$vars$tier))) {
-    stop(
-      "Tiered background knowledge cannot be utilised by the pcalg engine.\n",
-      "pcalg does not support directed tier constraints."
-    )
+    cli::cli_abort(c(
+      "Tiered background knowledge cannot be utilised by the pcalg engine.",
+      i = "pcalg does not support directed tier constraints."
+    ))
   }
   if (!is.character(labels) || length(labels) == 0L) {
-    stop("`labels` must be a non-empty character vector.", call. = FALSE)
+    cli::cli_abort(
+      "`labels` must be a non-empty character vector.",
+      call = NULL
+    )
   }
   if (length(labels) != length(unique(labels))) {
-    stop("`labels` must be unique.", call. = FALSE)
+    cli::cli_abort("`labels` must be unique.", call = NULL)
   }
   # check that labels and `Knowledge` object are aligned
   if (!setequal(labels, kn$vars$var)) {
     # all labels that aren't in knowledge
     bad_vars <- setdiff(labels, kn$vars$var)
     if (length(bad_vars)) {
-      stop(
-        "`labels` contained variables that were not in the Knowledge object: [",
-        paste(bad_vars, collapse = ", "),
-        "]",
-        call. = FALSE
+      cli::cli_abort(
+        "`labels` contained variables that were not in the Knowledge object: [{paste(bad_vars, collapse = ', ')}]",
+        call = NULL
       )
     }
     # all vars that aren't in labels
     missing_vars <- setdiff(kn$vars$var, labels)
     if (length(missing_vars)) {
-      stop(
-        "`labels` must contain all variables in the knowledge",
-        " object. The following is missing: [",
-        paste(missing_vars, collapse = ", "),
-        "]\nYou can add variables to your Knowledge object with add_vars().",
-        call. = FALSE
+      cli::cli_abort(
+        c(
+          "`labels` must contain all variables in the knowledge object. The following is missing: [{paste(missing_vars, collapse = ', ')}]",
+          i = "You can add variables to your Knowledge object with add_vars()."
+        ),
+        call = NULL
       )
     } else {
       # nocov start
       # this is a future-proofing security measure, not reachable as of now
-      stop(
+      cli::cli_abort(
         "`labels` must contain all variables in the Knowledge object.",
-        call. = FALSE
+        call = NULL
       )
     }
     # nocov end
@@ -193,22 +194,26 @@ as_pcalg_constraints <- function(
   req <- kn$edges$status == "required"
   if (any(req)) {
     req_edges <- paste0(kn$edges$from[req], " --> ", kn$edges$to[req])
-    stop(
-      "pcalg constraints cannot represent required edges.\n",
-      "The following required edges were found:\n  * ",
-      paste(req_edges, collapse = "\n  * "),
-      call. = FALSE
+    cli::cli_abort(
+      c(
+        "pcalg constraints cannot represent required edges.",
+        i = "The following required edges were found:",
+        .cli_bullets(req_edges)
+      ),
+      call = NULL
     )
   }
 
   one_way <- .one_way_edges(kn$edges)
   bad <- sprintf("%s --> %s", kn$edges$from[one_way], kn$edges$to[one_way])
   if (length(bad)) {
-    stop(
-      "pcalg does not support asymmetric edges.\n",
-      "The following have no symmetrical counterpart:\n  * ",
-      paste(bad, collapse = "\n  * "),
-      call. = FALSE
+    cli::cli_abort(
+      c(
+        "pcalg does not support asymmetric edges.",
+        i = "The following have no symmetrical counterpart:",
+        .cli_bullets(bad)
+      ),
+      call = NULL
     )
   }
 
@@ -219,7 +224,10 @@ as_pcalg_constraints <- function(
     j <- match(forb$to[k], labels, nomatch = NA_integer_)
     # extra security measure
     if (is.na(i) || is.na(j)) {
-      stop("Forbidden edge refers to unknown variable(s).", call. = FALSE)
+      cli::cli_abort(
+        "Forbidden edge refers to unknown variable(s).",
+        call = NULL
+      )
     }
     fixed_gaps[i, j] <- TRUE
   }

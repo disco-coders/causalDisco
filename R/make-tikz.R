@@ -231,10 +231,9 @@ resolve_tikz_bend <- function(
     bend <- if (bent) pair_bend else 0
   }
   if (!is.numeric(bend) || length(bend) != 1 || !is.finite(bend)) {
-    stop(
-      "`bend` must be a single number or a named list of edges, ",
-      "e.g. `list(default = 20, A = list(B = 0))`.",
-      call. = FALSE
+    cli::cli_abort(
+      "`bend` must be a single number or a named list of edges, e.g. `list(default = 20, A = list(B = 0))`.",
+      call = NULL
     )
   }
   list(

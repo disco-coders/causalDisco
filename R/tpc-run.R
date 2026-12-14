@@ -207,7 +207,7 @@ tpc_run <- function(
 
   # otherwise, build a bare `Knowledge` object from variable names
   if (is.null(vnames) && is.null(data)) {
-    stop("`data` is NULL, so `vnames` should be provided.")
+    cli::cli_abort("`data` is NULL, so `vnames` should be provided.")
   }
 
   kn <- knowledge() |> add_vars(vnames)
@@ -409,11 +409,8 @@ find_adjacencies <- function(amatrix, index) {
     seen <- c(seen, g)
   }
 
-  message(
-    "The directed forbidden edges in `knowledge` encode a temporal order; ",
-    "treating them as ",
-    length(groups),
-    " tiers."
+  cli::cli_inform(
+    "The directed forbidden edges in `knowledge` encode a temporal order; treating them as {length(groups)} tiers."
   )
 
   labels <- as.character(seq_along(groups))
@@ -523,10 +520,8 @@ find_adjacencies <- function(amatrix, index) {
     }
   }
 
-  message(
-    "The directed forbidden edges in `knowledge` place ",
-    length(new_vars),
-    " untiered variable(s) in the temporal order; assigning them to tiers."
+  cli::cli_inform(
+    "The directed forbidden edges in `knowledge` place {length(new_vars)} untiered variable(s) in the temporal order; assigning them to tiers."
   )
 
   kn$tiers <- tibble::tibble(label = labels)
@@ -991,10 +986,9 @@ make_suff_stat <- function(data, type, ...) {
       n = nrow(data)
     )
   } else {
-    stop(paste(
-      type,
-      "is not a supported type for autogenerating a sufficient statistic."
-    ))
+    cli::cli_abort(
+      "{type} is not a supported type for autogenerating a sufficient statistic."
+    )
   }
   suff
 }

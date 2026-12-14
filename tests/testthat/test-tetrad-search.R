@@ -415,7 +415,7 @@ test_that("get_parameters_for_function() errors when there is no match", {
   ts <- TetradSearch$new()
   expect_error(
     ts$get_parameters_for_function("this_pattern_matches_nothing", alg = TRUE),
-    "There is 0 matches to the function pattern"
+    "There are 0 matches to the function pattern"
   )
 })
 

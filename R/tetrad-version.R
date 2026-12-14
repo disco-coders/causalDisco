@@ -46,11 +46,9 @@ tetrad_v8_or_later <- function() {
 #' @noRd
 stop_if_tetrad_before_8 <- function(what) {
   if (!tetrad_v8_or_later()) {
-    stop(
-      what,
-      " requires Tetrad >= 8.0.0. Run `install_tetrad(\"8.0.0\")` and set ",
-      "`options(causalDisco.tetrad.version = \"8.0.0\")` to use it.",
-      call. = FALSE
+    cli::cli_abort(
+      "{what} requires Tetrad >= 8.0.0. Run `install_tetrad(\"8.0.0\")` and set `options(causalDisco.tetrad.version = \"8.0.0\")` to use it.",
+      call = NULL
     )
   }
   invisible(NULL)
@@ -83,24 +81,16 @@ warn_ignored_tetrad_args <- function(fn, args, defaults, requires_v8) {
   ]
   if (length(changed)) {
     arg_txt <- paste0("`", changed, "`", collapse = ", ")
-    msg <- if (requires_v8) {
-      paste0(
-        arg_txt,
-        " in ",
-        fn,
-        " require(s) Tetrad >= 8.0.0 and is ignored by the Tetrad version ",
-        "in use. Run `install_tetrad(\"8.0.0\")` and set ",
-        "`options(causalDisco.tetrad.version = \"8.0.0\")` to use it."
-      )
+    if (requires_v8) {
+      cli::cli_warn(c(
+        "{arg_txt} in {fn} require(s) Tetrad >= 8.0.0 and is ignored by the Tetrad version in use.",
+        i = "Run `install_tetrad(\"8.0.0\")` and set `options(causalDisco.tetrad.version = \"8.0.0\")` to use it."
+      ))
     } else {
-      paste0(
-        arg_txt,
-        " in ",
-        fn,
-        " is ignored by Tetrad >= 8.0.0, which no longer supports it."
+      cli::cli_warn(
+        "{arg_txt} in {fn} is ignored by Tetrad >= 8.0.0, which no longer supports it."
       )
     }
-    warning(msg, call. = FALSE)
   }
   invisible(changed)
 }

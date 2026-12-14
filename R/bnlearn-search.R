@@ -275,7 +275,10 @@ BnlearnSearch <- R6::R6Class(
       )
 
       if (!(method %in% allowed_tests)) {
-        stop("Unknown test type using bnlearn engine: ", method, call. = FALSE)
+        cli::cli_abort(
+          "Unknown test type using bnlearn engine: {method}",
+          call = NULL
+        )
       }
       if (method == "fisher-z") {
         method <- "zf" # alias
@@ -335,7 +338,10 @@ BnlearnSearch <- R6::R6Class(
         "pnal-cg" # penalized node-average (log-)likelihood for cg vars
       )
       if (!(method %in% allowed_scores)) {
-        stop("Unknown score type using bnlearn engine: ", method, call. = FALSE)
+        cli::cli_abort(
+          "Unknown score type using bnlearn engine: {method}",
+          call = NULL
+        )
       }
 
       self$score <- method
@@ -363,12 +369,12 @@ BnlearnSearch <- R6::R6Class(
 
       if (!is.null(args)) {
         if (!is.list(args)) {
-          stop("Arguments must be provided as a list.", call. = FALSE)
+          cli::cli_abort("Arguments must be provided as a list.", call = NULL)
         }
         # --- Flatten alg_args into args ---
         if (!is.null(args$alg_args)) {
           if (!is.list(args$alg_args)) {
-            stop("args$alg_args must be a list.", call. = FALSE)
+            cli::cli_abort("args$alg_args must be a list.", call = NULL)
           }
           args[names(args$alg_args)] <- args$alg_args
           args$alg_args <- NULL
@@ -381,7 +387,7 @@ BnlearnSearch <- R6::R6Class(
         # --- Flatten alg_args into args ---
         if (!is.null(args$alg_args)) {
           if (!is.list(args$alg_args)) {
-            stop("args$alg_args must be a list.", call. = FALSE)
+            cli::cli_abort("args$alg_args must be a list.", call = NULL)
           }
           args[names(args$alg_args)] <- args$alg_args
           args$alg_args <- NULL
@@ -409,18 +415,18 @@ BnlearnSearch <- R6::R6Class(
       need_restrict_maximize <- c("rsmax2")
       # guard clauses
       if (method %in% need_test && is.null(self$test)) {
-        stop("No test is set. Use set_test() first.", call. = FALSE)
+        cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
       }
 
       if (method %in% need_score && is.null(self$score)) {
-        stop("No score is set. Use set_score() first.", call. = FALSE)
+        cli::cli_abort("No score is set. Use set_score() first.", call = NULL)
       }
 
       if (method %in% need_both) {
         if (is.null(self$test) || is.null(self$score)) {
-          stop(
+          cli::cli_abort(
             "Both test and score must be set for this algorithm.",
-            call. = FALSE
+            call = NULL
           )
         }
         if (
@@ -429,9 +435,9 @@ BnlearnSearch <- R6::R6Class(
             is.null(self$maximize_alg) ||
             is.null(self$restrict_alg)
         ) {
-          stop(
+          cli::cli_abort(
             "Both maximize and restrict algorithms must be set for this algorithm.",
-            call. = FALSE
+            call = NULL
           )
         }
       }
@@ -507,10 +513,9 @@ BnlearnSearch <- R6::R6Class(
           bnlearn::aracne,
           !!!self$params
         ),
-        stop(
-          "Unknown method type using bnlearn engine: ",
-          method,
-          call. = FALSE
+        cli::cli_abort(
+          "Unknown method type using bnlearn engine: {method}",
+          call = NULL
         )
       )
 
@@ -538,14 +543,14 @@ BnlearnSearch <- R6::R6Class(
       }
 
       if (is.null(self$data)) {
-        stop(
+        cli::cli_abort(
           "No data is set. Use set_data() first or pass data to run_search().",
-          call. = FALSE
+          call = NULL
         )
       }
 
       if (is.null(self$alg)) {
-        stop("No algorithm is set. Use set_alg() first.", call. = FALSE)
+        cli::cli_abort("No algorithm is set. Use set_alg() first.", call = NULL)
       }
 
       # Build the argument list for the algorithm call

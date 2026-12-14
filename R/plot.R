@@ -417,10 +417,10 @@ plot_caugi_common <- function(
   if (has_tiers && !any_na_tiers && !user_supplied_layout) {
     plot_args$tiers <- tiers
   } else if (has_tiers && any_na_tiers && !user_supplied_layout) {
-    warning(
-      "Not all nodes are assigned to tiers. Tiered plotting not implemented for partial tiers. \nDefaulting to untiered plotting.",
-      call. = FALSE
-    )
+    cli::cli_warn(c(
+      "Not all nodes are assigned to tiers. Tiered plotting not implemented for partial tiers.",
+      i = "Defaulting to untiered plotting."
+    ))
   }
 
   do.call(plot, c(plot_args, dots))

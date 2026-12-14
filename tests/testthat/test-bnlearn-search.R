@@ -221,6 +221,6 @@ test_that("set_knowledge delegates to validators (error path covered)", {
   s <- BnlearnSearch$new()
   expect_error(
     s$set_knowledge(knowledge_obj = 123),
-    class = "simpleError"
+    class = "rlang_error"
   )
 })
