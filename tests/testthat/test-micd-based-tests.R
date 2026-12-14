@@ -1,4 +1,5 @@
 test_that("pcalg and causalDisco work with micd tests num data", {
+  set.seed(1405)
   data(num_data)
   small_num_data <- num_data[1:200, ]
   n <- nrow(small_num_data)
@@ -41,6 +42,7 @@ test_that("pcalg and causalDisco work with micd tests num data", {
 
 
 test_that("pcalg and causalDisco work with micd tests discrete data", {
+  set.seed(1405)
   data(cat_data)
   small_cat_data <- cat_data[1:200, ]
   n <- nrow(small_cat_data)
@@ -82,6 +84,7 @@ test_that("pcalg and causalDisco work with micd tests discrete data", {
 })
 
 test_that("pcalg and causalDisco work with micd tests mix data", {
+  set.seed(1405)
   data(mix_data)
   small_mix_data <- mix_data[1:200, ]
   n <- nrow(small_mix_data)
