@@ -113,16 +113,13 @@ make_runner <- function(
   )
 
   if (!engine %in% names(engine_map)) {
-    stop(
-      "Unknown engine: '",
-      engine,
-      "'. Supported engines are: ",
-      paste(
-        c(names(engine_map), list_registered_engines()),
-        collapse = ", "
+    supported <- c(names(engine_map), list_registered_engines())
+    cli::cli_abort(
+      c(
+        "Unknown engine: '{engine}'. Supported engines are: {supported}.",
+        i = "Use register_engine() to add support for a new engine."
       ),
-      ". Use register_engine() to add support for a new engine.",
-      call. = FALSE
+      call = NULL
     )
   }
 
@@ -174,7 +171,7 @@ make_runner <- function(
   )
 
   if (!engine %in% names(engine_map)) {
-    stop("Unknown engine: ", engine)
+    cli::cli_abort("Unknown engine: {engine}")
   }
 
   search_class <- engine_map[[engine]]$class

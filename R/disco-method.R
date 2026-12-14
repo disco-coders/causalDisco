@@ -17,7 +17,10 @@
 disco_method <- function(builder, method_class) {
   f <- function(data) {
     if (!(is.data.frame(data) || inherits(data, "mids"))) {
-      stop("`data` must be a data frame or a `mids` object.", call. = FALSE)
+      cli::cli_abort(
+        "`data` must be a data frame or a `mids` object.",
+        call = NULL
+      )
     }
     # build a fresh runner with the current knowledge
     runner <- builder(environment(f)$knowledge)

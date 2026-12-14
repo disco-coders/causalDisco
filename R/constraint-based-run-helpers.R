@@ -29,10 +29,10 @@ constraint_based_prepare_inputs <- function(
 
   # NA method validation
   if (!(na_method %in% c("none", "cc", "twd"))) {
-    stop("Invalid choice of method for handling NA values.")
+    cli::cli_abort("Invalid choice of method for handling NA values.")
   }
   if (is.null(data) && is.null(suff_stat)) {
-    stop("Either data or sufficient statistic must be supplied.")
+    cli::cli_abort("Either data or sufficient statistic must be supplied.")
   }
 
   if (is.null(knowledge)) {
@@ -53,17 +53,17 @@ constraint_based_prepare_inputs <- function(
       if (na_method == "cc") {
         data <- stats::na.omit(data)
         if (nrow(data) == 0) {
-          stop(
+          cli::cli_abort(
             "Complete case analysis resulted in empty dataset.",
-            call. = FALSE
+            call = NULL
           )
         }
       } else if (na_method == "twd") {
         # Handle in tests
       } else {
-        stop(
+        cli::cli_abort(
           "Inputted data contains NA but selected CI test does not support missing data.",
-          call. = FALSE
+          call = NULL
         )
       }
     }
@@ -71,9 +71,9 @@ constraint_based_prepare_inputs <- function(
     # NA-aware tests: allow raw NA, do nothing
   } else if (missing_mode == "mi") {
     if (!is_mids) {
-      stop(
+      cli::cli_abort(
         "Selected CI test requires a 'mids' object (multiple imputation data).",
-        call. = FALSE
+        call = NULL
       )
     }
   }
@@ -97,10 +97,10 @@ constraint_based_prepare_inputs <- function(
       if (!is.null(suff_stat$C)) {
         vnames <- colnames(suff_stat$C)
       } else {
-        stop("Cannot infer variable names from suff_stat list.")
+        cli::cli_abort("Cannot infer variable names from suff_stat list.")
       }
     } else {
-      stop("Unknown suff_stat format; cannot infer variable names.")
+      cli::cli_abort("Unknown suff_stat format; cannot infer variable names.")
     }
   } else if (!is.null(data) && inherits(data, "mids")) {
     vnames <- colnames(data$data)
@@ -111,7 +111,7 @@ constraint_based_prepare_inputs <- function(
   }
 
   if (is.null(vnames) || !length(vnames)) {
-    stop(
+    cli::cli_abort(
       "Could not determine variable names. Supply `data` or `varnames`."
     )
   }
@@ -123,9 +123,8 @@ constraint_based_prepare_inputs <- function(
   }
   bad_vars <- setdiff(knowledge$vars$var, vnames)
   if (length(bad_vars)) {
-    stop(
-      "Knowledge contains variables not present in `data`: ",
-      paste(bad_vars, collapse = ", ")
+    cli::cli_abort(
+      "Knowledge contains variables not present in `data`: {bad_vars}"
     )
   }
 
@@ -136,7 +135,9 @@ constraint_based_prepare_inputs <- function(
     } else if (identical(test, cor_test)) {
       suff_stat <- make_suff_stat(data, type = "cor_test")
     } else {
-      stop("suff_stat needs to be supplied when using a non-builtin test.")
+      cli::cli_abort(
+        "suff_stat needs to be supplied when using a non-builtin test."
+      )
     }
   } else {
     na_method <- "none"

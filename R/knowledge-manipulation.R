@@ -49,7 +49,6 @@
   # throw error if there are conflicts
   if (nrow(tier_conflicts) > 0L) {
     details <- paste0(
-      "- ",
       tier_conflicts$var,
       ": ",
       src1,
@@ -60,13 +59,13 @@
       ": ",
       tier_conflicts$tier_2
     )
-    msg <- paste0(
-      "Tier conflict detected for ",
-      nrow(tier_conflicts),
-      if (nrow(tier_conflicts) == 1L) " variable:\n" else " variables:\n",
-      paste(details, collapse = "\n")
+    cli::cli_abort(
+      c(
+        "Tier conflict detected for {nrow(tier_conflicts)} variable{?s}:",
+        .cli_bullets(details)
+      ),
+      call = NULL
     )
-    stop(msg, call. = FALSE)
   }
 
   # var tiers
@@ -146,10 +145,9 @@ reorder_tiers <- function(kn, order, by_index = FALSE) {
       }
       # nocov end
     }
-    stop(
-      "`order` contains an unsupported element: ",
-      rlang::expr_text(expr),
-      call. = FALSE
+    cli::cli_abort(
+      "`order` contains an unsupported element: {rlang::expr_text(expr)}",
+      call = NULL
     )
   }
 
@@ -157,11 +155,9 @@ reorder_tiers <- function(kn, order, by_index = FALSE) {
   if (by_index) {
     idx <- rlang::eval_tidy(rlang::enexpr(order), env = parent.frame())
     if (!is.numeric(idx) || length(idx) != n || !setequal(idx, seq_len(n))) {
-      stop(
-        "`order` must be a permutation of 1:",
-        n,
-        " when `by_index = TRUE`.",
-        call. = FALSE
+      cli::cli_abort(
+        "`order` must be a permutation of 1:{n} when `by_index = TRUE`.",
+        call = NULL
       )
     }
     labels <- current[idx]
@@ -179,7 +175,10 @@ reorder_tiers <- function(kn, order, by_index = FALSE) {
     labels <- unname(labels)
 
     if (length(labels) != n || !setequal(labels, current)) {
-      stop("`order` must list every existing tier exactly once.", call. = FALSE)
+      cli::cli_abort(
+        "`order` must list every existing tier exactly once.",
+        call = NULL
+      )
     }
   }
 
@@ -227,7 +226,7 @@ reposition_tier <- function(
 
   is_knowledge(kn)
   if (!xor(missing(before), missing(after))) {
-    stop("Supply exactly one of `before` or `after`.", call. = FALSE)
+    cli::cli_abort("Supply exactly one of `before` or `after`.", call = NULL)
   }
 
   current <- kn$tiers$label
@@ -236,7 +235,7 @@ reposition_tier <- function(
     if (by_index) {
       idx <- rlang::eval_tidy(expr, env = parent.frame())
       if (!is.numeric(idx) || length(idx) != 1L) {
-        stop(
+        cli::cli_abort(
           "When `by_index = TRUE`, tier references must be length-1 numeric."
         )
       }
@@ -257,7 +256,7 @@ reposition_tier <- function(
     if (rlang::is_symbol(expr)) {
       return(as.character(expr))
     }
-    stop("Tier reference ", rlang::expr_text(expr), " is invalid.")
+    cli::cli_abort("Tier reference {rlang::expr_text(expr)} is invalid.")
   }
 
   tier_lbl <- resolve_label(rlang::enexpr(tier))
@@ -270,10 +269,10 @@ reposition_tier <- function(
   )
 
   if (!tier_lbl %in% current) {
-    stop("Tier `", tier_lbl, "` does not exist.")
+    cli::cli_abort("Tier `{tier_lbl}` does not exist.")
   }
   if (!anchor_lbl %in% current) {
-    stop("Anchor tier `", anchor_lbl, "` does not exist.")
+    cli::cli_abort("Anchor tier `{anchor_lbl}` does not exist.")
   }
   if (tier_lbl == anchor_lbl) {
     return(kn)

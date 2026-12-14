@@ -13,21 +13,21 @@ test_that("unsupported knowledge errors and lists alternatives", {
     disco(tpc_example, pc(engine = "pcalg", test = "fisher_z"), kn)
   )
   msg <- conditionMessage(err)
-  expect_match(msg, "pc(engine = \"pcalg\") does not support", fixed = TRUE)
-  expect_match(msg, "* tiered knowledge", fixed = TRUE)
+  expect_match(msg, "`pc(engine = \"pcalg\")` does not support", fixed = TRUE)
+  expect_match(msg, "x tiered knowledge", fixed = TRUE)
   expect_match(
     msg,
     paste0(
-      "Same algorithm with an engine that supports all of the supplied ",
-      "knowledge:\n  * pc(engine = \"tetrad\")\n  * pc(engine = \"bnlearn\")"
+      "i Same algorithm with an engine that supports all of the supplied ",
+      "knowledge:\n* `pc(engine = \"tetrad\")`\n* `pc(engine = \"bnlearn\")`"
     ),
     fixed = TRUE
   )
   expect_match(
     msg,
     paste0(
-      "Temporal algorithm that supports all of the supplied knowledge:\n",
-      "  * tpc(engine = \"causalDisco\")"
+      "i Temporal algorithm that supports all of the supplied knowledge:\n",
+      "* `tpc(engine = \"causalDisco\")`"
     ),
     fixed = TRUE
   )
@@ -49,9 +49,9 @@ test_that("alternatives must support all of the supplied knowledge", {
     disco(tpc_example, fci(engine = "pcalg", test = "fisher_z"), kn)
   )
   msg <- conditionMessage(err)
-  expect_match(msg, "* tiered knowledge", fixed = TRUE)
-  expect_match(msg, "* required edges", fixed = TRUE)
-  expect_match(msg, "* fci(engine = \"tetrad\")", fixed = TRUE)
+  expect_match(msg, "x tiered knowledge", fixed = TRUE)
+  expect_match(msg, "x required edges", fixed = TRUE)
+  expect_match(msg, "* `fci(engine = \"tetrad\")`", fixed = TRUE)
   # tfci supports tiers but not required edges
   expect_no_match(msg, "tfci", fixed = TRUE)
   expect_no_match(msg, "Temporal algorithm", fixed = TRUE)
@@ -80,12 +80,12 @@ test_that("causalDisco engine resolves tier-shaped forbidden edges", {
     disco(tpc_example, tges(score = "tbic"), kn_bad)
   )
   msg <- conditionMessage(err)
-  expect_match(msg, "* one-way forbidden edges", fixed = TRUE)
+  expect_match(msg, "x one-way forbidden edges", fixed = TRUE)
   expect_match(
     msg,
     paste0(
-      "Non-temporal algorithm that supports all of the supplied knowledge:\n",
-      "  * ges(engine = \"tetrad\")"
+      "i Non-temporal algorithm that supports all of the supplied knowledge:\n",
+      "* `ges(engine = \"tetrad\")`"
     ),
     fixed = TRUE
   )

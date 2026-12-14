@@ -163,7 +163,7 @@ test_that("pc pcalg disco errors on tier knowledge", {
   pcalg_pc <- pc(engine = "pcalg", test = "conditional_gaussian", alpha = 0.05)
   expect_error(
     disco(data = tpc_example, method = pcalg_pc, knowledge = kn),
-    regexp = "\\* tiered knowledge"
+    regexp = "tiered knowledge"
   )
 })
 
@@ -179,7 +179,7 @@ test_that("pc pcalg disco errors on required background knowledge", {
   pcalg_pc <- pc(engine = "pcalg", test = "conditional_gaussian", alpha = 0.05)
   expect_error(
     disco(data = tpc_example, method = pcalg_pc, knowledge = kn),
-    regexp = "\\* required edges"
+    regexp = "required edges"
   )
 })
 
@@ -194,7 +194,7 @@ test_that("pc pcalg disco respects forbidden background knowledge", {
   pcalg_pc <- pc(engine = "pcalg", test = "conditional_gaussian", alpha = 0.05)
   expect_error(
     disco(data = tpc_example, method = pcalg_pc, knowledge = kn),
-    regexp = "\\* one-way forbidden edges"
+    regexp = "one-way forbidden edges"
   )
 
   kn <- knowledge(

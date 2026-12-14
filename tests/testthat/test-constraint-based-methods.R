@@ -80,7 +80,7 @@ test_that("disco() injects knowledge and validates method type (pc + fci)", {
         # pcalg can't use required edges
         expect_error(
           disco(num_data, method = m, knowledge = kn),
-          "\\* required edges"
+          "required edges"
         )
         next
       } else {

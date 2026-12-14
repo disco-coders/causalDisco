@@ -57,7 +57,7 @@ tetrad_alg_registry <- new.env(parent = emptyenv())
 register_tetrad_algorithm <- function(name, setup_fun) {
   name <- tolower(name)
   if (!is.function(setup_fun)) {
-    stop("`setup_fun` must be a function")
+    cli::cli_abort("`setup_fun` must be a function")
   }
   tetrad_alg_registry[[name]] <- setup_fun
 }
@@ -128,16 +128,15 @@ register_engine <- function(name, make_runner_fn, pkgs = character(0)) {
   checkmate::assert_string(name)
   checkmate::assert_character(pkgs, any.missing = FALSE)
   if (!is.function(make_runner_fn)) {
-    stop("`make_runner_fn` must be a function", call. = FALSE)
+    cli::cli_abort("`make_runner_fn` must be a function", call = NULL)
   }
   if (name %in% .engines) {
-    stop(
-      "'",
-      name,
-      "' is a built-in engine name and cannot be overridden. ",
-      "Built-in engines are: ",
-      paste(.engines, collapse = ", "),
-      call. = FALSE
+    cli::cli_abort(
+      c(
+        "'{name}' is a built-in engine name and cannot be overridden.",
+        i = "Built-in engines are: {(.engines)}"
+      ),
+      call = NULL
     )
   }
   engine_registry_env[[name]] <- list(

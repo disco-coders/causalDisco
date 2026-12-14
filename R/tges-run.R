@@ -22,23 +22,22 @@
 #' @export
 tges_run <- function(score, verbose = FALSE) {
   if (!inherits(score, c("TemporalBIC", "TemporalBDeu"))) {
-    stop(
-      "Score must be of type TemporalBIC or TemporalBDeu, ",
-      "the only score criteria supported by tges at the moment.",
-      call. = FALSE
+    cli::cli_abort(
+      "Score must be of type TemporalBIC or TemporalBDeu, the only score criteria supported by tges at the moment.",
+      call = NULL
     )
   }
   if (
     inherits(score, "TemporalBDeu") &&
       !all(vapply(score$pp.dat$data, is.factor, logical(1)))
   ) {
-    stop(
+    cli::cli_abort(
       "When using TemporalBDeu, the data must be factors.",
-      call. = FALSE
+      call = NULL
     )
   }
   if (anyNA(score$pp.dat$data)) {
-    stop("Data must not contain missing values.", call. = FALSE)
+    cli::cli_abort("Data must not contain missing values.", call = NULL)
   }
   node_numers <- 1:score$pp.dat$vertex.count
   essgraph <- new(
@@ -89,9 +88,9 @@ tges_run <- function(score, verbose = FALSE) {
             verbose = verbose
           )
           if (is.null(amatbg)) {
-            stop(
+            cli::cli_abort(
               "addBgKnowledge() did not return a coercible graph/matrix.",
-              call. = FALSE
+              call = NULL
             )
           }
           essgraph$.in.edges <- create_list_from_adj_matrix(amatbg)

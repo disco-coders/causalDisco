@@ -64,7 +64,7 @@ translate_custom_test_to_bnlearn <- function(f) {
     if (length(result) == 1) {
       result <- c(NA, result) # inject dummy statistic
     } else if (length(result) != 2) {
-      stop(
+      cli::cli_abort(
         "User-defined test must return a single numeric (p-value) or a numeric vector of length 2"
       )
     }

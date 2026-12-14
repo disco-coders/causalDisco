@@ -11,7 +11,7 @@
 #' @noRd
 tetrad_graph <- function(x) {
   if (!is.character(x) || length(x) != 1) {
-    stop("`x` must be a single character string")
+    cli::cli_abort("`x` must be a single character string")
   }
 
   parts <- strsplit(x, "\n")[[1]]
@@ -30,7 +30,7 @@ tetrad_graph <- function(x) {
   storage.mode(amat) <- "integer"
   class(amat) <- c("matrix")
   if (nrow(amat) != ncol(amat)) {
-    stop("Adjacency matrix must be square")
+    cli::cli_abort("Adjacency matrix must be square")
   }
   dimnames(amat) <- list(nodes, nodes)
 

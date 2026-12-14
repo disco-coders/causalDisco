@@ -36,7 +36,7 @@ as_disco <- function(graph, kn = knowledge(), class = "PDAG") {
 #' @noRd
 new_disco <- function(cg, kn) {
   if (!is_knowledge(kn)) {
-    stop("`kn` must be a Knowledge object.", call. = FALSE)
+    cli::cli_abort("`kn` must be a Knowledge object.", call = NULL)
   }
   caugi::is_caugi(cg, throw_error = TRUE)
   structure(
@@ -84,7 +84,7 @@ new_disco <- function(cg, kn) {
           " The graph is not a valid PDAG."
         }
       }
-      message(sprintf("Cannot mutate graph to class '%s'.%s", class, detail))
+      cli::cli_inform("Cannot mutate graph to class '{class}'.{detail}")
       cg_unknown
     }
   )
@@ -98,7 +98,7 @@ as_disco.default <- function(
   class = "PDAG"
 ) {
   if (!is_knowledge(kn)) {
-    stop("`kn` must be a Knowledge object.", call. = FALSE)
+    cli::cli_abort("`kn` must be a Knowledge object.", call = NULL)
   }
   if (caugi::is_caugi(graph)) {
     cg <- graph
@@ -116,7 +116,7 @@ as_disco.pcAlgo <- function(
   class = "PDAG"
 ) {
   if (!is_knowledge(kn)) {
-    stop("`kn` must be a Knowledge object.", call. = FALSE)
+    cli::cli_abort("`kn` must be a Knowledge object.", call = NULL)
   }
   # Convert via the adjacency matrix rather than the `graphNEL` slot so that
   # bidirected conflict edges (\pkg{pcalg} amat code 2, produced with
@@ -210,7 +210,7 @@ as_disco.fciAlgo <- function(
   class = "UNKNOWN"
 ) {
   if (!is_knowledge(kn)) {
-    stop("`kn` must be a Knowledge object.", call. = FALSE)
+    cli::cli_abort("`kn` must be a Knowledge object.", call = NULL)
   }
   amat <- methods::as(graph, "matrix")
   new_disco(.pag_amat_to_caugi(amat, class), kn)
@@ -224,7 +224,7 @@ as_disco.tetrad_graph <- function(
   class = "UNKNOWN"
 ) {
   if (!is_knowledge(kn)) {
-    stop("`kn` must be a Knowledge object.", call. = FALSE)
+    cli::cli_abort("`kn` must be a Knowledge object.", call = NULL)
   }
   new_disco(.pag_amat_to_caugi(graph$amat, class), kn)
 }
@@ -259,7 +259,7 @@ as_disco.tetrad_graph <- function(
     nodes <- paste0("V", seq_len(ncol(amat)))
   }
   if (!all(amat %in% 0:3)) {
-    stop("`amat` must use the amat.pag mark codes 0-3.", call. = FALSE)
+    cli::cli_abort("`amat` must use the amat.pag mark codes 0-3.", call = NULL)
   }
 
   # Mark rank orders the endpoints so each edge uses a glyph caugi has built in
@@ -302,7 +302,7 @@ as_disco.EssGraph <- function(
   class = "PDAG"
 ) {
   if (!is_knowledge(kn)) {
-    stop("`kn` must be a Knowledge object.", call. = FALSE)
+    cli::cli_abort("`kn` must be a Knowledge object.", call = NULL)
   }
   nodes <- graph$.nodes
 
@@ -519,16 +519,8 @@ print.Disco <- function(x, ...) {
   } else {
     "of conflicting edge orientations, which can happen due to statistical errors in finite samples, violations of faithfulness, or latent confounding"
   }
-  message(
-    sprintf(
-      paste0(
-        "The learned graph is not a valid %s because %s; it is reported as ",
-        "%s instead."
-      ),
-      claimed,
-      reason,
-      fallback
-    )
+  cli::cli_inform(
+    "The learned graph is not a valid {claimed} because {reason}; it is reported as {fallback} instead."
   )
   fallback
 }
@@ -589,7 +581,7 @@ summary.Disco <- function(object, ...) {
 #' @export
 set_knowledge.Disco <- function(method, knowledge) {
   if (!is_knowledge(knowledge)) {
-    stop("The knowledge must be a Knowledge object.", call. = FALSE)
+    cli::cli_abort("The knowledge must be a Knowledge object.", call = NULL)
   }
   method$knowledge <- knowledge
   method

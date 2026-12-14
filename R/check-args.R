@@ -30,19 +30,16 @@ check_args_and_distribute_args <- function(
 ) {
   # Check if the engine is supported
   if (!(engine %in% engine_registry)) {
-    stop(
-      "Engine ",
-      paste(engine),
-      " is not supported. Supported engines are: ",
-      paste(engine_registry, collapse = ", "),
-      call. = FALSE
+    cli::cli_abort(
+      "Engine {engine} is not supported. Supported engines are: {engine_registry}",
+      call = NULL
     )
   }
 
   if (is.null(search) && engine == "tetrad") {
-    stop(
+    cli::cli_abort(
       "TetradSearch object must be provided for Tetrad engine.",
-      call. = FALSE
+      call = NULL
     )
   }
   switch(
@@ -93,7 +90,7 @@ check_args_and_distribute_args_tetrad <- function(
   }
 
   if (is.null(test) && is.null(score)) {
-    stop("Neither test or score is specified.", call. = FALSE)
+    cli::cli_abort("Neither test or score is specified.", call = NULL)
   }
 
   # Verbose will be passed directly to TetradSearch class.
@@ -121,10 +118,9 @@ check_args_and_distribute_args_tetrad <- function(
     c(engine_args_alg, engine_args_test, engine_args_score)
   )
   if (length(args_not_in_engine_args) > 0) {
-    stop(
-      "The following arguments are not used in Tetrad algorithm, test, or score: ",
-      paste(args_not_in_engine_args, collapse = ", "),
-      call. = FALSE
+    cli::cli_abort(
+      "The following arguments are not used in Tetrad algorithm, test, or score: {args_not_in_engine_args}",
+      call = NULL
     )
   }
   list(
@@ -160,7 +156,7 @@ check_args_and_distribute_args_pcalg <- function(
     fci = names(formals(pcalg::fci)),
     ges = names(formals(pcalg::ges)),
     rfci = names(formals(pcalg::rfci)),
-    stop("Unsupported algorithm: ", alg, call. = FALSE)
+    cli::cli_abort("Unsupported algorithm: {alg}", call = NULL)
   )
 
   wrapper_args <- c("suff_stat_fun", "args")
@@ -192,16 +188,13 @@ check_args_and_distribute_args_pcalg <- function(
   # rather than an error.
   if (length(args_not_in_engine_args) > 0) {
     if ("..." %in% c(engine_args_alg, engine_args_score)) {
-      warning(
-        paste0("The following arguments are not used in pcalg::", alg, ": "),
-        paste(args_not_in_engine_args, collapse = ", "),
-        call. = FALSE
+      cli::cli_warn(
+        "The following arguments are not used in pcalg::{alg}: {args_not_in_engine_args}"
       )
     } else {
-      stop(
-        paste0("The following arguments are not used in pcalg::", alg, ": "),
-        paste(args_not_in_engine_args, collapse = ", "),
-        call. = FALSE
+      cli::cli_abort(
+        "The following arguments are not used in pcalg::{alg}: {args_not_in_engine_args}",
+        call = NULL
       )
     }
   }
@@ -247,7 +240,7 @@ check_args_and_distribute_args_causalDisco <- function(
       engine_fun <- tges
       engine_run_fun <- tges_run
     },
-    stop("Unsupported algorithm: ", alg, call. = FALSE)
+    cli::cli_abort("Unsupported algorithm: {alg}", call = NULL)
   )
 
   wrapper_args <- c("suff_stat_fun", "args")
@@ -280,7 +273,7 @@ check_args_and_distribute_args_causalDisco <- function(
       score,
       tbic = "TemporalBIC",
       tbdeu = "TemporalBDeu",
-      stop("Unsupported score: ", score, call. = FALSE)
+      cli::cli_abort("Unsupported score: {score}", call = NULL)
     )
 
     engine_args_score <- methods::getRefClass(score)$methods("initialize") |>
@@ -304,26 +297,15 @@ check_args_and_distribute_args_causalDisco <- function(
   # rather than an error.
   if (length(args_not_in_engine_args) > 0) {
     if ("..." %in% c(engine_args_alg, engine_args_score)) {
-      warning(
-        paste0(
-          "The following arguments are not used in causalDisco::",
-          alg,
-          ": "
-        ),
-        paste(args_not_in_engine_args, collapse = ", "),
-        call. = FALSE
+      cli::cli_warn(
+        "The following arguments are not used in causalDisco::{alg}: {args_not_in_engine_args}"
       )
     } else {
       # extra precaution, cannot be hit with current algorithms in causalDisco
       # nocov start
-      stop(
-        paste0(
-          "The following arguments are not used in causalDisco::",
-          alg,
-          ": "
-        ),
-        paste(args_not_in_engine_args, collapse = ", "),
-        call. = FALSE
+      cli::cli_abort(
+        "The following arguments are not used in causalDisco::{alg}: {args_not_in_engine_args}",
+        call = NULL
       )
       # nocov end
     }
@@ -353,7 +335,7 @@ check_args_and_distribute_args_bnlearn <- function(
   alg_period <- gsub("_", ".", alg)
 
   if (!exists(alg_period, envir = asNamespace("bnlearn"))) {
-    stop("Unsupported algorithm: ", alg, call. = FALSE)
+    cli::cli_abort("Unsupported algorithm: {alg}", call = NULL)
   }
 
   bn_fun <- get(alg_period, envir = asNamespace("bnlearn"))
@@ -364,12 +346,9 @@ check_args_and_distribute_args_bnlearn <- function(
 
   if (length(unclaimed) > 0) {
     if (!dots_allowed) {
-      stop(
-        "The following arguments are not valid for bnlearn::",
-        alg,
-        ": ",
-        paste(unclaimed, collapse = ", "),
-        call. = FALSE
+      cli::cli_abort(
+        "The following arguments are not valid for bnlearn::{alg}: {unclaimed}",
+        call = NULL
       )
     }
 
@@ -403,15 +382,13 @@ check_args_and_distribute_args_bnlearn <- function(
     truly_unrecognised <- setdiff(unclaimed, allowed_dot_args)
 
     if (!allow_dots && length(truly_unrecognised) > 0) {
-      stop(
-        "bnlearn::",
-        alg,
-        " has a '...' formal, but these arguments are not recognised: ",
-        paste(truly_unrecognised, collapse = ", "),
-        ". Allowed dot-arguments are: ",
-        paste(allowed_dot_args, collapse = ", "),
-        ". Set allow_dots = TRUE to forward arbitrary extras.",
-        call. = FALSE
+      cli::cli_abort(
+        c(
+          "bnlearn::{alg} has a '...' formal, but these arguments are not recognised: {truly_unrecognised}.",
+          i = "Allowed dot-arguments are: {allowed_dot_args}.",
+          i = "Set allow_dots = TRUE to forward arbitrary extras."
+        ),
+        call = NULL
       )
     }
   }

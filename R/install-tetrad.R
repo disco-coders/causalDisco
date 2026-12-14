@@ -98,20 +98,26 @@ tetrad_jar_was_searched <- function(
 }
 
 #' Note about a Tetrad JAR found by the deprecated `tetrad*.jar` search
+#'
+#' The `options()` call is shown on its own line without spaces, so cli never
+#' wraps it and it can be copied as is.
+#'
 #' @param jar Character. The JAR path found.
-#' @return A character string.
+#' @return A cli message vector, for [cli::cli_inform()] or
+#'   [cli::format_message()]. Values are already inserted, so it can be
+#'   rendered from any environment.
 #' @keywords internal
 #' @noRd
 tetrad_jar_search_note <- function(jar) {
-  paste0(
-    "Using ",
-    jar,
-    ", found by searching its directory for tetrad*.jar. This search is ",
-    "deprecated and will be removed; set\n",
-    "  options(causalDisco.tetrad_jar = \"",
-    jar,
-    "\")\n",
-    "to keep using this JAR."
+  opt <- paste0("options(causalDisco.tetrad_jar=\"", jar, "\")")
+  c(
+    paste0(
+      "Using {.file ",
+      .cli_escape(jar),
+      "}, found by searching its directory for {.file tetrad*.jar}."
+    ),
+    "!" = "This search is deprecated and will be removed. To keep using this JAR, set:",
+    .cli_bullets(opt, " ", style = "code")
   )
 }
 
@@ -128,7 +134,9 @@ tetrad_jar_state <- new.env(parent = emptyenv())
 inform_tetrad_jar_search <- function(jar) {
   if (!isTRUE(tetrad_jar_state$search_note_shown)) {
     tetrad_jar_state$search_note_shown <- TRUE
-    message("causalDisco: ", tetrad_jar_search_note(jar))
+    note <- tetrad_jar_search_note(jar)
+    note[1] <- paste0("causalDisco: ", note[1])
+    cli::cli_inform(note)
   }
   invisible(NULL)
 }
@@ -322,7 +330,7 @@ verify_tetrad <- function(
       ", set by `options(causalDisco.tetrad_jar)`."
     )
   } else if (tetrad_jar_was_searched(jar, version)) {
-    tetrad_jar_search_note(jar)
+    cli::format_message(tetrad_jar_search_note(jar))
   } else {
     paste0(
       "Tetrad version ",
@@ -451,13 +459,11 @@ install_tetrad <- function(
       )
       if (tolower(ans) == "y") {
         unlink(old, recursive = TRUE, force = TRUE)
-        if (!quiet) message("Old versions removed.")
+        if (!quiet) cli::cli_inform("Old versions removed.")
       }
     } else if (!quiet) {
-      message(
-        "Found ",
-        length(old),
-        " old Tetrad version(s) in cache. Run `unlink()` manually to remove."
+      cli::cli_inform(
+        "Found {length(old)} old Tetrad version(s) in cache. Run `unlink()` manually to remove."
       )
     }
   }
@@ -469,7 +475,7 @@ install_tetrad <- function(
   if (need_download) {
     cleanup_install()
     if (!quiet) {
-      message("Downloading Tetrad ", version, " ...")
+      cli::cli_inform("Downloading Tetrad {version} ...")
     }
 
     download_ok <- {
@@ -488,7 +494,9 @@ install_tetrad <- function(
 
             if (!file.exists(jar_tmp) || !file.exists(checksum_tmp)) {
               if (!quiet) {
-                message("Download incomplete. Removing corrupted files.")
+                cli::cli_inform(
+                  "Download incomplete. Removing corrupted files."
+                )
               }
               cleanup_install()
             } else {
@@ -499,10 +507,8 @@ install_tetrad <- function(
           },
           error = function(e) {
             if (!quiet) {
-              message(
-                "Unable to download Tetrad from ",
-                jar_url,
-                ". Removing corrupted files."
+              cli::cli_inform(
+                "Unable to download Tetrad from {jar_url}. Removing corrupted files."
               )
             }
             cleanup_install()
@@ -520,12 +526,12 @@ install_tetrad <- function(
 
     maybe_clean_old_versions(version, dir, quiet)
   } else {
-    if (!quiet) message("Using cached Tetrad.")
+    if (!quiet) cli::cli_inform("Using cached Tetrad.")
   }
 
   if (!file.exists(jar_path) || !file.exists(checksum_path)) {
     if (!quiet) {
-      message(
+      cli::cli_inform(
         "Incomplete Tetrad installation detected. Removing corrupted files."
       )
     }
@@ -534,7 +540,7 @@ install_tetrad <- function(
   }
 
   if (!quiet) {
-    message("Verifying sha256 checksum...")
+    cli::cli_inform("Verifying sha256 checksum...")
   }
   expected <- tryCatch(
     trimws(readLines(checksum_path, warn = FALSE)[1]),
@@ -549,29 +555,26 @@ install_tetrad <- function(
     is.na(expected) || is.na(actual) || tolower(expected) != tolower(actual)
   ) {
     if (!quiet) {
-      message("Checksum verification failed. Removing corrupted installation.")
-      message("Expected: ", expected)
-      message("Actual:   ", actual)
+      cli::cli_inform(
+        "Checksum verification failed. Removing corrupted installation."
+      )
+      cli::cli_inform("Expected: {expected}")
+      cli::cli_inform("Actual:   {actual}")
     }
     cleanup_install()
     return(NULL)
   }
 
   if (!quiet) {
-    message("Checksum confirmed. Cached at: ", jar_path)
+    cli::cli_inform("Checksum confirmed. Cached at: {jar_path}")
     tetrad_jar <- getOption("causalDisco.tetrad_jar")
     if (!is.null(tetrad_jar)) {
-      message(
-        "Note: `options(causalDisco.tetrad_jar)` is set, so causalDisco ",
-        "loads ",
-        paste(format(tetrad_jar), collapse = ", "),
-        " instead of this JAR. Unset it with ",
-        "`options(causalDisco.tetrad_jar = NULL)` to use this one."
+      cli::cli_inform(
+        "Note: `options(causalDisco.tetrad_jar)` is set, so causalDisco loads {paste(format(tetrad_jar), collapse = ', ')} instead of this JAR. Unset it with `options(causalDisco.tetrad_jar = NULL)` to use this one."
       )
     }
-    message(
-      "Please note: Tetrad is distributed under its own license. ",
-      "See license and copyright details at https://github.com/cmu-phil/tetrad"
+    cli::cli_inform(
+      "Please note: Tetrad is distributed under its own license. See license and copyright details at https://github.com/cmu-phil/tetrad"
     )
   }
 

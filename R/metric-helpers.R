@@ -15,7 +15,7 @@
 #' @noRd
 amat <- function(x) {
   if (!inherits(x, "caugi::caugi")) {
-    stop("Input must be a caugi object")
+    cli::cli_abort("Input must be a caugi object")
   }
   nodes <- x@nodes$name
   n <- length(nodes)

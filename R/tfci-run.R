@@ -228,7 +228,7 @@ order_restrict_sepset <- function(sepset, knowledge, vnames) {
             s_rank <- vr[[vnames[sep_set[k]]]]
             if (!is.na(s_rank) && s_rank > x_rank && s_rank > y_rank) {
               sepset[[i]][[j]] <- NULL
-              warning(
+              cli::cli_warn(
                 "Found sepset that was not allowed due to temporal order!"
               )
               break

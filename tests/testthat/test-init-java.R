@@ -114,7 +114,7 @@ test_that("init_java notes a JAR found by the tetrad*.jar search, once", {
   with_mock_rjava({
     expect_message(
       init_java(heap = "2g"),
-      "options(causalDisco.tetrad_jar = ",
+      "options(causalDisco.tetrad_jar=",
       fixed = TRUE
     )
     expect_identical(.j_state$class_path, normalizePath(jar, winslash = "/"))

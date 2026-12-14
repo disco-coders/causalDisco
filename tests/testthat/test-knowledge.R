@@ -776,7 +776,7 @@ test_that("tier() throws error when mispecifying tier", {
       tier(2 ~ X)
     ),
     "Unknown variable(s): [X]
-They are not present in the data frame provided to this Knowledge object.",
+i They are not present in the data frame provided to this Knowledge object.",
     fixed = TRUE
   )
 
@@ -986,13 +986,13 @@ test_that("reordering respects tier-violation rules", {
 
   expect_error(
     reposition_tier(kn2, Three, after = One),
-    "Edge(s) violate tier ordering: V2 --> V3",
+    "Edge(s) violate tier ordering:\n* V2 --> V3",
     fixed = TRUE
   )
 
   expect_error(
     reorder_tiers(kn2, c("One", "Three", "Two")),
-    "Edge(s) violate tier ordering: V2 --> V3",
+    "Edge(s) violate tier ordering:\n* V2 --> V3",
     fixed = TRUE
   )
 })
@@ -1006,7 +1006,7 @@ test_that("adding tier after required edge is provided will trigger tier violati
       add_tier(2, after = 1) |>
       add_to_tier(2 ~ V2) |>
       add_to_tier(1 ~ V1),
-    "Edge(s) violate tier ordering: V2 --> V1",
+    "Edge(s) violate tier ordering:\n* V2 --> V1",
     fixed = TRUE
   )
 })
@@ -1193,7 +1193,7 @@ test_that("merge errors if required and forbidden edges overlap", {
 
   expect_error(
     kn1 + kn2,
-    "Edge(s) appear as both forbidden and required: V1 --> V2, V2 --> V3",
+    "Edge(s) appear as both forbidden and required:\n* V1 --> V2\n* V2 --> V3",
     fixed = TRUE
   )
 })

@@ -258,7 +258,7 @@ test_that("set_knowledge defers building constraints and validates input", {
   s_bad <- PcalgSearch$new()
   expect_error(
     s_bad$set_knowledge(knowledge_obj = 123),
-    class = "simpleError"
+    class = "rlang_error"
   )
 
   my_df <- data.frame(A = rnorm(20), B = rnorm(20), C = rnorm(20))
@@ -297,7 +297,7 @@ test_that("set_knowledge deprecates and ignores directed_as_undirected", {
   s_bad <- PcalgSearch$new()
   expect_error(
     s_bad$set_knowledge(knowledge_obj = 123),
-    class = "simpleError"
+    class = "rlang_error"
   )
 
   my_df <- data.frame(A = rnorm(20), B = rnorm(20), C = rnorm(20))

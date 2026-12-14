@@ -149,23 +149,29 @@ PcalgSearch <- R6::R6Class(
     #' Sets the sufficient statistic for the data.
     set_suff_stat = function() {
       if (is.null(self$data)) {
-        stop("Data must be set before sufficient statistic.", call. = FALSE)
+        cli::cli_abort(
+          "Data must be set before sufficient statistic.",
+          call = NULL
+        )
       }
       if (identical(private$test_key, "custom-test")) {
         if (is.null(private$user_suff_stat_fun)) {
-          stop(
+          cli::cli_abort(
             "For user-defined tests, provide suff_stat_fun in set_test().",
-            call. = FALSE
+            call = NULL
           )
         }
         self$suff_stat <- private$user_suff_stat_fun(self$data)
         return(invisible(self))
       }
       if (is.null(private$test_key)) {
-        stop("Test must be set before sufficient statistic.", call. = FALSE)
+        cli::cli_abort(
+          "Test must be set before sufficient statistic.",
+          call = NULL
+        )
       }
       if (!is.logical(self$adapt_df)) {
-        stop("adapt_df must be a logical.", call. = FALSE)
+        cli::cli_abort("adapt_df must be a logical.", call = NULL)
       }
       out <- .get_pcalg_test_from_string(
         method = private$test_key,
@@ -210,7 +216,7 @@ PcalgSearch <- R6::R6Class(
       if (!is.null(alpha)) {
         self$params$alpha <- alpha
       } else {
-        stop("alpha must be set before using tests", call. = FALSE)
+        cli::cli_abort("alpha must be set before using tests", call = NULL)
       }
       if (is.function(method)) {
         if (!is.null(args)) {
@@ -257,12 +263,15 @@ PcalgSearch <- R6::R6Class(
       method <- tolower(method)
       allowed <- c("sem_bic", "sem_bic_int")
       if (!(method %in% allowed)) {
-        stop("Unknown score type using pcalg engine: ", method, call. = FALSE)
+        cli::cli_abort(
+          "Unknown score type using pcalg engine: {method}",
+          call = NULL
+        )
       }
       # Function that will be used to build the score, when data is set
       return_pcalg_score <- function() {
         if (is.null(self$data)) {
-          stop("Data must be set before score.", call. = FALSE)
+          cli::cli_abort("Data must be set before score.", call = NULL)
         }
         switch(
           method,
@@ -298,7 +307,7 @@ PcalgSearch <- R6::R6Class(
         method,
         "pc" = {
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           self$alg <- purrr::partial(
             pcalg::pc,
@@ -308,7 +317,7 @@ PcalgSearch <- R6::R6Class(
         },
         "fci" = {
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           self$alg <- purrr::partial(
             pcalg::fci,
@@ -325,7 +334,7 @@ PcalgSearch <- R6::R6Class(
         },
         "rfci" = {
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           self$alg <- purrr::partial(
             pcalg::rfci,
@@ -333,7 +342,10 @@ PcalgSearch <- R6::R6Class(
             !!!self$params
           )
         },
-        stop("Unknown method type using pcalg engine: ", method, call. = FALSE)
+        cli::cli_abort(
+          "Unknown method type using pcalg engine: {method}",
+          call = NULL
+        )
       )
     },
 
@@ -366,7 +378,7 @@ PcalgSearch <- R6::R6Class(
 
       private$knowledge_function <- function() {
         if (is.null(self$data)) {
-          stop("Data must be set before knowledge.", call. = FALSE)
+          cli::cli_abort("Data must be set before knowledge.", call = NULL)
         }
         labels <- colnames(self$data)
         as_pcalg_constraints(knowledge_obj, labels)
@@ -387,22 +399,21 @@ PcalgSearch <- R6::R6Class(
         }
       }
       if (is.null(self$data)) {
-        stop(
-          "No data is set. ",
-          "Use set_data() first or input data directly into run_search().",
-          call. = FALSE
+        cli::cli_abort(
+          "No data is set. Use set_data() first or input data directly into run_search().",
+          call = NULL
         )
       }
       if (is.null(self$alg)) {
-        stop("No algorithm is set. Use set_alg() first.", call. = FALSE)
+        cli::cli_abort("No algorithm is set. Use set_alg() first.", call = NULL)
       }
 
       # If score_function is NULL, then we are not using a score-based algorithm
       if (is.null(private$score_function)) {
         if (is.null(self$suff_stat) && set_suff_stat) {
-          stop(
+          cli::cli_abort(
             "No sufficient statistic is set. Use set_data() first.",
-            call. = FALSE
+            call = NULL
           )
         }
         if (!is.null(private$knowledge_function)) {

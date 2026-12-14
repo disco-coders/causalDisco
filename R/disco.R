@@ -67,7 +67,7 @@ disco <- function(data, method, knowledge = NULL) {
   }
 
   if (!inherits(method, "disco_method")) {
-    stop("The method must be a disco method object.", call. = FALSE)
+    cli::cli_abort("The method must be a disco method object.", call = NULL)
   }
   if (!is.null(knowledge)) {
     is_knowledge(knowledge)
@@ -83,7 +83,12 @@ disco <- function(data, method, knowledge = NULL) {
       },
       error = function(e) {
         # extra precaution to catch errors in setting knowledge
-        stop("Error in setting knowledge: ", e$message, call. = FALSE) # nocov
+        # nocov start
+        cli::cli_abort(
+          "Error in setting knowledge: {conditionMessage(e)}",
+          call = NULL
+        )
+        # nocov end
       }
     )
   }

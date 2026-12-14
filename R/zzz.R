@@ -76,7 +76,9 @@ file.exists <- NULL
   ) {
     # Shown in the startup message, so that it can be suppressed with
     # `suppressPackageStartupMessages()`, instead of by `init_java()`.
-    search_note <- tetrad_jar_search_note(tetrad_status$jar)
+    search_note <- cli::format_message(
+      tetrad_jar_search_note(tetrad_status$jar)
+    )
     tetrad_jar_state$search_note_shown <- TRUE
   }
 

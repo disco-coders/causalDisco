@@ -132,7 +132,7 @@ test_that("ges pcalg disco errors on tier knowledge", {
   pcalg_ges <- ges(engine = "pcalg", score = "sem_bic")
   expect_error(
     disco(data = tpc_example, method = pcalg_ges, knowledge = kn),
-    regexp = "\\* tiered knowledge"
+    regexp = "tiered knowledge"
   )
 })
 
@@ -148,7 +148,7 @@ test_that("ges pcalg disco errors on required background knowledge", {
   pcalg_ges <- ges(engine = "pcalg", score = "sem_bic")
   expect_error(
     disco(data = tpc_example, method = pcalg_ges, knowledge = kn),
-    regexp = "\\* required edges"
+    regexp = "required edges"
   )
 })
 
@@ -163,7 +163,7 @@ test_that("ges pcalg disco respects forbidden background knowledge", {
   pcalg_ges <- ges(engine = "pcalg", score = "sem_bic")
   expect_error(
     disco(data = tpc_example, method = pcalg_ges, knowledge = kn),
-    regexp = "\\* one-way forbidden edges"
+    regexp = "one-way forbidden edges"
   )
 
   kn <- knowledge(

@@ -27,7 +27,7 @@ Imports:
     bnlearn,
     caugi (>= 1.0.0),
     checkmate,
-    cli,
+    cli (>= 3.0.0),
     digest,
     dplyr,
     grid,

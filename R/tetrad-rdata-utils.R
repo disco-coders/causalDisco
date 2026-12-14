@@ -57,7 +57,7 @@ rdata_to_tetrad <- function(df, int_cols_as_cont = TRUE) {
 
   # Check if the input is a data frame
   if (!is.data.frame(df)) {
-    stop("Input must be a data frame.")
+    cli::cli_abort("Input must be a data frame.")
   }
   nrows <- nrow(df)
   ncols <- ncol(df)
@@ -68,11 +68,11 @@ rdata_to_tetrad <- function(df, int_cols_as_cont = TRUE) {
 
   nonfactor_integers <- integer_cols & !factor_cols
   if (any(nonfactor_integers)) {
-    warning(
-      "The following integer columns are not factors: ",
-      paste(names(df)[nonfactor_integers], collapse = ", "),
-      ". They will be converted to numeric. ",
-      "If you intended these columns to be categorical, convert them to factor first."
+    cli::cli_warn(
+      c(
+        "The following integer columns are not factors: {names(df)[nonfactor_integers]}. They will be converted to numeric.",
+        i = "If you intended these columns to be categorical, convert them to factor first."
+      )
     )
 
     # Convert those columns to numeric
@@ -97,9 +97,7 @@ rdata_to_tetrad <- function(df, int_cols_as_cont = TRUE) {
   }
   numeric_cols <- !(integer_cols | factor_cols) & numeric_cols
   if (!all(numeric_cols | integer_cols | factor_cols)) {
-    stop(
-      "Data frame contains non-numeric or non-factor columns."
-    )
+    cli::cli_abort("Data frame contains non-numeric or non-factor columns.")
   }
   for (j in seq_len(ncols)) {
     name <- colnames(df)[j]
@@ -142,7 +140,7 @@ rdata_to_tetrad <- function(df, int_cols_as_cont = TRUE) {
       disc_data[[j]] <- rJava::.jarray(as.integer(int_col), dispatch = TRUE)
     } else {
       # extra safety precaution
-      stop(paste("Unsupported column:", name, "with type: ", class(col))) # nocov
+      cli::cli_abort("Unsupported column: {name} with type: {class(col)}") # nocov
     }
   }
 

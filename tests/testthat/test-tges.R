@@ -130,7 +130,7 @@ test_that("TGES causalDisco errors on unsupported edge knowledge", {
   )
   expect_error(
     disco(data = tpc_example, method = my_tges, knowledge = kn_dir),
-    "\\* one-way forbidden edges"
+    "one-way forbidden edges"
   )
 
   # required edges, via the score used by tges_run() (disco() already
