@@ -140,22 +140,17 @@ test_that("directed_as_undirected is deprecated and ignored", {
   )
 })
 
-test_that("required edges are dropped with a warning", {
+test_that("required edges throw an error", {
   kn <- knowledge(
     data.frame(A = 1, B = 2, C = 3),
     A %-->% B,
     B %!-->% C,
     C %!-->% B
   )
-  expect_warning(
-    cons <- as_pcalg_constraints(kn, labels = c("A", "B", "C")),
-    "cannot represent required edges"
+  expect_error(
+    as_pcalg_constraints(kn, labels = c("A", "B", "C")),
+    "cannot represent required edges.*A --> B"
   )
-  expect_named(cons, "fixed_gaps")
-  expect_true(cons$fixed_gaps["B", "C"])
-  expect_true(cons$fixed_gaps["C", "B"])
-  # the required edge leaves no trace in the constraints
-  expect_false(any(cons$fixed_gaps["A", ]) || any(cons$fixed_gaps[, "A"]))
 })
 
 test_that("works when forbidden edges are fully symmetric via DSL", {

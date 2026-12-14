@@ -642,7 +642,7 @@ dir_test <- function(test, vnames, knowledge) {
 #' @example inst/roxygen-examples/dot-pcalg_constraints_from_knowledge-example.R
 #'
 #' @return A list with the logical matrix \code{fixed_gaps}. Required edges
-#'   are dropped with a warning by [as_pcalg_constraints()].
+#'   cause an error in [as_pcalg_constraints()].
 #' @keywords internal
 #' @noRd
 .pcalg_constraints_from_knowledge <- function(kn, labels) {

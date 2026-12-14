@@ -88,7 +88,7 @@ as_tetrad_knowledge <- function(kn) {
 #'
 #' Required edges in a `Knowledge` object are directed statements. \pkg{pcalg}
 #' constraints are adjacency-level only, so a required edge cannot be honored;
-#' any required edges are dropped with a warning.
+#' an error is thrown if `kn` contains any required edges.
 #'
 #' @param kn A `Knowledge` object.  Must have no tier information.
 #' @param labels Character vector of all variable names, in the exact order
@@ -105,6 +105,7 @@ as_tetrad_knowledge <- function(kn) {
 #' @section Errors:
 #' * If the `Knowledge` object contains tiered knowledge.
 #' * If any forbidden edge lacks its symmetrical counterpart.
+#' * If the `Knowledge` object contains required edges.
 #'
 #' @example inst/roxygen-examples/as_pcalg_constraints-example.R
 #'
@@ -188,14 +189,16 @@ as_pcalg_constraints <- function(
   idx <- rlang::set_names(seq_along(labels), labels)
 
   # pcalg constraints are adjacency-level only; a directed required edge
-  # cannot be honored, so drop required edges with a warning
+  # cannot be honored
   req <- kn$edges$status == "required"
   if (any(req)) {
-    warning(
-      "pcalg constraints cannot represent required edges; ignoring them.",
+    req_edges <- paste0(kn$edges$from[req], " --> ", kn$edges$to[req])
+    stop(
+      "pcalg constraints cannot represent required edges.\n",
+      "The following required edges were found:\n  * ",
+      paste(req_edges, collapse = "\n  * "),
       call. = FALSE
     )
-    kn$edges <- kn$edges[!req, , drop = FALSE]
   }
 
   bad <- kn$edges |>

@@ -39,13 +39,14 @@ order you supply.
 
 Required edges in a \code{Knowledge} object are directed statements. \pkg{pcalg}
 constraints are adjacency-level only, so a required edge cannot be honored;
-any required edges are dropped with a warning.
+an error is thrown if \code{kn} contains any required edges.
 }
 \section{Errors}{
 
 \itemize{
 \item If the \code{Knowledge} object contains tiered knowledge.
 \item If any forbidden edge lacks its symmetrical counterpart.
+\item If the \code{Knowledge} object contains required edges.
 }
 }
 

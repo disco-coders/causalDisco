@@ -304,7 +304,6 @@ test_that("set_knowledge deprecates and ignores directed_as_undirected", {
   s <- PcalgSearch$new()
   kn <- knowledge(
     my_df,
-    A %-->% B,
     B %!-->% C
   )
   lifecycle::expect_deprecated(
@@ -315,9 +314,9 @@ test_that("set_knowledge deprecates and ignores directed_as_undirected", {
   s$set_alg("pc")
 
   # the flag no longer mirrors, so the asymmetric forbidden edge errors at
-  # run time (the required edge is dropped first, with a warning)
+  # run time
   expect_error(
-    suppressWarnings(s$run_search()),
+    s$run_search(),
     "no symmetrical counterpart"
   )
 })
@@ -356,7 +355,7 @@ test_that("run_search errors in correct order and messages", {
   )
 })
 
-test_that("run_search without score_function (pc) works; with score_function (ges) warns on required edges", {
+test_that("run_search without score_function (pc) works; with score_function (ges) errors on required edges", {
   set.seed(1405)
   my_df <- matrix(rnorm(100), ncol = 5) |> as.data.frame()
   colnames(my_df) <- LETTERS[1:5]
@@ -376,16 +375,15 @@ test_that("run_search without score_function (pc) works; with score_function (ge
   res_ges <- s_ges$run_search(my_df)
   expect_s3_class(res_ges, "Disco")
 
-  # GES with required edges in knowledge warns and drops them
+  # GES with required edges in knowledge errors
   kn_req <- knowledge(my_df, A %-->% B)
   s_ges2 <- PcalgSearch$new()
   s_ges2$set_alg("ges")
   s_ges2$set_score("sem_bic")
   s_ges2$set_knowledge(kn_req)
-  expect_warning(
-    res_ges2 <- s_ges2$run_search(my_df),
-    "pcalg constraints cannot represent required edges; ignoring them.",
+  expect_error(
+    s_ges2$run_search(my_df),
+    "pcalg constraints cannot represent required edges",
     fixed = TRUE
   )
-  expect_s3_class(res_ges2, "Disco")
 })
