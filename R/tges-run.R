@@ -531,58 +531,42 @@ TemporalBDeu <- setRefClass(
           anyNA(parent_ts) ||
           child_t >= max(c(parent_ts, -Inf))
       ) {
-        D <- pp.dat$data[, c(vertex, parents), drop = FALSE]
-        pa_nam <- colnames(pp.dat$data)[parents]
-        ve_nam <- colnames(pp.dat$data)[vertex]
+        dat <- pp.dat$data
 
+        # BDeu = sum_j [lgamma(a_j) - lgamma(a_j + N_j)]
+        #      + sum_jk [lgamma(a_jk + N_jk) - lgamma(a_jk)]
+        # Combinations that never occur (N = 0) add 0, so only the
+        # combinations seen in the data are counted. To count them, each row's
+        # levels are coded as one number, key <- key * nlevels + (level - 1),
+        # like h:m:s -> h*3600 + m*60 + s, so different combinations get
+        # different keys. E.g. A = "TRUE" (levels FALSE/TRUE -> code 1),
+        # B = "HIGH" (levels LOW/NORMAL/HIGH -> code 2), child = "NORMAL"
+        # (levels LOW/NORMAL/HIGH -> code 1): key = (1 * 3 + 2) * 3 + 1 = 16.
+        key <- 0
         if (length(parents) == 0) {
-          # number of possible configurations of states of parents
-          q <- 1
-
-          # number of states for vertex
-          r <- nlevels(D[[ve_nam]])
-
           alpha_j <- iss
-
-          pa_score <- lgamma(alpha_j) - lgamma(alpha_j + nrow(D))
+          pa_score <- lgamma(alpha_j) - lgamma(alpha_j + nrow(dat))
         } else {
-          # number of in variables
-          nlev_D <- sapply(D[, c(ve_nam, pa_nam)], nlevels)
-
-          # number of possible configurations of states of parents
-          q <- prod(nlev_D[pa_nam])
-
-          # number of states for vertex
-          r <- nlev_D[[ve_nam]]
-
-          # table with number of occurences for parents and parents combinations
-          tab_pa <- as.data.frame(table(D[, c(pa_nam)]))
-
+          # q: number of possible configurations of states of parents
+          q <- 1
+          for (p in parents) {
+            nl <- nlevels(dat[[p]])
+            key <- key * nl + (as.integer(dat[[p]]) - 1)
+            q <- q * nl
+          }
           alpha_j <- iss / q
-
-          pa_score <- nrow(tab_pa) *
-            lgamma(alpha_j) -
-            sum(sapply(tab_pa$Freq, function(x) lgamma(alpha_j + x)))
+          n_j <- tabulate(match(key, unique(key)))
+          pa_score <- sum(lgamma(alpha_j) - lgamma(alpha_j + n_j))
         }
 
-        # table with number of occurences and state combinations
-        tab_D <- as.data.frame(table(D))
-
+        # r: number of states for vertex
+        r <- nlevels(dat[[vertex]])
         # uniform prior with alpha according to imaginary sample size (iss)
         alpha_jk <- alpha_j / r
+        key <- key * r + (as.integer(dat[[vertex]]) - 1)
+        n_jk <- tabulate(match(key, unique(key)))
 
-        # BDeu = sum_j [lgamma(a_j) - lgamma(a_j + N_j)] (pa_score)
-        #      + sum_jk [lgamma(a_jk + N_jk) - lgamma(a_jk)]
-        BdeuScore <- pa_score +
-          sum(
-            sapply(
-              tab_D$Freq,
-              function(x) lgamma(alpha_jk + x)
-            )
-          ) -
-          nrow(tab_D) * lgamma(alpha_jk)
-
-        BdeuScore
+        pa_score + sum(lgamma(alpha_jk + n_jk) - lgamma(alpha_jk))
       } else {
         -Inf
       }

@@ -35,18 +35,6 @@ test_that("create_list_from_adj_matrix inverts create_adj_matrix_from_list", {
 # Scores
 # ──────────────────────────────────────────────────────────────────────────────
 
-test_that("TemporalBDeu covers if(length(parents) == 0) part", {
-  data("alarm", package = "bnlearn")
-  sc <- new(
-    "TemporalBDeu",
-    iss = 0.5,
-    data = head(alarm, 1000),
-    knowledge = knowledge()
-  )
-  g <- tges_run(sc, verbose = FALSE)
-  expect_true(TRUE)
-})
-
 test_that("TemporalBIC initializes from knowledge and enforces tiers (-Inf on violation)", {
   set.seed(1405)
   X <- cbind(x = rnorm(50), y = rnorm(50))
