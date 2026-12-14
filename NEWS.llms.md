@@ -54,6 +54,10 @@ Source: [`NEWS.md`](https://github.com/disco-coders/causalDisco/blob/HEAD/NEWS.m
 
 ### Bug fixes
 
+- `tges()` ignored forbidden edges in the knowledge. They are now handled as in `tpc()` and `tfci()`.
+
+- `tges()` with `score = "tbdeu"` had a sign error in the score, so it rarely added edges.
+
 - `tpc()` and `tfci()` with the `"causalDisco"` engine no longer fail with `unused argument (conditioning_set = S)` when `test = "g_square"` ([\#84](https://github.com/disco-coders/causalDisco/issues/84), [\#86](https://github.com/disco-coders/causalDisco/issues/86)).
 
 - `plot()` of a `Knowledge` or `Disco` object no longer starts a blank page before drawing, which left an empty first page when saving to a file (e.g. with `pdf()` or `png()`).
