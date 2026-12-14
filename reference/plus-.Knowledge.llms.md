@@ -59,7 +59,7 @@ kn2 <- knowledge(
 
 try(kn1 + kn2)
 #> Error : Tier conflict detected for 1 variable:
-#> - V2: kn1: 2, kn2: 3
+#> • V2: kn1: 2, kn2: 3
 
 kn2 <- knowledge(
   tier(1 ~ V1 + V2)
@@ -67,7 +67,7 @@ kn2 <- knowledge(
 
 try(kn1 + kn2)
 #> Error : Tier conflict detected for 1 variable:
-#> - V2: kn1: 2, kn2: 1
+#> • V2: kn1: 2, kn2: 1
 
 # Required / forbidden violations
 
@@ -80,5 +80,6 @@ kn2 <- knowledge(
 )
 
 try(kn1 + kn2)
-#> Error : Edge(s) appear as both forbidden and required: V1 --> V2
+#> Error : Edge(s) appear as both forbidden and required:
+#> • V1 --> V2
 ```

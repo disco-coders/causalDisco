@@ -468,13 +468,15 @@ Optional anchor relative to an existing tier label, tier index, or variable. Onc
 <span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="fu">try</span>(</span>
 <span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>  kn1 <span class="sc">|&gt;</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="./require_edge.html">require_edge</a></span>(oldage_x6 <span class="sc">~</span> child_x1)</span>
 <span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error : Edge(s) violate tier ordering: oldage_x6 --&gt; child_x1</span></span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="co"># cannot forbid and require same edge</span></span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="fu">try</span>(</span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>  kn1 <span class="sc">|&gt;</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./forbid_edge.html">forbid_edge</a></span>(child_x1 <span class="sc">~</span> youth_x3)</span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error : Edge(s) appear as both forbidden and required: child_x1 --&gt; youth_x3</span></span></code></pre></div>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error : Edge(s) violate tier ordering:</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-006'>•</span> oldage_x6 --&gt; child_x1</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="co"># cannot forbid and require same edge</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="fu">try</span>(</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>  kn1 <span class="sc">|&gt;</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./forbid_edge.html">forbid_edge</a></span>(child_x1 <span class="sc">~</span> youth_x3)</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error : Edge(s) appear as both forbidden and required:</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-006'>•</span> child_x1 --&gt; youth_x3</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>

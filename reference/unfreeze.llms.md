@@ -37,7 +37,7 @@ kn <- knowledge(tpc_example)
 # this would error while frozen
 try(add_vars(kn, "new_var"))
 #> Error : Unknown variable(s): [new_var]
-#> They are not present in the data frame provided to this Knowledge object.
+#> ℹ They are not present in the data frame provided to this Knowledge object.
 
 # unfreeze and add the new variable successfully
 kn <- unfreeze(kn)

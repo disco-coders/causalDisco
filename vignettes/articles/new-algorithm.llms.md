@@ -63,7 +63,10 @@ hpc <- function(
 data(tpc_example)
 hpc_bnlearn <- hpc(engine = "bnlearn", test = "fisher_z", alpha = 0.05)
 hpc_bnlearn_result <- disco(tpc_example, hpc_bnlearn)
-#> The learned graph is not a valid CPDAG because of conflicting edge orientations, which can happen due to statistical errors in finite samples, violations of faithfulness, or latent confounding; it is reported as PDAG instead.
+#> The learned graph is not a valid CPDAG because of conflicting edge
+#> orientations, which can happen due to statistical errors in finite samples,
+#> violations of faithfulness, or latent confounding; it is reported as PDAG
+#> instead.
 plot(hpc_bnlearn_result)
 ```
 

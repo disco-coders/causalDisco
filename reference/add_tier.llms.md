@@ -71,11 +71,13 @@ print(identical(kn1, kn2))
 try(
   kn1 |> require_edge(oldage_x6 ~ child_x1)
 )
-#> Error : Edge(s) violate tier ordering: oldage_x6 --> child_x1
+#> Error : Edge(s) violate tier ordering:
+#> • oldage_x6 --> child_x1
 
 # cannot forbid and require same edge
 try(
   kn1 |> forbid_edge(child_x1 ~ youth_x3)
 )
-#> Error : Edge(s) appear as both forbidden and required: child_x1 --> youth_x3
+#> Error : Edge(s) appear as both forbidden and required:
+#> • child_x1 --> youth_x3
 ```

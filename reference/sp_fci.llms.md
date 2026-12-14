@@ -110,8 +110,8 @@ sp_fci_tetrad <- sp_fci(
   verbose = FALSE
 )
 disco(num_data, sp_fci_tetrad)
-#> Warning: `guarantee_pag` in `sp_fci()` is ignored by Tetrad >= 8.0.0, which no
-#> longer supports it.
+#> Warning: `guarantee_pag` in `sp_fci()` is ignored by Tetrad >= 8.0.0, which no longer
+#> supports it.
 #> <Disco PAG: 5 nodes | 2 edges>
 #>   nodes: X1, X2, X3, Z, Y
 #>   edges: X1o-oZ, X2o-oX3

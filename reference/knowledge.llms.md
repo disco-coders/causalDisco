@@ -95,7 +95,7 @@ try(
   )
 )
 #> Error : Unknown variable(s): [woops]
-#> They are not present in the data frame provided to this Knowledge object.
+#> ℹ They are not present in the data frame provided to this Knowledge object.
 
 # Using tidyselect helpers
 kn <- knowledge(

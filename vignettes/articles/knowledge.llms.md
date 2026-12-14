@@ -384,7 +384,8 @@ kn <- knowledge(
 )
 my_tpc <- tpc(test = "fisher_z", alpha = 0.05)
 output <- disco(data = tpc_example, method = my_tpc, knowledge = kn)
-#> The directed forbidden edges in `knowledge` place 2 untiered variable(s) in the temporal order; assigning them to tiers.
+#> The directed forbidden edges in `knowledge` place 2 untiered variable(s) in the
+#> temporal order; assigning them to tiers.
 ```
 
 If the forbidden edges don’t amount to a tier ordering, you get an error.

@@ -117,8 +117,8 @@ boss_fci_tetrad <- boss_fci(
   exclude_selection_bias = FALSE
 )
 disco(tpc_example, boss_fci_tetrad)
-#> Warning: `guarantee_pag` in `boss_fci()` is ignored by Tetrad >= 8.0.0, which
-#> no longer supports it.
+#> Warning: `guarantee_pag` in `boss_fci()` is ignored by Tetrad >= 8.0.0, which no longer
+#> supports it.
 #> <Disco PAG: 6 nodes | 1 edges>
 #>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
 #>   edges: oldage_x6o-ooldage_x5

@@ -418,7 +418,7 @@ A <code>Knowledge</code> object.
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># this would error while frozen</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">try</span>(<span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./add_vars.html">add_vars</a></span>(kn, <span class="st">"new_var"</span>))</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error : Unknown variable(s): [new_var]</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; They are not present in the data frame provided to this Knowledge object.</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-006'>ℹ</span> They are not present in the data frame provided to this Knowledge object.</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># unfreeze and add the new variable successfully</span></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>kn <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./unfreeze.html">unfreeze</a></span>(kn)</span>

@@ -181,7 +181,10 @@ data_small <- sim_data(
   error_sd = c(0.3, 2)
 )
 pc_result_small <- disco(data = data_small, method = pc_pcalg)
-#> The learned graph is not a valid CPDAG because of conflicting edge orientations, which can happen due to statistical errors in finite samples, violations of faithfulness, or latent confounding; it is reported as PDAG instead.
+#> The learned graph is not a valid CPDAG because of conflicting edge
+#> orientations, which can happen due to statistical errors in finite samples,
+#> violations of faithfulness, or latent confounding; it is reported as PDAG
+#> instead.
 plot(pc_result_small, layout = layout, main = "PC (pcalg), n = 100")
 ```
 
@@ -259,7 +262,10 @@ and run PC as before:
 
 ``` r
 pc_result_unobserved <- disco(data = data_unobserved, method = pc_pcalg)
-#> The learned graph is not a valid CPDAG because of conflicting edge orientations, which can happen due to statistical errors in finite samples, violations of faithfulness, or latent confounding; it is reported as PDAG instead.
+#> The learned graph is not a valid CPDAG because of conflicting edge
+#> orientations, which can happen due to statistical errors in finite samples,
+#> violations of faithfulness, or latent confounding; it is reported as PDAG
+#> instead.
 plot(pc_result_unobserved, layout = layout, main = "PC (pcalg)")
 ```
 

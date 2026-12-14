@@ -118,8 +118,8 @@ gfci_tetrad <- gfci(
   verbose = TRUE
 )
 disco(num_data, gfci_tetrad)
-#> Warning: `guarantee_pag`, `start_complete` in `gfci()` is ignored by Tetrad >=
-#> 8.0.0, which no longer supports it.
+#> Warning: `guarantee_pag`, `start_complete` in `gfci()` is ignored by Tetrad >= 8.0.0,
+#> which no longer supports it.
 #> <Disco PAG: 5 nodes | 1 edges>
 #>   nodes: X1, X2, X3, Z, Y
 #>   edges: X2o-oY
