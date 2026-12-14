@@ -485,24 +485,24 @@ Optional integer. Sets the random seed for reproducibility.
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sim_data)</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-246'># A tibble: 6 × 3</span></span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        A        B      C</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    <span class='fansi-color-246' style='font-style: italic;'>&lt;dbl&gt;</span>    <span class='fansi-color-246' style='font-style: italic;'>&lt;dbl&gt;</span>  <span class='fansi-color-246' style='font-style: italic;'>&lt;dbl&gt;</span></span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-250'>1</span> -<span class='fansi-color-001'>0.794</span> -<span class='fansi-color-001'>0.006</span><span class='fansi-color-001' style='text-decoration: underline;'>81</span> -<span class='fansi-color-001'>0.646</span></span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-250'>2</span> -<span class='fansi-color-001'>0.409</span> -<span class='fansi-color-001'>1.03</span>     0.778</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-250'>3</span>  0.183 -<span class='fansi-color-001'>0.084</span><span class='fansi-color-001' style='text-decoration: underline;'>0</span>   0.607</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-250'>4</span> -<span class='fansi-color-001'>0.839</span> -<span class='fansi-color-001'>0.121</span>   -<span class='fansi-color-001'>0.409</span></span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-250'>5</span> -<span class='fansi-color-001'>0.111</span> -<span class='fansi-color-001'>0.141</span>    0.529</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-250'>6</span>  0.647  0.387   -<span class='fansi-color-001'>0.521</span></span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        A      B      C</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    <span class='fansi-color-246' style='font-style: italic;'>&lt;dbl&gt;</span>  <span class='fansi-color-246' style='font-style: italic;'>&lt;dbl&gt;</span>  <span class='fansi-color-246' style='font-style: italic;'>&lt;dbl&gt;</span></span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-250'>1</span>  0.730  1.34  -<span class='fansi-color-001'>0.816</span></span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-250'>2</span>  1.46  -<span class='fansi-color-001'>0.370</span> -<span class='fansi-color-001'>0.154</span></span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-250'>3</span> -<span class='fansi-color-001'>1.46</span>   0.471 -<span class='fansi-color-001'>0.939</span></span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-250'>4</span>  1.42  -<span class='fansi-color-001'>0.970</span>  0.540</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-250'>5</span>  1.05   0.882 -<span class='fansi-color-001'>0.356</span></span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; <span class='fansi-color-250'>6</span>  1.01   0.196 -<span class='fansi-color-001'>0.322</span></span></span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(sim_data, <span class="st">"generating_model"</span>)</span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $dgp</span></span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $dgp$A</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; rnorm(n, sd = 0.747)</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; rnorm(n, sd = 0.874)</span></span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $dgp$B</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; A * -0.74 + rnorm(n, sd = 0.748)</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; A * 0.395 + rnorm(n, sd = 1.205)</span></span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; $dgp$C</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; A * 0.753 + B * -0.665 + rnorm(n, sd = 0.701)</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; A * 0.294 + B * -0.731 + rnorm(n, sd = 0.725)</span></span>
 <span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate with custom equation for node C</span></span>
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>sim_data_custom <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./sim_data.html">sim_data</a></span>(</span>

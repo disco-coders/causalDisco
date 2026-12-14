@@ -30,7 +30,7 @@ as_pcalg_constraints(
 
 This function takes a `Knowledge` object (with only forbidden edges, no tiers) and returns the logical constraint matrix in the exact variable order you supply.
 
-Required edges in a `Knowledge` object are directed statements. pcalg constraints are adjacency-level only, so a required edge cannot be honored; any required edges are dropped with a warning.
+Required edges in a `Knowledge` object are directed statements. pcalg constraints are adjacency-level only, so a required edge cannot be honored; an error is thrown if `kn` contains any required edges.
 
 ## Value
 
@@ -41,6 +41,8 @@ A list with one element, `fixed_gaps`: an `n × n` logical matrix corresponding 
 - If the `Knowledge` object contains tiered knowledge.
 
 - If any forbidden edge lacks its symmetrical counterpart.
+
+- If the `Knowledge` object contains required edges.
 
 ## See Also
 

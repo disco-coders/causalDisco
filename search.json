@@ -1152,7 +1152,7 @@
     "href": "reference/sim_data.html#examples",
     "title": "Generate Synthetic Data from a Linear Gaussian DAG",
     "section": "Examples",
-    "text": "Examples\n\ncg &lt;- caugi::caugi(A %--&gt;% B, B %--&gt;% C, A %--&gt;% C, class = \"DAG\")\n\n# Simulate 1000 observations\nsim_data &lt;- sim_data(\n  cg,\n  n = 1000,\n  coef_range = c(0.2, 0.8),\n  error_sd = c(0.5, 1.5)\n)\n\nhead(sim_data)\n#&gt; # A tibble: 6 × 3\n#&gt;        A        B      C\n#&gt;    &lt;dbl&gt;    &lt;dbl&gt;  &lt;dbl&gt;\n#&gt; 1 -0.794 -0.00681 -0.646\n#&gt; 2 -0.409 -1.03     0.778\n#&gt; 3  0.183 -0.0840   0.607\n#&gt; 4 -0.839 -0.121   -0.409\n#&gt; 5 -0.111 -0.141    0.529\n#&gt; 6  0.647  0.387   -0.521\nattr(sim_data, \"generating_model\")\n#&gt; $dgp\n#&gt; $dgp$A\n#&gt; rnorm(n, sd = 0.747)\n#&gt; \n#&gt; $dgp$B\n#&gt; A * -0.74 + rnorm(n, sd = 0.748)\n#&gt; \n#&gt; $dgp$C\n#&gt; A * 0.753 + B * -0.665 + rnorm(n, sd = 0.701)\n\n# Simulate with custom equation for node C\nsim_data_custom &lt;- sim_data(\n  cg,\n  n = 1000,\n  C = A^2 + B + rnorm(n, sd = 0.7),\n  seed = 1405\n)\nhead(sim_data_custom)\n#&gt; # A tibble: 6 × 3\n#&gt;         A      B      C\n#&gt;     &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;\n#&gt; 1  0.301   0.148 -0.114\n#&gt; 2 -1.13    2.02   1.71 \n#&gt; 3  0.727  -0.719 -0.696\n#&gt; 4 -0.179   0.781  0.276\n#&gt; 5  0.0492  0.840  0.449\n#&gt; 6  0.179   0.232 -0.641\nattr(sim_data_custom, \"generating_model\")\n#&gt; $dgp\n#&gt; $dgp$A\n#&gt; rnorm(n, sd = 0.95)\n#&gt; \n#&gt; $dgp$B\n#&gt; A * -0.856 + rnorm(n, sd = 1.266)\n#&gt; \n#&gt; $dgp$C\n#&gt; A^2 + B + rnorm(n, sd = 0.7)"
+    "text": "Examples\n\ncg &lt;- caugi::caugi(A %--&gt;% B, B %--&gt;% C, A %--&gt;% C, class = \"DAG\")\n\n# Simulate 1000 observations\nsim_data &lt;- sim_data(\n  cg,\n  n = 1000,\n  coef_range = c(0.2, 0.8),\n  error_sd = c(0.5, 1.5)\n)\n\nhead(sim_data)\n#&gt; # A tibble: 6 × 3\n#&gt;        A      B      C\n#&gt;    &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;\n#&gt; 1  0.730  1.34  -0.816\n#&gt; 2  1.46  -0.370 -0.154\n#&gt; 3 -1.46   0.471 -0.939\n#&gt; 4  1.42  -0.970  0.540\n#&gt; 5  1.05   0.882 -0.356\n#&gt; 6  1.01   0.196 -0.322\nattr(sim_data, \"generating_model\")\n#&gt; $dgp\n#&gt; $dgp$A\n#&gt; rnorm(n, sd = 0.874)\n#&gt; \n#&gt; $dgp$B\n#&gt; A * 0.395 + rnorm(n, sd = 1.205)\n#&gt; \n#&gt; $dgp$C\n#&gt; A * 0.294 + B * -0.731 + rnorm(n, sd = 0.725)\n\n# Simulate with custom equation for node C\nsim_data_custom &lt;- sim_data(\n  cg,\n  n = 1000,\n  C = A^2 + B + rnorm(n, sd = 0.7),\n  seed = 1405\n)\nhead(sim_data_custom)\n#&gt; # A tibble: 6 × 3\n#&gt;         A      B      C\n#&gt;     &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;\n#&gt; 1  0.301   0.148 -0.114\n#&gt; 2 -1.13    2.02   1.71 \n#&gt; 3  0.727  -0.719 -0.696\n#&gt; 4 -0.179   0.781  0.276\n#&gt; 5  0.0492  0.840  0.449\n#&gt; 6  0.179   0.232 -0.641\nattr(sim_data_custom, \"generating_model\")\n#&gt; $dgp\n#&gt; $dgp$A\n#&gt; rnorm(n, sd = 0.95)\n#&gt; \n#&gt; $dgp$B\n#&gt; A * -0.856 + rnorm(n, sd = 1.266)\n#&gt; \n#&gt; $dgp$C\n#&gt; A^2 + B + rnorm(n, sd = 0.7)"
   },
   {
     "objectID": "reference/tges_run.html",
@@ -2013,7 +2013,7 @@
     "href": "reference/as_pcalg_constraints.html#details",
     "title": "Convert Knowledge to pcalg Knowledge",
     "section": "Details",
-    "text": "Details\nThis function takes a Knowledge object (with only forbidden edges, no tiers) and returns the logical constraint matrix in the exact variable order you supply.\nRequired edges in a Knowledge object are directed statements. pcalg constraints are adjacency-level only, so a required edge cannot be honored; any required edges are dropped with a warning."
+    "text": "Details\nThis function takes a Knowledge object (with only forbidden edges, no tiers) and returns the logical constraint matrix in the exact variable order you supply.\nRequired edges in a Knowledge object are directed statements. pcalg constraints are adjacency-level only, so a required edge cannot be honored; an error is thrown if kn contains any required edges."
   },
   {
     "objectID": "reference/as_pcalg_constraints.html#value",
@@ -2027,7 +2027,7 @@
     "href": "reference/as_pcalg_constraints.html#errors",
     "title": "Convert Knowledge to pcalg Knowledge",
     "section": "Errors",
-    "text": "Errors\n\n\nIf the Knowledge object contains tiered knowledge.\n\n\nIf any forbidden edge lacks its symmetrical counterpart."
+    "text": "Errors\n\n\nIf the Knowledge object contains tiered knowledge.\n\n\nIf any forbidden edge lacks its symmetrical counterpart.\n\n\nIf the Knowledge object contains required edges."
   },
   {
     "objectID": "reference/as_pcalg_constraints.html#see-also",
@@ -5100,7 +5100,7 @@
     "href": "reference/sim_dag.html#examples",
     "title": "Simulate a Random DAG",
     "section": "Examples",
-    "text": "Examples\n\n# Simulate a DAG with 5 nodes and 3 edges\nsim_dag(n = 5, m = 3)\n#&gt; &lt;caugi object; 5 nodes, 3 edges; simple: TRUE; session=0x571f74926f00&gt;\n#&gt;   graph_class: DAG\n#&gt;   nodes: V1, V2, V3, V4, V5\n#&gt;   edges: V3--&gt;V1, V4--&gt;V1, V5--&gt;V4\n\n# Simulate a DAG with 5 nodes and edge creation probability of 0.2\nsim_dag(n = 5, p = 0.2)\n#&gt; &lt;caugi object; 5 nodes, 1 edges; simple: TRUE; session=0x571f67a788e0&gt;\n#&gt;   graph_class: DAG\n#&gt;   nodes: V1, V2, V3, V4, V5\n#&gt;   edges: V2--&gt;V1"
+    "text": "Examples\n\n# Simulate a DAG with 5 nodes and 3 edges\nsim_dag(n = 5, m = 3)\n#&gt; &lt;caugi object; 5 nodes, 3 edges; simple: TRUE; session=0x564178f5b570&gt;\n#&gt;   graph_class: DAG\n#&gt;   nodes: V1, V2, V3, V4, V5\n#&gt;   edges: V1--&gt;V2, V1--&gt;V5, V3--&gt;V5\n\n# Simulate a DAG with 5 nodes and edge creation probability of 0.2\nsim_dag(n = 5, p = 0.2)\n#&gt; &lt;caugi object; 5 nodes, 3 edges; simple: TRUE; session=0x5641781b1bc0&gt;\n#&gt;   graph_class: DAG\n#&gt;   nodes: V1, V2, V3, V4, V5\n#&gt;   edges: V2--&gt;V1, V4--&gt;V5, V5--&gt;V1"
   },
   {
     "objectID": "reference/tfci.html",
