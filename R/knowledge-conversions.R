@@ -201,10 +201,8 @@ as_pcalg_constraints <- function(
     )
   }
 
-  bad <- kn$edges |>
-    dplyr::anti_join(kn$edges, by = c("from" = "to", "to" = "from")) |>
-    dplyr::mutate(desc = paste0(.data$from, " --> ", .data$to)) |>
-    dplyr::pull(.data$desc)
+  one_way <- .one_way_edges(kn$edges)
+  bad <- sprintf("%s --> %s", kn$edges$from[one_way], kn$edges$to[one_way])
   if (length(bad)) {
     stop(
       "pcalg does not support asymmetric edges.\n",
@@ -429,4 +427,21 @@ combine_knowledge_and_caugi <- function(cg, kn) {
     caugi = combined_cg,
     tiers = tiers
   )
+}
+
+#' Edges without a reverse counterpart
+#'
+#' @description
+#' Flag the edges in an edge table whose reverse edge (`to` -> `from`) is not
+#' in the same table. Used to find one-way (asymmetric) forbidden edges,
+#' which adjacency-level constraints such as \pkg{pcalg}'s `fixedGaps` cannot
+#' represent.
+#'
+#' @param edges A data frame with columns `from` and `to`, e.g. `kn$edges`.
+#'
+#' @return A logical vector with one element per row of `edges`.
+#' @keywords internal
+#' @noRd
+.one_way_edges <- function(edges) {
+  !paste(edges$from, edges$to) %in% paste(edges$to, edges$from)
 }

@@ -650,6 +650,37 @@ dir_test <- function(test, vnames, knowledge) {
   )
 }
 
+#' Forbidden edges between two tiers
+#'
+#' @description
+#' Classify the forbidden edges of a `Knowledge` object that go between two
+#' different tiers. Used by the temporal algorithms to resolve directed
+#' forbidden edges with the tier ordering, and by the knowledge support check
+#' to mirror that.
+#'
+#' @param kn A `Knowledge` object.
+#'
+#' @return A list of two logical vectors over the rows of `kn$edges`:
+#'   `forward` (forbidden edge from an earlier to a later tier) and
+#'   `backward` (from a later to an earlier tier, already forbidden by the
+#'   tier ordering).
+#' @keywords internal
+#' @noRd
+.cross_tier_forbidden <- function(kn) {
+  edges <- kn$edges
+  ranks <- .tier_index(kn, kn$vars$var)
+  from_rank <- unname(ranks[edges$from])
+  to_rank <- unname(ranks[edges$to])
+  cross_tier <- edges$status == "forbidden" &
+    !is.na(from_rank) &
+    !is.na(to_rank) &
+    from_rank != to_rank
+  list(
+    forward = cross_tier & from_rank < to_rank,
+    backward = cross_tier & from_rank > to_rank
+  )
+}
+
 #' Convert knowledge to \pkg{pcalg} constraints
 #'
 #' @description
@@ -673,20 +704,14 @@ dir_test <- function(test, vnames, knowledge) {
 #' @noRd
 .pcalg_constraints_from_knowledge <- function(kn, labels) {
   edges <- kn$edges
-  ranks <- .tier_index(kn, labels)
-  from_rank <- unname(ranks[edges$from])
-  to_rank <- unname(ranks[edges$to])
-  cross_tier <- edges$status == "forbidden" &
-    !is.na(from_rank) &
-    !is.na(to_rank) &
-    from_rank != to_rank
+  cross_tier <- .cross_tier_forbidden(kn)
 
   # later -> earlier is already forbidden by the tier ordering (enforced
   # during orientation), so it adds no skeleton constraint
-  drop <- cross_tier & from_rank > to_rank
+  drop <- cross_tier$backward
   # earlier -> later: the reverse direction is tier-forbidden, so forbidding
   # this direction too amounts to a full gap between the pair
-  mirror <- cross_tier & from_rank < to_rank
+  mirror <- cross_tier$forward
 
   mirrored <- edges[mirror, , drop = FALSE]
   if (nrow(mirrored)) {

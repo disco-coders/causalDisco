@@ -9,8 +9,8 @@ disco(data, method, knowledge = NULL)
 \arguments{
 \item{data}{A data frame.}
 
-\item{method}{A \code{disco_method} object representing a causal discovery
-algorithm. Available methods are
+\item{method}{A \code{disco_method} object: a causal discovery algorithm together
+with its engine and settings (e.g. test or score). Available methods are
 \itemize{
 \item \code{\link[=boss]{boss()}} - BOSS algorithm,
 \item \code{\link[=boss_fci]{boss_fci()}} - BOSS-FCI algorithm,
