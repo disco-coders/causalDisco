@@ -52,6 +52,10 @@ Source: [`NEWS.md`](https://github.com/disco-coders/causalDisco/blob/HEAD/NEWS.m
 
 - `verify_tetrad()` also returns `jar`, the path of the Tetrad JAR found.
 
+### Improvements
+
+- `tges()` with the `"tbdeu"` score is much faster: `TemporalBDeu` now counts only the level combinations that occur in the data.
+
 ### Bug fixes
 
 - `tges()` ignored forbidden edges in the knowledge. They are now handled as in `tpc()` and `tfci()`.
