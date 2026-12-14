@@ -319,3 +319,26 @@ test_that("tges_run turning phase", {
   g <- tges_run(sc, verbose = FALSE)
   expect_true(TRUE)
 })
+
+test_that("TemporalBDeu local score matches bnlearn BDe score", {
+  set.seed(1405)
+  n <- 300
+  A <- sample(1:2, n, TRUE)
+  B <- ifelse(runif(n) < 0.8, A, 3 - A)
+  C <- sample(1:3, n, TRUE)
+  D <- data.frame(A = factor(A), B = factor(B), C = factor(C))
+
+  for (iss in c(1, 5)) {
+    sc <- new(
+      "TemporalBDeu",
+      data = D,
+      nodes = colnames(D),
+      iss = iss,
+      knowledge = knowledge(D)
+    )
+    g <- bnlearn::model2network("[A][C][B|A:C]")
+    bn <- bnlearn::score(g, D, type = "bde", iss = iss, by.node = TRUE)
+    expect_equal(sc$local.score(vertex = 1L, parents = integer(0)), bn[["A"]])
+    expect_equal(sc$local.score(vertex = 2L, parents = c(1L, 3L)), bn[["B"]])
+  }
+})

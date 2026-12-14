@@ -536,7 +536,6 @@ TemporalBDeu <- setRefClass(
 
           alpha_j <- iss
 
-          # set pa_score to 0
           pa_score <- lgamma(alpha_j) - lgamma(alpha_j + nrow(D))
         } else {
           # number of in variables
@@ -546,7 +545,7 @@ TemporalBDeu <- setRefClass(
           q <- prod(nlev_D[pa_nam])
 
           # number of states for vertex
-          r <- nlev_D[ve_nam]
+          r <- nlev_D[[ve_nam]]
 
           # table with number of occurences for parents and parents combinations
           tab_pa <- as.data.frame(table(D[, c(pa_nam)]))
@@ -564,14 +563,16 @@ TemporalBDeu <- setRefClass(
         # uniform prior with alpha according to imaginary sample size (iss)
         alpha_jk <- alpha_j / r
 
-        constant <- nrow(tab_D) * lgamma(alpha_jk) + pa_score
-        BdeuScore <- sum(
-          sapply(
-            tab_D$Freq,
-            function(x) lgamma(alpha_jk + x)
-          )
-        ) -
-          constant
+        # BDeu = sum_j [lgamma(a_j) - lgamma(a_j + N_j)] (pa_score)
+        #      + sum_jk [lgamma(a_jk + N_jk) - lgamma(a_jk)]
+        BdeuScore <- pa_score +
+          sum(
+            sapply(
+              tab_D$Freq,
+              function(x) lgamma(alpha_jk + x)
+            )
+          ) -
+          nrow(tab_D) * lgamma(alpha_jk)
 
         BdeuScore
       } else {
