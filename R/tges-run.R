@@ -51,6 +51,7 @@ tges_run <- function(score, verbose = FALSE) {
   num.bidir <- 0
   num.directed <- 0
 
+  fixed_gaps <- score$.fixed_gaps
   ord <- score$.order
   for (n in node_numers) {
     Forbidden.edges[[n]] <- node_numers[ord[n] < ord]
@@ -59,7 +60,11 @@ tges_run <- function(score, verbose = FALSE) {
   update_phase <- function(phase, essgraph, Forbidden.edges, verbose) {
     runwhile <- TRUE
     while (runwhile) {
-      tempstep <- essgraph$greedy_step(phase, verbose = verbose)
+      tempstep <- essgraph$greedy_step(
+        phase,
+        verbose = verbose,
+        fixedGaps = fixed_gaps
+      )
       runwhile <- as.logical(tempstep[1])
 
       if (!runwhile) {
@@ -316,6 +321,7 @@ TemporalBIC <- setRefClass(
   contains = "GaussL0penIntScore",
   fields = list(
     .order = "vector",
+    .fixed_gaps = "ANY",
     debug = "logical"
   ),
   methods = list(
@@ -337,9 +343,10 @@ TemporalBIC <- setRefClass(
 
       # `:::` is required: Reference Class methods are evaluated in the object
       # environment, which does not see unexported package functions.
-      causalDisco:::is_knowledge(knowledge)
+      prep <- causalDisco:::.temporal_knowledge(knowledge, nodes)
 
-      .order <<- causalDisco:::.tier_index(knowledge, nodes)
+      .order <<- causalDisco:::.tier_index(prep$knowledge, nodes)
+      .fixed_gaps <<- prep$fixed_gaps
 
       callSuper(
         data = data,
@@ -474,6 +481,7 @@ TemporalBDeu <- setRefClass(
   contains = "DataScore",
   fields = list(
     .order = "vector",
+    .fixed_gaps = "ANY",
     .iss = "numeric",
     debug = "logical"
   ),
@@ -492,9 +500,10 @@ TemporalBDeu <- setRefClass(
 
       # `:::` is required: Reference Class methods are evaluated in the object
       # environment, which does not see unexported package functions.
-      causalDisco:::is_knowledge(knowledge)
+      prep <- causalDisco:::.temporal_knowledge(knowledge, nodes)
 
-      .order <<- causalDisco:::.tier_index(knowledge, nodes)
+      .order <<- causalDisco:::.tier_index(prep$knowledge, nodes)
+      .fixed_gaps <<- prep$fixed_gaps
       .iss <<- iss
       debug <<- debug
 

@@ -114,17 +114,12 @@ tpc_run <- function(
   na_method <- prep$na_method
   test <- prep$internal_test # Ensure we use the internal test with camelCase so it works downstream with pcalg
 
-  knowledge <- .infer_tiers_from_forbidden(knowledge)
-  knowledge <- prepare_knowledge(knowledge) # Precompute variable ranks for efficient access
+  # tiers and pcalg background constraints (forbidden edges) from knowledge
+  constraints <- .temporal_knowledge(knowledge, labels = vnames)
+  knowledge <- prepare_knowledge(constraints$knowledge) # Precompute variable ranks for efficient access
 
   # CI test that forbids conditioning on future tiers
   indep_test_dir <- dir_test(test, vnames, knowledge)
-
-  # pcalg background constraints (forbidden/required) from knowledge
-  constraints <- .pcalg_constraints_from_knowledge(
-    knowledge,
-    labels = vnames
-  )
 
   # learn skeleton
   skel <- pcalg::skeleton(
@@ -622,6 +617,37 @@ dir_test <- function(test, vnames, knowledge) {
       list(x = x, y = y, S = conditioning_set, suffStat = suff_stat)
     )
   }
+}
+
+#' Prepare knowledge for the temporal algorithms
+#'
+#' @description
+#' Shared knowledge preparation for [tpc()], [tfci()] and [tges()]: add
+#' variables missing from the knowledge, convert directed forbidden edges
+#' that encode a tier ordering into tiers with `.infer_tiers_from_forbidden()`,
+#' and turn the remaining forbidden edges into a symmetric `fixedGaps`
+#' matrix with `.pcalg_constraints_from_knowledge()`. Required edges and
+#' directed forbidden edges that cannot be resolved by the tiers cause an
+#' error.
+#'
+#' @param kn A `Knowledge` object.
+#' @param labels Character vector of variable names, in data column order.
+#'
+#' @return A list with the prepared `knowledge` and the logical matrix
+#'   `fixed_gaps`.
+#' @keywords internal
+#' @noRd
+.temporal_knowledge <- function(kn, labels) {
+  is_knowledge(kn)
+  missing_vars <- setdiff(labels, kn$vars$var)
+  if (length(missing_vars)) {
+    kn <- add_vars(kn, missing_vars)
+  }
+  kn <- .infer_tiers_from_forbidden(kn)
+  list(
+    knowledge = kn,
+    fixed_gaps = .pcalg_constraints_from_knowledge(kn, labels)$fixed_gaps
+  )
 }
 
 #' Convert knowledge to \pkg{pcalg} constraints

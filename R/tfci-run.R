@@ -80,17 +80,12 @@ tfci_run <- function(
   na_method <- prep$na_method
   test <- prep$internal_test # Ensure we use the internal test with camelCase so it works downstream with pcalg
 
-  knowledge <- .infer_tiers_from_forbidden(knowledge)
-  knowledge <- prepare_knowledge(knowledge) # Precompute variable ranks for efficient access
+  # tiers and pcalg background constraints (forbidden edges) from knowledge
+  constraints <- .temporal_knowledge(knowledge, labels = vnames)
+  knowledge <- prepare_knowledge(constraints$knowledge) # Precompute variable ranks for efficient access
 
   # CI test that forbids conditioning on future tiers
   indep_test_dir <- dir_test(test, vnames, knowledge)
-
-  # pcalg background constraints (forbidden/required) from knowledge
-  constraints <- .pcalg_constraints_from_knowledge(
-    knowledge,
-    labels = vnames
-  )
 
   # learn skeleton
   skel <- pcalg::skeleton(

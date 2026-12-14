@@ -82,6 +82,12 @@
 
 ## Bug fixes
 
+- `tges()` ignored forbidden edges in the knowledge. They are now handled as in
+  `tpc()` and `tfci()`.
+
+- `tges()` with `score = "tbdeu"` had a sign error in the score, so it rarely
+  added edges.
+
 - `tpc()` and `tfci()` with the `"causalDisco"` engine no longer fail with
   `unused argument (conditioning_set = S)` when `test = "g_square"` (#84, #86).
 
