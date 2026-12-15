@@ -20,13 +20,13 @@ disco(data, method, knowledge = NULL)
 
 For specific details on the supported algorithms, scores, tests, and parameters for each engine, see:
 
-- [BnlearnSearch](BnlearnSearch.llms.md) for bnlearn,
+- [BnlearnDiscovery](BnlearnDiscovery.llms.md) for bnlearn,
 
-- [CausalDiscoSearch](CausalDiscoSearch.llms.md) for causalDisco,
+- [CausalDiscoDiscovery](CausalDiscoDiscovery.llms.md) for causalDisco,
 
-- [PcalgSearch](PcalgSearch.llms.md) for pcalg,
+- [PcalgDiscovery](PcalgDiscovery.llms.md) for pcalg,
 
-- [TetradSearch](TetradSearch.llms.md) for Tetrad.
+- [TetradDiscovery](TetradDiscovery.llms.md) for Tetrad.
 
 ## Value
 

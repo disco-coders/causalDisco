@@ -423,7 +423,7 @@ window.Quarto = {
 
 
 </header><p>
-<small class="dont-index">Source: <a href="https://github.com/disco-coders/causalDisco/blob/HEAD/R/tetrad-search.R"><code>R/tetrad-search.R</code></a></small>
+<small class="dont-index">Source: <a href="https://github.com/disco-coders/causalDisco/blob/HEAD/R/tetrad-discovery.R"><code>R/tetrad-discovery.R</code></a></small>
 </p>
 <section id="description" class="level2"><h2 class="anchored" data-anchor-id="description">Description</h2>
 <p>High-level wrapper around the Java-based <span class="pkg">Tetrad</span> causal-discovery library. The class lets you choose independence tests, scores, and search algorithms from <span class="pkg">Tetrad</span>, run them on an R data set, and retrieve the resulting graph or statistics.</p>
@@ -672,87 +672,87 @@ Public methods
 </h4>
 <ul>
 <li>
-<p><a href="#method-TetradSearch-initialize"><code>TetradSearch$new()</code></a></p>
+<p><a href="#method-TetradDiscovery-initialize"><code>TetradDiscovery$new()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-set_test"><code>TetradSearch$set_test()</code></a></p>
+<p><a href="#method-TetradDiscovery-set_test"><code>TetradDiscovery$set_test()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-set_score"><code>TetradSearch$set_score()</code></a></p>
+<p><a href="#method-TetradDiscovery-set_score"><code>TetradDiscovery$set_score()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-set_alg"><code>TetradSearch$set_alg()</code></a></p>
+<p><a href="#method-TetradDiscovery-set_alg"><code>TetradDiscovery$set_alg()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-set_knowledge"><code>TetradSearch$set_knowledge()</code></a></p>
+<p><a href="#method-TetradDiscovery-set_knowledge"><code>TetradDiscovery$set_knowledge()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-set_params"><code>TetradSearch$set_params()</code></a></p>
+<p><a href="#method-TetradDiscovery-set_params"><code>TetradDiscovery$set_params()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-get_parameters_for_function"><code>TetradSearch$get_parameters_for_function()</code></a></p>
+<p><a href="#method-TetradDiscovery-get_parameters_for_function"><code>TetradDiscovery$get_parameters_for_function()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-run_search"><code>TetradSearch$run_search()</code></a></p>
+<p><a href="#method-TetradDiscovery-run_search"><code>TetradDiscovery$run_search()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-set_bootstrapping"><code>TetradSearch$set_bootstrapping()</code></a></p>
+<p><a href="#method-TetradDiscovery-set_bootstrapping"><code>TetradDiscovery$set_bootstrapping()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-set_data"><code>TetradSearch$set_data()</code></a></p>
+<p><a href="#method-TetradDiscovery-set_data"><code>TetradDiscovery$set_data()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-set_verbose"><code>TetradSearch$set_verbose()</code></a></p>
+<p><a href="#method-TetradDiscovery-set_verbose"><code>TetradDiscovery$set_verbose()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-set_time_lag"><code>TetradSearch$set_time_lag()</code></a></p>
+<p><a href="#method-TetradDiscovery-set_time_lag"><code>TetradDiscovery$set_time_lag()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-get_data"><code>TetradSearch$get_data()</code></a></p>
+<p><a href="#method-TetradDiscovery-get_data"><code>TetradDiscovery$get_data()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-get_knowledge"><code>TetradSearch$get_knowledge()</code></a></p>
+<p><a href="#method-TetradDiscovery-get_knowledge"><code>TetradDiscovery$get_knowledge()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-get_java"><code>TetradSearch$get_java()</code></a></p>
+<p><a href="#method-TetradDiscovery-get_java"><code>TetradDiscovery$get_java()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-get_string"><code>TetradSearch$get_string()</code></a></p>
+<p><a href="#method-TetradDiscovery-get_string"><code>TetradDiscovery$get_string()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-get_dot"><code>TetradSearch$get_dot()</code></a></p>
+<p><a href="#method-TetradDiscovery-get_dot"><code>TetradDiscovery$get_dot()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-get_amat"><code>TetradSearch$get_amat()</code></a></p>
+<p><a href="#method-TetradDiscovery-get_amat"><code>TetradDiscovery$get_amat()</code></a></p>
 </li>
 <li>
-<p><a href="#method-TetradSearch-clone"><code>TetradSearch$clone()</code></a></p>
+<p><a href="#method-TetradDiscovery-clone"><code>TetradDiscovery$clone()</code></a></p>
 </li>
 </ul>
 <hr>
-<p><a id="method-TetradSearch-initialize"></a></p>
+<p><a id="method-TetradDiscovery-initialize"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$new()</code>
+<code>TetradDiscovery$new()</code>
 </h4>
-<p>Initializes the <code>TetradSearch</code> object, creating new Java objects for <code>knowledge</code> and <code>params</code>.</p>
+<p>Initializes the <code>TetradDiscovery</code> object, creating new Java objects for <code>knowledge</code> and <code>params</code>.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./TetradSearch.html">TetradSearch</a><span class="sc">$</span><span class="fu">new</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./TetradDiscovery.html">TetradDiscovery</a><span class="sc">$</span><span class="fu">new</span>()</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <hr>
-<p><a id="method-TetradSearch-set_test"></a></p>
+<p><a id="method-TetradDiscovery-set_test"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$set_test()</code>
+<code>TetradDiscovery$set_test()</code>
 </h4>
 <p>Sets the independence test to use in Tetrad.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">set_test</span>(method, ..., <span class="at">use_for_mc =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">set_test</span>(method, ..., <span class="at">use_for_mc =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -1107,16 +1107,16 @@ Returns
 </h5>
 <p>Invisibly returns <code>self</code>, for chaining.</p>
 <hr>
-<p><a id="method-TetradSearch-set_score"></a></p>
+<p><a id="method-TetradDiscovery-set_score"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$set_score()</code>
+<code>TetradDiscovery$set_score()</code>
 </h4>
 <p>Sets the scoring function to use in Tetrad.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">set_score</span>(method, ...)</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">set_score</span>(method, ...)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -1422,16 +1422,16 @@ Returns
 </h5>
 <p>Invisibly returns <code>self</code>.</p>
 <hr>
-<p><a id="method-TetradSearch-set_alg"></a></p>
+<p><a id="method-TetradDiscovery-set_alg"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$set_alg()</code>
+<code>TetradDiscovery$set_alg()</code>
 </h4>
 <p>Sets the causal discovery algorithm to use in Tetrad.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">set_alg</span>(method, ...)</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">set_alg</span>(method, ...)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -1796,16 +1796,16 @@ Returns
 </h5>
 <p>Invisibly returns <code>self</code>.</p>
 <hr>
-<p><a id="method-TetradSearch-set_knowledge"></a></p>
+<p><a id="method-TetradDiscovery-set_knowledge"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$set_knowledge()</code>
+<code>TetradDiscovery$set_knowledge()</code>
 </h4>
 <p>Sets the background <code>Knowledge</code> object.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">set_knowledge</span>(knowledge_obj)</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">set_knowledge</span>(knowledge_obj)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -1822,16 +1822,16 @@ An object containing <span class="pkg">Tetrad</span> knowledge.
 </dl>
 </div>
 <hr>
-<p><a id="method-TetradSearch-set_params"></a></p>
+<p><a id="method-TetradDiscovery-set_params"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$set_params()</code>
+<code>TetradDiscovery$set_params()</code>
 </h4>
 <p>Sets parameters for the Tetrad search.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">set_params</span>(...)</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">set_params</span>(...)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -1848,16 +1848,16 @@ Named arguments for the parameters to set.
 </dl>
 </div>
 <hr>
-<p><a id="method-TetradSearch-get_parameters_for_function"></a></p>
+<p><a id="method-TetradDiscovery-get_parameters_for_function"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$get_parameters_for_function()</code>
+<code>TetradDiscovery$get_parameters_for_function()</code>
 </h4>
 <p>Retrieves the argument names of a matching private function.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">get_parameters_for_function</span>(</span>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">get_parameters_for_function</span>(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  fn_pattern,</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">score =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="cn">FALSE</span>,</span>
@@ -1901,16 +1901,16 @@ Returns
 </h5>
 <p>(character) The names of the parameters.</p>
 <hr>
-<p><a id="method-TetradSearch-run_search"></a></p>
+<p><a id="method-TetradDiscovery-run_search"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$run_search()</code>
+<code>TetradDiscovery$run_search()</code>
 </h4>
 <p>Runs the chosen Tetrad algorithm on the data.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">run_search</span>(</span>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">run_search</span>(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> <span class="cn">NULL</span>,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">bootstrap =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">int_cols_as_cont =</span> <span class="cn">TRUE</span></span>
@@ -1947,16 +1947,16 @@ Returns
 </h5>
 <p>A <code>Disco</code> object (a list with a <code>caugi</code> and a <code>Knowledge</code> object). Also populates <code>self$java</code>.</p>
 <hr>
-<p><a id="method-TetradSearch-set_bootstrapping"></a></p>
+<p><a id="method-TetradDiscovery-set_bootstrapping"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$set_bootstrapping()</code>
+<code>TetradDiscovery$set_bootstrapping()</code>
 </h4>
 <p>Configures bootstrapping parameters for the Tetrad search.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">set_bootstrapping</span>(</span>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">set_bootstrapping</span>(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">number_resampling =</span> <span class="dv">0</span>,</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">percent_resample_size =</span> <span class="dv">100</span>,</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">add_original =</span> <span class="cn">TRUE</span>,</span>
@@ -2010,16 +2010,16 @@ Arguments
 </dl>
 </div>
 <hr>
-<p><a id="method-TetradSearch-set_data"></a></p>
+<p><a id="method-TetradDiscovery-set_data"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$set_data()</code>
+<code>TetradDiscovery$set_data()</code>
 </h4>
 <p>Sets or overrides the data used by Tetrad.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">set_data</span>(data, <span class="at">int_cols_as_cont =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">set_data</span>(data, <span class="at">int_cols_as_cont =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -2042,16 +2042,16 @@ Arguments
 </dl>
 </div>
 <hr>
-<p><a id="method-TetradSearch-set_verbose"></a></p>
+<p><a id="method-TetradDiscovery-set_verbose"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$set_verbose()</code>
+<code>TetradDiscovery$set_verbose()</code>
 </h4>
 <p>Toggles the verbosity in Tetrad.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">set_verbose</span>(verbose)</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">set_verbose</span>(verbose)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -2068,16 +2068,16 @@ Arguments
 </dl>
 </div>
 <hr>
-<p><a id="method-TetradSearch-set_time_lag"></a></p>
+<p><a id="method-TetradDiscovery-set_time_lag"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$set_time_lag()</code>
+<code>TetradDiscovery$set_time_lag()</code>
 </h4>
 <p>Sets an integer time lag for time-series algorithms.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">set_time_lag</span>(<span class="at">time_lag =</span> <span class="dv">0</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">set_time_lag</span>(<span class="at">time_lag =</span> <span class="dv">0</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -2094,16 +2094,16 @@ Arguments
 </dl>
 </div>
 <hr>
-<p><a id="method-TetradSearch-get_data"></a></p>
+<p><a id="method-TetradDiscovery-get_data"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$get_data()</code>
+<code>TetradDiscovery$get_data()</code>
 </h4>
 <p>Retrieves the current Java data object.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">get_data</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">get_data</span>()</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -2111,16 +2111,16 @@ Returns
 </h5>
 <p>(Java object) Tetrad dataset.</p>
 <hr>
-<p><a id="method-TetradSearch-get_knowledge"></a></p>
+<p><a id="method-TetradDiscovery-get_knowledge"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$get_knowledge()</code>
+<code>TetradDiscovery$get_knowledge()</code>
 </h4>
 <p>Returns the background <code>Knowledge</code> object.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">get_knowledge</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">get_knowledge</span>()</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -2128,16 +2128,16 @@ Returns
 </h5>
 <p>(Java object) Tetrad Knowledge.</p>
 <hr>
-<p><a id="method-TetradSearch-get_java"></a></p>
+<p><a id="method-TetradDiscovery-get_java"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$get_java()</code>
+<code>TetradDiscovery$get_java()</code>
 </h4>
 <p>Gets the main Java result object (usually a graph) from the last search.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">get_java</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">get_java</span>()</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -2145,16 +2145,16 @@ Returns
 </h5>
 <p>(Java object) The Tetrad result graph or model.</p>
 <hr>
-<p><a id="method-TetradSearch-get_string"></a></p>
+<p><a id="method-TetradDiscovery-get_string"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$get_string()</code>
+<code>TetradDiscovery$get_string()</code>
 </h4>
 <p>Returns the string representation of a given Java object or <code>self$java</code>.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">get_string</span>(<span class="at">java_obj =</span> <span class="cn">NULL</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">get_string</span>(<span class="at">java_obj =</span> <span class="cn">NULL</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -2175,16 +2175,16 @@ Returns
 </h5>
 <p>(character) The <code>toString()</code> of that Java object.</p>
 <hr>
-<p><a id="method-TetradSearch-get_dot"></a></p>
+<p><a id="method-TetradDiscovery-get_dot"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$get_dot()</code>
+<code>TetradDiscovery$get_dot()</code>
 </h4>
 <p>Produces a DOT (Graphviz) representation of the graph.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">get_dot</span>(<span class="at">java_obj =</span> <span class="cn">NULL</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">get_dot</span>(<span class="at">java_obj =</span> <span class="cn">NULL</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -2205,16 +2205,16 @@ Returns
 </h5>
 <p>(character) The DOT-format string.</p>
 <hr>
-<p><a id="method-TetradSearch-get_amat"></a></p>
+<p><a id="method-TetradDiscovery-get_amat"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$get_amat()</code>
+<code>TetradDiscovery$get_amat()</code>
 </h4>
 <p>Produces an amat representation of the graph.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">get_amat</span>(<span class="at">java_obj =</span> <span class="cn">NULL</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">get_amat</span>(<span class="at">java_obj =</span> <span class="cn">NULL</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -2235,16 +2235,16 @@ Returns
 </h5>
 <p>(character) The adjacency matrix.</p>
 <hr>
-<p><a id="method-TetradSearch-clone"></a></p>
+<p><a id="method-TetradDiscovery-clone"></a></p>
 <h4 class="anchored">
-<code>TetradSearch$clone()</code>
+<code>TetradDiscovery$clone()</code>
 </h4>
 <p>The objects of this class are cloneable with this method.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>TetradSearch<span class="sc">$</span><span class="fu">clone</span>(<span class="at">deep =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>TetradDiscovery<span class="sc">$</span><span class="fu">clone</span>(<span class="at">deep =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <h5 class="anchored">
@@ -2297,7 +2297,7 @@ Whether to make a deep clone.
 <span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: X1--&gt;Y, X1---Z, X2---X3, X2--&gt;Y</span></span>
 <span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Using R6 class:</span></span>
-<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./TetradSearch.html">TetradSearch</a><span class="sc">$</span><span class="fu">new</span>()</span>
+<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./TetradDiscovery.html">TetradDiscovery</a><span class="sc">$</span><span class="fu">new</span>()</span>
 <span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_data</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>)</span>
 <span id="cb20-38"><a href="#cb20-38" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_test</span>(<span class="at">method =</span> <span class="st">"fisher_z"</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>)</span>
@@ -3135,7 +3135,7 @@ Whether to make a deep clone.
   </div>
 </footer><div class="quartodown-tip-payload" hidden>
 <div data-for="t1">
-<code class="quartodown-tip-sig">TetradSearch</code><span class="quartodown-tip-brief">R6 Interface to Tetrad Search Algorithms</span>
+<code class="quartodown-tip-sig">TetradDiscovery</code><span class="quartodown-tip-brief">R6 Interface to Tetrad Search Algorithms</span>
 </div>
 <div data-for="t2">
 <code class="quartodown-tip-sig">num_data</code><span class="quartodown-tip-brief">Simulated Numerical Data</span>

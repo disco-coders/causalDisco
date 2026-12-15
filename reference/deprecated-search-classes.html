@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>R6 Interface to bnlearn Search Algorithms – causalDisco 1.3.0.9000</title>
+<title>Deprecated *Search R6 classes – causalDisco 1.3.0.9000</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -22,41 +22,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script><script src="../site_libs/quarto-nav/headroom.min.js"></script><script src="../site_libs/clipboard/clipboard.min.js"></script><script src="../site_libs/quarto-search/autocomplete.umd.js"></script><script src="../site_libs/quarto-search/fuse.min.js"></script><script src="../site_libs/quarto-search/quarto-search.js"></script><meta name="quarto:offset" content="../">
@@ -110,16 +75,16 @@ visitors who prefer it, before Quarto reads the stored choice.
     // No localStorage: keep Quarto's light default.
   }
 })();
-</script><meta property="og:title" content="R6 Interface to bnlearn Search Algorithms – causalDisco 1.3.0.9000">
+</script><meta property="og:title" content="Deprecated *Search R6 classes – causalDisco 1.3.0.9000">
 <meta property="og:description" content="Tools for Causal Discovery on Observational Data">
-<meta property="og:image" content="https://disco-coders.github.io/causalDisco/man/figures/lifecycle-experimental.svg">
+<meta property="og:image" content="https://disco-coders.github.io/causalDisco/man/figures/lifecycle-deprecated.svg">
 <meta property="og:site_name" content="causalDisco 1.3.0.9000">
-<meta property="og:image:alt" content="[Experimental]">
-<meta name="twitter:title" content="R6 Interface to bnlearn Search Algorithms – causalDisco 1.3.0.9000">
+<meta property="og:image:alt" content="[Deprecated]">
+<meta name="twitter:title" content="Deprecated *Search R6 classes – causalDisco 1.3.0.9000">
 <meta name="twitter:description" content="Tools for Causal Discovery on Observational Data">
-<meta name="twitter:image" content="https://disco-coders.github.io/causalDisco/man/figures/lifecycle-experimental.svg">
+<meta name="twitter:image" content="https://disco-coders.github.io/causalDisco/man/figures/lifecycle-deprecated.svg">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image:alt" content="[Experimental]">
+<meta name="twitter:image:alt" content="[Deprecated]">
 </head>
 <body class="nav-fixed quarto-light">
 <a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -362,15 +327,11 @@ visitors who prefer it, before Quarto reads the stored choice.
    
   <ul>
 <li><a href="#description" id="toc-description" class="nav-link active" data-scroll-target="#description">Description</a></li>
-  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
-  <li><a href="#public-fields" id="toc-public-fields" class="nav-link" data-scroll-target="#public-fields">Public fields</a></li>
-  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
-  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
   </ul></nav>
 </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
-<img src="../man/figures/logo.png" class="quartodown-logo" alt=""><h1 class="title">R6 Interface to bnlearn Search Algorithms</h1>
+<img src="../man/figures/logo.png" class="quartodown-logo" alt=""><h1 class="title">Deprecated <code>*Search</code> R6 classes</h1>
 </div>
 
 
@@ -385,591 +346,26 @@ visitors who prefer it, before Quarto reads the stored choice.
 
 
 </header><p>
-<small class="dont-index">Source: <a href="https://github.com/disco-coders/causalDisco/blob/HEAD/R/bnlearn-search.R"><code>R/bnlearn-search.R</code></a></small>
+<small class="dont-index">Source: <a href="https://github.com/disco-coders/causalDisco/blob/HEAD/R/deprecated-search-classes.R"><code>R/deprecated-search-classes.R</code></a></small>
 </p>
 <section id="description" class="level2"><h2 class="anchored" data-anchor-id="description">Description</h2>
-<p>A wrapper that lets you drive <span class="pkg">bnlearn</span> algorithms within the <span class="pkg">causalDisco</span> framework. For arguments to the test, score, and algorithm, see the <span class="pkg">bnlearn</span> documentation.</p>
-</section><section id="value" class="level2"><h2 class="anchored" data-anchor-id="value">Value</h2>
-<p>An R6 object with the methods documented below.</p>
-</section><section id="public-fields" class="level2"><h2 class="anchored" data-anchor-id="public-fields">Public fields</h2>
-<div class="r6-fields">
-<dl>
-<dt>
-<code>data</code>
-</dt>
-<dd>
-A <code>data.frame</code> holding the data set currently attached to the search object. Can be set with <code>set_data()</code>.
-</dd>
-<dt>
-<code>score</code>
-</dt>
-<dd>
-<p>Character scalar naming the score function used in <span class="pkg">bnlearn</span>. Can be set with <code>$set_score()</code>. Kebab-case score names (as used in <span class="pkg">bnlearn</span>, e.g. <code>"pred-loglik"</code>) are also accepted and automatically translated to snake_case. Recognised values are:</p>
-<p><strong>Continuous - Gaussian</strong></p>
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated"><img src="../man/figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a></p>
+<p>The <code>*Search</code> R6 classes have been renamed to <code>*Discovery</code>:</p>
 <ul>
 <li>
-<p><code>"aic_g"</code>, <code>"bic_g"</code>, <code>"ebic_g"</code>, <code>"loglik_g"</code>, <code>"pred_loglik_g"</code> - gaussian versions of the respective scores for discrete data.</p>
+<p><code>BnlearnSearch</code> is now <a href="BnlearnDiscovery.html">BnlearnDiscovery</a>.</p>
 </li>
 <li>
-<p><code>"bge"</code> - Gaussian posterior density.</p>
+<p><code>CausalDiscoSearch</code> is now <a href="CausalDiscoDiscovery.html">CausalDiscoDiscovery</a>.</p>
 </li>
 <li>
-<p><code>"nal_g"</code> - node-average log-likelihood.</p>
+<p><code>PcalgSearch</code> is now <a href="PcalgDiscovery.html">PcalgDiscovery</a>.</p>
 </li>
 <li>
-<p><code>"pnal_g"</code> - penalised node-average log-likelihood.</p>
+<p><code>TetradSearch</code> is now <a href="TetradDiscovery.html">TetradDiscovery</a>.</p>
 </li>
 </ul>
-<p><strong>Discrete – categorical</strong></p>
-<ul>
-<li>
-<p><code>"aic"</code> - Akaike Information Criterion.</p>
-</li>
-<li>
-<p><code>"bdla"</code> - locally averaged BDE.</p>
-</li>
-<li>
-<p><code>"bde"</code> - Bayesian Dirichlet equivalent (uniform).</p>
-</li>
-<li>
-<p><code>"bds"</code> - Bayesian Dirichlet score.</p>
-</li>
-<li>
-<p><code>"bic"</code> - Bayesian Information Criterion.</p>
-</li>
-<li>
-<p><code>"ebic"</code> - Extended BIC.</p>
-</li>
-<li>
-<p><code>"fnml"</code> - factorised NML.</p>
-</li>
-<li>
-<p><code>"k2"</code> - K2 score.</p>
-</li>
-<li>
-<p><code>"loglik"</code> - log-likelihood.</p>
-</li>
-<li>
-<p><code>"mbde"</code> - modified BDE.</p>
-</li>
-<li>
-<p><code>"nal"</code> - node-average log-likelihood.</p>
-</li>
-<li>
-<p><code>"pnal"</code> - penalised node-average log-likelihood.</p>
-</li>
-<li>
-<p><code>"pred_loglik"</code> - predictive log-likelihood.</p>
-</li>
-<li>
-<p><code>"qnml"</code> - quotient NML.</p>
-</li>
-</ul>
-<p><strong>Mixed Discrete/Gaussian</strong></p>
-<ul>
-<li>
-<p><code>"aic_cg"</code>, <code>"bic_cg"</code>, <code>"ebic_cg"</code>, <code>"loglik_cg"</code>, <code>"nal_cg"</code>, <code>"pnal_cg"</code>, <code>"pred_loglik_cg"</code> - conditional Gaussian versions of the respective scores for discrete data.</p>
-</li>
-</ul>
-</dd>
-<dt>
-<code>test</code>
-</dt>
-<dd>
-<p>Character scalar naming the conditional-independence test passed to <span class="pkg">bnlearn</span>. Can be set with <code>$set_score()</code>. Kebab-case test names (as used in <span class="pkg">bnlearn</span>, e.g. "mi-adf") are also accepted and automatically translated to snake_case. Recognised values are:</p>
-<p><strong>Continuous - Gaussian</strong></p>
-<ul>
-<li>
-<p><code>"cor"</code> – Pearson correlation</p>
-</li>
-<li>
-<p><code>"fisher_z"</code> / <code>"zf"</code> – Fisher Z test</p>
-</li>
-<li>
-<p><code>"mc_cor"</code> – Monte Carlo Pearson correlation</p>
-</li>
-<li>
-<p><code>"mc_mi_g"</code> – Monte Carlo mutual information (Gaussian)</p>
-</li>
-<li>
-<p><code>"mc_zf"</code> – Monte Carlo Fisher Z</p>
-</li>
-<li>
-<p><code>"mi_g"</code> – mutual information (Gaussian)</p>
-</li>
-<li>
-<p><code>"mi_g_sh"</code> – mutual information (Gaussian, shrinkage)</p>
-</li>
-<li>
-<p><code>"smc_cor"</code> – sequential Monte Carlo Pearson correlation</p>
-</li>
-<li>
-<p><code>"smc_mi_g"</code> – sequential Monte Carlo mutual information (Gaussian)</p>
-</li>
-<li>
-<p><code>"smc_zf"</code> – sequential Monte Carlo Fisher Z</p>
-</li>
-</ul>
-<p><strong>Discrete – categorical</strong></p>
-<ul>
-<li>
-<p><code>"mc_mi"</code> – Monte Carlo mutual information</p>
-</li>
-<li>
-<p><code>"mc_x2"</code> – Monte Carlo chi-squared</p>
-</li>
-<li>
-<p><code>"mi"</code> – mutual information</p>
-</li>
-<li>
-<p><code>"mi_adf"</code> – mutual information with adjusted d.f.</p>
-</li>
-<li>
-<p><code>"mi_sh"</code> – mutual information (shrinkage)</p>
-</li>
-<li>
-<p><code>"smc_mi"</code> – sequential Monte Carlo mutual information</p>
-</li>
-<li>
-<p><code>"smc_x2"</code> – sequential Monte Carlo chi-squared</p>
-</li>
-<li>
-<p><code>"sp_mi"</code> – semi-parametric mutual information</p>
-</li>
-<li>
-<p><code>"sp_x2"</code> – semi-parametric chi-squared</p>
-</li>
-<li>
-<p><code>"x2"</code> – chi-squared</p>
-</li>
-<li>
-<p><code>"x2_adf"</code> – chi-squared with adjusted d.f.</p>
-</li>
-</ul>
-<p><strong>Discrete – ordered factors</strong></p>
-<ul>
-<li>
-<p><code>"jt"</code> – Jonckheere–Terpstra</p>
-</li>
-<li>
-<p><code>"mc_jt"</code> – Monte Carlo Jonckheere–Terpstra</p>
-</li>
-<li>
-<p><code>"smc_jt"</code> – sequential Monte Carlo Jonckheere–Terpstra</p>
-</li>
-</ul>
-<p><strong>Mixed Discrete/Gaussian</strong></p>
-<ul>
-<li>
-<p><code>"mi_cg"</code> / <code>"conditional_gaussian"</code> – mutual information (conditional Gaussian)</p>
-</li>
-</ul>
-For Monte Carlo tests, set the number of permutations using the <code>B</code> argument.
-</dd>
-<dt>
-<code>alg</code>
-</dt>
-<dd>
-<p>Function generated by <code>$set_alg()</code> that runs a structure-learning algorithm from <span class="pkg">bnlearn</span>. Period.case alg names (as used in <span class="pkg">bnlearn</span>, e.g. "inter.iamb") are also accepted and automatically translated to snake_case. Recognised values are:</p>
-<p><strong>Constraint-based</strong></p>
-<ul>
-<li>
-<p><code>"gs"</code> – Grow-Shrink algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="./gs.html">gs</a>()</code> and the underlying <code>bnlearn::gs()</code>.</p>
-</li>
-<li>
-<p><code>"iamb"</code> – Incremental Association Markov Blanket algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./iamb-family.html">iamb</a>()</code> and the underlying <code>bnlearn::iamb()</code>.</p>
-</li>
-<li>
-<p><code>"iamb_fdr"</code> – IAMB with FDR control algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="./iamb-family.html">iamb_fdr</a>()</code> and the underlying <code>bnlearn::iamb.fdr()</code>.</p>
-</li>
-<li>
-<p><code>"inter_iamb"</code> – Interleaved-IAMB algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="./iamb-family.html">inter_iamb</a>()</code> and the underlying <code>bnlearn::inter.iamb()</code>.</p>
-</li>
-<li>
-<p><code>"pc"</code> – PC-stable algorithm. See <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./pc.html">pc</a>()</code> and the underlying <code>bnlearn::pc.stable()</code>.</p>
-</li>
-</ul>
-</dd>
-<dt>
-<code>params</code>
-</dt>
-<dd>
-A list of extra tuning parameters stored by <code>set_params()</code> and spliced into the learner call.
-</dd>
-<dt>
-<code>knowledge</code>
-</dt>
-<dd>
-A list with elements <code>whitelist</code> and <code>blacklist</code> containing prior-knowledge constraints added via <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="./set_knowledge.html">set_knowledge</a>()</code>.
-</dd>
-</dl>
-</div>
-</section><section id="methods" class="level2"><h2 class="anchored" data-anchor-id="methods">Methods</h2>
-<h4 class="anchored">
-Public methods
-</h4>
-<ul>
-<li>
-<p><a href="#method-BnlearnSearch-initialize"><code>BnlearnSearch$new()</code></a></p>
-</li>
-<li>
-<p><a href="#method-BnlearnSearch-set_params"><code>BnlearnSearch$set_params()</code></a></p>
-</li>
-<li>
-<p><a href="#method-BnlearnSearch-set_data"><code>BnlearnSearch$set_data()</code></a></p>
-</li>
-<li>
-<p><a href="#method-BnlearnSearch-set_test"><code>BnlearnSearch$set_test()</code></a></p>
-</li>
-<li>
-<p><a href="#method-BnlearnSearch-set_score"><code>BnlearnSearch$set_score()</code></a></p>
-</li>
-<li>
-<p><a href="#method-BnlearnSearch-set_alg"><code>BnlearnSearch$set_alg()</code></a></p>
-</li>
-<li>
-<p><a href="#method-BnlearnSearch-set_knowledge"><code>BnlearnSearch$set_knowledge()</code></a></p>
-</li>
-<li>
-<p><a href="#method-BnlearnSearch-run_search"><code>BnlearnSearch$run_search()</code></a></p>
-</li>
-<li>
-<p><a href="#method-BnlearnSearch-clone"><code>BnlearnSearch$clone()</code></a></p>
-</li>
-</ul>
-<hr>
-<p><a id="method-BnlearnSearch-initialize"></a></p>
-<h4 class="anchored">
-<code>BnlearnSearch$new()</code>
-</h4>
-<p>Constructor for the <code>BnlearnSearch</code> class.</p>
-<h5 class="anchored">
-Usage
-</h5>
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./BnlearnSearch.html">BnlearnSearch</a><span class="sc">$</span><span class="fu">new</span>()</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-<hr>
-<p><a id="method-BnlearnSearch-set_params"></a></p>
-<h4 class="anchored">
-<code>BnlearnSearch$set_params()</code>
-</h4>
-<p>Set the parameters for the search algorithm.</p>
-<h5 class="anchored">
-Usage
-</h5>
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>BnlearnSearch<span class="sc">$</span><span class="fu">set_params</span>(params)</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-<h5 class="anchored">
-Arguments
-</h5>
-<div class="arguments">
-<dl>
-<dt>
-<code>params</code>
-</dt>
-<dd>
-A parameter to set.
-</dd>
-</dl>
-</div>
-<hr>
-<p><a id="method-BnlearnSearch-set_data"></a></p>
-<h4 class="anchored">
-<code>BnlearnSearch$set_data()</code>
-</h4>
-<p>Set the data for the search algorithm.</p>
-<h5 class="anchored">
-Usage
-</h5>
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>BnlearnSearch<span class="sc">$</span><span class="fu">set_data</span>(data)</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-<h5 class="anchored">
-Arguments
-</h5>
-<div class="arguments">
-<dl>
-<dt>
-<code>data</code>
-</dt>
-<dd>
-A data frame containing the data to use for the search.
-</dd>
-</dl>
-</div>
-<hr>
-<p><a id="method-BnlearnSearch-set_test"></a></p>
-<h4 class="anchored">
-<code>BnlearnSearch$set_test()</code>
-</h4>
-<p>Set the conditional-independence test to use in the search algorithm.</p>
-<h5 class="anchored">
-Usage
-</h5>
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>BnlearnSearch<span class="sc">$</span><span class="fu">set_test</span>(method, <span class="at">alpha =</span> <span class="fl">0.05</span>)</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-<h5 class="anchored">
-Arguments
-</h5>
-<div class="arguments">
-<dl>
-<dt>
-<code>method</code>
-</dt>
-<dd>
-<p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental"><img src="../man/figures/lifecycle-experimental.svg" alt="[Experimental]"></a></p>
-<p>A string specifying the type of test to use. Can also be a user-defined function with signature <code>function(x, y, z, data, args)</code>, where <code>x</code> and <code>y</code> are the variables being tested for independence, <code>z</code> is the conditioning set, <code>data</code> is the dataset, and <code>args</code> is a list of additional arguments. The function should return the test statistic and the p-value. See <code>bnlearn::ci.test()</code> for more details.</p>
-EXPERIMENTAL: user-defined tests syntax are subject to change.
-</dd>
-<dt>
-<code>alpha</code>
-</dt>
-<dd>
-Significance level for the test.
-</dd>
-</dl>
-</div>
-<hr>
-<p><a id="method-BnlearnSearch-set_score"></a></p>
-<h4 class="anchored">
-<code>BnlearnSearch$set_score()</code>
-</h4>
-<p>Set the score function for the search algorithm.</p>
-<h5 class="anchored">
-Usage
-</h5>
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>BnlearnSearch<span class="sc">$</span><span class="fu">set_score</span>(method)</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-<h5 class="anchored">
-Arguments
-</h5>
-<div class="arguments">
-<dl>
-<dt>
-<code>method</code>
-</dt>
-<dd>
-Character naming the score function to use.
-</dd>
-</dl>
-</div>
-<hr>
-<p><a id="method-BnlearnSearch-set_alg"></a></p>
-<h4 class="anchored">
-<code>BnlearnSearch$set_alg()</code>
-</h4>
-<p>Set the causal discovery algorithm to use.</p>
-<h5 class="anchored">
-Usage
-</h5>
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>BnlearnSearch<span class="sc">$</span><span class="fu">set_alg</span>(method, <span class="at">args =</span> <span class="cn">NULL</span>)</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-<h5 class="anchored">
-Arguments
-</h5>
-<div class="arguments">
-<dl>
-<dt>
-<code>method</code>
-</dt>
-<dd>
-Character naming the algorithm to use.
-</dd>
-<dt>
-<code>args</code>
-</dt>
-<dd>
-A list of additional arguments to pass to the algorithm.
-</dd>
-</dl>
-</div>
-<hr>
-<p><a id="method-BnlearnSearch-set_knowledge"></a></p>
-<h4 class="anchored">
-<code>BnlearnSearch$set_knowledge()</code>
-</h4>
-<p>Set the prior knowledge for the search algorithm using a <code>Knowledge</code> object.</p>
-<h5 class="anchored">
-Usage
-</h5>
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>BnlearnSearch<span class="sc">$</span><span class="fu">set_knowledge</span>(knowledge_obj)</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-<h5 class="anchored">
-Arguments
-</h5>
-<div class="arguments">
-<dl>
-<dt>
-<code>knowledge_obj</code>
-</dt>
-<dd>
-A <code>Knowledge</code> object containing prior knowledge.
-</dd>
-</dl>
-</div>
-<hr>
-<p><a id="method-BnlearnSearch-run_search"></a></p>
-<h4 class="anchored">
-<code>BnlearnSearch$run_search()</code>
-</h4>
-<p>Run the search algorithm on the currently set data.</p>
-<h5 class="anchored">
-Usage
-</h5>
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>BnlearnSearch<span class="sc">$</span><span class="fu">run_search</span>(<span class="at">data =</span> <span class="cn">NULL</span>)</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-<h5 class="anchored">
-Arguments
-</h5>
-<div class="arguments">
-<dl>
-<dt>
-<code>data</code>
-</dt>
-<dd>
-A data frame containing the data to use for the search. If NULL, the currently set data will be used, i.e. <code>self$data</code>.
-</dd>
-</dl>
-</div>
-<hr>
-<p><a id="method-BnlearnSearch-clone"></a></p>
-<h4 class="anchored">
-<code>BnlearnSearch$clone()</code>
-</h4>
-<p>The objects of this class are cloneable with this method.</p>
-<h5 class="anchored">
-Usage
-</h5>
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>BnlearnSearch<span class="sc">$</span><span class="fu">clone</span>(<span class="at">deep =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-<h5 class="anchored">
-Arguments
-</h5>
-<div class="arguments">
-<dl>
-<dt>
-<code>deep</code>
-</dt>
-<dd>
-Whether to make a deep clone.
-</dd>
-</dl>
-</div>
-</section><section id="examples" class="level2"><h2 class="anchored" data-anchor-id="examples">Examples</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="do">### bnlearn_search R6 class examples </span><span class="al">###</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Generally, we do not recommend using the R6 classes directly, but rather</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># use the disco() or any method function, for example pc(), instead.</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Load data</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Recommended:</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>my_pc <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./pc.html">pc</a></span>(<span class="at">engine =</span> <span class="st">"bnlearn"</span>, <span class="at">test =</span> <span class="st">"fisher_z"</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>)</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">my_pc</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>)</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co"># or</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./disco.html">disco</a></span>(<span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>, <span class="at">method =</span> my_pc)</span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./plot.html">plot</a></span>(result)</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><img src="BnlearnSearch_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Example with detailed settings:</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>my_pc2 <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./pc.html">pc</a></span>(</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"bnlearn"</span>,</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">"mi_g"</span>,</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.01</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./disco.html">disco</a></span>(<span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>, <span class="at">method =</span> my_pc2)</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning in vstruct.apply(arcs = arcs, vs = vs, nodes = nodes, debug = debug):</span></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; vstructure X1 -&gt; Y &lt;- X3 is not applicable, because one or both arcs are</span></span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; oriented in the opposite direction.</span></span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning in vstruct.apply(arcs = arcs, vs = vs, nodes = nodes, debug = debug):</span></span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; vstructure X1 -&gt; Y &lt;- X2 is not applicable, because one or both arcs are</span></span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; oriented in the opposite direction.</span></span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco CPDAG: 5 nodes | 5 edges&gt;</span></span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: X1, X2, X3, Z, Y</span></span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: X2---X3, X2---Y, X3---Y, Y--&gt;X1, Z--&gt;X1</span></span>
-<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a><span class="co"># With knowledge</span></span>
-<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>kn <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="./knowledge.html">knowledge</a></span>(</span>
-<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>  <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>,</span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">starts_with</span>(<span class="st">"X"</span>) <span class="sc">%--&gt;%</span> Y</span>
-<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./disco.html">disco</a></span>(<span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>, <span class="at">method =</span> my_pc2, <span class="at">knowledge =</span> kn)</span>
-<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco MPDAG: 5 nodes | 5 edges | Knowledge: 3 required&gt;</span></span>
-<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Learned graph:</span></span>
-<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: X1, X2, X3, Z, Y</span></span>
-<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: X1--&gt;Y, X1---Z, X2---X3, X2--&gt;Y, X3--&gt;Y</span></span>
-<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Knowledge:</span></span>
-<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   vars: X1, X2, X3, Y, Z</span></span>
-<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   required:</span></span>
-<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     X1--&gt;Y</span></span>
-<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     X2--&gt;Y</span></span>
-<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     X3--&gt;Y</span></span>
-<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Using additional test args (bootstrap samples)</span></span>
-<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>my_iamb <span class="ot">&lt;-</span> <span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./iamb-family.html">iamb</a></span>(</span>
-<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">engine =</span> <span class="st">"bnlearn"</span>,</span>
-<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">"mc_zf"</span>,</span>
-<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span>,</span>
-<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">B =</span> <span class="dv">100</span></span>
-<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./disco.html">disco</a></span>(<span class="at">data =</span> <a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>, <span class="at">method =</span> my_iamb)</span>
-<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; &lt;Disco CPDAG: 5 nodes | 6 edges&gt;</span></span>
-<span id="cb11-49"><a href="#cb11-49" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   nodes: X1, X2, X3, Z, Y</span></span>
-<span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   edges: X1--&gt;Y, X1--&gt;Z, X2---X3, X2--&gt;Y, X3--&gt;Y, Y--&gt;Z</span></span>
-<span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a><span class="co"># Using R6 class:</span></span>
-<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <a class="quartodown-tip-ref" data-quartodown-tip="t1" href="./BnlearnSearch.html">BnlearnSearch</a><span class="sc">$</span><span class="fu">new</span>()</span>
-<span id="cb11-54"><a href="#cb11-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-55"><a href="#cb11-55" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_data</span>(<a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./num_data.html">num_data</a>)</span>
-<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_test</span>(<span class="at">method =</span> <span class="st">"fisher_z"</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>)</span>
-<span id="cb11-57"><a href="#cb11-57" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span><span class="fu">set_alg</span>(<span class="st">"pc"</span>)</span>
-<span id="cb11-58"><a href="#cb11-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-59"><a href="#cb11-59" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> s<span class="sc">$</span><span class="fu">run_search</span>()</span>
-<span id="cb11-60"><a href="#cb11-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-61"><a href="#cb11-61" aria-hidden="true" tabindex="-1"></a><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./plot.html">plot</a></span>(g)</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><img src="BnlearnSearch_files/figure-html/unnamed-chunk-2-2.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
+<p>The old names still work, but warn when <code>$new()</code> is called. Objects created with them inherit from the new classes.</p>
 
 
 </section></main><!-- /main --><style>
@@ -1791,40 +1187,6 @@ Whether to make a deep clone.
 <p>Site built with <a href="https://github.com/BjarkeHautop/quartodown">quartodown</a> and <a href="https://quarto.org/">Quarto</a>.</p>
 </div>
   </div>
-</footer><div class="quartodown-tip-payload" hidden>
-<div data-for="t1">
-<code class="quartodown-tip-sig">BnlearnSearch</code><span class="quartodown-tip-brief">R6 Interface to bnlearn Search Algorithms</span>
-</div>
-<div data-for="t2">
-<code class="quartodown-tip-sig">num_data</code><span class="quartodown-tip-brief">Simulated Numerical Data</span>
-</div>
-<div data-for="t3">
-<code class="quartodown-tip-sig"><span class="fu">pc</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>, <span class="st">"bnlearn"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">PC Algorithm for Causal Discovery</span>
-</div>
-<div data-for="t4">
-<code class="quartodown-tip-sig"><span class="fu">disco</span>(data, method, <span class="at">knowledge</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Perform Causal Discovery</span>
-</div>
-<div data-for="t5">
-<code class="quartodown-tip-sig">plot</code><span class="quartodown-tip-brief">Plot Method for causalDisco Objects</span>
-</div>
-<div data-for="t6">
-<code class="quartodown-tip-sig"><span class="fu">knowledge</span>(...)</code><span class="quartodown-tip-brief">Define Background Knowledge</span>
-</div>
-<div data-for="t7">
-<code class="quartodown-tip-sig"><span class="fu">iamb</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"bnlearn"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">IAMB Family of Causal Discovery Algorithms</span>
-</div>
-<div data-for="t8">
-<code class="quartodown-tip-sig"><span class="fu">gs</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"bnlearn"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">GS Algorithm for Causal Discovery</span>
-</div>
-<div data-for="t9">
-<code class="quartodown-tip-sig"><span class="fu">iamb_fdr</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"bnlearn"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">IAMB Family of Causal Discovery Algorithms</span>
-</div>
-<div data-for="t10">
-<code class="quartodown-tip-sig"><span class="fu">inter_iamb</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"bnlearn"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">IAMB Family of Causal Discovery Algorithms</span>
-</div>
-<div data-for="t11">
-<code class="quartodown-tip-sig"><span class="fu">set_knowledge</span>(method, knowledge)</code><span class="quartodown-tip-brief">Set Background Knowledge to Disco Method</span>
-</div>
-</div>
+</footer>
 </body>
 </html>

@@ -191,10 +191,10 @@ Core search algorithms implemented or wrapped by causalDisco.
 
 ### R6 Classes
 
-- [`BnlearnSearch`](https://disco-coders.github.io/causalDisco/reference/BnlearnSearch.llms.md): R6 Interface to bnlearn Search Algorithms
-- [`CausalDiscoSearch`](https://disco-coders.github.io/causalDisco/reference/CausalDiscoSearch.llms.md): R6 Interface to causalDisco Search Algorithms
-- [`PcalgSearch`](https://disco-coders.github.io/causalDisco/reference/PcalgSearch.llms.md): R6 Interface to pcalg Search Algorithms
-- [`TetradSearch`](https://disco-coders.github.io/causalDisco/reference/TetradSearch.llms.md): R6 Interface to Tetrad Search Algorithms
+- [`BnlearnDiscovery`](https://disco-coders.github.io/causalDisco/reference/BnlearnDiscovery.llms.md): R6 Interface to bnlearn Search Algorithms
+- [`CausalDiscoDiscovery`](https://disco-coders.github.io/causalDisco/reference/CausalDiscoDiscovery.llms.md): R6 Interface to causalDisco Search Algorithms
+- [`PcalgDiscovery`](https://disco-coders.github.io/causalDisco/reference/PcalgDiscovery.llms.md): R6 Interface to pcalg Search Algorithms
+- [`TetradDiscovery`](https://disco-coders.github.io/causalDisco/reference/TetradDiscovery.llms.md): R6 Interface to Tetrad Search Algorithms
 
 ### Setup for Tetrad Engine
 

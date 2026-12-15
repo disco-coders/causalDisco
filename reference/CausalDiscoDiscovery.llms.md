@@ -1,6 +1,6 @@
 # R6 Interface to causalDisco Search Algorithms
 
-Source: [`R/causalDisco-search.R`](https://github.com/disco-coders/causalDisco/blob/HEAD/R/causalDisco-search.R)
+Source: [`R/causalDisco-discovery.R`](https://github.com/disco-coders/causalDisco/blob/HEAD/R/causalDisco-discovery.R)
 
 ## Description
 
@@ -65,48 +65,48 @@ A `Knowledge` object holding background knowledge.
 
 #### Public methods
 
-- [`CausalDiscoSearch$new()`](#method-CausalDiscoSearch-initialize)
+- [`CausalDiscoDiscovery$new()`](#method-CausalDiscoDiscovery-initialize)
 
-- [`CausalDiscoSearch$set_params()`](#method-CausalDiscoSearch-set_params)
+- [`CausalDiscoDiscovery$set_params()`](#method-CausalDiscoDiscovery-set_params)
 
-- [`CausalDiscoSearch$set_data()`](#method-CausalDiscoSearch-set_data)
+- [`CausalDiscoDiscovery$set_data()`](#method-CausalDiscoDiscovery-set_data)
 
-- [`CausalDiscoSearch$set_suff_stat()`](#method-CausalDiscoSearch-set_suff_stat)
+- [`CausalDiscoDiscovery$set_suff_stat()`](#method-CausalDiscoDiscovery-set_suff_stat)
 
-- [`CausalDiscoSearch$set_test()`](#method-CausalDiscoSearch-set_test)
+- [`CausalDiscoDiscovery$set_test()`](#method-CausalDiscoDiscovery-set_test)
 
-- [`CausalDiscoSearch$set_score()`](#method-CausalDiscoSearch-set_score)
+- [`CausalDiscoDiscovery$set_score()`](#method-CausalDiscoDiscovery-set_score)
 
-- [`CausalDiscoSearch$set_alg()`](#method-CausalDiscoSearch-set_alg)
+- [`CausalDiscoDiscovery$set_alg()`](#method-CausalDiscoDiscovery-set_alg)
 
-- [`CausalDiscoSearch$set_knowledge()`](#method-CausalDiscoSearch-set_knowledge)
+- [`CausalDiscoDiscovery$set_knowledge()`](#method-CausalDiscoDiscovery-set_knowledge)
 
-- [`CausalDiscoSearch$run_search()`](#method-CausalDiscoSearch-run_search)
+- [`CausalDiscoDiscovery$run_search()`](#method-CausalDiscoDiscovery-run_search)
 
-- [`CausalDiscoSearch$clone()`](#method-CausalDiscoSearch-clone)
+- [`CausalDiscoDiscovery$clone()`](#method-CausalDiscoDiscovery-clone)
 
 ------------------------------------------------------------------------
 
-#### `CausalDiscoSearch$new()`
+#### `CausalDiscoDiscovery$new()`
 
-Constructor for the `CausalDiscoSearch` class.
+Constructor for the `CausalDiscoDiscovery` class.
 
 ##### Usage
 
 ``` r
-CausalDiscoSearch$new()
+CausalDiscoDiscovery$new()
 ```
 
 ------------------------------------------------------------------------
 
-#### `CausalDiscoSearch$set_params()`
+#### `CausalDiscoDiscovery$set_params()`
 
 Sets the parameters for the test and algorithm.
 
 ##### Usage
 
 ``` r
-CausalDiscoSearch$set_params(params)
+CausalDiscoDiscovery$set_params(params)
 ```
 
 ##### Arguments
@@ -116,14 +116,14 @@ A list of parameters to set.
 
 ------------------------------------------------------------------------
 
-#### `CausalDiscoSearch$set_data()`
+#### `CausalDiscoDiscovery$set_data()`
 
 Sets the data for the search algorithm.
 
 ##### Usage
 
 ``` r
-CausalDiscoSearch$set_data(data, set_suff_stat = TRUE)
+CausalDiscoDiscovery$set_data(data, set_suff_stat = TRUE)
 ```
 
 ##### Arguments
@@ -136,26 +136,26 @@ Logical; whether to set the sufficient statistic.
 
 ------------------------------------------------------------------------
 
-#### `CausalDiscoSearch$set_suff_stat()`
+#### `CausalDiscoDiscovery$set_suff_stat()`
 
 Sets the sufficient statistic for the data.
 
 ##### Usage
 
 ``` r
-CausalDiscoSearch$set_suff_stat()
+CausalDiscoDiscovery$set_suff_stat()
 ```
 
 ------------------------------------------------------------------------
 
-#### `CausalDiscoSearch$set_test()`
+#### `CausalDiscoDiscovery$set_test()`
 
 Sets the test for the search algorithm.
 
 ##### Usage
 
 ``` r
-CausalDiscoSearch$set_test(
+CausalDiscoDiscovery$set_test(
   method,
   alpha = 0.05,
   suff_stat_fun = NULL,
@@ -185,14 +185,14 @@ A list of additional arguments to pass to the test. Only needed if `method` is a
 
 ------------------------------------------------------------------------
 
-#### `CausalDiscoSearch$set_score()`
+#### `CausalDiscoDiscovery$set_score()`
 
 Sets the score for the search algorithm.
 
 ##### Usage
 
 ``` r
-CausalDiscoSearch$set_score(method, params = list())
+CausalDiscoDiscovery$set_score(method, params = list())
 ```
 
 ##### Arguments
@@ -205,14 +205,18 @@ A list of parameters to pass to the score function.
 
 ------------------------------------------------------------------------
 
-#### `CausalDiscoSearch$set_alg()`
+#### `CausalDiscoDiscovery$set_alg()`
 
 Sets the algorithm for the search.
 
 ##### Usage
 
 ``` r
-CausalDiscoSearch$set_alg(method, type = c("constraint", "score"), args = NULL)
+CausalDiscoDiscovery$set_alg(
+  method,
+  type = c("constraint", "score"),
+  args = NULL
+)
 ```
 
 ##### Arguments
@@ -240,14 +244,14 @@ A list of additional arguments to pass to the algorithm. Only needed if `method`
 
 ------------------------------------------------------------------------
 
-#### `CausalDiscoSearch$set_knowledge()`
+#### `CausalDiscoDiscovery$set_knowledge()`
 
 Sets the background knowledge for the search with a `Knowledge` object.
 
 ##### Usage
 
 ``` r
-CausalDiscoSearch$set_knowledge(
+CausalDiscoDiscovery$set_knowledge(
   kn,
   directed_as_undirected = lifecycle::deprecated()
 )
@@ -263,14 +267,14 @@ A `Knowledge` object.
 
 ------------------------------------------------------------------------
 
-#### `CausalDiscoSearch$run_search()`
+#### `CausalDiscoDiscovery$run_search()`
 
 Runs the search algorithm on the data.
 
 ##### Usage
 
 ``` r
-CausalDiscoSearch$run_search(data = NULL, set_suff_stat = TRUE)
+CausalDiscoDiscovery$run_search(data = NULL, set_suff_stat = TRUE)
 ```
 
 ##### Arguments
@@ -283,14 +287,14 @@ Logical; whether to set the sufficient statistic
 
 ------------------------------------------------------------------------
 
-#### `CausalDiscoSearch$clone()`
+#### `CausalDiscoDiscovery$clone()`
 
 The objects of this class are cloneable with this method.
 
 ##### Usage
 
 ``` r
-CausalDiscoSearch$clone(deep = FALSE)
+CausalDiscoDiscovery$clone(deep = FALSE)
 ```
 
 ##### Arguments
@@ -326,7 +330,7 @@ result <- disco(data = tpc_example, method = my_tpc, knowledge = kn)
 plot(result)
 ```
 
-![](CausalDiscoSearch_files/figure-html/unnamed-chunk-2-1.png)
+![](CausalDiscoDiscovery_files/figure-html/unnamed-chunk-2-1.png)
 
 ``` r
 
@@ -337,14 +341,14 @@ result <- my_tpc(tpc_example)
 plot(result)
 ```
 
-![](CausalDiscoSearch_files/figure-html/unnamed-chunk-2-2.png)
+![](CausalDiscoDiscovery_files/figure-html/unnamed-chunk-2-2.png)
 
 ``` r
 
 # Using R6 class:
 
 # --- Constraint-based: TPC ----------------------------------------------------
-s_tpc <- CausalDiscoSearch$new()
+s_tpc <- CausalDiscoDiscovery$new()
 s_tpc$set_params(list(verbose = FALSE))
 s_tpc$set_test("fisher_z", alpha = 0.2)
 s_tpc$set_alg("tpc")
@@ -377,7 +381,7 @@ print(res_tfci)
 #>   tier(old): oldage_x5, oldage_x6
 
 # --- Score-based: TGES --------------------------------------------------------
-s_tges <- CausalDiscoSearch$new()
+s_tges <- CausalDiscoDiscovery$new()
 s_tges$set_score("tbic") # Gaussian temporal score
 s_tges$set_alg("tges")
 s_tges$set_data(tpc_example, set_suff_stat = FALSE) # suff stat not used for TGES
@@ -399,7 +403,7 @@ my_alg <- function(data, knowledge, suff_stat) {
   )
 }
 
-s_custom <- CausalDiscoSearch$new()
+s_custom <- CausalDiscoDiscovery$new()
 s_custom$set_test("reg")
 s_custom$set_knowledge(kn)
 s_custom$set_alg(my_alg) # type = "constraint" by default
@@ -419,11 +423,11 @@ print(res_custom)
 # --- Intentional error demonstrations ----------------------------------------
 
 # run_search() without setting an algorithm
-try(CausalDiscoSearch$new()$run_search(tpc_example))
+try(CausalDiscoDiscovery$new()$run_search(tpc_example))
 #> Error : Test must be set before sufficient statistic.
 
 # set_suff_stat() requires data and test first
-s_err <- CausalDiscoSearch$new()
+s_err <- CausalDiscoDiscovery$new()
 try(s_err$set_suff_stat()) # no data & no test
 #> Error : Data must be set before sufficient statistic.
 s_err$set_data(tpc_example, set_suff_stat = FALSE)
@@ -431,14 +435,14 @@ try(s_err$set_suff_stat()) # no test
 #> Error : Test must be set before sufficient statistic.
 
 # unknown test / score / algorithm
-try(CausalDiscoSearch$new()$set_test("not_a_test"))
+try(CausalDiscoDiscovery$new()$set_test("not_a_test"))
 #> Error : Unknown method: not_a_test
-try(CausalDiscoSearch$new()$set_score("not_a_score"))
+try(CausalDiscoDiscovery$new()$set_score("not_a_score"))
 #> Error : Unknown score type using causalDisco engine: not_a_score
-try(CausalDiscoSearch$new()$set_alg("not_an_alg"))
+try(CausalDiscoDiscovery$new()$set_alg("not_an_alg"))
 #> Error : Unknown method type using causalDisco engine: not_an_alg
 
 # set_knowledge() requires a `Knowledge` object
-try(CausalDiscoSearch$new()$set_knowledge(list(not = "Knowledge")))
+try(CausalDiscoDiscovery$new()$set_knowledge(list(not = "Knowledge")))
 #> Error : Input must be a knowledge instance.
 ```

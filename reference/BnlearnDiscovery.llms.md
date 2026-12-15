@@ -1,6 +1,6 @@
 # R6 Interface to bnlearn Search Algorithms
 
-Source: [`R/bnlearn-search.R`](https://github.com/disco-coders/causalDisco/blob/HEAD/R/bnlearn-search.R)
+Source: [`R/bnlearn-discovery.R`](https://github.com/disco-coders/causalDisco/blob/HEAD/R/bnlearn-discovery.R)
 
 ## Description
 
@@ -150,46 +150,46 @@ A list with elements `whitelist` and `blacklist` containing prior-knowledge cons
 
 #### Public methods
 
-- [`BnlearnSearch$new()`](#method-BnlearnSearch-initialize)
+- [`BnlearnDiscovery$new()`](#method-BnlearnDiscovery-initialize)
 
-- [`BnlearnSearch$set_params()`](#method-BnlearnSearch-set_params)
+- [`BnlearnDiscovery$set_params()`](#method-BnlearnDiscovery-set_params)
 
-- [`BnlearnSearch$set_data()`](#method-BnlearnSearch-set_data)
+- [`BnlearnDiscovery$set_data()`](#method-BnlearnDiscovery-set_data)
 
-- [`BnlearnSearch$set_test()`](#method-BnlearnSearch-set_test)
+- [`BnlearnDiscovery$set_test()`](#method-BnlearnDiscovery-set_test)
 
-- [`BnlearnSearch$set_score()`](#method-BnlearnSearch-set_score)
+- [`BnlearnDiscovery$set_score()`](#method-BnlearnDiscovery-set_score)
 
-- [`BnlearnSearch$set_alg()`](#method-BnlearnSearch-set_alg)
+- [`BnlearnDiscovery$set_alg()`](#method-BnlearnDiscovery-set_alg)
 
-- [`BnlearnSearch$set_knowledge()`](#method-BnlearnSearch-set_knowledge)
+- [`BnlearnDiscovery$set_knowledge()`](#method-BnlearnDiscovery-set_knowledge)
 
-- [`BnlearnSearch$run_search()`](#method-BnlearnSearch-run_search)
+- [`BnlearnDiscovery$run_search()`](#method-BnlearnDiscovery-run_search)
 
-- [`BnlearnSearch$clone()`](#method-BnlearnSearch-clone)
+- [`BnlearnDiscovery$clone()`](#method-BnlearnDiscovery-clone)
 
 ------------------------------------------------------------------------
 
-#### `BnlearnSearch$new()`
+#### `BnlearnDiscovery$new()`
 
-Constructor for the `BnlearnSearch` class.
+Constructor for the `BnlearnDiscovery` class.
 
 ##### Usage
 
 ``` r
-BnlearnSearch$new()
+BnlearnDiscovery$new()
 ```
 
 ------------------------------------------------------------------------
 
-#### `BnlearnSearch$set_params()`
+#### `BnlearnDiscovery$set_params()`
 
 Set the parameters for the search algorithm.
 
 ##### Usage
 
 ``` r
-BnlearnSearch$set_params(params)
+BnlearnDiscovery$set_params(params)
 ```
 
 ##### Arguments
@@ -199,14 +199,14 @@ A parameter to set.
 
 ------------------------------------------------------------------------
 
-#### `BnlearnSearch$set_data()`
+#### `BnlearnDiscovery$set_data()`
 
 Set the data for the search algorithm.
 
 ##### Usage
 
 ``` r
-BnlearnSearch$set_data(data)
+BnlearnDiscovery$set_data(data)
 ```
 
 ##### Arguments
@@ -216,14 +216,14 @@ A data frame containing the data to use for the search.
 
 ------------------------------------------------------------------------
 
-#### `BnlearnSearch$set_test()`
+#### `BnlearnDiscovery$set_test()`
 
 Set the conditional-independence test to use in the search algorithm.
 
 ##### Usage
 
 ``` r
-BnlearnSearch$set_test(method, alpha = 0.05)
+BnlearnDiscovery$set_test(method, alpha = 0.05)
 ```
 
 ##### Arguments
@@ -240,14 +240,14 @@ Significance level for the test.
 
 ------------------------------------------------------------------------
 
-#### `BnlearnSearch$set_score()`
+#### `BnlearnDiscovery$set_score()`
 
 Set the score function for the search algorithm.
 
 ##### Usage
 
 ``` r
-BnlearnSearch$set_score(method)
+BnlearnDiscovery$set_score(method)
 ```
 
 ##### Arguments
@@ -257,14 +257,14 @@ Character naming the score function to use.
 
 ------------------------------------------------------------------------
 
-#### `BnlearnSearch$set_alg()`
+#### `BnlearnDiscovery$set_alg()`
 
 Set the causal discovery algorithm to use.
 
 ##### Usage
 
 ``` r
-BnlearnSearch$set_alg(method, args = NULL)
+BnlearnDiscovery$set_alg(method, args = NULL)
 ```
 
 ##### Arguments
@@ -277,14 +277,14 @@ A list of additional arguments to pass to the algorithm.
 
 ------------------------------------------------------------------------
 
-#### `BnlearnSearch$set_knowledge()`
+#### `BnlearnDiscovery$set_knowledge()`
 
 Set the prior knowledge for the search algorithm using a `Knowledge` object.
 
 ##### Usage
 
 ``` r
-BnlearnSearch$set_knowledge(knowledge_obj)
+BnlearnDiscovery$set_knowledge(knowledge_obj)
 ```
 
 ##### Arguments
@@ -294,14 +294,14 @@ A `Knowledge` object containing prior knowledge.
 
 ------------------------------------------------------------------------
 
-#### `BnlearnSearch$run_search()`
+#### `BnlearnDiscovery$run_search()`
 
 Run the search algorithm on the currently set data.
 
 ##### Usage
 
 ``` r
-BnlearnSearch$run_search(data = NULL)
+BnlearnDiscovery$run_search(data = NULL)
 ```
 
 ##### Arguments
@@ -311,14 +311,14 @@ A data frame containing the data to use for the search. If NULL, the currently s
 
 ------------------------------------------------------------------------
 
-#### `BnlearnSearch$clone()`
+#### `BnlearnDiscovery$clone()`
 
 The objects of this class are cloneable with this method.
 
 ##### Usage
 
 ``` r
-BnlearnSearch$clone(deep = FALSE)
+BnlearnDiscovery$clone(deep = FALSE)
 ```
 
 ##### Arguments
@@ -347,7 +347,7 @@ result <- disco(data = num_data, method = my_pc)
 plot(result)
 ```
 
-![](BnlearnSearch_files/figure-html/unnamed-chunk-2-1.png)
+![](BnlearnDiscovery_files/figure-html/unnamed-chunk-2-1.png)
 
 ``` r
 
@@ -402,7 +402,7 @@ disco(data = num_data, method = my_iamb)
 #>   edges: X1-->Y, X1-->Z, X2---X3, X2-->Y, X3-->Y, Y-->Z
 
 # Using R6 class:
-s <- BnlearnSearch$new()
+s <- BnlearnDiscovery$new()
 
 s$set_data(num_data)
 s$set_test(method = "fisher_z", alpha = 0.05)
@@ -413,4 +413,4 @@ g <- s$run_search()
 plot(g)
 ```
 
-![](BnlearnSearch_files/figure-html/unnamed-chunk-2-2.png)
+![](BnlearnDiscovery_files/figure-html/unnamed-chunk-2-2.png)

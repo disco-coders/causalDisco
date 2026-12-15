@@ -429,6 +429,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </li>
 </ul></section><section id="lifecycle-changes" class="level3"><h3 class="anchored" data-anchor-id="lifecycle-changes">Lifecycle changes</h3>
 <ul>
+<li><p>The R6 classes <code>BnlearnSearch</code>, <code>CausalDiscoSearch</code>, <code>PcalgSearch</code> and <code>TetradSearch</code> are renamed to <code>BnlearnDiscovery</code>, <code>CausalDiscoDiscovery</code>, <code>PcalgDiscovery</code> and <code>TetradDiscovery</code>. The old names still work but are deprecated.</p></li>
 <li><p><code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="reference/iamb-family.html">fast_iamb</a>()</code> is deprecated because bnlearn removed Fast-IAMB. It now gives a deprecation warning and fallsback to <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="reference/iamb-family.html">iamb</a>()</code>.</p></li>
 <li><p><code>output_cpdag</code> in <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/boss.html">boss</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="reference/grasp.html">grasp</a>()</code> is deprecated and ignored. The DAG these algorithms find is an arbitrary member of its equivalence class, so the output is now always a CPDAG (or an MPDAG with background knowledge).</p></li>
 </ul></section><section id="new-features" class="level3"><h3 class="anchored" data-anchor-id="new-features">New features</h3>
@@ -572,7 +573,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <ul>
 <li><p>Exports <code><a class="quartodown-tip-ref" data-quartodown-tip="t30" href="reference/list_registered_tetrad_algorithms.html">list_registered_tetrad_algorithms</a>()</code> to view the custom registered Tetrad algorithms.</p></li>
 <li><p>Allows the user to specify custom conditional independence tests for use with the engines bnlearn, causalDisco, and pcalg. The custom test should have the signature <code>function(x, y, conditioning_set, suff_stat)</code> (optionally with an additional <code>args</code> argument for additional parameters), and return a p-value. See the documentation and the associated vignette for details.</p></li>
-<li><p>Added support for micd tests such as <code>micd::gaussCItestMI()</code> for pcalg and causalDisco engine. See all the new available tests in <code><a class="quartodown-tip-ref" data-quartodown-tip="t31" href="reference/PcalgSearch.html">?PcalgSearch</a></code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t32" href="reference/CausalDiscoSearch.html">?CausalDiscoSearch</a></code> under the test field.</p></li>
+<li><p>Added support for micd tests such as <code>micd::gaussCItestMI()</code> for pcalg and causalDisco engine. See all the new available tests in <code><a class="quartodown-tip-ref" data-quartodown-tip="t31" href="reference/deprecated-search-classes.html">?PcalgSearch</a></code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t32" href="reference/deprecated-search-classes.html">?CausalDiscoSearch</a></code> under the test field.</p></li>
 <li><p>Simplified the interface for extending causalDisco with new algorithms. Exports <code><a class="quartodown-tip-ref" data-quartodown-tip="t26" href="reference/make_method.html">make_method</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t28" href="reference/make_runner.html">make_runner</a>()</code> to do this. Please see the documentation and the associated vignette for details.</p></li>
 </ul></section><section id="improvements-2" class="level3"><h3 class="anchored" data-anchor-id="improvements-2">Improvements</h3>
 <ul>
@@ -1565,10 +1566,10 @@ visitors who prefer it, before Quarto reads the stored choice.
 <code class="quartodown-tip-sig"><span class="fu">list_registered_tetrad_algorithms</span>()</code><span class="quartodown-tip-brief">List Registered Tetrad Algorithms</span>
 </div>
 <div data-for="t31">
-<code class="quartodown-tip-sig">PcalgSearch</code><span class="quartodown-tip-brief">R6 Interface to pcalg Search Algorithms</span>
+<code class="quartodown-tip-sig">PcalgSearch</code><span class="quartodown-tip-brief">Deprecated <code>*Search</code> R6 classes</span>
 </div>
 <div data-for="t32">
-<code class="quartodown-tip-sig">CausalDiscoSearch</code><span class="quartodown-tip-brief">R6 Interface to causalDisco Search Algorithms</span>
+<code class="quartodown-tip-sig">CausalDiscoSearch</code><span class="quartodown-tip-brief">Deprecated <code>*Search</code> R6 classes</span>
 </div>
 <div data-for="t33">
 <code class="quartodown-tip-sig"><span class="fu">knowledge_to_caugi</span>(kn)</code><span class="quartodown-tip-brief">Convert Knowledge to Caugi</span>

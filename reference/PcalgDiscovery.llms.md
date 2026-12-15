@@ -1,6 +1,6 @@
 # R6 Interface to pcalg Search Algorithms
 
-Source: [`R/pcalg-search.R`](https://github.com/disco-coders/causalDisco/blob/HEAD/R/pcalg-search.R)
+Source: [`R/pcalg-discovery.R`](https://github.com/disco-coders/causalDisco/blob/HEAD/R/pcalg-discovery.R)
 
 ## Description
 
@@ -74,48 +74,48 @@ Logical; whether to adapt the degrees of freedom for discrete tests.
 
 #### Public methods
 
-- [`PcalgSearch$new()`](#method-PcalgSearch-initialize)
+- [`PcalgDiscovery$new()`](#method-PcalgDiscovery-initialize)
 
-- [`PcalgSearch$set_params()`](#method-PcalgSearch-set_params)
+- [`PcalgDiscovery$set_params()`](#method-PcalgDiscovery-set_params)
 
-- [`PcalgSearch$set_data()`](#method-PcalgSearch-set_data)
+- [`PcalgDiscovery$set_data()`](#method-PcalgDiscovery-set_data)
 
-- [`PcalgSearch$set_suff_stat()`](#method-PcalgSearch-set_suff_stat)
+- [`PcalgDiscovery$set_suff_stat()`](#method-PcalgDiscovery-set_suff_stat)
 
-- [`PcalgSearch$set_test()`](#method-PcalgSearch-set_test)
+- [`PcalgDiscovery$set_test()`](#method-PcalgDiscovery-set_test)
 
-- [`PcalgSearch$set_score()`](#method-PcalgSearch-set_score)
+- [`PcalgDiscovery$set_score()`](#method-PcalgDiscovery-set_score)
 
-- [`PcalgSearch$set_alg()`](#method-PcalgSearch-set_alg)
+- [`PcalgDiscovery$set_alg()`](#method-PcalgDiscovery-set_alg)
 
-- [`PcalgSearch$set_knowledge()`](#method-PcalgSearch-set_knowledge)
+- [`PcalgDiscovery$set_knowledge()`](#method-PcalgDiscovery-set_knowledge)
 
-- [`PcalgSearch$run_search()`](#method-PcalgSearch-run_search)
+- [`PcalgDiscovery$run_search()`](#method-PcalgDiscovery-run_search)
 
-- [`PcalgSearch$clone()`](#method-PcalgSearch-clone)
+- [`PcalgDiscovery$clone()`](#method-PcalgDiscovery-clone)
 
 ------------------------------------------------------------------------
 
-#### `PcalgSearch$new()`
+#### `PcalgDiscovery$new()`
 
-Constructor for the `PcalgSearch` class.
+Constructor for the `PcalgDiscovery` class.
 
 ##### Usage
 
 ``` r
-PcalgSearch$new()
+PcalgDiscovery$new()
 ```
 
 ------------------------------------------------------------------------
 
-#### `PcalgSearch$set_params()`
+#### `PcalgDiscovery$set_params()`
 
 Sets the parameters for the test and algorithm.
 
 ##### Usage
 
 ``` r
-PcalgSearch$set_params(params)
+PcalgDiscovery$set_params(params)
 ```
 
 ##### Arguments
@@ -125,14 +125,14 @@ A list of parameters to set.
 
 ------------------------------------------------------------------------
 
-#### `PcalgSearch$set_data()`
+#### `PcalgDiscovery$set_data()`
 
 Sets the data for the search algorithm.
 
 ##### Usage
 
 ``` r
-PcalgSearch$set_data(data, set_suff_stat = TRUE)
+PcalgDiscovery$set_data(data, set_suff_stat = TRUE)
 ```
 
 ##### Arguments
@@ -145,26 +145,31 @@ Logical; whether to set the sufficient statistic. for the data.
 
 ------------------------------------------------------------------------
 
-#### `PcalgSearch$set_suff_stat()`
+#### `PcalgDiscovery$set_suff_stat()`
 
 Sets the sufficient statistic for the data.
 
 ##### Usage
 
 ``` r
-PcalgSearch$set_suff_stat()
+PcalgDiscovery$set_suff_stat()
 ```
 
 ------------------------------------------------------------------------
 
-#### `PcalgSearch$set_test()`
+#### `PcalgDiscovery$set_test()`
 
 Sets the test for the search algorithm.
 
 ##### Usage
 
 ``` r
-PcalgSearch$set_test(method, alpha = 0.05, suff_stat_fun = NULL, args = NULL)
+PcalgDiscovery$set_test(
+  method,
+  alpha = 0.05,
+  suff_stat_fun = NULL,
+  args = NULL
+)
 ```
 
 ##### Arguments
@@ -189,14 +194,14 @@ A list of additional arguments to pass to the test. Only needed if `method` is a
 
 ------------------------------------------------------------------------
 
-#### `PcalgSearch$set_score()`
+#### `PcalgDiscovery$set_score()`
 
 Sets the score for the search algorithm.
 
 ##### Usage
 
 ``` r
-PcalgSearch$set_score(method, params = list())
+PcalgDiscovery$set_score(method, params = list())
 ```
 
 ##### Arguments
@@ -209,14 +214,14 @@ A list of parameters to pass to the score function.
 
 ------------------------------------------------------------------------
 
-#### `PcalgSearch$set_alg()`
+#### `PcalgDiscovery$set_alg()`
 
 Sets the algorithm for the search.
 
 ##### Usage
 
 ``` r
-PcalgSearch$set_alg(method)
+PcalgDiscovery$set_alg(method)
 ```
 
 ##### Arguments
@@ -226,14 +231,14 @@ A string specifying the type of algorithm to use.
 
 ------------------------------------------------------------------------
 
-#### `PcalgSearch$set_knowledge()`
+#### `PcalgDiscovery$set_knowledge()`
 
 Sets the knowledge for the search algorithm. Due to the nature of pcalg, we cannot set knowledge before we run it on data. So we set the function that will be used to build the fixed constraints, but it can first be done when data is provided.
 
 ##### Usage
 
 ``` r
-PcalgSearch$set_knowledge(
+PcalgDiscovery$set_knowledge(
   knowledge_obj,
   directed_as_undirected = lifecycle::deprecated()
 )
@@ -249,14 +254,14 @@ A `Knowledge` object that contains the fixed constraints.
 
 ------------------------------------------------------------------------
 
-#### `PcalgSearch$run_search()`
+#### `PcalgDiscovery$run_search()`
 
 Runs the search algorithm on the data.
 
 ##### Usage
 
 ``` r
-PcalgSearch$run_search(data = NULL, set_suff_stat = TRUE)
+PcalgDiscovery$run_search(data = NULL, set_suff_stat = TRUE)
 ```
 
 ##### Arguments
@@ -269,14 +274,14 @@ Logical; whether to set the sufficient statistic
 
 ------------------------------------------------------------------------
 
-#### `PcalgSearch$clone()`
+#### `PcalgDiscovery$clone()`
 
 The objects of this class are cloneable with this method.
 
 ##### Usage
 
 ``` r
-PcalgSearch$clone(deep = FALSE)
+PcalgDiscovery$clone(deep = FALSE)
 ```
 
 ##### Arguments
@@ -342,7 +347,7 @@ disco(data = num_data, method = my_pc2, knowledge = kn)
 #>     X2!-->X1
 
 # Using R6 class:
-s <- PcalgSearch$new()
+s <- PcalgDiscovery$new()
 
 s$set_test(method = "fisher_z", alpha = 0.05)
 s$set_data(tpc_example)

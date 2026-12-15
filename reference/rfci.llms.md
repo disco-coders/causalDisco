@@ -20,9 +20,9 @@ rfci(engine = c("tetrad", "pcalg"), test, alpha = 0.05, ...)
 
 For specific details on the supported tests and parameters for each engine, see:
 
-- [TetradSearch](TetradSearch.llms.md) for Tetrad,
+- [TetradDiscovery](TetradDiscovery.llms.md) for Tetrad,
 
-- [PcalgSearch](PcalgSearch.llms.md) for pcalg.
+- [PcalgDiscovery](PcalgDiscovery.llms.md) for pcalg.
 
 ## Recommendation
 

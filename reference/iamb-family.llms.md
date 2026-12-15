@@ -34,7 +34,7 @@ inter_iamb(engine = c("bnlearn"), test, alpha = 0.05, ...)
 
 Each function supports the same engines and parameters. For details on tests and parameters for each engine, see:
 
-- [BnlearnSearch](BnlearnSearch.llms.md) for bnlearn.
+- [BnlearnDiscovery](BnlearnDiscovery.llms.md) for bnlearn.
 
 ## Recommendation
 

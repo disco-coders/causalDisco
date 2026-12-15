@@ -4,7 +4,7 @@ Source: [`R/extend-causaldisco-algs.R`](https://github.com/disco-coders/causalDi
 
 ## Description
 
-The built-in engines ("bnlearn", "causalDisco", "pcalg", "tetrad") are backed by R6 search classes ([BnlearnSearch](BnlearnSearch.llms.md), [CausalDiscoSearch](CausalDiscoSearch.llms.md), [PcalgSearch](PcalgSearch.llms.md), [TetradSearch](TetradSearch.llms.md)) that [`make_runner()`](make_runner.llms.md) knows how to build and configure. `register_engine()` lets you plug in a backend for a package that isn’t one of the built-ins, so that it can be selected by name from [`make_runner()`](make_runner.llms.md) the same way as a built-in engine.
+The built-in engines ("bnlearn", "causalDisco", "pcalg", "tetrad") are backed by R6 search classes ([BnlearnDiscovery](BnlearnDiscovery.llms.md), [CausalDiscoDiscovery](CausalDiscoDiscovery.llms.md), [PcalgDiscovery](PcalgDiscovery.llms.md), [TetradDiscovery](TetradDiscovery.llms.md)) that [`make_runner()`](make_runner.llms.md) knows how to build and configure. `register_engine()` lets you plug in a backend for a package that isn’t one of the built-ins, so that it can be selected by name from [`make_runner()`](make_runner.llms.md) the same way as a built-in engine.
 
 ## Usage
 

@@ -20,9 +20,9 @@ ges(engine = c("tetrad", "pcalg"), score, ...)
 
 For specific details on the supported scores, and parameters for each engine, see:
 
-- [TetradSearch](TetradSearch.llms.md) for Tetrad (note, Tetrad refers to it as "fges"),
+- [TetradDiscovery](TetradDiscovery.llms.md) for Tetrad (note, Tetrad refers to it as "fges"),
 
-- [PcalgSearch](PcalgSearch.llms.md) for pcalg.
+- [PcalgDiscovery](PcalgDiscovery.llms.md) for pcalg.
 
 ## Recommendation
 

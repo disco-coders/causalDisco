@@ -20,7 +20,7 @@ boss(engine = "tetrad", score, ...)
 
 For specific details on the supported scores, and parameters for each engine, see:
 
-- [TetradSearch](TetradSearch.llms.md) for Tetrad.
+- [TetradDiscovery](TetradDiscovery.llms.md) for Tetrad.
 
 ## Recommendation
 

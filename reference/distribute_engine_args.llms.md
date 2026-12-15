@@ -16,7 +16,7 @@ distribute_engine_args(search, args, engine, alg)
 
 |  |  |
 |----|----|
-| `search` | R6 object, either `TetradSearch`, `BnlearnSearch`, `PcalgSearch`, or `CausalDiscoSearch`. |
+| `search` | R6 object, either `TetradDiscovery`, `BnlearnDiscovery`, `PcalgDiscovery`, or `CausalDiscoDiscovery`. |
 | `args` | List of arguments to distribute |
 | `engine` | Engine identifier, either "tetrad", "bnlearn", "pcalg", or "causalDisco" |
 | `alg` | Algorithm name |

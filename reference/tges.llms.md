@@ -18,7 +18,7 @@ tges(engine = c("causalDisco"), score, ...)
 
 ## Details
 
-For specific details on the supported scores, see [CausalDiscoSearch](CausalDiscoSearch.llms.md). For additional parameters passed via `...`, see [`tges_run()`](tges_run.llms.md).
+For specific details on the supported scores, see [CausalDiscoDiscovery](CausalDiscoDiscovery.llms.md). For additional parameters passed via `...`, see [`tges_run()`](tges_run.llms.md).
 
 ## Recommendation
 

@@ -20,7 +20,7 @@ gs(engine = c("bnlearn"), test, alpha = 0.05, ...)
 
 For specific details on the supported tests and parameters for each engine, see:
 
-- [BnlearnSearch](BnlearnSearch.llms.md) for bnlearn.
+- [BnlearnDiscovery](BnlearnDiscovery.llms.md) for bnlearn.
 
 ## Recommendation
 

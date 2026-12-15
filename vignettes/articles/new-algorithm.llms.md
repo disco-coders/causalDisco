@@ -80,7 +80,7 @@ If you’ve written an algorithm yourself, you can run it through the causalDisc
 
 A **constraint-based** algorithm takes `data`, `knowledge` and `suff_stat`, like `tpc_run()`. A **score-based** algorithm takes a `score`, like `tges_run()`. For these, pass `type = "score"` to `set_alg()`. To keep the example short, our “algorithm” simply calls `tpc_run()` with the test the search was set up with.
 
-We hand the function to a `CausalDiscoSearch` object with `set_alg()`, and wrap that in `make_method()` as we did for `hpc()`.
+We hand the function to a `CausalDiscoDiscovery` object with `set_alg()`, and wrap that in `make_method()` as we did for `hpc()`.
 
 > **NOTE:**
 >
@@ -93,7 +93,7 @@ my_alg <- function(test = "fisher_z", alpha = 0.05, ...) {
     engine = "causalDisco",
     engine_fns = list(
       causalDisco = function(test, alpha, ...) {
-        search <- CausalDiscoSearch$new()
+        search <- CausalDiscoDiscovery$new()
         search$set_test(test, alpha)
 
         my_search_alg <- function(data, knowledge, suff_stat) {
@@ -146,7 +146,7 @@ plot(result)
 
 Tetrad is a Java library, so causalDisco can’t just call an R function. Instead you first *register* the algorithm, telling causalDisco how to set it up in Java. As an example, we’ll add our own version of BOSS. (causalDisco already has `boss()`, and ours does the same with fewer safety checks.)
 
-`register_tetrad_algorithm()` takes a name and a setup function. The setup function gets the `TetradSearch` object as its first argument, `self`, followed by any options of the algorithm. It should:
+`register_tetrad_algorithm()` takes a name and a setup function. The setup function gets the `TetradDiscovery` object as its first argument, `self`, followed by any options of the algorithm. It should:
 
 1.  Set the algorithm’s parameters with `self$set_params()`.
 2.  Create the Java algorithm object and store it in `self$alg`.

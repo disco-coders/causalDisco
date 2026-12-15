@@ -20,7 +20,7 @@ gfci(engine = "tetrad", score, test, alpha = 0.05, ...)
 
 For specific details on the supported scores, and parameters for each engine, see:
 
-- [TetradSearch](TetradSearch.llms.md) for Tetrad.
+- [TetradDiscovery](TetradDiscovery.llms.md) for Tetrad.
 
 ## Recommendation
 

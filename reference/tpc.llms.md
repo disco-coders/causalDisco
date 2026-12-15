@@ -18,7 +18,7 @@ tpc(engine = c("causalDisco"), test, alpha = 0.05, ...)
 
 ## Details
 
-For specific details on the supported tests, see [CausalDiscoSearch](CausalDiscoSearch.llms.md). For additional parameters passed via `...`, see [`tpc_run()`](tpc_run.llms.md).
+For specific details on the supported tests, see [CausalDiscoDiscovery](CausalDiscoDiscovery.llms.md). For additional parameters passed via `...`, see [`tpc_run()`](tpc_run.llms.md).
 
 ## Recommendation
 

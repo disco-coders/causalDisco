@@ -1,6 +1,6 @@
 # R6 Interface to Tetrad Search Algorithms
 
-Source: [`R/tetrad-search.R`](https://github.com/disco-coders/causalDisco/blob/HEAD/R/tetrad-search.R)
+Source: [`R/tetrad-discovery.R`](https://github.com/disco-coders/causalDisco/blob/HEAD/R/tetrad-discovery.R)
 
 ## Description
 
@@ -156,66 +156,66 @@ Java `List` with Markov-checker test results.
 
 #### Public methods
 
-- [`TetradSearch$new()`](#method-TetradSearch-initialize)
+- [`TetradDiscovery$new()`](#method-TetradDiscovery-initialize)
 
-- [`TetradSearch$set_test()`](#method-TetradSearch-set_test)
+- [`TetradDiscovery$set_test()`](#method-TetradDiscovery-set_test)
 
-- [`TetradSearch$set_score()`](#method-TetradSearch-set_score)
+- [`TetradDiscovery$set_score()`](#method-TetradDiscovery-set_score)
 
-- [`TetradSearch$set_alg()`](#method-TetradSearch-set_alg)
+- [`TetradDiscovery$set_alg()`](#method-TetradDiscovery-set_alg)
 
-- [`TetradSearch$set_knowledge()`](#method-TetradSearch-set_knowledge)
+- [`TetradDiscovery$set_knowledge()`](#method-TetradDiscovery-set_knowledge)
 
-- [`TetradSearch$set_params()`](#method-TetradSearch-set_params)
+- [`TetradDiscovery$set_params()`](#method-TetradDiscovery-set_params)
 
-- [`TetradSearch$get_parameters_for_function()`](#method-TetradSearch-get_parameters_for_function)
+- [`TetradDiscovery$get_parameters_for_function()`](#method-TetradDiscovery-get_parameters_for_function)
 
-- [`TetradSearch$run_search()`](#method-TetradSearch-run_search)
+- [`TetradDiscovery$run_search()`](#method-TetradDiscovery-run_search)
 
-- [`TetradSearch$set_bootstrapping()`](#method-TetradSearch-set_bootstrapping)
+- [`TetradDiscovery$set_bootstrapping()`](#method-TetradDiscovery-set_bootstrapping)
 
-- [`TetradSearch$set_data()`](#method-TetradSearch-set_data)
+- [`TetradDiscovery$set_data()`](#method-TetradDiscovery-set_data)
 
-- [`TetradSearch$set_verbose()`](#method-TetradSearch-set_verbose)
+- [`TetradDiscovery$set_verbose()`](#method-TetradDiscovery-set_verbose)
 
-- [`TetradSearch$set_time_lag()`](#method-TetradSearch-set_time_lag)
+- [`TetradDiscovery$set_time_lag()`](#method-TetradDiscovery-set_time_lag)
 
-- [`TetradSearch$get_data()`](#method-TetradSearch-get_data)
+- [`TetradDiscovery$get_data()`](#method-TetradDiscovery-get_data)
 
-- [`TetradSearch$get_knowledge()`](#method-TetradSearch-get_knowledge)
+- [`TetradDiscovery$get_knowledge()`](#method-TetradDiscovery-get_knowledge)
 
-- [`TetradSearch$get_java()`](#method-TetradSearch-get_java)
+- [`TetradDiscovery$get_java()`](#method-TetradDiscovery-get_java)
 
-- [`TetradSearch$get_string()`](#method-TetradSearch-get_string)
+- [`TetradDiscovery$get_string()`](#method-TetradDiscovery-get_string)
 
-- [`TetradSearch$get_dot()`](#method-TetradSearch-get_dot)
+- [`TetradDiscovery$get_dot()`](#method-TetradDiscovery-get_dot)
 
-- [`TetradSearch$get_amat()`](#method-TetradSearch-get_amat)
+- [`TetradDiscovery$get_amat()`](#method-TetradDiscovery-get_amat)
 
-- [`TetradSearch$clone()`](#method-TetradSearch-clone)
+- [`TetradDiscovery$clone()`](#method-TetradDiscovery-clone)
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$new()`
+#### `TetradDiscovery$new()`
 
-Initializes the `TetradSearch` object, creating new Java objects for `knowledge` and `params`.
+Initializes the `TetradDiscovery` object, creating new Java objects for `knowledge` and `params`.
 
 ##### Usage
 
 ``` r
-TetradSearch$new()
+TetradDiscovery$new()
 ```
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$set_test()`
+#### `TetradDiscovery$set_test()`
 
 Sets the independence test to use in Tetrad.
 
 ##### Usage
 
 ``` r
-TetradSearch$set_test(method, ..., use_for_mc = FALSE)
+TetradDiscovery$set_test(method, ..., use_for_mc = FALSE)
 ```
 
 ##### Arguments
@@ -427,14 +427,14 @@ Invisibly returns `self`, for chaining.
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$set_score()`
+#### `TetradDiscovery$set_score()`
 
 Sets the scoring function to use in Tetrad.
 
 ##### Usage
 
 ``` r
-TetradSearch$set_score(method, ...)
+TetradDiscovery$set_score(method, ...)
 ```
 
 ##### Arguments
@@ -613,14 +613,14 @@ Invisibly returns `self`.
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$set_alg()`
+#### `TetradDiscovery$set_alg()`
 
 Sets the causal discovery algorithm to use in Tetrad.
 
 ##### Usage
 
 ``` r
-TetradSearch$set_alg(method, ...)
+TetradDiscovery$set_alg(method, ...)
 ```
 
 ##### Arguments
@@ -849,14 +849,14 @@ Invisibly returns `self`.
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$set_knowledge()`
+#### `TetradDiscovery$set_knowledge()`
 
 Sets the background `Knowledge` object.
 
 ##### Usage
 
 ``` r
-TetradSearch$set_knowledge(knowledge_obj)
+TetradDiscovery$set_knowledge(knowledge_obj)
 ```
 
 ##### Arguments
@@ -866,14 +866,14 @@ An object containing Tetrad knowledge.
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$set_params()`
+#### `TetradDiscovery$set_params()`
 
 Sets parameters for the Tetrad search.
 
 ##### Usage
 
 ``` r
-TetradSearch$set_params(...)
+TetradDiscovery$set_params(...)
 ```
 
 ##### Arguments
@@ -883,14 +883,14 @@ Named arguments for the parameters to set.
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$get_parameters_for_function()`
+#### `TetradDiscovery$get_parameters_for_function()`
 
 Retrieves the argument names of a matching private function.
 
 ##### Usage
 
 ``` r
-TetradSearch$get_parameters_for_function(
+TetradDiscovery$get_parameters_for_function(
   fn_pattern,
   score = FALSE,
   test = FALSE,
@@ -918,14 +918,14 @@ If TRUE, retrieves parameters for an algorithm.
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$run_search()`
+#### `TetradDiscovery$run_search()`
 
 Runs the chosen Tetrad algorithm on the data.
 
 ##### Usage
 
 ``` r
-TetradSearch$run_search(
+TetradDiscovery$run_search(
   data = NULL,
   bootstrap = FALSE,
   int_cols_as_cont = TRUE
@@ -949,14 +949,14 @@ A `Disco` object (a list with a `caugi` and a `Knowledge` object). Also populate
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$set_bootstrapping()`
+#### `TetradDiscovery$set_bootstrapping()`
 
 Configures bootstrapping parameters for the Tetrad search.
 
 ##### Usage
 
 ``` r
-TetradSearch$set_bootstrapping(
+TetradDiscovery$set_bootstrapping(
   number_resampling = 0,
   percent_resample_size = 100,
   add_original = TRUE,
@@ -988,14 +988,14 @@ TetradSearch$set_bootstrapping(
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$set_data()`
+#### `TetradDiscovery$set_data()`
 
 Sets or overrides the data used by Tetrad.
 
 ##### Usage
 
 ``` r
-TetradSearch$set_data(data, int_cols_as_cont = TRUE)
+TetradDiscovery$set_data(data, int_cols_as_cont = TRUE)
 ```
 
 ##### Arguments
@@ -1008,14 +1008,14 @@ TetradSearch$set_data(data, int_cols_as_cont = TRUE)
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$set_verbose()`
+#### `TetradDiscovery$set_verbose()`
 
 Toggles the verbosity in Tetrad.
 
 ##### Usage
 
 ``` r
-TetradSearch$set_verbose(verbose)
+TetradDiscovery$set_verbose(verbose)
 ```
 
 ##### Arguments
@@ -1025,14 +1025,14 @@ TetradSearch$set_verbose(verbose)
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$set_time_lag()`
+#### `TetradDiscovery$set_time_lag()`
 
 Sets an integer time lag for time-series algorithms.
 
 ##### Usage
 
 ``` r
-TetradSearch$set_time_lag(time_lag = 0)
+TetradDiscovery$set_time_lag(time_lag = 0)
 ```
 
 ##### Arguments
@@ -1042,14 +1042,14 @@ TetradSearch$set_time_lag(time_lag = 0)
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$get_data()`
+#### `TetradDiscovery$get_data()`
 
 Retrieves the current Java data object.
 
 ##### Usage
 
 ``` r
-TetradSearch$get_data()
+TetradDiscovery$get_data()
 ```
 
 ##### Returns
@@ -1058,14 +1058,14 @@ TetradSearch$get_data()
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$get_knowledge()`
+#### `TetradDiscovery$get_knowledge()`
 
 Returns the background `Knowledge` object.
 
 ##### Usage
 
 ``` r
-TetradSearch$get_knowledge()
+TetradDiscovery$get_knowledge()
 ```
 
 ##### Returns
@@ -1074,14 +1074,14 @@ TetradSearch$get_knowledge()
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$get_java()`
+#### `TetradDiscovery$get_java()`
 
 Gets the main Java result object (usually a graph) from the last search.
 
 ##### Usage
 
 ``` r
-TetradSearch$get_java()
+TetradDiscovery$get_java()
 ```
 
 ##### Returns
@@ -1090,14 +1090,14 @@ TetradSearch$get_java()
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$get_string()`
+#### `TetradDiscovery$get_string()`
 
 Returns the string representation of a given Java object or `self$java`.
 
 ##### Usage
 
 ``` r
-TetradSearch$get_string(java_obj = NULL)
+TetradDiscovery$get_string(java_obj = NULL)
 ```
 
 ##### Arguments
@@ -1111,14 +1111,14 @@ TetradSearch$get_string(java_obj = NULL)
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$get_dot()`
+#### `TetradDiscovery$get_dot()`
 
 Produces a DOT (Graphviz) representation of the graph.
 
 ##### Usage
 
 ``` r
-TetradSearch$get_dot(java_obj = NULL)
+TetradDiscovery$get_dot(java_obj = NULL)
 ```
 
 ##### Arguments
@@ -1132,14 +1132,14 @@ TetradSearch$get_dot(java_obj = NULL)
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$get_amat()`
+#### `TetradDiscovery$get_amat()`
 
 Produces an amat representation of the graph.
 
 ##### Usage
 
 ``` r
-TetradSearch$get_amat(java_obj = NULL)
+TetradDiscovery$get_amat(java_obj = NULL)
 ```
 
 ##### Arguments
@@ -1153,14 +1153,14 @@ TetradSearch$get_amat(java_obj = NULL)
 
 ------------------------------------------------------------------------
 
-#### `TetradSearch$clone()`
+#### `TetradDiscovery$clone()`
 
 The objects of this class are cloneable with this method.
 
 ##### Usage
 
 ``` r
-TetradSearch$clone(deep = FALSE)
+TetradDiscovery$clone(deep = FALSE)
 ```
 
 ##### Arguments
@@ -1205,7 +1205,7 @@ disco(data = num_data, method = my_pc2)
 #>   edges: X1-->Y, X1---Z, X2---X3, X2-->Y
 
 # Using R6 class:
-s <- TetradSearch$new()
+s <- TetradDiscovery$new()
 
 s$set_data(num_data)
 s$set_test(method = "fisher_z", alpha = 0.05)
