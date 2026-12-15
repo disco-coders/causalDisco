@@ -52,8 +52,8 @@ test_that("fast_iamb() is deprecated and falls back to iamb()", {
   expect_equal(disco(tpc_example, m), disco(tpc_example, expected))
 })
 
-test_that("BnlearnSearch$set_alg('fast_iamb') is deprecated and uses iamb", {
-  s <- BnlearnSearch$new()
+test_that("BnlearnDiscovery$set_alg('fast_iamb') is deprecated and uses iamb", {
+  s <- BnlearnDiscovery$new()
   s$set_test("fisher_z", alpha = 0.05)
   lifecycle::expect_deprecated(s$set_alg("fast_iamb"))
   expect_true(is.function(s$alg))

@@ -68,7 +68,7 @@ if ((verify_tetrad()$installed) && verify_tetrad()$java_ok) {
   }
 
   # Minimal Tetrad setup: build a search object and distribute PC args.
-  search_tetrad <- TetradSearch$new()
+  search_tetrad <- TetradDiscovery$new()
 
   # Example with a common Tetrad CI test;
   # adjust if you use a different test name.

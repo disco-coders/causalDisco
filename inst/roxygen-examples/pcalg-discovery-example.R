@@ -35,7 +35,7 @@ kn <- knowledge(
 disco(data = num_data, method = my_pc2, knowledge = kn)
 
 # Using R6 class:
-s <- PcalgSearch$new()
+s <- PcalgDiscovery$new()
 
 s$set_test(method = "fisher_z", alpha = 0.05)
 s$set_data(tpc_example)

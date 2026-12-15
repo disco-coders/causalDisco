@@ -44,9 +44,10 @@ more details.
 ## Code structure
 
 Each engine (an underlying R or Java library) is wrapped in its own R6 class,
-e.g. `TetradSearch` or `BnlearnSearch`, which handles argument translation,
-validation and engine-specific documentation. The user-facing algorithm
-functions such as `pc()` and `ges()` construct these and are run with `disco()`.
+e.g. `TetradDiscovery` or `BnlearnDiscovery`, which handles argument
+translation, validation and engine-specific documentation. The user-facing
+algorithm functions such as `pc()` and `ges()` construct these and are run with
+`disco()`.
 
 For more on the architecture, how to add a new Tetrad test, score or algorithm,
 and the style guide, see

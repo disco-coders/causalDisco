@@ -30,10 +30,10 @@
 #' @details
 #' For specific details on the supported algorithms, scores, tests, and parameters for each engine, see:
 #' \itemize{
-#'  \item [BnlearnSearch] for \pkg{bnlearn},
-#'  \item [CausalDiscoSearch] for \pkg{causalDisco},
-#'  \item [PcalgSearch] for \pkg{pcalg},
-#'  \item [TetradSearch] for \pkg{Tetrad}.
+#'  \item [BnlearnDiscovery] for \pkg{bnlearn},
+#'  \item [CausalDiscoDiscovery] for \pkg{causalDisco},
+#'  \item [PcalgDiscovery] for \pkg{pcalg},
+#'  \item [TetradDiscovery] for \pkg{Tetrad}.
 #' }
 #'
 #' @example inst/roxygen-examples/disco-example.R

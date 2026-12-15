@@ -23,7 +23,7 @@ tpc(engine = c("causalDisco"), test, alpha = 0.05, ...)
 Run the Temporal Peter-Clark algorithm for causal discovery using one of several engines.
 }
 \details{
-For specific details on the supported tests, see \link{CausalDiscoSearch}. For additional parameters
+For specific details on the supported tests, see \link{CausalDiscoDiscovery}. For additional parameters
 passed via \code{...}, see \code{\link[=tpc_run]{tpc_run()}}.
 }
 \section{Recommendation}{

@@ -9,7 +9,7 @@ test_that("custom constraint-based algorithm works end-to-end via disco()", {
   }
 
   my_engine_fn <- function(...) {
-    search <- CausalDiscoSearch$new()
+    search <- CausalDiscoDiscovery$new()
     search$set_test("reg")
     search$set_alg(my_alg)
 
@@ -51,7 +51,7 @@ test_that("custom score-based algorithm works end-to-end via disco()", {
   }
 
   my_engine_fn <- function(...) {
-    search <- CausalDiscoSearch$new()
+    search <- CausalDiscoDiscovery$new()
     search$set_score("tbic")
     search$set_alg(my_alg, type = "score")
 

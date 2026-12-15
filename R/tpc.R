@@ -13,7 +13,7 @@
 #' (e.g. test or algorithm parameters).
 #'
 #' @details
-#' For specific details on the supported tests, see [CausalDiscoSearch]. For additional parameters
+#' For specific details on the supported tests, see [CausalDiscoDiscovery]. For additional parameters
 #' passed via \code{...}, see [tpc_run()].
 #'
 #' @example inst/roxygen-examples/tpc-example.R

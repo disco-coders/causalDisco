@@ -106,10 +106,10 @@ make_runner <- function(
   }
 
   engine_map <- list(
-    causalDisco = list(class = CausalDiscoSearch, pkgs = "causalDisco"),
-    pcalg = list(class = PcalgSearch, pkgs = "pcalg"),
-    bnlearn = list(class = BnlearnSearch, pkgs = "bnlearn"),
-    tetrad = list(class = TetradSearch, pkgs = "rJava")
+    causalDisco = list(class = CausalDiscoDiscovery, pkgs = "causalDisco"),
+    pcalg = list(class = PcalgDiscovery, pkgs = "pcalg"),
+    bnlearn = list(class = BnlearnDiscovery, pkgs = "bnlearn"),
+    tetrad = list(class = TetradDiscovery, pkgs = "rJava")
   )
 
   if (!engine %in% names(engine_map)) {
@@ -166,8 +166,8 @@ make_runner <- function(
   ...
 ) {
   engine_map <- list(
-    causalDisco = list(class = CausalDiscoSearch, pkgs = "causalDisco"),
-    pcalg = list(class = PcalgSearch, pkgs = "pcalg")
+    causalDisco = list(class = CausalDiscoDiscovery, pkgs = "causalDisco"),
+    pcalg = list(class = PcalgDiscovery, pkgs = "pcalg")
   )
 
   if (!engine %in% names(engine_map)) {
@@ -234,7 +234,7 @@ make_runner <- function(
 ) {
   # TODO: Clean up passing args and check_args_and_distribute_args for bnlearn.
   args <- list(...)
-  search <- BnlearnSearch$new()
+  search <- BnlearnDiscovery$new()
 
   args_to_pass <- check_args_and_distribute_args(
     search,
@@ -277,7 +277,7 @@ make_runner <- function(
   score = NULL,
   ...
 ) {
-  search <- TetradSearch$new()
+  search <- TetradDiscovery$new()
   args <- list(...)
 
   args_to_pass <- check_args_and_distribute_args(

@@ -13,7 +13,7 @@
 #' @details
 #' For specific details on the supported scores, and parameters for each engine, see:
 #' \itemize{
-#'  \item [TetradSearch] for \pkg{Tetrad}.
+#'  \item [TetradDiscovery] for \pkg{Tetrad}.
 #' }
 #'
 #' @examplesIf verify_tetrad()$installed && verify_tetrad()$java_ok

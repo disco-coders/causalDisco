@@ -50,7 +50,7 @@ out).
 
 ### Adding a new Tetrad score or test
 
-Tests are added like scores. In `TetradSearch` (`R/tetrad-search.R`):
+Tests are added like scores. In `TetradDiscovery` (`R/tetrad-discovery.R`):
 
 1. Add the name to the `score` field documentation.
 2. Add a case to `set_score()`: `"my_score" = { private$use_my_score(...) },`.
@@ -96,7 +96,7 @@ used in [mlr3](https://github.com/mlr-org/mlr3/wiki/Roxygen-Guide).
 
 - Public methods and fields use `snake_case`
 - Private methods and fields use `snake_case`
-- R6 class names are nouns (e.g., `TetradSearch`)
+- R6 class names are nouns (e.g., `TetradDiscovery`)
 
 This distinction helps visually separate classes from functions and emphasizes
 that R6 classes represent entities rather than actions.
@@ -119,9 +119,9 @@ format-on-save in your editor.
   (e.g., kebab-case) for convenience.
 
 See, for example,
-[`BnlearnSearch`](https://disco-coders.github.io/causalDisco/reference/BnlearnSearch.html),
+[`BnlearnDiscovery`](https://disco-coders.github.io/causalDisco/reference/BnlearnDiscovery.html),
 where this approach is implemented.
 
 ### File Names
 
-We recommend using kebab-case for file names (e.g., `tetrad-search.R`).
+We recommend using kebab-case for file names (e.g., `tetrad-discovery.R`).

@@ -53,10 +53,10 @@ Supports multiple algorithms and optionally incorporates prior knowledge.
 \details{
 For specific details on the supported algorithms, scores, tests, and parameters for each engine, see:
 \itemize{
-\item \link{BnlearnSearch} for \pkg{bnlearn},
-\item \link{CausalDiscoSearch} for \pkg{causalDisco},
-\item \link{PcalgSearch} for \pkg{pcalg},
-\item \link{TetradSearch} for \pkg{Tetrad}.
+\item \link{BnlearnDiscovery} for \pkg{bnlearn},
+\item \link{CausalDiscoDiscovery} for \pkg{causalDisco},
+\item \link{PcalgDiscovery} for \pkg{pcalg},
+\item \link{TetradDiscovery} for \pkg{Tetrad}.
 }
 }
 \examples{

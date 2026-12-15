@@ -16,8 +16,8 @@
 #' @details
 #' For specific details on the supported scores, and parameters for each engine, see:
 #' \itemize{
-#'  \item [TetradSearch] for \pkg{Tetrad} (note, Tetrad refers to it as "fges"),
-#'  \item [PcalgSearch] for \pkg{pcalg}.
+#'  \item [TetradDiscovery] for \pkg{Tetrad} (note, Tetrad refers to it as "fges"),
+#'  \item [PcalgDiscovery] for \pkg{pcalg}.
 #' }
 #'
 #' @example inst/roxygen-examples/ges-example.R

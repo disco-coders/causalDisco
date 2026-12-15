@@ -44,7 +44,7 @@ my_iamb <- iamb(
 disco(data = num_data, method = my_iamb)
 
 # Using R6 class:
-s <- BnlearnSearch$new()
+s <- BnlearnDiscovery$new()
 
 s$set_data(num_data)
 s$set_test(method = "fisher_z", alpha = 0.05)

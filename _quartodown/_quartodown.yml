@@ -35,7 +35,7 @@ reference:
     desc: Core search algorithms implemented or wrapped by causalDisco.
     contents: has_concept("cd_algorithms")
   - title: R6 Classes
-    contents: ends_with("Search")
+    contents: ends_with("Discovery")
   - title: Setup for Tetrad Engine
     desc: Functions for installing and verifying the Tetrad Java backend.
     contents:

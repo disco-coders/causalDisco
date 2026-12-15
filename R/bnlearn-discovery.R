@@ -1,9 +1,9 @@
 # See https://github.com/r-lib/roxygen2/issues/1158 for why this is needed
 #' @title R6 Interface to bnlearn Search Algorithms
 #'
-#' @name BnlearnSearch
+#' @name BnlearnDiscovery
 #'
-#' @example inst/roxygen-examples/bnlearn-search-example.R
+#' @example inst/roxygen-examples/bnlearn-discovery-example.R
 NULL
 
 # We import a function from bnlearn and R6 using @importFrom here to avoid false positives about packages not used,
@@ -18,11 +18,11 @@ NULL
 #' @importFrom R6 R6Class
 #' @importFrom bnlearn pc.stable
 #'
-#' @rdname BnlearnSearch
+#' @rdname BnlearnDiscovery
 #'
 #' @export
-BnlearnSearch <- R6::R6Class(
-  "BnlearnSearch",
+BnlearnDiscovery <- R6::R6Class(
+  "BnlearnDiscovery",
   public = list(
     #' @template data-field
     data = NULL,
@@ -170,14 +170,14 @@ BnlearnSearch <- R6::R6Class(
     knowledge = NULL,
 
     #' @description
-    #' Constructor for the `BnlearnSearch` class.
+    #' Constructor for the `BnlearnDiscovery` class.
     initialize = function() {
       .check_if_pkgs_are_installed(
         pkgs = c(
           "bnlearn",
           "purrr"
         ),
-        class_name = "BnlearnSearch"
+        class_name = "BnlearnDiscovery"
       )
       self$data <- NULL
       self$score <- NULL

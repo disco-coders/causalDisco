@@ -16,9 +16,9 @@
 #' @details
 #' For specific details on the supported tests and parameters for each engine, see:
 #' \itemize{
-#'  \item [TetradSearch] for \pkg{Tetrad},
-#'  \item [PcalgSearch] for \pkg{pcalg},
-#'  \item [BnlearnSearch] for \pkg{bnlearn}.
+#'  \item [TetradDiscovery] for \pkg{Tetrad},
+#'  \item [PcalgDiscovery] for \pkg{pcalg},
+#'  \item [BnlearnDiscovery] for \pkg{bnlearn}.
 #' }
 #'
 #' @example inst/roxygen-examples/pc-example.R

@@ -5,7 +5,7 @@
 test_that("engine guard in check_args_and_distribute_args() rejects unsupported engines", {
   skip_if_no_tetrad()
   reg <- engine_registry
-  search <- TetradSearch$new()
+  search <- TetradDiscovery$new()
   expect_error(
     check_args_and_distribute_args(
       search,
@@ -26,7 +26,7 @@ test_that("tetrad: requires either test or score, consumes verbose, and covers s
   skip_if_no_tetrad()
 
   # neither test nor score
-  search_t <- TetradSearch$new()
+  search_t <- TetradDiscovery$new()
   expect_error(
     check_args_and_distribute_args_tetrad(
       search = search_t,
@@ -40,7 +40,7 @@ test_that("tetrad: requires either test or score, consumes verbose, and covers s
   )
 
   # verbose is passed and removed
-  search_t <- TetradSearch$new()
+  search_t <- TetradDiscovery$new()
   out <- check_args_and_distribute_args_tetrad(
     search = search_t,
     args = list(verbose = TRUE),
@@ -54,7 +54,7 @@ test_that("tetrad: requires either test or score, consumes verbose, and covers s
   expect_length(out$score_args, 0)
 
   # unknown args error
-  search_t <- TetradSearch$new()
+  search_t <- TetradDiscovery$new()
   expect_error(
     check_args_and_distribute_args_tetrad(
       search = search_t,
@@ -68,7 +68,7 @@ test_that("tetrad: requires either test or score, consumes verbose, and covers s
   )
 
   # cover the score branch (no need to know actual score args; just exercise the path)
-  search_t <- TetradSearch$new()
+  search_t <- TetradDiscovery$new()
   out_score <- check_args_and_distribute_args_tetrad(
     search = search_t,
     args = list(), # empty args is fine; we only need to hit get_parameters_for_function(score = TRUE)
@@ -384,7 +384,7 @@ test_that("top-level dispatcher routes to each engine helper", {
   skip_if_no_tetrad()
 
   out_t <- check_args_and_distribute_args(
-    search = TetradSearch$new(),
+    search = TetradDiscovery$new(),
     args = list(verbose = TRUE),
     engine = "tetrad",
     alg = "pc",

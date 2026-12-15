@@ -18,8 +18,8 @@ called.}
 }
 \description{
 The built-in engines ("bnlearn", "causalDisco", "pcalg", "tetrad") are
-backed by R6 search classes (\link{BnlearnSearch}, \link{CausalDiscoSearch},
-\link{PcalgSearch}, \link{TetradSearch}) that \code{\link[=make_runner]{make_runner()}} knows how to build and
+backed by R6 search classes (\link{BnlearnDiscovery}, \link{CausalDiscoDiscovery},
+\link{PcalgDiscovery}, \link{TetradDiscovery}) that \code{\link[=make_runner]{make_runner()}} knows how to build and
 configure. \code{register_engine()} lets you plug in a backend for a package
 that isn't one of the built-ins, so that it can be selected by name from
 \code{\link[=make_runner]{make_runner()}} the same way as a built-in engine.
