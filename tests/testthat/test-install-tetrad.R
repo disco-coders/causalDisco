@@ -129,7 +129,8 @@ test_that("Returns message when tetrad directory is missing", {
   expect_false(out$installed)
   expect_true(out$java_ok)
   expect_equal(out$java_version, "21.0.1")
-  expect_match(out$message, "Tetrad not installed.")
+  expect_match(out$message, "Tetrad 1.0 not found", fixed = TRUE)
+  expect_match(out$message, "options(causalDisco.tetrad_jar", fixed = TRUE)
 })
 
 
@@ -145,7 +146,8 @@ test_that("Returns message when Tetrad JAR does not exist", {
   expect_false(out$installed)
   expect_true(out$java_ok)
   expect_equal(out$java_version, "21.0.1")
-  expect_match(out$message, "Tetrad not installed.")
+  expect_match(out$message, "Tetrad 1.0 not found", fixed = TRUE)
+  expect_match(out$message, "options(causalDisco.tetrad_jar", fixed = TRUE)
 })
 
 
@@ -203,7 +205,7 @@ test_that("verify_tetrad accepts a single differently named JAR, with a note", {
   expect_match(out$message, "deprecated", fixed = TRUE)
   expect_match(
     out$message,
-    paste0("options(causalDisco.tetrad_jar = \"", jar, "\")"),
+    paste0("options(causalDisco.tetrad_jar=\"", jar, "\")"),
     fixed = TRUE
   )
 })

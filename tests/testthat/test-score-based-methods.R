@@ -42,8 +42,8 @@ test_that("ges(): set_knowledge returns a new method and injects knowledge", {
     expect_s3_class(m2, c("ges", "disco_method", "function"))
 
     if (engine == "pcalg") {
-      # pcalg can't use directed knowledge
-      expect_warning(m2(num_data), "required edges")
+      # pcalg can't use required edges
+      expect_error(m2(num_data), "cannot represent required edges")
     } else {
       expect_s3_class(m2(num_data), "Disco")
     }
@@ -70,8 +70,8 @@ test_that("ges(): disco() injects knowledge and validates method type", {
     )
 
     if (engine == "pcalg") {
-      # pcalg can't use directed knowledge
-      expect_warning(
+      # pcalg can't use required edges
+      expect_error(
         disco(num_data, method = m, knowledge = kn),
         "required edges"
       )

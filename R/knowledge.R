@@ -126,18 +126,17 @@ knowledge <- function(...) {
     max_lag_val <- NULL
     if (length(max_lag_pos)) {
       if (length(max_lag_pos) > 1L) {
-        stop(
+        cli::cli_abort(
           "tier() accepts only one `max_lag` specification.",
-          call. = FALSE
+          call = NULL
         )
       }
 
       ml_expr <- exprs[[max_lag_pos]]
       if (length(ml_expr) != 2L) {
-        stop(
-          "max_lag() inside tier() takes exactly one argument, ",
-          "e.g. max_lag(1).",
-          call. = FALSE
+        cli::cli_abort(
+          "max_lag() inside tier() takes exactly one argument, e.g. max_lag(1).",
+          call = NULL
         )
       }
 
@@ -163,19 +162,15 @@ knowledge <- function(...) {
       vars <- kn$vars$var
 
       if (!length(vars)) {
-        stop(
+        cli::cli_abort(
           "Using tier(<numeric vector>) needs the data-frame columns first.",
-          call. = FALSE
+          call = NULL
         )
       }
       if (length(vec_num) != length(vars)) {
-        stop(
-          "Tier vector length (",
-          length(vec_num),
-          ") must equal number of variables (",
-          length(vars),
-          ").",
-          call. = FALSE
+        cli::cli_abort(
+          "Tier vector length ({length(vec_num)}) must equal number of variables ({length(vars)}).",
+          call = NULL
         )
       }
 
@@ -183,12 +178,9 @@ knowledge <- function(...) {
       existing_num <- existing_num[!is.na(existing_num)]
       dup <- intersect(vec_num, existing_num)
       if (length(dup)) {
-        stop(
-          sprintf(
-            "Tier index(es) %s already exist.",
-            paste(dup, collapse = ", ")
-          ),
-          call. = FALSE
+        cli::cli_abort(
+          "Tier index(es) {paste(dup, collapse = ', ')} already exist.",
+          call = NULL
         )
       }
 
@@ -211,7 +203,12 @@ knowledge <- function(...) {
     }
 
     if (!length(specs)) {
-      stop("tier() needs at least one two-sided formula.", call. = FALSE) # nocov
+      # nocov start
+      cli::cli_abort(
+        "tier() needs at least one two-sided formula.",
+        call = NULL
+      )
+      # nocov end
     }
 
     # ────────────────────────────── main loop ─────────────────────────────────
@@ -230,19 +227,17 @@ knowledge <- function(...) {
           )
 
           if (!length(pos)) {
-            stop(
-              "Pattern ",
-              deparse(rhs),
-              " matched no variables.",
-              call. = FALSE
+            rhs_txt <- paste(deparse(rhs), collapse = "")
+            cli::cli_abort(
+              "Pattern {rhs_txt} matched no variables.",
+              call = NULL
             )
           }
           if (any(tier_vec[pos] != "")) {
             dup <- kn$vars$var[pos[tier_vec[pos] != ""]]
-            stop(
-              "Some variables matched by two patterns: ",
-              paste(dup, collapse = ", "),
-              call. = FALSE
+            cli::cli_abort(
+              "Some variables matched by two patterns: {paste(dup, collapse = ', ')}",
+              call = NULL
             )
           }
           tier_vec[pos] <- lbl
@@ -263,7 +258,10 @@ knowledge <- function(...) {
 
       # ────────────────────── ordinary two-sided formula ──────────────────────
       if (!rlang::is_formula(fml, lhs = TRUE)) {
-        stop("Each tier() argument must be a two-sided formula.", call. = FALSE)
+        cli::cli_abort(
+          "Each tier() argument must be a two-sided formula.",
+          call = NULL
+        )
       }
 
       lhs_expr <- rlang::f_lhs(fml)
@@ -287,12 +285,10 @@ knowledge <- function(...) {
 
       vars <- .formula_vars(kn, rhs_expr)
       if (!length(vars)) {
-        stop(
-          sprintf(
-            "Tier specification %s matched no variables.",
-            deparse(fml)
-          ),
-          call. = FALSE
+        fml_txt <- paste(deparse(fml), collapse = "")
+        cli::cli_abort(
+          "Tier specification {fml_txt} matched no variables.",
+          call = NULL
         )
       }
       kn <<- add_vars(kn, vars)
@@ -301,13 +297,10 @@ knowledge <- function(...) {
       clash <- kn$vars$tier[match(vars, kn$vars$var)]
       if (any(!is.na(clash) & clash != tier_label)) {
         bad <- vars[!is.na(clash) & clash != tier_label]
-        stop(
-          sprintf(
-            "Tier specification %s tries to re-assign variable(s) [%s] to a new tier.",
-            paste(deparse(fml), collapse = ""),
-            paste(bad, collapse = ", ")
-          ),
-          call. = FALSE
+        fml_txt <- paste(deparse(fml), collapse = "")
+        cli::cli_abort(
+          "Tier specification {fml_txt} tries to re-assign variable(s) [{paste(bad, collapse = ', ')}] to a new tier.",
+          call = NULL
         )
       }
 
@@ -354,24 +347,16 @@ knowledge <- function(...) {
     rhs_text <- paste0("'", paste(deparse(obj$rhs), collapse = ""), "'")
 
     if (!length(from_vars)) {
-      stop(
-        sprintf(
-          "%s edge: no variables matched %s from the left-hand side.",
-          status_cap,
-          lhs_text
-        ),
-        call. = FALSE
+      cli::cli_abort(
+        "{status_cap} edge: no variables matched {lhs_text} from the left-hand side.",
+        call = NULL
       )
     }
 
     if (!length(to_vars)) {
-      stop(
-        sprintf(
-          "%s edge: no variables matched %s from the right-hand side.",
-          status_cap,
-          rhs_text
-        ),
-        call. = FALSE
+      cli::cli_abort(
+        "{status_cap} edge: no variables matched {rhs_text} from the right-hand side.",
+        call = NULL
       )
     }
 
@@ -384,9 +369,9 @@ knowledge <- function(...) {
     specs <- rlang::enexprs(...)
 
     if (length(specs) == 0L) {
-      stop(
+      cli::cli_abort(
         "exogenous() needs at least one variable specification.",
-        call. = FALSE
+        call = NULL
       )
     }
 
@@ -439,11 +424,13 @@ knowledge <- function(...) {
 
       if (any(is_edge_term)) {
         if (sum(is_edge_term) > 1L) {
-          stop(
-            "Only one edge operator per + expression is supported.\n",
-            "Expression: ",
-            deparse(expr),
-            call. = FALSE
+          expr_txt <- paste(deparse(expr), collapse = "")
+          cli::cli_abort(
+            c(
+              "Only one edge operator per + expression is supported.",
+              i = "Expression: {expr_txt}"
+            ),
+            call = NULL
           )
         }
         i <- which(is_edge_term)
@@ -506,12 +493,13 @@ knowledge <- function(...) {
 
     # Standard function calls
     if (!is.call(expr) || !(as.character(expr[[1]]) %in% allowed)) {
-      stop(
-        "Only tier(), exogenous(), ",
-        "and infix edge operators (%-->%, %!-->%) are allowed.\n",
-        "The expression that triggered this error was: ",
-        deparse(expr),
-        call. = FALSE
+      expr_txt <- paste(deparse(expr), collapse = "")
+      cli::cli_abort(
+        c(
+          "Only tier(), exogenous(), and infix edge operators (%-->%, %!-->%) are allowed.",
+          i = "The expression that triggered this error was: {expr_txt}"
+        ),
+        call = NULL
       )
     }
 
@@ -726,7 +714,7 @@ summary.Knowledge <- function(object, ...) {
 #' @keywords internal
 is_knowledge <- function(x) {
   if (!inherits(x, "Knowledge")) {
-    stop("Input must be a knowledge instance.", call. = FALSE)
+    cli::cli_abort("Input must be a knowledge instance.", call = NULL)
   }
   TRUE
 }

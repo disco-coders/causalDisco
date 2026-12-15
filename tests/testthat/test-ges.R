@@ -132,11 +132,11 @@ test_that("ges pcalg disco errors on tier knowledge", {
   pcalg_ges <- ges(engine = "pcalg", score = "sem_bic")
   expect_error(
     disco(data = tpc_example, method = pcalg_ges, knowledge = kn),
-    regexp = "pcalg does not support directed tier constraints."
+    regexp = "tiered knowledge"
   )
 })
 
-test_that("ges pcalg disco warns and ignores required background knowledge", {
+test_that("ges pcalg disco errors on required background knowledge", {
   # See ?as_pcalg_constraints - only forbidden edges are supported
   data(tpc_example)
 
@@ -146,11 +146,10 @@ test_that("ges pcalg disco warns and ignores required background knowledge", {
   )
 
   pcalg_ges <- ges(engine = "pcalg", score = "sem_bic")
-  expect_warning(
-    out <- disco(data = tpc_example, method = pcalg_ges, knowledge = kn),
-    regexp = "cannot represent required edges"
+  expect_error(
+    disco(data = tpc_example, method = pcalg_ges, knowledge = kn),
+    regexp = "required edges"
   )
-  expect_s3_class(out, "Disco")
 })
 
 test_that("ges pcalg disco respects forbidden background knowledge", {
@@ -164,7 +163,7 @@ test_that("ges pcalg disco respects forbidden background knowledge", {
   pcalg_ges <- ges(engine = "pcalg", score = "sem_bic")
   expect_error(
     disco(data = tpc_example, method = pcalg_ges, knowledge = kn),
-    regexp = "pcalg does not support asymmetric edges."
+    regexp = "one-way forbidden edges"
   )
 
   kn <- knowledge(

@@ -35,18 +35,6 @@ test_that("create_list_from_adj_matrix inverts create_adj_matrix_from_list", {
 # Scores
 # ──────────────────────────────────────────────────────────────────────────────
 
-test_that("TemporalBDeu covers if(length(parents) == 0) part", {
-  data("alarm", package = "bnlearn")
-  sc <- new(
-    "TemporalBDeu",
-    iss = 0.5,
-    data = head(alarm, 1000),
-    knowledge = knowledge()
-  )
-  g <- tges_run(sc, verbose = FALSE)
-  expect_true(TRUE)
-})
-
 test_that("TemporalBIC initializes from knowledge and enforces tiers (-Inf on violation)", {
   set.seed(1405)
   X <- cbind(x = rnorm(50), y = rnorm(50))
@@ -318,4 +306,27 @@ test_that("tges_run turning phase", {
   sc <- new("TemporalBIC", data = my_df, knowledge = kn)
   g <- tges_run(sc, verbose = FALSE)
   expect_true(TRUE)
+})
+
+test_that("TemporalBDeu local score matches bnlearn BDe score", {
+  set.seed(1405)
+  n <- 300
+  A <- sample(1:2, n, TRUE)
+  B <- ifelse(runif(n) < 0.8, A, 3 - A)
+  C <- sample(1:3, n, TRUE)
+  D <- data.frame(A = factor(A), B = factor(B), C = factor(C))
+
+  for (iss in c(1, 5)) {
+    sc <- new(
+      "TemporalBDeu",
+      data = D,
+      nodes = colnames(D),
+      iss = iss,
+      knowledge = knowledge(D)
+    )
+    g <- bnlearn::model2network("[A][C][B|A:C]")
+    bn <- bnlearn::score(g, D, type = "bde", iss = iss, by.node = TRUE)
+    expect_equal(sc$local.score(vertex = 1L, parents = integer(0)), bn[["A"]])
+    expect_equal(sc$local.score(vertex = 2L, parents = c(1L, 3L)), bn[["B"]])
+  }
 })

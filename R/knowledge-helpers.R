@@ -70,10 +70,12 @@
     rank(.data$tier_from) > rank(.data$tier_to)
   )
   if (nrow(bad)) {
-    stop(
-      "Edge(s) violate tier ordering: ",
-      paste(bad$from, "-->", bad$to, collapse = ", "),
-      call. = FALSE
+    cli::cli_abort(
+      c(
+        "Edge(s) violate tier ordering:",
+        .cli_bullets(paste(bad$from, "-->", bad$to))
+      ),
+      call = NULL
     )
   }
   invisible(TRUE)
@@ -108,10 +110,12 @@
     dplyr::distinct(.data$from, .data$to)
 
   if (nrow(clash_fr)) {
-    stop(
-      "Edge(s) appear as both forbidden and required: ",
-      paste0(clash_fr$from, " --> ", clash_fr$to, collapse = ", "),
-      call. = FALSE
+    cli::cli_abort(
+      c(
+        "Edge(s) appear as both forbidden and required:",
+        .cli_bullets(paste(clash_fr$from, "-->", clash_fr$to))
+      ),
+      call = NULL
     )
   }
 
@@ -126,10 +130,9 @@
     if (length(dup)) {
       offending <- unique(dup)
       pretty <- gsub("\\|\\|", " <-> ", offending) # A <-> B
-      stop(
-        "Edge(s) required in both directions: ",
-        paste(pretty, collapse = ", "),
-        call. = FALSE
+      cli::cli_abort(
+        c("Edge(s) required in both directions:", .cli_bullets(pretty)),
+        call = NULL
       )
     }
   }
@@ -233,10 +236,9 @@
   )
 
   if (!isTRUE(acyclic)) {
-    stop(
-      "Required edges form a directed cycle, so no DAG can satisfy them. ",
-      "Remove or redirect the conflicting required edge(s).",
-      call. = FALSE
+    cli::cli_abort(
+      "Required edges form a directed cycle, so no DAG can satisfy them. Remove or redirect the conflicting required edge(s).",
+      call = NULL
     )
   }
   invisible(NULL)
@@ -265,17 +267,16 @@
   )
 
   if (!(status %in% c("required", "forbidden"))) {
-    stop(
-      "`status` (edge type) must be 'required' or 'forbidden' for ",
-      "knowledge edge generation.",
-      call. = FALSE
+    cli::cli_abort(
+      "`status` (edge type) must be 'required' or 'forbidden' for knowledge edge generation.",
+      call = NULL
     )
   }
 
   if (!rlang::quo_is_call(fml, "~")) {
-    stop(
+    cli::cli_abort(
       "Edge specification must be a two-sided formula like `A ~ B`.",
-      call. = FALSE
+      call = NULL
     )
   }
 
@@ -285,10 +286,8 @@
   to_vars <- .formula_vars(kn, rlang::f_rhs(expr))
 
   if (!length(from_vars) || !length(to_vars)) {
-    stop(
-      sprintf("Formula `%s` matched no variables.", deparse(expr)),
-      call. = FALSE
-    )
+    expr_txt <- paste(deparse(expr), collapse = "")
+    cli::cli_abort("Formula `{expr_txt}` matched no variables.", call = NULL)
   }
   kn <- .add_edges(kn, status, from_vars, to_vars)
   kn
@@ -354,11 +353,8 @@
       if (is.character(arg) && length(arg) == 1L) {
         return(arg)
       }
-      stop(
-        "Unsupported argument in c(): ",
-        deparse(arg),
-        call. = FALSE
-      )
+      arg_txt <- paste(deparse(arg), collapse = "")
+      cli::cli_abort("Unsupported argument in c(): {arg_txt}", call = NULL)
     })
     return(out)
   }

@@ -386,13 +386,10 @@ tikz_edge_arrow <- function(edge_type, style = c("default", "classic")) {
   if (!is.null(edge_type) && edge_type %in% names(specs)) {
     return(unname(specs[edge_type]))
   }
-  warning(paste(
-    "Unknown edge type:",
-    edge_type,
-    "- using",
-    sprintf("'%s'", specs[["-->"]]),
-    "as fallback."
-  ))
+  fallback <- specs[["-->"]]
+  cli::cli_warn(
+    "Unknown edge type: {edge_type} - using '{fallback}' as fallback."
+  )
   unname(specs[["-->"]])
 }
 
@@ -419,20 +416,13 @@ resolve_tikz_labels <- function(labels, keys, arg) {
       is.null(names(labels)) ||
       any(names(labels) == "")
   ) {
-    stop(
-      sprintf("`%s` must be a named character vector.", arg),
-      call. = FALSE
-    )
+    cli::cli_abort("`{arg}` must be a named character vector.", call = NULL)
   }
   unknown <- setdiff(names(labels), keys)
   if (length(unknown) > 0) {
-    stop(
-      sprintf(
-        "`%s` contains names that are not in the graph: %s",
-        arg,
-        paste(unknown, collapse = ", ")
-      ),
-      call. = FALSE
+    cli::cli_abort(
+      "`{arg}` contains names that are not in the graph: {paste(unknown, collapse = ', ')}",
+      call = NULL
     )
   }
   out[names(labels)] <- labels

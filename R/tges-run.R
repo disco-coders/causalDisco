@@ -22,23 +22,22 @@
 #' @export
 tges_run <- function(score, verbose = FALSE) {
   if (!inherits(score, c("TemporalBIC", "TemporalBDeu"))) {
-    stop(
-      "Score must be of type TemporalBIC or TemporalBDeu, ",
-      "the only score criteria supported by tges at the moment.",
-      call. = FALSE
+    cli::cli_abort(
+      "Score must be of type TemporalBIC or TemporalBDeu, the only score criteria supported by tges at the moment.",
+      call = NULL
     )
   }
   if (
     inherits(score, "TemporalBDeu") &&
       !all(vapply(score$pp.dat$data, is.factor, logical(1)))
   ) {
-    stop(
+    cli::cli_abort(
       "When using TemporalBDeu, the data must be factors.",
-      call. = FALSE
+      call = NULL
     )
   }
   if (anyNA(score$pp.dat$data)) {
-    stop("Data must not contain missing values.", call. = FALSE)
+    cli::cli_abort("Data must not contain missing values.", call = NULL)
   }
   node_numers <- 1:score$pp.dat$vertex.count
   essgraph <- new(
@@ -51,6 +50,7 @@ tges_run <- function(score, verbose = FALSE) {
   num.bidir <- 0
   num.directed <- 0
 
+  fixed_gaps <- score$.fixed_gaps
   ord <- score$.order
   for (n in node_numers) {
     Forbidden.edges[[n]] <- node_numers[ord[n] < ord]
@@ -59,7 +59,11 @@ tges_run <- function(score, verbose = FALSE) {
   update_phase <- function(phase, essgraph, Forbidden.edges, verbose) {
     runwhile <- TRUE
     while (runwhile) {
-      tempstep <- essgraph$greedy_step(phase, verbose = verbose)
+      tempstep <- essgraph$greedy_step(
+        phase,
+        verbose = verbose,
+        fixedGaps = fixed_gaps
+      )
       runwhile <- as.logical(tempstep[1])
 
       if (!runwhile) {
@@ -84,9 +88,9 @@ tges_run <- function(score, verbose = FALSE) {
             verbose = verbose
           )
           if (is.null(amatbg)) {
-            stop(
+            cli::cli_abort(
               "addBgKnowledge() did not return a coercible graph/matrix.",
-              call. = FALSE
+              call = NULL
             )
           }
           essgraph$.in.edges <- create_list_from_adj_matrix(amatbg)
@@ -316,6 +320,7 @@ TemporalBIC <- setRefClass(
   contains = "GaussL0penIntScore",
   fields = list(
     .order = "vector",
+    .fixed_gaps = "ANY",
     debug = "logical"
   ),
   methods = list(
@@ -337,9 +342,10 @@ TemporalBIC <- setRefClass(
 
       # `:::` is required: Reference Class methods are evaluated in the object
       # environment, which does not see unexported package functions.
-      causalDisco:::is_knowledge(knowledge)
+      prep <- causalDisco:::.temporal_knowledge(knowledge, nodes)
 
-      .order <<- causalDisco:::.tier_index(knowledge, nodes)
+      .order <<- causalDisco:::.tier_index(prep$knowledge, nodes)
+      .fixed_gaps <<- prep$fixed_gaps
 
       callSuper(
         data = data,
@@ -474,6 +480,7 @@ TemporalBDeu <- setRefClass(
   contains = "DataScore",
   fields = list(
     .order = "vector",
+    .fixed_gaps = "ANY",
     .iss = "numeric",
     debug = "logical"
   ),
@@ -492,9 +499,10 @@ TemporalBDeu <- setRefClass(
 
       # `:::` is required: Reference Class methods are evaluated in the object
       # environment, which does not see unexported package functions.
-      causalDisco:::is_knowledge(knowledge)
+      prep <- causalDisco:::.temporal_knowledge(knowledge, nodes)
 
-      .order <<- causalDisco:::.tier_index(knowledge, nodes)
+      .order <<- causalDisco:::.tier_index(prep$knowledge, nodes)
+      .fixed_gaps <<- prep$fixed_gaps
       .iss <<- iss
       debug <<- debug
 
@@ -523,57 +531,42 @@ TemporalBDeu <- setRefClass(
           anyNA(parent_ts) ||
           child_t >= max(c(parent_ts, -Inf))
       ) {
-        D <- pp.dat$data[, c(vertex, parents), drop = FALSE]
-        pa_nam <- colnames(pp.dat$data)[parents]
-        ve_nam <- colnames(pp.dat$data)[vertex]
+        dat <- pp.dat$data
 
+        # BDeu = sum_j [lgamma(a_j) - lgamma(a_j + N_j)]
+        #      + sum_jk [lgamma(a_jk + N_jk) - lgamma(a_jk)]
+        # Combinations that never occur (N = 0) add 0, so only the
+        # combinations seen in the data are counted. To count them, each row's
+        # levels are coded as one number, key <- key * nlevels + (level - 1),
+        # like h:m:s -> h*3600 + m*60 + s, so different combinations get
+        # different keys. E.g. A = "TRUE" (levels FALSE/TRUE -> code 1),
+        # B = "HIGH" (levels LOW/NORMAL/HIGH -> code 2), child = "NORMAL"
+        # (levels LOW/NORMAL/HIGH -> code 1): key = (1 * 3 + 2) * 3 + 1 = 16.
+        key <- 0
         if (length(parents) == 0) {
-          # number of possible configurations of states of parents
-          q <- 1
-
-          # number of states for vertex
-          r <- nlevels(D[[ve_nam]])
-
           alpha_j <- iss
-
-          # set pa_score to 0
-          pa_score <- lgamma(alpha_j) - lgamma(alpha_j + nrow(D))
+          pa_score <- lgamma(alpha_j) - lgamma(alpha_j + nrow(dat))
         } else {
-          # number of in variables
-          nlev_D <- sapply(D[, c(ve_nam, pa_nam)], nlevels)
-
-          # number of possible configurations of states of parents
-          q <- prod(nlev_D[pa_nam])
-
-          # number of states for vertex
-          r <- nlev_D[ve_nam]
-
-          # table with number of occurences for parents and parents combinations
-          tab_pa <- as.data.frame(table(D[, c(pa_nam)]))
-
+          # q: number of possible configurations of states of parents
+          q <- 1
+          for (p in parents) {
+            nl <- nlevels(dat[[p]])
+            key <- key * nl + (as.integer(dat[[p]]) - 1)
+            q <- q * nl
+          }
           alpha_j <- iss / q
-
-          pa_score <- nrow(tab_pa) *
-            lgamma(alpha_j) -
-            sum(sapply(tab_pa$Freq, function(x) lgamma(alpha_j + x)))
+          n_j <- tabulate(match(key, unique(key)))
+          pa_score <- sum(lgamma(alpha_j) - lgamma(alpha_j + n_j))
         }
 
-        # table with number of occurences and state combinations
-        tab_D <- as.data.frame(table(D))
-
+        # r: number of states for vertex
+        r <- nlevels(dat[[vertex]])
         # uniform prior with alpha according to imaginary sample size (iss)
         alpha_jk <- alpha_j / r
+        key <- key * r + (as.integer(dat[[vertex]]) - 1)
+        n_jk <- tabulate(match(key, unique(key)))
 
-        constant <- nrow(tab_D) * lgamma(alpha_jk) + pa_score
-        BdeuScore <- sum(
-          sapply(
-            tab_D$Freq,
-            function(x) lgamma(alpha_jk + x)
-          )
-        ) -
-          constant
-
-        BdeuScore
+        pa_score + sum(lgamma(alpha_jk + n_jk) - lgamma(alpha_jk))
       } else {
         -Inf
       }

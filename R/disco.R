@@ -5,8 +5,8 @@
 #' Supports multiple algorithms and optionally incorporates prior knowledge.
 #'
 #' @param data A data frame.
-#' @param method A `disco_method` object representing a causal discovery
-#' algorithm. Available methods are
+#' @param method A `disco_method` object: a causal discovery algorithm together
+#' with its engine and settings (e.g. test or score). Available methods are
 #' \itemize{
 #'  \item [boss()] - BOSS algorithm,
 #'  \item [boss_fci()] - BOSS-FCI algorithm,
@@ -67,27 +67,28 @@ disco <- function(data, method, knowledge = NULL) {
   }
 
   if (!inherits(method, "disco_method")) {
-    stop("The method must be a disco method object.", call. = FALSE)
+    cli::cli_abort("The method must be a disco method object.", call = NULL)
   }
+  if (!is.null(knowledge)) {
+    is_knowledge(knowledge)
+  }
+  check_method_knowledge_support(method, knowledge)
   check_method_knowledge_bug(method, knowledge)
-
-  if (engine == "causalDisco" && any(knowledge$edges$status == "required")) {
-    stop(
-      "causalDisco engine does not support required edges in knowledge.",
-      call. = FALSE
-    )
-  }
 
   # inject knowledge via S3 generic
   if (!is.null(knowledge)) {
-    is_knowledge(knowledge)
     tryCatch(
       {
         method <- set_knowledge(method, knowledge)
       },
       error = function(e) {
         # extra precaution to catch errors in setting knowledge
-        stop("Error in setting knowledge: ", e$message, call. = FALSE) # nocov
+        # nocov start
+        cli::cli_abort(
+          "Error in setting knowledge: {conditionMessage(e)}",
+          call = NULL
+        )
+        # nocov end
       }
     )
   }

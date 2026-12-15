@@ -132,10 +132,9 @@ CausalDiscoDiscovery <- R6::R6Class(
       )
       bad <- intersect(names(params), reserved)
       if (length(bad)) {
-        stop(
-          "These parameters are reserved and cannot be set via set_params(): ",
-          paste(bad, collapse = ", "),
-          call. = FALSE
+        cli::cli_abort(
+          "These parameters are reserved and cannot be set via set_params(): {bad}",
+          call = NULL
         )
       }
       # allow overriding default output/na_method/verbose/etc.
@@ -161,20 +160,26 @@ CausalDiscoDiscovery <- R6::R6Class(
     #' Sets the sufficient statistic for the data.
     set_suff_stat = function() {
       if (is.null(self$data)) {
-        stop("Data must be set before sufficient statistic.", call. = FALSE)
+        cli::cli_abort(
+          "Data must be set before sufficient statistic.",
+          call = NULL
+        )
       }
       if (identical(private$test_key, "custom-test")) {
         if (is.null(private$user_suff_stat_fun)) {
-          stop(
+          cli::cli_abort(
             "For user-defined tests, provide suff_stat_fun in set_test().",
-            call. = FALSE
+            call = NULL
           )
         }
         self$suff_stat <- private$user_suff_stat_fun(self$data)
         return(invisible(self))
       }
       if (is.null(private$test_key)) {
-        stop("Test must be set before sufficient statistic.", call. = FALSE)
+        cli::cli_abort(
+          "Test must be set before sufficient statistic.",
+          call = NULL
+        )
       }
 
       out <- .get_pcalg_test_from_string(
@@ -268,10 +273,9 @@ CausalDiscoDiscovery <- R6::R6Class(
       method <- tolower(method)
       allowed <- c("tbic", "tbdeu")
       if (!(method %in% allowed)) {
-        stop(
-          "Unknown score type using causalDisco engine: ",
-          method,
-          call. = FALSE
+        cli::cli_abort(
+          "Unknown score type using causalDisco engine: {method}",
+          call = NULL
         )
       }
 
@@ -280,7 +284,7 @@ CausalDiscoDiscovery <- R6::R6Class(
 
       private$score_function <- function() {
         if (is.null(self$data)) {
-          stop("Data must be set before score.", call. = FALSE)
+          cli::cli_abort("Data must be set before score.", call = NULL)
         }
 
         if (identical(private$score_method, "tbic")) {
@@ -307,7 +311,7 @@ CausalDiscoDiscovery <- R6::R6Class(
           ))
         }
 
-        stop("Internal: unsupported score method.", call. = FALSE)
+        cli::cli_abort("Internal: unsupported score method.", call = NULL)
       }
 
       invisible(self)
@@ -375,7 +379,7 @@ CausalDiscoDiscovery <- R6::R6Class(
         method,
         "tpc" = {
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           self$alg <- purrr::partial(
             tpc_run,
@@ -386,7 +390,7 @@ CausalDiscoDiscovery <- R6::R6Class(
         },
         "tfci" = {
           if (is.null(self$test)) {
-            stop("No test is set. Use set_test() first.", call. = FALSE)
+            cli::cli_abort("No test is set. Use set_test() first.", call = NULL)
           }
           self$alg <- purrr::partial(
             tfci_run,
@@ -402,10 +406,9 @@ CausalDiscoDiscovery <- R6::R6Class(
           )
           private$alg_family <- "score"
         },
-        stop(
-          "Unknown method type using causalDisco engine: ",
-          method,
-          call. = FALSE
+        cli::cli_abort(
+          "Unknown method type using causalDisco engine: {method}",
+          call = NULL
         )
       )
 
@@ -456,22 +459,21 @@ CausalDiscoDiscovery <- R6::R6Class(
         }
       }
       if (is.null(self$data)) {
-        stop(
-          "No data is set. Use set_data() first or pass data to ",
-          "run_search().",
-          call. = FALSE
+        cli::cli_abort(
+          "No data is set. Use set_data() first or pass data to run_search().",
+          call = NULL
         )
       }
       if (is.null(self$alg)) {
-        stop("No algorithm is set. Use set_alg() first.", call. = FALSE)
+        cli::cli_abort("No algorithm is set. Use set_alg() first.", call = NULL)
       }
 
       # constraint-based path
       if (!identical(private$alg_family, "score")) {
         if (is.null(self$suff_stat) && set_suff_stat) {
-          stop(
+          cli::cli_abort(
             "No sufficient statistic is set. Use set_data() first.",
-            call. = FALSE
+            call = NULL
           )
         }
         res <- self$alg(
@@ -483,7 +485,7 @@ CausalDiscoDiscovery <- R6::R6Class(
       } else {
         # score-based path (tges)
         if (is.null(private$score_function)) {
-          stop("No score is set. Use set_score() first.", call. = FALSE)
+          cli::cli_abort("No score is set. Use set_score() first.", call = NULL)
         }
         self$score <- private$score_function()
 

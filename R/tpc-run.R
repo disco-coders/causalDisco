@@ -114,17 +114,12 @@ tpc_run <- function(
   na_method <- prep$na_method
   test <- prep$internal_test # Ensure we use the internal test with camelCase so it works downstream with pcalg
 
-  knowledge <- .infer_tiers_from_forbidden(knowledge)
-  knowledge <- prepare_knowledge(knowledge) # Precompute variable ranks for efficient access
+  # tiers and pcalg background constraints (forbidden edges) from knowledge
+  constraints <- .temporal_knowledge(knowledge, labels = vnames)
+  knowledge <- prepare_knowledge(constraints$knowledge) # Precompute variable ranks for efficient access
 
   # CI test that forbids conditioning on future tiers
   indep_test_dir <- dir_test(test, vnames, knowledge)
-
-  # pcalg background constraints (forbidden/required) from knowledge
-  constraints <- .pcalg_constraints_from_knowledge(
-    knowledge,
-    labels = vnames
-  )
 
   # learn skeleton
   skel <- pcalg::skeleton(
@@ -212,7 +207,7 @@ tpc_run <- function(
 
   # otherwise, build a bare `Knowledge` object from variable names
   if (is.null(vnames) && is.null(data)) {
-    stop("`data` is NULL, so `vnames` should be provided.")
+    cli::cli_abort("`data` is NULL, so `vnames` should be provided.")
   }
 
   kn <- knowledge() |> add_vars(vnames)
@@ -414,11 +409,8 @@ find_adjacencies <- function(amatrix, index) {
     seen <- c(seen, g)
   }
 
-  message(
-    "The directed forbidden edges in `knowledge` encode a temporal order; ",
-    "treating them as ",
-    length(groups),
-    " tiers."
+  cli::cli_inform(
+    "The directed forbidden edges in `knowledge` encode a temporal order; treating them as {length(groups)} tiers."
   )
 
   labels <- as.character(seq_along(groups))
@@ -528,10 +520,8 @@ find_adjacencies <- function(amatrix, index) {
     }
   }
 
-  message(
-    "The directed forbidden edges in `knowledge` place ",
-    length(new_vars),
-    " untiered variable(s) in the temporal order; assigning them to tiers."
+  cli::cli_inform(
+    "The directed forbidden edges in `knowledge` place {length(new_vars)} untiered variable(s) in the temporal order; assigning them to tiers."
   )
 
   kn$tiers <- tibble::tibble(label = labels)
@@ -624,6 +614,68 @@ dir_test <- function(test, vnames, knowledge) {
   }
 }
 
+#' Prepare knowledge for the temporal algorithms
+#'
+#' @description
+#' Shared knowledge preparation for [tpc()], [tfci()] and [tges()]: add
+#' variables missing from the knowledge, convert directed forbidden edges
+#' that encode a tier ordering into tiers with `.infer_tiers_from_forbidden()`,
+#' and turn the remaining forbidden edges into a symmetric `fixedGaps`
+#' matrix with `.pcalg_constraints_from_knowledge()`. Required edges and
+#' directed forbidden edges that cannot be resolved by the tiers cause an
+#' error.
+#'
+#' @param kn A `Knowledge` object.
+#' @param labels Character vector of variable names, in data column order.
+#'
+#' @return A list with the prepared `knowledge` and the logical matrix
+#'   `fixed_gaps`.
+#' @keywords internal
+#' @noRd
+.temporal_knowledge <- function(kn, labels) {
+  is_knowledge(kn)
+  missing_vars <- setdiff(labels, kn$vars$var)
+  if (length(missing_vars)) {
+    kn <- add_vars(kn, missing_vars)
+  }
+  kn <- .infer_tiers_from_forbidden(kn)
+  list(
+    knowledge = kn,
+    fixed_gaps = .pcalg_constraints_from_knowledge(kn, labels)$fixed_gaps
+  )
+}
+
+#' Forbidden edges between two tiers
+#'
+#' @description
+#' Classify the forbidden edges of a `Knowledge` object that go between two
+#' different tiers. Used by the temporal algorithms to resolve directed
+#' forbidden edges with the tier ordering, and by the knowledge support check
+#' to mirror that.
+#'
+#' @param kn A `Knowledge` object.
+#'
+#' @return A list of two logical vectors over the rows of `kn$edges`:
+#'   `forward` (forbidden edge from an earlier to a later tier) and
+#'   `backward` (from a later to an earlier tier, already forbidden by the
+#'   tier ordering).
+#' @keywords internal
+#' @noRd
+.cross_tier_forbidden <- function(kn) {
+  edges <- kn$edges
+  ranks <- .tier_index(kn, kn$vars$var)
+  from_rank <- unname(ranks[edges$from])
+  to_rank <- unname(ranks[edges$to])
+  cross_tier <- edges$status == "forbidden" &
+    !is.na(from_rank) &
+    !is.na(to_rank) &
+    from_rank != to_rank
+  list(
+    forward = cross_tier & from_rank < to_rank,
+    backward = cross_tier & from_rank > to_rank
+  )
+}
+
 #' Convert knowledge to \pkg{pcalg} constraints
 #'
 #' @description
@@ -642,25 +694,19 @@ dir_test <- function(test, vnames, knowledge) {
 #' @example inst/roxygen-examples/dot-pcalg_constraints_from_knowledge-example.R
 #'
 #' @return A list with the logical matrix \code{fixed_gaps}. Required edges
-#'   are dropped with a warning by [as_pcalg_constraints()].
+#'   cause an error in [as_pcalg_constraints()].
 #' @keywords internal
 #' @noRd
 .pcalg_constraints_from_knowledge <- function(kn, labels) {
   edges <- kn$edges
-  ranks <- .tier_index(kn, labels)
-  from_rank <- unname(ranks[edges$from])
-  to_rank <- unname(ranks[edges$to])
-  cross_tier <- edges$status == "forbidden" &
-    !is.na(from_rank) &
-    !is.na(to_rank) &
-    from_rank != to_rank
+  cross_tier <- .cross_tier_forbidden(kn)
 
   # later -> earlier is already forbidden by the tier ordering (enforced
   # during orientation), so it adds no skeleton constraint
-  drop <- cross_tier & from_rank > to_rank
+  drop <- cross_tier$backward
   # earlier -> later: the reverse direction is tier-forbidden, so forbidding
   # this direction too amounts to a full gap between the pair
-  mirror <- cross_tier & from_rank < to_rank
+  mirror <- cross_tier$forward
 
   mirrored <- edges[mirror, , drop = FALSE]
   if (nrow(mirrored)) {
@@ -940,10 +986,9 @@ make_suff_stat <- function(data, type, ...) {
       n = nrow(data)
     )
   } else {
-    stop(paste(
-      type,
-      "is not a supported type for autogenerating a sufficient statistic."
-    ))
+    cli::cli_abort(
+      "{type} is not a supported type for autogenerating a sufficient statistic."
+    )
   }
   suff
 }

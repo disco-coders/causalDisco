@@ -18,7 +18,7 @@ test_that("init_java errors when no Tetrad JARs are found", {
 
     expect_error(
       init_java(heap = "2g"),
-      "Tetrad not installed",
+      "not found (looked for tetrad-gui-",
       fixed = TRUE
     )
   })
@@ -114,7 +114,7 @@ test_that("init_java notes a JAR found by the tetrad*.jar search, once", {
   with_mock_rjava({
     expect_message(
       init_java(heap = "2g"),
-      "options(causalDisco.tetrad_jar = ",
+      "options(causalDisco.tetrad_jar=",
       fixed = TRUE
     )
     expect_identical(.j_state$class_path, normalizePath(jar, winslash = "/"))

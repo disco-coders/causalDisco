@@ -13,12 +13,7 @@ test_that("engine guard in check_args_and_distribute_args() rejects unsupported 
       engine = "not-an-engine",
       alg = "pc"
     ),
-    paste0(
-      "Engine ",
-      "not-an-engine",
-      " is not supported. Supported engines are: ",
-      paste(reg, collapse = ", ")
-    ),
+    "Engine not-an-engine is not supported. Supported engines are: ",
     fixed = TRUE
   )
 })

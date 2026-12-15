@@ -88,7 +88,7 @@ as_tetrad_knowledge <- function(kn) {
 #'
 #' Required edges in a `Knowledge` object are directed statements. \pkg{pcalg}
 #' constraints are adjacency-level only, so a required edge cannot be honored;
-#' any required edges are dropped with a warning.
+#' an error is thrown if `kn` contains any required edges.
 #'
 #' @param kn A `Knowledge` object.  Must have no tier information.
 #' @param labels Character vector of all variable names, in the exact order
@@ -105,6 +105,7 @@ as_tetrad_knowledge <- function(kn) {
 #' @section Errors:
 #' * If the `Knowledge` object contains tiered knowledge.
 #' * If any forbidden edge lacks its symmetrical counterpart.
+#' * If the `Knowledge` object contains required edges.
 #'
 #' @example inst/roxygen-examples/as_pcalg_constraints-example.R
 #'
@@ -139,45 +140,46 @@ as_pcalg_constraints <- function(
   is_knowledge(kn)
 
   if (!all(is.na(kn$vars$tier))) {
-    stop(
-      "Tiered background knowledge cannot be utilised by the pcalg engine.\n",
-      "pcalg does not support directed tier constraints."
-    )
+    cli::cli_abort(c(
+      "Tiered background knowledge cannot be utilised by the pcalg engine.",
+      i = "pcalg does not support directed tier constraints."
+    ))
   }
   if (!is.character(labels) || length(labels) == 0L) {
-    stop("`labels` must be a non-empty character vector.", call. = FALSE)
+    cli::cli_abort(
+      "`labels` must be a non-empty character vector.",
+      call = NULL
+    )
   }
   if (length(labels) != length(unique(labels))) {
-    stop("`labels` must be unique.", call. = FALSE)
+    cli::cli_abort("`labels` must be unique.", call = NULL)
   }
   # check that labels and `Knowledge` object are aligned
   if (!setequal(labels, kn$vars$var)) {
     # all labels that aren't in knowledge
     bad_vars <- setdiff(labels, kn$vars$var)
     if (length(bad_vars)) {
-      stop(
-        "`labels` contained variables that were not in the Knowledge object: [",
-        paste(bad_vars, collapse = ", "),
-        "]",
-        call. = FALSE
+      cli::cli_abort(
+        "`labels` contained variables that were not in the Knowledge object: [{paste(bad_vars, collapse = ', ')}]",
+        call = NULL
       )
     }
     # all vars that aren't in labels
     missing_vars <- setdiff(kn$vars$var, labels)
     if (length(missing_vars)) {
-      stop(
-        "`labels` must contain all variables in the knowledge",
-        " object. The following is missing: [",
-        paste(missing_vars, collapse = ", "),
-        "]\nYou can add variables to your Knowledge object with add_vars().",
-        call. = FALSE
+      cli::cli_abort(
+        c(
+          "`labels` must contain all variables in the knowledge object. The following is missing: [{paste(missing_vars, collapse = ', ')}]",
+          i = "You can add variables to your Knowledge object with add_vars()."
+        ),
+        call = NULL
       )
     } else {
       # nocov start
       # this is a future-proofing security measure, not reachable as of now
-      stop(
+      cli::cli_abort(
         "`labels` must contain all variables in the Knowledge object.",
-        call. = FALSE
+        call = NULL
       )
     }
     # nocov end
@@ -188,26 +190,30 @@ as_pcalg_constraints <- function(
   idx <- rlang::set_names(seq_along(labels), labels)
 
   # pcalg constraints are adjacency-level only; a directed required edge
-  # cannot be honored, so drop required edges with a warning
+  # cannot be honored
   req <- kn$edges$status == "required"
   if (any(req)) {
-    warning(
-      "pcalg constraints cannot represent required edges; ignoring them.",
-      call. = FALSE
+    req_edges <- paste0(kn$edges$from[req], " --> ", kn$edges$to[req])
+    cli::cli_abort(
+      c(
+        "pcalg constraints cannot represent required edges.",
+        i = "The following required edges were found:",
+        .cli_bullets(req_edges)
+      ),
+      call = NULL
     )
-    kn$edges <- kn$edges[!req, , drop = FALSE]
   }
 
-  bad <- kn$edges |>
-    dplyr::anti_join(kn$edges, by = c("from" = "to", "to" = "from")) |>
-    dplyr::mutate(desc = paste0(.data$from, " --> ", .data$to)) |>
-    dplyr::pull(.data$desc)
+  one_way <- .one_way_edges(kn$edges)
+  bad <- sprintf("%s --> %s", kn$edges$from[one_way], kn$edges$to[one_way])
   if (length(bad)) {
-    stop(
-      "pcalg does not support asymmetric edges.\n",
-      "The following have no symmetrical counterpart:\n  * ",
-      paste(bad, collapse = "\n  * "),
-      call. = FALSE
+    cli::cli_abort(
+      c(
+        "pcalg does not support asymmetric edges.",
+        i = "The following have no symmetrical counterpart:",
+        .cli_bullets(bad)
+      ),
+      call = NULL
     )
   }
 
@@ -218,7 +224,10 @@ as_pcalg_constraints <- function(
     j <- match(forb$to[k], labels, nomatch = NA_integer_)
     # extra security measure
     if (is.na(i) || is.na(j)) {
-      stop("Forbidden edge refers to unknown variable(s).", call. = FALSE)
+      cli::cli_abort(
+        "Forbidden edge refers to unknown variable(s).",
+        call = NULL
+      )
     }
     fixed_gaps[i, j] <- TRUE
   }
@@ -426,4 +435,21 @@ combine_knowledge_and_caugi <- function(cg, kn) {
     caugi = combined_cg,
     tiers = tiers
   )
+}
+
+#' Edges without a reverse counterpart
+#'
+#' @description
+#' Flag the edges in an edge table whose reverse edge (`to` -> `from`) is not
+#' in the same table. Used to find one-way (asymmetric) forbidden edges,
+#' which adjacency-level constraints such as \pkg{pcalg}'s `fixedGaps` cannot
+#' represent.
+#'
+#' @param edges A data frame with columns `from` and `to`, e.g. `kn$edges`.
+#'
+#' @return A logical vector with one element per row of `edges`.
+#' @keywords internal
+#' @noRd
+.one_way_edges <- function(edges) {
+  !paste(edges$from, edges$to) %in% paste(edges$to, edges$from)
 }

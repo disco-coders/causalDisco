@@ -50,9 +50,9 @@ cast_obj <- function(obj) {
     rJava::.jcast(obj, "edu/cmu/tetrad/graph/Graph")
   } else {
     # Cast error
-    stop(
+    cli::cli_abort(
       "The Java object cannot be cast to a superclass by cast_obj.",
-      call. = FALSE
+      call = NULL
     )
   }
 }
