@@ -67,12 +67,12 @@ my_alg <- function(data, knowledge, suff_stat) {
     data = data,
     knowledge = knowledge,
     suff_stat = suff_stat,
-    test = reg_test
+    test = cor_test
   )
 }
 
 s_custom <- CausalDiscoDiscovery$new()
-s_custom$set_test("reg")
+s_custom$set_test("fisher_z", alpha = 0.05)
 s_custom$set_knowledge(kn)
 s_custom$set_alg(my_alg) # type = "constraint" by default
 s_custom$set_data(tpc_example)
