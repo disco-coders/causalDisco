@@ -1,4 +1,4 @@
-# causalDisco (development version)
+# causalDisco 1.4.0
 
 ## Tetrad updates
 
