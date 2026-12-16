@@ -34,7 +34,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::knitr, any::rmarkdown, any::mirai, any::quartodown
+          extra-packages: any::knitr, any::rmarkdown, any::mirai, github::BjarkeHautop/quartodown
           needs: website
 
       - name: Install Tetrad
