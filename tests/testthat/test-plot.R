@@ -406,6 +406,22 @@ test_that("plotting to a file writes a single page", {
   expect_equal(count_pages(function() print(plot(fit))), 1L)
 })
 
+test_that("equalize_node_padding gives equal radii with a global cex", {
+  cg <- caugi::caugi(A %-->% LongVariableName)
+  ns <- equalize_node_padding(cg, list(cex = 1.6))
+
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off(), add = TRUE)
+  # caugi evaluates the units in the node's own gpar context, where cex is
+  # already applied, so it must not be applied again by the padding.
+  grid::pushViewport(grid::viewport(gp = grid::gpar(cex = 1.6)))
+  to_mm <- function(u) grid::convertWidth(u, "mm", valueOnly = TRUE)
+  radius <- function(lbl) {
+    0.5 * to_mm(grid::stringWidth(lbl)) + to_mm(ns$by_node[[lbl]]$padding)
+  }
+  expect_equal(radius("A"), radius("LongVariableName"))
+})
+
 test_that("equalize_node_padding keeps user by_node styles", {
   cg <- caugi::caugi(A %-->% LongVariableName)
   ns <- equalize_node_padding(

@@ -452,11 +452,20 @@ equalize_node_padding <- function(cg, node_style) {
   )
   by_node <- node_style$by_node %||% list()
 
-  # caugi evaluates stringWidth() in the node's own gpar context, so measure
-  # with the same font settings. grobWidth() of a textGrob uses the grob's own
-  # gpar, whatever the context it is evaluated in.
+  # caugi evaluates stringWidth() in the node's own gpar context. If all nodes
+  # share the same font, plain stringWidth() units are therefore enough. With
+  # per-node fonts, use grobWidth() of a textGrob, which carries its own gpar but
+  # is much slower, as grid re-evaluates the units many times while drawing.
   font_fields <- c("fontsize", "fontface", "fontfamily", "font", "cex")
+  per_node_font <- any(vapply(
+    by_node[intersect(names(by_node), labels)],
+    function(style) any(font_fields %in% names(style)),
+    logical(1)
+  ))
   half_widths <- lapply(labels, function(lbl) {
+    if (!per_node_font) {
+      return(0.5 * grid::stringWidth(lbl))
+    }
     style <- utils::modifyList(global, by_node[[lbl]] %||% list())
     gp <- do.call(grid::gpar, style[intersect(names(style), font_fields)])
     0.5 * grid::grobWidth(grid::textGrob(lbl, gp = gp))
