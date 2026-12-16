@@ -67,7 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script><link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-dark-1e2c14130bf3e8cda4e0f45985cb320d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -400,7 +400,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <code>search</code>
 </td>
 <td>
-R6 object, either <code>TetradDiscovery</code>, <code>BnlearnDiscovery</code>, <code>PcalgDiscovery</code>, or <code>CausalDiscoDiscovery</code>.
+R6 object, either <code><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./TetradDiscovery.html">TetradDiscovery</a></code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./BnlearnDiscovery.html">BnlearnDiscovery</a></code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./PcalgDiscovery.html">PcalgDiscovery</a></code>, or <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./CausalDiscoDiscovery.html">CausalDiscoDiscovery</a></code>.
 </td>
 </tr>
 <tr>
@@ -428,7 +428,7 @@ Algorithm name
 </td>
 </tr>
 </tbody></table></section><section id="see-also" class="level2"><h2 class="anchored" data-anchor-id="see-also">See Also</h2>
-<p>Other Extending causalDisco: <code><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="./as_disco.html">as_disco</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="./list_registered_engines.html">list_registered_engines</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="./list_registered_tetrad_algorithms.html">list_registered_tetrad_algorithms</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="./make_method.html">make_method</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="./make_runner.html">make_runner</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./new_disco_method.html">new_disco_method</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="./register_engine.html">register_engine</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="./register_tetrad_algorithm.html">register_tetrad_algorithm</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="./reset_engine_registry.html">reset_engine_registry</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="./reset_tetrad_alg_registry.html">reset_tetrad_alg_registry</a>()</code></p>
+<p>Other Extending causalDisco: <code><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="./as_disco.html">as_disco</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="./list_registered_engines.html">list_registered_engines</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t8" href="./list_registered_tetrad_algorithms.html">list_registered_tetrad_algorithms</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="./make_method.html">make_method</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t10" href="./make_runner.html">make_runner</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t11" href="./new_disco_method.html">new_disco_method</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="./register_engine.html">register_engine</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="./register_tetrad_algorithm.html">register_tetrad_algorithm</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="./reset_engine_registry.html">reset_engine_registry</a>()</code>, <code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="./reset_tetrad_alg_registry.html">reset_tetrad_alg_registry</a>()</code></p>
 
 
 </section></main><!-- /main --><style>
@@ -1255,15 +1255,27 @@ Algorithm name
 <code class="quartodown-tip-sig"><span class="fu">distribute_engine_args</span>(search, args, engine, alg)</code><span class="quartodown-tip-brief">Distribute and Validate Engine Arguments</span>
 </div>
 <div data-for="t2">
-<code class="quartodown-tip-sig"><span class="fu">as_disco</span>(graph, <span class="at">kn</span> <span class="at">=</span> <span class="fu">knowledge</span>(), <span class="at">class</span> <span class="at">=</span> <span class="st">"PDAG"</span>)</code><span class="quartodown-tip-brief">Wrap a Graph as a Disco Object</span>
+<code class="quartodown-tip-sig">TetradDiscovery</code><span class="quartodown-tip-brief">R6 Interface to Tetrad Search Algorithms</span>
 </div>
 <div data-for="t3">
-<code class="quartodown-tip-sig"><span class="fu">list_registered_engines</span>()</code><span class="quartodown-tip-brief">List Registered Engines</span>
+<code class="quartodown-tip-sig">BnlearnDiscovery</code><span class="quartodown-tip-brief">R6 Interface to bnlearn Search Algorithms</span>
 </div>
 <div data-for="t4">
-<code class="quartodown-tip-sig"><span class="fu">list_registered_tetrad_algorithms</span>()</code><span class="quartodown-tip-brief">List Registered Tetrad Algorithms</span>
+<code class="quartodown-tip-sig">PcalgDiscovery</code><span class="quartodown-tip-brief">R6 Interface to pcalg Search Algorithms</span>
 </div>
 <div data-for="t5">
+<code class="quartodown-tip-sig">CausalDiscoDiscovery</code><span class="quartodown-tip-brief">R6 Interface to causalDisco Search Algorithms</span>
+</div>
+<div data-for="t6">
+<code class="quartodown-tip-sig"><span class="fu">as_disco</span>(graph, <span class="at">kn</span> <span class="at">=</span> <span class="fu">knowledge</span>(), <span class="at">class</span> <span class="at">=</span> <span class="st">"PDAG"</span>)</code><span class="quartodown-tip-brief">Wrap a Graph as a Disco Object</span>
+</div>
+<div data-for="t7">
+<code class="quartodown-tip-sig"><span class="fu">list_registered_engines</span>()</code><span class="quartodown-tip-brief">List Registered Engines</span>
+</div>
+<div data-for="t8">
+<code class="quartodown-tip-sig"><span class="fu">list_registered_tetrad_algorithms</span>()</code><span class="quartodown-tip-brief">List Registered Tetrad Algorithms</span>
+</div>
+<div data-for="t9">
 <code class="quartodown-tip-sig"><span class="fu">make_method</span>(
   method_name,
   engine,
@@ -1275,22 +1287,22 @@ Algorithm name
   ...
 )</code><span class="quartodown-tip-brief">Create a Custom Causal Discovery Method</span>
 </div>
-<div data-for="t6">
+<div data-for="t10">
 <code class="quartodown-tip-sig"><span class="fu">make_runner</span>(engine, alg, <span class="at">test</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">alpha</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">score</span> <span class="at">=</span> <span class="cn">NULL</span>, ...)</code><span class="quartodown-tip-brief">Create a Custom Runner for a Causal Discovery Algorithm</span>
 </div>
-<div data-for="t7">
+<div data-for="t11">
 <code class="quartodown-tip-sig"><span class="fu">new_disco_method</span>(builder, name, engine, graph_class)</code><span class="quartodown-tip-brief">Add a New causalDisco Method</span>
 </div>
-<div data-for="t8">
+<div data-for="t12">
 <code class="quartodown-tip-sig"><span class="fu">register_engine</span>(name, make_runner_fn, <span class="at">pkgs</span> <span class="at">=</span> <span class="fu">character</span>(<span class="dv">0</span>))</code><span class="quartodown-tip-brief">Register a New Engine</span>
 </div>
-<div data-for="t9">
+<div data-for="t13">
 <code class="quartodown-tip-sig"><span class="fu">register_tetrad_algorithm</span>(name, setup_fun)</code><span class="quartodown-tip-brief">Register a New Tetrad Algorithm</span>
 </div>
-<div data-for="t10">
+<div data-for="t14">
 <code class="quartodown-tip-sig"><span class="fu">reset_engine_registry</span>()</code><span class="quartodown-tip-brief">Reset the Engine Registry</span>
 </div>
-<div data-for="t11">
+<div data-for="t15">
 <code class="quartodown-tip-sig"><span class="fu">reset_tetrad_alg_registry</span>()</code><span class="quartodown-tip-brief">Reset the Tetrad Algorithm Registry</span>
 </div>
 </div>

@@ -6,27 +6,29 @@ Source: [`NEWS.md`](https://github.com/disco-coders/causalDisco/blob/HEAD/NEWS.m
 
 ### Tetrad updates
 
-- The default Tetrad version is now 8.0.0; run `install_tetrad()` to install it. Results can differ from Tetrad 7.6.10 (see the [Tetrad 8.0.0 release notes](https://github.com/cmu-phil/tetrad/releases/tag/v8.0.0)). To keep using Tetrad 7.6.10, set `options(causalDisco.tetrad.version = "7.6.10")` before loading causalDisco.
+- The default Tetrad version is now 8.0.0; run `install_tetrad()` to install it. See the [Tetrad 8.0.0 release notes](https://github.com/cmu-phil/tetrad/releases/tag/v8.0.0) for details. To keep using Tetrad 7.6.10, set `options(causalDisco.tetrad.version = "7.6.10")` before loading causalDisco.
 
 - Tetrad 8.0.0 fixes bugs with required edges in the knowledge: `fci()` no longer warns about them, and `boss()` and `boss_fci()` now accept them. `gfci()`, `grasp_fci()`, `sp_fci()` and `boss_fci()` still warn that they can drop required edges.
-
-- `boss_fci()` runs Tetrad’s BFCI algorithm, which Tetrad marks as experimental.
 
 - New tests and scores from Tetrad 8.0.0 (they need Tetrad \>= 8.0.0):
 
   - Tests: `"ffci"` (Fourier features test, also for mixed data), `"gcm"` (Generalized Covariance Measure) and `"trff_lr"` (robust random Fourier features likelihood-ratio test).
   - Scores: the BGe scores `"bge"`, `"degenerate_gaussian_bge"` and `"basis_function_bge"`.
 
-- New arguments, defaulting to Tetrad’s defaults:
+- Some arguments are only used by one of the two Tetrad versions. The other version ignores them, with a warning if set to a non-default value.
 
-  - `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()`: `correctness` and `imap_alpha` (how edge removals are checked), and `do_possible_dsep` and `max_possible_dsep_path_length`.
-  - `pc()`: `order_refinement` and `refinement_alpha`, to refine the result with a permutation search.
-  - `boss()`: `use_ils_restarts`.
-  - `"conditional_gaussian"` score: `min_sample_size_per_cell`.
-
-- Arguments Tetrad 8.0.0 no longer uses: `guarantee_pag` and `use_heuristic` in `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()`; `num_threads` in `boss_fci()` (see `java.processors` below); `start_complete` in `gfci()`; `seed` in `grasp()` and `grasp_fci()`; `gamma` in the `"rank_bic"` score; and `singularity_lambda` in the `"basis_function_lrt"` test.
-
-- Arguments only one Tetrad version uses are ignored by the other, with a warning if set to a non-default value.
+  - New arguments, which need Tetrad \>= 8.0.0 and default to Tetrad’s defaults:
+    - `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()`: `correctness` and `imap_alpha` (how edge removals are checked), and `do_possible_dsep` and `max_possible_dsep_path_length`.
+    - `pc()`: `order_refinement` and `refinement_alpha`, to refine the result with a permutation search.
+    - `boss()`: `use_ils_restarts`.
+    - `"conditional_gaussian"` score: `min_sample_size_per_cell`.
+  - Arguments Tetrad 8.0.0 no longer uses:
+    - `boss_fci()`, `gfci()`, `grasp_fci()` and `sp_fci()`: `guarantee_pag` and `use_heuristic`.
+    - `boss_fci()`: `num_threads` (use `java.processors` instead, see below).
+    - `gfci()`: `start_complete`.
+    - `grasp()` and `grasp_fci()`: `seed`.
+    - `"rank_bic"` score: `gamma`.
+    - `"basis_function_lrt"` test: `singularity_lambda`.
 
 - Some arguments that Tetrad 7.6.10 ignored now take effect with Tetrad 8.0.0:
 
@@ -38,9 +40,11 @@ Source: [`NEWS.md`](https://github.com/disco-coders/causalDisco/blob/HEAD/NEWS.m
 
 - The R6 classes `BnlearnSearch`, `CausalDiscoSearch`, `PcalgSearch` and `TetradSearch` are renamed to `BnlearnDiscovery`, `CausalDiscoDiscovery`, `PcalgDiscovery` and `TetradDiscovery`. The old names still work but are deprecated.
 
-- `fast_iamb()` is deprecated because bnlearn removed Fast-IAMB. It now gives a deprecation warning and fallsback to `iamb()`.
+- `fast_iamb()` is deprecated because bnlearn removed Fast-IAMB. It now gives a deprecation warning and falls back to `iamb()`.
 
 - `output_cpdag` in `boss()` and `grasp()` is deprecated and ignored. The DAG these algorithms find is an arbitrary member of its equivalence class, so the output is now always a CPDAG (or an MPDAG with background knowledge).
+
+- Finding a Tetrad JAR not named `tetrad-gui-<version>-launch.jar` by searching the cache directory for `tetrad*.jar` is deprecated; set `causalDisco.tetrad_jar` instead. The startup message, `verify_tetrad()` and `init_java()` say so when this search is used.
 
 ### New features
 
@@ -48,9 +52,7 @@ Source: [`NEWS.md`](https://github.com/disco-coders/causalDisco/blob/HEAD/NEWS.m
 
 - New option `causalDisco.tetrad_jar` gives the path of a Tetrad JAR to load, e.g. one you downloaded or built yourself. It takes precedence over the cache directory. See `?causalDisco`.
 
-- Finding a Tetrad JAR not named `tetrad-gui-<version>-launch.jar` by searching the cache directory for `tetrad*.jar` is deprecated; set `causalDisco.tetrad_jar` instead. The startup message, `verify_tetrad()` and `init_java()` say so when this search is used.
-
-- With `options(causalDisco.tetrad_cache = )` set, `install_tetrad()` now installs each Tetrad version in its own folder in that directory (e.g. `tetrad_v8.0.0`), like the default cache directory. If you set this option with an earlier version of causalDisco, run `install_tetrad()` again, or move location of Tetrad JAR.
+- With `options(causalDisco.tetrad_cache = )` set, `install_tetrad()` now installs each Tetrad version in its own folder in that directory (e.g. `tetrad_v8.0.0`), like the default cache directory. If you set this option with an earlier version of causalDisco, run `install_tetrad()` again, or move the Tetrad JAR into that folder.
 
 - `verify_tetrad()` also returns `jar`, the path of the Tetrad JAR found.
 

@@ -45,7 +45,7 @@ GRaSP-FCI Algorithm for Causal Discovery
 [`gs()`](../reference/gs.llms.md)  
 GS Algorithm for Causal Discovery
 
-[`iamb()`](iamb-family.qmd) [`iamb_fdr()`](iamb-family.qmd) [`fast_iamb()`](iamb-family.qmd) [`inter_iamb()`](iamb-family.qmd) deprecated  
+[`iamb()`](iamb-family.qmd) [`iamb_fdr()`](iamb-family.qmd) [`fast_iamb()`](iamb-family.qmd) [`inter_iamb()`](iamb-family.qmd)  
 IAMB Family of Causal Discovery Algorithms
 
 [`pc()`](pc.qmd)  

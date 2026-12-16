@@ -67,7 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script><link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dark-1e2c14130bf3e8cda4e0f45985cb320d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -398,7 +398,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </div>
 <p>See the <a href="https://github.com/disco-coders/causalDisco#installing-java--jdk">README</a> for more details.</p>
 </section><section id="code-structure" class="level2"><h2 class="anchored" data-anchor-id="code-structure">Code structure</h2>
-<p>Each engine (an underlying R or Java library) is wrapped in its own R6 class, e.g. <code>TetradDiscovery</code> or <code>BnlearnDiscovery</code>, which handles argument translation, validation and engine-specific documentation. The user-facing algorithm functions such as <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/pc.html">pc</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/ges.html">ges</a>()</code> construct these and are run with <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/disco.html">disco</a>()</code>.</p>
+<p>Each engine (an underlying R or Java library) is wrapped in its own R6 class, e.g. <code><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="reference/TetradDiscovery.html">TetradDiscovery</a></code> or <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="reference/BnlearnDiscovery.html">BnlearnDiscovery</a></code>, which handles argument translation, validation and engine-specific documentation. The user-facing algorithm functions such as <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="reference/pc.html">pc</a>()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="reference/ges.html">ges</a>()</code> construct these and are run with <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="reference/disco.html">disco</a>()</code>.</p>
 <p>For more on the architecture, how to add a new Tetrad test, score or algorithm, and the style guide, see <a href="https://github.com/disco-coders/causalDisco/blob/main/.github/DEVELOPERS.md">DEVELOPERS.md</a>. The articles <a href="https://disco-coders.github.io/causalDisco/vignettes/articles/new-algorithm.html">Extending causalDisco with new algorithms</a> and <a href="https://disco-coders.github.io/causalDisco/vignettes/articles/custom-ci-tests.html">Custom conditional independence tests</a> are also useful starting points.</p>
 </section><section id="documentation-formatting-and-linting" class="level2"><h2 class="anchored" data-anchor-id="documentation-formatting-and-linting">Documentation, formatting and linting</h2>
 <p>The documentation site is built with <a href="https://bjarkehautop.github.io/quartodown/">quartodown</a>. To build the site, run:</p>
@@ -1247,12 +1247,18 @@ visitors who prefer it, before Quarto reads the stored choice.
 <code class="quartodown-tip-sig"><span class="fu">verify_tetrad</span>(<span class="at">version</span> <span class="at">=</span> <span class="fu">getOption</span>(<span class="st">"causalDisco.tetrad.version"</span>))</code><span class="quartodown-tip-brief">Check Tetrad Installation</span>
 </div>
 <div data-for="t3">
-<code class="quartodown-tip-sig"><span class="fu">pc</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>, <span class="st">"bnlearn"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">PC Algorithm for Causal Discovery</span>
+<code class="quartodown-tip-sig">TetradDiscovery</code><span class="quartodown-tip-brief">R6 Interface to Tetrad Search Algorithms</span>
 </div>
 <div data-for="t4">
-<code class="quartodown-tip-sig"><span class="fu">ges</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>), score, ...)</code><span class="quartodown-tip-brief">GES Algorithm for Causal Discovery</span>
+<code class="quartodown-tip-sig">BnlearnDiscovery</code><span class="quartodown-tip-brief">R6 Interface to bnlearn Search Algorithms</span>
 </div>
 <div data-for="t5">
+<code class="quartodown-tip-sig"><span class="fu">pc</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>, <span class="st">"bnlearn"</span>), test, <span class="at">alpha</span> <span class="at">=</span> <span class="fl">0.05</span>, ...)</code><span class="quartodown-tip-brief">PC Algorithm for Causal Discovery</span>
+</div>
+<div data-for="t6">
+<code class="quartodown-tip-sig"><span class="fu">ges</span>(<span class="at">engine</span> <span class="at">=</span> <span class="fu">c</span>(<span class="st">"tetrad"</span>, <span class="st">"pcalg"</span>), score, ...)</code><span class="quartodown-tip-brief">GES Algorithm for Causal Discovery</span>
+</div>
+<div data-for="t7">
 <code class="quartodown-tip-sig"><span class="fu">disco</span>(data, method, <span class="at">knowledge</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">Perform Causal Discovery</span>
 </div>
 </div>

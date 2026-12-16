@@ -67,7 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script><link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-1e2c14130bf3e8cda4e0f45985cb320d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -483,7 +483,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </section><section id="a-fully-custom-algorithm-implemented-in-r" class="level2"><h2 class="anchored" data-anchor-id="a-fully-custom-algorithm-implemented-in-r">A fully custom algorithm implemented in R</h2>
 <p>If you’ve written an algorithm yourself, you can run it through the causalDisco engine. You write only the search itself, and the engine takes care of the data, the knowledge and the test.</p>
 <p>A <strong>constraint-based</strong> algorithm takes <code>data</code>, <code>knowledge</code> and <code>suff_stat</code>, like <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/tpc_run.html">tpc_run</a>()</code>. A <strong>score-based</strong> algorithm takes a <code>score</code>, like <code><a class="quartodown-tip-ref" data-quartodown-tip="t17" href="../../reference/tges_run.html">tges_run</a>()</code>. For these, pass <code>type = "score"</code> to <code>set_alg()</code>. To keep the example short, our “algorithm” simply calls <code><a class="quartodown-tip-ref" data-quartodown-tip="t7" href="../../reference/tpc_run.html">tpc_run</a>()</code> with the test the search was set up with.</p>
-<p>We hand the function to a <code>CausalDiscoDiscovery</code> object with <code>set_alg()</code>, and wrap that in <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/make_method.html">make_method</a>()</code> as we did for <code>hpc()</code>.</p>
+<p>We hand the function to a <code><a class="quartodown-tip-ref" data-quartodown-tip="t6" href="../../reference/CausalDiscoDiscovery.html">CausalDiscoDiscovery</a></code> object with <code>set_alg()</code>, and wrap that in <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../../reference/make_method.html">make_method</a>()</code> as we did for <code>hpc()</code>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -565,7 +565,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </div>
 </section><section id="tetrad" class="level2"><h2 class="anchored" data-anchor-id="tetrad">Tetrad</h2>
 <p>Tetrad is a Java library, so causalDisco can’t just call an R function. Instead you first <em>register</em> the algorithm, telling causalDisco how to set it up in Java. As an example, we’ll add our own version of BOSS. (causalDisco already has <code><a class="quartodown-tip-ref" data-quartodown-tip="t18" href="../../reference/boss.html">boss</a>()</code>, and ours does the same with fewer safety checks.)</p>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/register_tetrad_algorithm.html">register_tetrad_algorithm</a>()</code> takes a name and a setup function. The setup function gets the <code>TetradDiscovery</code> object as its first argument, <code>self</code>, followed by any options of the algorithm. It should:</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t9" href="../../reference/register_tetrad_algorithm.html">register_tetrad_algorithm</a>()</code> takes a name and a setup function. The setup function gets the <code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="../../reference/TetradDiscovery.html">TetradDiscovery</a></code> object as its first argument, <code>self</code>, followed by any options of the algorithm. It should:</p>
 <ol type="1">
 <li>Set the algorithm’s parameters with <code>self$set_params()</code>.</li>
 <li>Create the Java algorithm object and store it in <code>self$alg</code>.</li>
@@ -581,7 +581,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>To create the algorithm object you need the full name of its Java class, such as <code>edu/cmu/tetrad/algcomparison/algorithm/oracle/cpdag/Boss</code>. You can find it in the <a href="https://github.com/cmu-phil/tetrad">Tetrad source</a>, under <code>tetrad-lib/src/main/java</code>. Make sure you look at the version that <code><a class="quartodown-tip-ref" data-quartodown-tip="t19" href="../../reference/install_tetrad.html">install_tetrad</a>()</code> installed, since class names and parameters can change between releases.</p>
+<p>To create the algorithm object you need the full name of its Java class, such as <code>edu/cmu/tetrad/algcomparison/algorithm/oracle/cpdag/Boss</code>. You can find it in the <a href="https://github.com/cmu-phil/tetrad">Tetrad source</a>, under <code>tetrad-lib/src/main/java</code>. Make sure you look at the version that <code><a class="quartodown-tip-ref" data-quartodown-tip="t20" href="../../reference/install_tetrad.html">install_tetrad</a>()</code> installed, since class names and parameters can change between releases.</p>
 </div>
 </div>
 <div class="cell" data-layout-align="center">
@@ -611,7 +611,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
-<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t20" href="../../reference/list_registered_tetrad_algorithms.html">list_registered_tetrad_algorithms</a>()</code> lists the algorithms you’ve registered.</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t21" href="../../reference/list_registered_tetrad_algorithms.html">list_registered_tetrad_algorithms</a>()</code> lists the algorithms you’ve registered.</p>
 <p>From here it’s the same as for bnlearn and pcalg. BOSS is score-based, so it takes a <code>score</code>, and it returns a PDAG:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold">
@@ -671,7 +671,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <p>An engine is described by a function that takes <code>alg</code> and <code>...</code> and returns a <em>runner</em>: a list of two functions.</p>
 <ul>
 <li>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t21" href="../../reference/set_knowledge.html">set_knowledge</a>(knowledge)</code> receives the <code>Knowledge</code> object passed to <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/disco.html">disco</a>()</code>.</li>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t22" href="../../reference/set_knowledge.html">set_knowledge</a>(knowledge)</code> receives the <code>Knowledge</code> object passed to <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../../reference/disco.html">disco</a>()</code>.</li>
 <li>
 <code>run(data)</code> runs the search and returns the graph wrapped with <code><a class="quartodown-tip-ref" data-quartodown-tip="t12" href="../../reference/as_disco.html">as_disco</a>()</code>, so that <code>print()</code> and <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../../reference/plot.html">plot</a>()</code> work on it.</li>
 </ul>
@@ -1638,6 +1638,9 @@ visitors who prefer it, before Quarto reads the stored choice.
 <code class="quartodown-tip-sig"><span class="fu">boss</span>(<span class="at">engine</span> <span class="at">=</span> <span class="st">"tetrad"</span>, score, ...)</code><span class="quartodown-tip-brief">BOSS Algorithm for Causal Discovery</span>
 </div>
 <div data-for="t19">
+<code class="quartodown-tip-sig">TetradDiscovery</code><span class="quartodown-tip-brief">R6 Interface to Tetrad Search Algorithms</span>
+</div>
+<div data-for="t20">
 <code class="quartodown-tip-sig"><span class="fu">install_tetrad</span>(
   <span class="at">version</span> <span class="at">=</span> <span class="fu">getOption</span>(<span class="st">"causalDisco.tetrad.version"</span>),
   <span class="at">dir</span> <span class="at">=</span> <span class="cn">NULL</span>,
@@ -1646,10 +1649,10 @@ visitors who prefer it, before Quarto reads the stored choice.
   <span class="at">temp_dir</span> <span class="at">=</span> <span class="cn">FALSE</span>
 )</code><span class="quartodown-tip-brief">Install Tetrad GUI</span>
 </div>
-<div data-for="t20">
+<div data-for="t21">
 <code class="quartodown-tip-sig"><span class="fu">list_registered_tetrad_algorithms</span>()</code><span class="quartodown-tip-brief">List Registered Tetrad Algorithms</span>
 </div>
-<div data-for="t21">
+<div data-for="t22">
 <code class="quartodown-tip-sig"><span class="fu">set_knowledge</span>(method, knowledge)</code><span class="quartodown-tip-brief">Set Background Knowledge to Disco Method</span>
 </div>
 </div>
