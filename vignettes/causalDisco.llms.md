@@ -8,9 +8,9 @@ This page is a quick tour of causalDisco. We’ll learn a causal graph from data
 library(causalDisco)
 #> causalDisco startup:
 #>   Java heap size requested: 2 GB
-#>   Tetrad version: 8.0.0
-#>   Java successfully initialized with 2 GB.
-#>   Processors available to Java: 4
+#>   Tetrad version: not installed
+#>   Tetrad is not installed. Run `install_tetrad()` to install it, or
+#>   set `options(causalDisco.tetrad_jar)` to a Tetrad JAR you installed.
 #>   To change heap size, set options(java.heap.size = 'Ng') or Sys.setenv(JAVA_HEAP_SIZE = 'Ng') *before* loading.
 #>   To limit the processors Tetrad uses, set options(java.processors = N) or Sys.setenv(JAVA_PROCESSORS = N) *before* loading.
 #>   Restart R to apply changes.
@@ -118,8 +118,6 @@ if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
 }
 ```
 
-![](causalDisco_files/figure-html/ges-algorithm-ebic-tetrad-1.png)
-
 The `if()` is only there so this page still builds on machines without Java. In your own code you can leave it out.
 
 > **TIP:**
@@ -145,13 +143,13 @@ The `if()` is only there so this page still builds on machines without Java. In 
 > ``` r
 > verify_tetrad()
 > #> $installed
-> #> [1] TRUE
+> #> [1] FALSE
 > #> 
 > #> $version
-> #> [1] "8.0.0"
+> #> NULL
 > #> 
 > #> $jar
-> #> [1] "/home/runner/.cache/R/causalDisco/tetrad_v8.0.0/tetrad-gui-8.0.0-launch.jar"
+> #> NULL
 > #> 
 > #> $java_ok
 > #> [1] TRUE
@@ -160,7 +158,7 @@ The `if()` is only there so this page still builds on machines without Java. In 
 > #> [1] "25.0.5.1"
 > #> 
 > #> $message
-> #> [1] "Tetrad version 8.0.0 is installed and ready to use (/home/runner/.cache/R/causalDisco/tetrad_v8.0.0/tetrad-gui-8.0.0-launch.jar)."
+> #> [1] "Tetrad 8.0.0 not found (looked for tetrad-gui-8.0.0-launch.jar in /home/runner/.cache/R/causalDisco/tetrad_v8.0.0). Run install_tetrad(), or if you installed Tetrad manually, point causalDisco to the JAR with options(causalDisco.tetrad_jar = \"/path/to/tetrad-gui-8.0.0-launch.jar\")."
 > ```
 
 ## Incorporating knowledge

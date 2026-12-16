@@ -2,7 +2,7 @@
 
 Source: [`NEWS.md`](https://github.com/disco-coders/causalDisco/blob/HEAD/NEWS.md)
 
-## causalDisco (development version)
+## causalDisco 1.4.0
 
 ### Tetrad updates
 

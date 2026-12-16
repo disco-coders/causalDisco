@@ -54,17 +54,9 @@ gfci_tetrad <- gfci(
   test = "fisher_z"
 )
 disco(tpc_example, gfci_tetrad)
-#> <Disco PAG: 6 nodes | 6 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o-oyouth_x4
-#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
 
 # or using gfci_tetrad directly
 gfci_tetrad(tpc_example)
-#> <Disco UNKNOWN: 6 nodes | 6 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o-oyouth_x4
-#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
 
 #### With tier knowledge ####
 kn <- knowledge(
@@ -83,23 +75,10 @@ gfci_tetrad <- gfci(
   test = "fisher_z"
 )
 disco(tpc_example, gfci_tetrad, knowledge = kn)
-#> <Disco PAG: 6 nodes | 6 edges | Knowledge: 3 tiers>
-#> Learned graph:
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o->youth_x4
-#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
-#> Knowledge:
-#>   tier(child): child_x1, child_x2
-#>   tier(youth): youth_x3, youth_x4
-#>   tier(oldage): oldage_x5, oldage_x6
 
 # or using gfci_tetrad directly
 gfci_tetrad <- gfci_tetrad |> set_knowledge(kn)
 gfci_tetrad(tpc_example)
-#> <Disco UNKNOWN: 6 nodes | 6 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o->youth_x4
-#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
 
 # With all algorithm arguments specified
 gfci_tetrad <- gfci(
@@ -118,9 +97,4 @@ gfci_tetrad <- gfci(
   verbose = TRUE
 )
 disco(num_data, gfci_tetrad)
-#> Warning: `guarantee_pag`, `start_complete` in `gfci()` is ignored by Tetrad >= 8.0.0,
-#> which no longer supports it.
-#> <Disco PAG: 5 nodes | 1 edges>
-#>   nodes: X1, X2, X3, Z, Y
-#>   edges: X2o-oY
 ```

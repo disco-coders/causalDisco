@@ -50,17 +50,9 @@ sp_fci_tetrad <- sp_fci(
   test = "fisher_z"
 )
 disco(tpc_example, sp_fci_tetrad)
-#> <Disco PAG: 6 nodes | 6 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o-oyouth_x4
-#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
 
 # or using sp_fci_tetrad directly
 sp_fci_tetrad(tpc_example)
-#> <Disco UNKNOWN: 6 nodes | 6 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o-oyouth_x4
-#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
 
 #### With tier knowledge ####
 kn <- knowledge(
@@ -79,23 +71,10 @@ sp_fci_tetrad <- sp_fci(
   test = "fisher_z"
 )
 disco(tpc_example, sp_fci_tetrad, knowledge = kn)
-#> <Disco PAG: 6 nodes | 6 edges | Knowledge: 3 tiers>
-#> Learned graph:
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o->youth_x4
-#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
-#> Knowledge:
-#>   tier(child): child_x1, child_x2
-#>   tier(youth): youth_x3, youth_x4
-#>   tier(oldage): oldage_x5, oldage_x6
 
 # or using sp_fci_tetrad directly
 sp_fci_tetrad <- sp_fci_tetrad |> set_knowledge(kn)
 sp_fci_tetrad(tpc_example)
-#> <Disco UNKNOWN: 6 nodes | 6 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o->youth_x4
-#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
 
 # With all algorithm arguments specified
 sp_fci_tetrad <- sp_fci(
@@ -110,9 +89,4 @@ sp_fci_tetrad <- sp_fci(
   verbose = FALSE
 )
 disco(num_data, sp_fci_tetrad)
-#> Warning: `guarantee_pag` in `sp_fci()` is ignored by Tetrad >= 8.0.0, which no longer
-#> supports it.
-#> <Disco PAG: 5 nodes | 2 edges>
-#>   nodes: X1, X2, X3, Z, Y
-#>   edges: X1o-oZ, X2o-oX3
 ```

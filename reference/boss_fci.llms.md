@@ -54,17 +54,9 @@ boss_fci_tetrad <- boss_fci(
   test = "fisher_z"
 )
 disco(tpc_example, boss_fci_tetrad)
-#> <Disco PAG: 6 nodes | 6 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o-oyouth_x4
-#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
 
 # or using boss_fci_tetrad directly
 boss_fci_tetrad(tpc_example)
-#> <Disco UNKNOWN: 6 nodes | 6 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o-oyouth_x4
-#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
 
 #### With tier knowledge ####
 kn <- knowledge(
@@ -83,23 +75,10 @@ boss_fci_tetrad <- boss_fci(
   test = "fisher_z"
 )
 disco(tpc_example, boss_fci_tetrad, knowledge = kn)
-#> <Disco PAG: 6 nodes | 6 edges | Knowledge: 3 tiers>
-#> Learned graph:
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o->youth_x4
-#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
-#> Knowledge:
-#>   tier(child): child_x1, child_x2
-#>   tier(youth): youth_x3, youth_x4
-#>   tier(oldage): oldage_x5, oldage_x6
 
 # or using boss_fci_tetrad directly
 boss_fci_tetrad <- boss_fci_tetrad |> set_knowledge(kn)
 boss_fci_tetrad(tpc_example)
-#> <Disco UNKNOWN: 6 nodes | 6 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2o-ochild_x1, child_x2o->oldage_x5, child_x2o->youth_x4
-#>          oldage_x5-->oldage_x6, youth_x3o->oldage_x5, youth_x4-->oldage_x6
 
 # With all algorithm arguments specified
 boss_fci_tetrad <- boss_fci(
@@ -117,9 +96,4 @@ boss_fci_tetrad <- boss_fci(
   exclude_selection_bias = FALSE
 )
 disco(tpc_example, boss_fci_tetrad)
-#> Warning: `guarantee_pag` in `boss_fci()` is ignored by Tetrad >= 8.0.0, which no longer
-#> supports it.
-#> <Disco PAG: 6 nodes | 1 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: oldage_x6o-ooldage_x5
 ```

@@ -6,9 +6,9 @@ Source: [`vignettes/articles/new-algorithm.qmd`](https://github.com/disco-coders
 library(causalDisco)
 #> causalDisco startup:
 #>   Java heap size requested: 2 GB
-#>   Tetrad version: 8.0.0
-#>   Java successfully initialized with 2 GB.
-#>   Processors available to Java: 4
+#>   Tetrad version: not installed
+#>   Tetrad is not installed. Run `install_tetrad()` to install it, or
+#>   set `options(causalDisco.tetrad_jar)` to a Tetrad JAR you installed.
 #>   To change heap size, set options(java.heap.size = 'Ng') or Sys.setenv(JAVA_HEAP_SIZE = 'Ng') *before* loading.
 #>   To limit the processors Tetrad uses, set options(java.processors = N) or Sys.setenv(JAVA_PROCESSORS = N) *before* loading.
 #>   Restart R to apply changes.
@@ -221,8 +221,6 @@ if (verify_tetrad()$installed && verify_tetrad()$java_ok) {
   plot(my_boss_variant_tetrad_result)
 }
 ```
-
-![](new-algorithm_files/figure-html/my_boss_variant-example-1.png)
 
 Registrations last until the end of the R session. To remove them earlier, call `reset_tetrad_alg_registry()`:
 

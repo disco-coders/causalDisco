@@ -39,13 +39,13 @@ A list with elements:
 ``` r
 verify_tetrad()
 #> $installed
-#> [1] TRUE
+#> [1] FALSE
 #> 
 #> $version
-#> [1] "8.0.0"
+#> NULL
 #> 
 #> $jar
-#> [1] "/home/runner/.cache/R/causalDisco/tetrad_v8.0.0/tetrad-gui-8.0.0-launch.jar"
+#> NULL
 #> 
 #> $java_ok
 #> [1] TRUE
@@ -54,5 +54,5 @@ verify_tetrad()
 #> [1] "25.0.5.1"
 #> 
 #> $message
-#> [1] "Tetrad version 8.0.0 is installed and ready to use (/home/runner/.cache/R/causalDisco/tetrad_v8.0.0/tetrad-gui-8.0.0-launch.jar)."
+#> [1] "Tetrad 8.0.0 not found (looked for tetrad-gui-8.0.0-launch.jar in /home/runner/.cache/R/causalDisco/tetrad_v8.0.0). Run install_tetrad(), or if you installed Tetrad manually, point causalDisco to the JAR with options(causalDisco.tetrad_jar = \"/path/to/tetrad-gui-8.0.0-launch.jar\")."
 ```

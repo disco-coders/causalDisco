@@ -10,9 +10,9 @@ We assume that you have met causal graphs (DAGs) before. For a more thorough int
 library(causalDisco)
 #> causalDisco startup:
 #>   Java heap size requested: 2 GB
-#>   Tetrad version: 8.0.0
-#>   Java successfully initialized with 2 GB.
-#>   Processors available to Java: 4
+#>   Tetrad version: not installed
+#>   Tetrad is not installed. Run `install_tetrad()` to install it, or
+#>   set `options(causalDisco.tetrad_jar)` to a Tetrad JAR you installed.
 #>   To change heap size, set options(java.heap.size = 'Ng') or Sys.setenv(JAVA_HEAP_SIZE = 'Ng') *before* loading.
 #>   To limit the processors Tetrad uses, set options(java.processors = N) or Sys.setenv(JAVA_PROCESSORS = N) *before* loading.
 #>   Restart R to apply changes.

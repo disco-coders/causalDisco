@@ -44,5 +44,4 @@ kn <- knowledge(
 # convert to Tetrad Knowledge via rJava
 jk <- as_tetrad_knowledge(kn)
 print(jk) # prints a Java reference
-#> [1] "Java-Object{/knowledge\naddtemporal\n\n1  child_x1 child_x2\n2  youth_x3 youth_x4\n3  oldage_x5 oldage_x6\n\nforbiddirect\n\nrequiredirect\nchild_x1 youth_x3}"
 ```

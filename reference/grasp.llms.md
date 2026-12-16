@@ -55,17 +55,9 @@ grasp_tetrad <- grasp(
   alpha = 0.05
 )
 disco(tpc_example, grasp_tetrad)
-#> <Disco CPDAG: 6 nodes | 6 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2---youth_x4
-#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 
 # or using grasp_tetrad directly
 grasp_tetrad(tpc_example)
-#> <Disco UNKNOWN: 6 nodes | 6 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2---youth_x4
-#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 
 #### With tier knowledge ####
 kn <- knowledge(
@@ -85,23 +77,10 @@ grasp_tetrad <- grasp(
   alpha = 0.05
 )
 disco(tpc_example, grasp_tetrad, knowledge = kn)
-#> <Disco MPDAG: 6 nodes | 6 edges | Knowledge: 3 tiers>
-#> Learned graph:
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2-->youth_x4
-#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
-#> Knowledge:
-#>   tier(child): child_x1, child_x2
-#>   tier(youth): youth_x3, youth_x4
-#>   tier(oldage): oldage_x5, oldage_x6
 
 # or using grasp_tetrad directly
 grasp_tetrad <- grasp_tetrad |> set_knowledge(kn)
 grasp_tetrad(tpc_example)
-#> <Disco UNKNOWN: 6 nodes | 6 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2-->youth_x4
-#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 
 # With all algorithm arguments specified
 grasp_tetrad <- grasp(
@@ -121,10 +100,4 @@ grasp_tetrad <- grasp(
   seed = 1405
 )
 disco(tpc_example, grasp_tetrad)
-#> Warning: `seed` in `grasp()` is ignored by Tetrad >= 8.0.0, which no
-#> longer supports it.
-#> <Disco CPDAG: 6 nodes | 6 edges>
-#>   nodes: child_x2, child_x1, youth_x4, youth_x3, oldage_x6, oldage_x5
-#>   edges: child_x2---child_x1, child_x2-->oldage_x5, child_x2---youth_x4
-#>          oldage_x5-->oldage_x6, youth_x3-->oldage_x5, youth_x4-->oldage_x6
 ```

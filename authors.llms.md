@@ -16,14 +16,14 @@
 
 Source: [`DESCRIPTION`](https://github.com/disco-coders/causalDisco/blob/HEAD/DESCRIPTION)
 
-Hautop Kristensen B, Fabricius-Bjerre F, Helby Petersen A, Thorn Ekstrøm C (2026). *causalDisco: Tools for Causal Discovery on Observational Data*. R package version 1.3.0.9000, <https://github.com/disco-coders/causalDisco>.
+Hautop Kristensen B, Fabricius-Bjerre F, Helby Petersen A, Thorn Ekstrøm C (2026). *causalDisco: Tools for Causal Discovery on Observational Data*. R package version 1.4.0, <https://github.com/disco-coders/causalDisco>.
 
 ``` bibtex
 @Manual{,
   title = {causalDisco: Tools for Causal Discovery on Observational Data},
   author = {Bjarke {Hautop Kristensen} and Frederik Fabricius-Bjerre and Anne {Helby Petersen} and Claus {Thorn Ekstrøm}},
   year = {2026},
-  note = {R package version 1.3.0.9000},
+  note = {R package version 1.4.0},
   url = {https://github.com/disco-coders/causalDisco},
 }
 ```

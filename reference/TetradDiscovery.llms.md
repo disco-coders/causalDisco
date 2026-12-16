@@ -1181,15 +1181,9 @@ data(num_data)
 # Recommended:
 my_pc <- pc(engine = "tetrad", test = "fisher_z")
 my_pc(num_data)
-#> <Disco UNKNOWN: 5 nodes | 6 edges>
-#>   nodes: X1, X2, X3, Z, Y
-#>   edges: X1-->Y, X1---Z, X2---X3, X2-->Y, X3-->Y, Z-->Y
 
 # or
 disco(data = num_data, method = my_pc)
-#> <Disco CPDAG: 5 nodes | 6 edges>
-#>   nodes: X1, X2, X3, Z, Y
-#>   edges: X1-->Y, X1---Z, X2---X3, X2-->Y, X3-->Y, Z-->Y
 
 # Example with detailed settings:
 my_pc2 <- pc(
@@ -1200,9 +1194,6 @@ my_pc2 <- pc(
   singularity_lambda = 0.1
 )
 disco(data = num_data, method = my_pc2)
-#> <Disco CPDAG: 5 nodes | 4 edges>
-#>   nodes: X1, X2, X3, Z, Y
-#>   edges: X1-->Y, X1---Z, X2---X3, X2-->Y
 
 # Using R6 class:
 s <- TetradDiscovery$new()
@@ -1214,7 +1205,4 @@ s$set_alg("pc")
 g <- s$run_search()
 
 print(g)
-#> <Disco UNKNOWN: 5 nodes | 6 edges>
-#>   nodes: X1, X2, X3, Z, Y
-#>   edges: X1-->Y, X1---Z, X2---X3, X2-->Y, X3-->Y, Z-->Y
 ```
